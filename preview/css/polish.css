@@ -583,3 +583,174 @@ details[open] > p { animation: cnp-fade 420ms var(--cnp-ease) backwards; }
     transition: none !important;
   }
 }
+
+/* =========================================================
+   14) إصلاحات الطبقة: العلامة، الشاشات المتبقية، والدردشة
+   ========================================================= */
+
+/* العلامة على سطح حبر: نص ورق، والتمييز بالوزن لا بلون ثانٍ */
+.top-navbar .brand,
+.top-bar .brand,
+.admin-topbar .brand,
+.admin-brand {
+  color: #faf9f6 !important;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-align: start !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+.top-navbar .brand span,
+.top-bar .brand span,
+.admin-topbar .brand span,
+.admin-brand span {
+  color: #faf9f6 !important;
+  opacity: 0.55;
+  font-weight: 400 !important;
+}
+
+/* العلامة على سطح ورق (بطاقة الدخول والترحيب) */
+.auth-box .brand,
+.welcome-box .brand,
+.auth-box .brand-name {
+  color: var(--ink) !important;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-align: center !important;
+  margin-bottom: 18px !important;
+}
+
+.auth-box .brand span,
+.welcome-box .brand span,
+.auth-box .brand-name span {
+  color: var(--accent-ink) !important;
+  opacity: 1;
+}
+
+.top-navbar,
+.top-bar,
+.admin-topbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px;
+}
+
+/* شاشة الترحيب بعد الدخول: ورق، لا كحلي ولا تدرّج */
+.welcome-screen {
+  background: var(--paper) !important;
+  background-image: none !important;
+}
+
+.welcome-box {
+  background: var(--surface) !important;
+  border: 1px solid var(--hairline) !important;
+  color: var(--ink-text) !important;
+  backdrop-filter: none !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.welcome-box h2 { color: var(--ink) !important; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif !important; }
+.welcome-sub { color: var(--ink-muted) !important; }
+.welcome-info { background: var(--paper) !important; border: 1px solid var(--hairline) !important; }
+.info-row { border-bottom: 1px solid var(--hairline) !important; }
+.info-row span { color: var(--ink-muted) !important; }
+.info-row b { color: var(--accent-ink) !important; }
+
+/* لوحة الترحيب في app.html: ورق بخط فاصل بدل الحبر المصمت */
+.greeting-card {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  border-radius: 0 !important;
+  padding: 4px 0 20px !important;
+}
+
+.greeting-card .greet-small { color: var(--ink-muted) !important; }
+.greeting-card .greet-name,
+.greeting-card .greet-name span { color: var(--ink) !important; }
+.greeting-card .greet-sub { color: var(--ink-muted) !important; }
+
+/* عناصر متبقية بتدرّج في index.html */
+#audioArt,
+.bday-btn,
+.bday-box,
+.bday-icon,
+.bday-overlay .bday-btn {
+  background-image: none !important;
+}
+
+#audioArt { background: var(--paper) !important; }
+.bday-btn { background: var(--ink) !important; color: #fff !important; border: 1px solid var(--ink) !important; }
+.bday-box { background: var(--surface) !important; border: 1px solid var(--hairline) !important; }
+.bday-icon { background: var(--paper) !important; color: var(--accent-ink) !important; }
+
+/* =========================================================
+   15) الدردشة: نفس لغة الورق والحبر
+   الفرق بين فقاعتي وفقاعة الطرف الآخر بالقيمة والخط، لا باللون.
+   ========================================================= */
+html,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --cs-bg: #f3f1ec;
+  --cs-surface: #ffffff;
+  --cs-surface-2: #f7f5f0;
+  --cs-surface-3: #efece5;
+  --cs-border: #e0dcd3;
+  --cs-text: #14181d;
+  --cs-text-2: #454b53;
+  --cs-text-3: #6f757d;
+  --cs-primary: #8c2f39;
+  --cs-primary-hover: #732630;
+  --cs-primary-soft: rgba(140, 47, 57, 0.10);
+  --cs-primary-contrast: #ffffff;
+  --cs-bubble-mine: #e9e5dd;
+  --cs-bubble-mine-text: #14181d;
+  --cs-bubble-theirs: #ffffff;
+  --cs-bubble-theirs-text: #14181d;
+  --cs-meta: #6f757d;
+  --cs-tick: #6f757d;
+  --cs-tick-read: #8c2f39;
+  --cs-day-bg: rgba(20, 24, 29, 0.55);
+  --cs-day-text: #faf9f6;
+  --cs-wallpaper-color: #f3f1ec;
+  --cs-wallpaper-image: none;
+  --cs-overlay: rgba(20, 24, 29, 0.35);
+  --cs-font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --cs-shadow-1: none;
+  --cs-shadow-2: none;
+  --cs-shadow-3: none;
+}
+
+/* الوضع الداكن يبقى يعمل، لكن بلون حبر لا كحلي */
+html[data-theme="dark"] {
+  --cs-bg: #14181d;
+  --cs-surface: #1b2026;
+  --cs-surface-2: #20262d;
+  --cs-surface-3: #262d35;
+  --cs-border: #333a43;
+  --cs-text: #f2f0ea;
+  --cs-text-2: #c7c3ba;
+  --cs-text-3: #9aa0a8;
+  --cs-bubble-mine: #2b323a;
+  --cs-bubble-mine-text: #f2f0ea;
+  --cs-bubble-theirs: #1b2026;
+  --cs-bubble-theirs-text: #f2f0ea;
+  --cs-wallpaper-color: #14181d;
+  --cs-day-bg: rgba(250, 249, 246, 0.12);
+  --cs-day-text: #f2f0ea;
+}
+
+/* فقاعات الدردشة: قيمة + خط رفيع بدل ألوان */
+[class*="cs-msg"],
+[class*="cs-bubble"] {
+  box-shadow: none !important;
+}
