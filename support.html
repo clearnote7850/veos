@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#152741">
+<title>ClearNote — الدعم والمساعدة</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--navy:#152741;--navy-2:#1e3a5f;--gold:#c9a24a;--bg:#f5f7fb;--card:#ffffff;--line:#e4e8f0;--text:#1d2a3d;--muted:#6b7689;--font:'El Messiri','Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased;min-height:100vh}
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top))}
+.back{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:16px;flex-shrink:0}
+.back:hover{background:rgba(255,255,255,.22)}
+.top h1{font-size:18px;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:24px 18px 48px}
+.intro{text-align:center;margin-bottom:20px}
+.intro i{font-size:34px;color:var(--gold);margin-bottom:8px}
+.intro h2{font-size:20px;color:var(--navy);margin-bottom:4px}
+.intro p{font-size:15px;color:var(--muted)}
+.section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.section h2{font-size:17px;margin-bottom:10px;color:var(--navy)}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.contact p{font-size:14px;color:var(--muted);flex:1 1 220px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600}
+.btn:hover{background:var(--navy-2)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:15px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary i{color:var(--gold);transition:transform .2s}
+details[open] summary i{transform:rotate(180deg)}
+details p{margin-top:8px;font-size:14px;color:var(--text)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="back" id="backBtn" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button>
+  <h1>الدعم والمساعدة</h1>
+</header>
+
+<main>
+  <section class="intro">
+    <i class="fa-solid fa-life-ring"></i>
+    <h2>كيف نساعدك؟</h2>
+    <p>ابحث عن إجابتك أدناه، أو تواصل معنا مباشرة.</p>
+  </section>
+
+  <section class="section">
+    <h2>تواصل معنا</h2>
+    <div class="contact">
+      <p>أرسل لنا وصفاً للمشكلة: ماذا فعلت؟ وماذا ظهر لك؟ ومن أي جهاز؟ كلما كان الوصف أوضح كان الحل أسرع.</p>
+      <a class="btn" href="mailto:SUPPORT_EMAIL_HERE"><i class="fa-solid fa-envelope"></i> راسل فريق الدعم</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>أسئلة شائعة</h2>
+
+    <details>
+      <summary>كيف أجد زميلاً وأراسله؟ <i class="fa-solid fa-chevron-down"></i></summary>
+      <p>من ملفك الشخصي اضغط زر البحث في الأعلى، واكتب اسمه أو اسم مستخدمه. افتح ملفه، ثم اضغط مراسلة.</p>
+    </details>
+
+    <details>
+      <summary>حسابي لا يظهر في البحث. ماذا أفعل؟ <i class="fa-solid fa-chevron-down"></i></summary>
+      <p>افتح ملفك الشخصي، وتأكد من إكمال الاسم واسم المستخدم، ثم اضغط حفظ. بعد ذلك يصبح حسابك قابلاً للبحث.</p>
+    </details>
+
+    <details>
+      <summary>لماذا لا يُرفع الملف؟ <i class="fa-solid fa-chevron-down"></i></summary>
+      <p>الحد الأقصى للملفات 50 ميجابايت، وللفيديو 100 ميجابايت. تأكد من حجم الملف ومن اتصالك بالإنترنت، ثم أعد المحاولة.</p>
+    </details>
+
+    <details>
+      <summary>كيف أغيّر كلمة المرور؟ <i class="fa-solid fa-chevron-down"></i></summary>
+      <p>من ملفك الشخصي اضغط زر الإعدادات، ثم اختر "تغيير كلمة المرور".</p>
+    </details>
+
+    <details>
+      <summary>ماذا يعني "قيد الانتظار" عند جهاز؟ <i class="fa-solid fa-chevron-down"></i></summary>
+      <p>يعني أن الجهاز الجديد ينتظر موافقة الإدارة قبل السماح بالدخول منه. لا حاجة لأي إجراء من جهتك، وستصلك الإجابة عند المراجعة.</p>
+    </details>
+
+    <details>
+      <summary>كيف أوثّق حسابي؟ <i class="fa-solid fa-chevron-down"></i></summary>
+      <p>من قسم التوثيق في ملفك الشخصي، اتبع الخطوات المناسبة لدورك. إذا واجهت مشكلة في الطلب، راسلنا من زر التواصل أعلاه.</p>
+    </details>
+  </section>
+
+  <p class="foot">ClearNote · الدعم الفني</p>
+</main>
+
+<script>
+  function goBack() {
+    try {
+      if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+        history.back();
+        return;
+      }
+    } catch (e) {}
+    location.href = 'app.html';
+  }
+  document.getElementById('backBtn').addEventListener('click', goBack);
+</script>
+</body>
+</html>

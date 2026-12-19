@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClearNote · إضافة محادثة جديدة</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark}
+body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#eef1f6;color:#171a20;-webkit-font-smoothing:antialiased}
+@media(prefers-color-scheme:dark){body{background:#0f1115;color:#e6e9ef}}
+.page{max-width:580px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+.head{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+.back{display:inline-flex;align-items:center;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:600;background:#fff;color:#171a20;border:1px solid #d9dee8}
+@media(prefers-color-scheme:dark){.back{background:#1a1e26;color:#e6e9ef;border-color:#2a3040}}
+.head h1{font-size:19px;margin:0}
+.search-box input{width:100%;padding:13px 16px;font-size:15px;border-radius:14px;border:1px solid #d9dee8;background:#fff;color:inherit;outline:none}
+.search-box input:focus{border-color:#4f8cff;box-shadow:0 0 0 3px rgba(79,140,255,.18)}
+@media(prefers-color-scheme:dark){.search-box input{background:#1a1e26;border-color:#2a3040}}
+.note{font-size:13px;opacity:.7;margin:10px 2px 0}
+.section-title{font-size:13px;font-weight:700;opacity:.7;margin:16px 2px 0}
+.results{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #d9dee8;cursor:pointer;transition:transform .08s ease,background .15s ease}
+@media(prefers-color-scheme:dark){.row{background:#1a1e26;border-color:#2a3040}}
+.row:hover{background:#f5f8ff}
+@media(prefers-color-scheme:dark){.row:hover{background:#222836}}
+.row:active{transform:scale(.985)}
+.row:focus-visible{outline:2px solid #4f8cff;outline-offset:2px}
+.avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#dfe5ef;display:grid;place-items:center;font-weight:700;font-size:18px;color:#41506b}
+@media(prefers-color-scheme:dark){.avatar{background:#2a3040;color:#a9b6cf}}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row-name{display:flex;align-items:center;gap:6px;min-width:0}
+.row-title{flex:0 1 auto;min-width:0;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{flex:0 0 auto;color:#1d9bf0;font-weight:800}
+.chip{flex:0 0 auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2f8;color:#41506b;line-height:1.6}
+.chip-doctor{background:#e7f6ec;color:#17794a}
+.chip-ta{background:#e7f1ff;color:#1d6fd6}
+.chip-admin{background:#fbeaea;color:#b42318}
+@media(prefers-color-scheme:dark){
+  .chip{background:#252c3a;color:#b9c4d8}
+  .chip-doctor{background:#15301f;color:#7fd3a0}
+  .chip-ta{background:#14263f;color:#8fbcf5}
+  .chip-admin{background:#3a1818;color:#f4a8a2}
+}
+.row-user{font-size:12.5px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{text-align:center;opacity:.65;padding:30px 0;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <a class="back" href="chat.html">رجوع</a>
+    <h1>إضافة محادثة جديدة</h1>
+  </header>
+  <div class="search-box">
+    <input id="q" type="search" maxlength="80" placeholder="ابحث بالاسم أو اسم المستخدم أو البريد أو رقم الهاتف" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <p id="hint" class="note">اكتب حرفين على الأقل للبحث بالاسم أو اسم المستخدم أو رقم الهاتف أو البريد.</p>
+  <p id="status" class="note" role="status" hidden></p>
+  <h2 id="sectionTitle" class="section-title" hidden></h2>
+  <ul id="results" class="results"></ul>
+  <div id="empty" class="empty" hidden></div>
+</main>
+<script type="module">
+import { auth, db, searchUsers, getSuggestedUsers } from './shared.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const LOGIN_PAGE = 'login.html';
+const SEARCH_MAX = 20;
+const SUGGEST_COUNT = 2;
+const ROLE_LABELS = Object.freeze({ student: 'Student', ta: 'TA', doctor: 'Doctor', admin: 'Admin' });
+
+const input = document.getElementById('q');
+const hintEl = document.getElementById('hint');
+const statusEl = document.getElementById('status');
+const titleEl = document.getElementById('sectionTitle');
+const emptyEl = document.getElementById('empty');
+const resultsEl = document.getElementById('results');
+
+let me = null;
+let seq = 0;
+let timer = null;
+let opening = false;
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) { location.replace(LOGIN_PAGE); return; }
+  me = user;
+  showSuggestions();
+  input.focus();
+});
+
+function setStatus(text) {
+  statusEl.textContent = String(text || '');
+  statusEl.hidden = !text;
+}
+function setTitle(text) {
+  titleEl.textContent = text || '';
+  titleEl.hidden = !text;
+}
+function clearResults() { resultsEl.replaceChildren(); }
+
+const initialOf = (name) => (String(name || '').trim().charAt(0) || '؟').toUpperCase();
+
+function spanEl(cls, text) {
+  const s = document.createElement('span');
+  s.className = cls;
+  s.textContent = text;
+  return s;
+}
+
+/** يحوّل وثيقة المستخدم (من shared.js) إلى بيانات العرض */
+function toInfo(u) {
+  const name = u.displayName || u.name || u.fullName || u.username || 'مستخدم';
+  return {
+    uid: u.id,
+    name: String(name),
+    photo: u.photoURL || u.avatarUrl || u.avatar || '',
+    username: u.username ? '@' + String(u.username).replace(/^@/, '') : '',
+    verified: u.isVerified === true,
+    role: ROLE_LABELS[u.role] ? u.role : '',
+  };
+}
+
+function rowNode(u) {
+  const li = document.createElement('li');
+  li.className = 'row';
+  li.tabIndex = 0;
+  li.setAttribute('role', 'button');
+  li.setAttribute('aria-label', `فتح محادثة مع ${u.name}`);
+
+  const avatar = document.createElement('span');
+  avatar.className = 'avatar';
+  if (u.photo) {
+    const img = document.createElement('img');
+    img.src = u.photo;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      img.remove();
+      avatar.textContent = initialOf(u.name);
+    });
+    avatar.append(img);
+  } else {
+    avatar.textContent = initialOf(u.name);
+  }
+
+  const main = document.createElement('span');
+  main.className = 'row-main';
+
+  const nameRow = document.createElement('span');
+  nameRow.className = 'row-name';
+  nameRow.append(spanEl('row-title', u.name));
+  if (u.verified) {
+    const badge = spanEl('badge', '✓');
+    badge.title = 'حساب موثّق';
+    badge.setAttribute('aria-label', 'حساب موثّق');
+    nameRow.append(badge);
+  }
+  if (u.role) nameRow.append(spanEl(`chip chip-${u.role}`, ROLE_LABELS[u.role]));
+
+  main.append(nameRow, spanEl('row-user', u.username || 'مستخدم ClearNote'));
+  li.append(avatar, main);
+
+  li.addEventListener('click', () => openWith(u.uid));
+  li.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openWith(u.uid);
+    }
+  });
+  return li;
+}
+
+/** الحسابات المقترحة عند ترك الخانة فارغة */
+async function showSuggestions() {
+  if (!me) return;
+  const token = ++seq;
+  clearResults();
+  emptyEl.hidden = true;
+  setStatus('');
+  hintEl.hidden = false;
+  setTitle('مقترحات');
+
+  let list = [];
+  try {
+    list = await getSuggestedUsers(SUGGEST_COUNT, me.uid);
+  } catch (err) {
+    if (token !== seq) return;
+    console.warn('[search] suggestions failed', err);
+    setTitle('');
+    setStatus('تعذّر تحميل المقترحات، تحقق من الاتصال');
+    return;
+  }
+  if (token !== seq) return;
+  if (!list.length) {
+    setTitle('');
+    emptyEl.textContent = 'لا توجد حسابات مقترحة حالياً';
+    emptyEl.hidden = false;
+    return;
+  }
+  list.forEach((u) => resultsEl.append(rowNode(toInfo(u))));
+}
+
+/** يفتح المحادثة دون كتابة: موجودة ينتقل بـ ?chat، وغير موجودة ينتقل بـ ?to */
+async function openWith(otherUid) {
+  if (!me || opening || !otherUid || otherUid === me.uid) return;
+  opening = true;
+  setStatus('جارٍ فتح المحادثة…');
+  const id = [me.uid, otherUid].sort().join('_');
+  try {
+    let exists = false;
+    try {
+      exists = (await getDoc(doc(db, 'chats', id))).exists();
+    } catch (err) {
+      if (err?.code !== 'permission-denied') throw err;
+    }
+    location.href = exists
+      ? `chat.html?chat=${encodeURIComponent(id)}`
+      : `chat.html?to=${encodeURIComponent(otherUid)}`;
+  } catch (err) {
+    console.warn('[search] openWith', err);
+    opening = false;
+    setStatus('تعذّر فتح المحادثة، حاول مرة أخرى');
+  }
+}
+
+async function runSearch(raw) {
+  const q = String(raw || '').trim();
+  if (!q) {
+    showSuggestions();
+    return;
+  }
+  const token = ++seq;
+  clearResults();
+  emptyEl.hidden = true;
+  if (q.length < 2) {
+    setTitle('');
+    setStatus('');
+    hintEl.hidden = false;
+    return;
+  }
+  hintEl.hidden = true;
+  setTitle('نتائج البحث');
+  setStatus('جارٍ البحث…');
+
+  let list;
+  try {
+    list = await searchUsers(q, SEARCH_MAX);
+  } catch (err) {
+    if (token !== seq) return;
+    console.warn('[search] failed', err);
+    setStatus(err?.code === 'permission-denied'
+      ? 'لا تملك صلاحية البحث'
+      : 'تعذّر تنفيذ البحث، تحقق من الاتصال');
+    return;
+  }
+  if (token !== seq) return;
+
+  setStatus('');
+  const users = list
+    .filter((u) => u.id !== me?.uid)
+    .slice(0, SEARCH_MAX)
+    .map(toInfo);
+  if (!users.length) {
+    emptyEl.textContent = 'لا يوجد مستخدم مطابق';
+    emptyEl.hidden = false;
+    return;
+  }
+  users.forEach((u) => resultsEl.append(rowNode(u)));
+}
+
+input.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => runSearch(input.value), 300);
+});
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    clearTimeout(timer);
+    runSearch(input.value);
+  }
+});
+input.addEventListener('search', () => {
+  if (!input.value) {
+    clearTimeout(timer);
+    runSearch('');
+  }
+});
+</script>
+</body>
+</html>
