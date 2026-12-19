@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-proto="b">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ea">
+<title>ClearNote — منصة المذاكرة · نسخة ب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* =========================================================
+   ClearNote — نسخة ب · «الرزمة»
+   ورقتان على المكتب: ورقة تحتها، وورقة الدخول تهبط عليها
+   بميل ثم تستوي. ثم تُرتَّب الحروف حرفاً حرفاً على السطر.
+   ========================================================= */
+:root{
+  --paper:#f7f3ea;
+  --sheet:#fffdf8;
+  --under:#efe6d3;
+  --ink:#191c1c;
+  --ink-soft:#33362f;
+  --accent:#7c2a33;
+  --hair:#e3dccb;
+  --hair-strong:#cfc6b1;
+  --muted:#5d6058;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --settle:cubic-bezier(.55,0,.3,1);
+  --ui:'Noto Naskh Arabic',system-ui,'Segoe UI',Tahoma,serif;
+  --brand:'IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--ui);
+  font-size:16px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font-family:inherit}
+::selection{background:rgba(124,42,51,.14)}
+
+.screen{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:46px 26px 70px;
+}
+
+/* ---------- الرزمة ---------- */
+.stage{
+  position:relative;
+  width:100%;
+  max-width:390px;
+  perspective:1400px;
+  perspective-origin:50% 35%;
+}
+.back{
+  position:absolute;
+  inset:0;
+  background:var(--under);
+  border:1px solid #ded4bd;
+  border-radius:2px;
+  transform:rotate(1.8deg);
+  animation:backIn 1500ms var(--settle) 80ms both;
+}
+@keyframes backIn{
+  from{opacity:0;transform:rotate(5deg) translate(18px,-12px)}
+  to{opacity:1;transform:rotate(1.8deg)}
+}
+.sheet{
+  position:relative;
+  background:var(--sheet);
+  border:1px solid var(--hair);
+  border-radius:2px;
+  padding:30px 22px 24px;
+  transform-origin:50% 30%;
+  animation:sheetSettle 1300ms var(--settle) 60ms both;
+}
+@keyframes sheetSettle{
+  from{opacity:0;transform:rotateY(-8deg) rotate(-1.2deg) translateY(18px)}
+  to{opacity:1;transform:none}
+}
+
+/* علامة الكتاب على الحد الأيسر */
+.bookmark{
+  position:absolute;
+  top:0;
+  left:0;
+  width:4px;
+  height:54px;
+  background:var(--accent);
+  transform:scaleY(0);
+  transform-origin:top center;
+  animation:bookmarkIn 760ms var(--ease) 2000ms both;
+}
+@keyframes bookmarkIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* ---------- العلامة ---------- */
+.lockup{text-align:center;margin-bottom:24px}
+.wordmark{
+  direction:ltr;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:.012em;
+  overflow:hidden;
+  padding:0 2px 1px;
+  font-family:var(--brand);
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:.02em;
+  line-height:1.1;
+  color:var(--ink);
+  border-bottom:1px solid var(--hair);
+}
+.wordmark .ltr{
+  display:inline-block;
+  transform:translateY(105%);
+  animation:setType 820ms var(--ease) both;
+  animation-delay:calc(620ms + var(--i) * 62ms);
+}
+.wordmark .ltr.note{color:var(--accent);font-weight:500}
+@keyframes setType{from{transform:translateY(105%)}to{transform:translateY(0)}}
+.brand-sub{
+  margin-top:9px;
+  font-family:var(--brand);
+  font-size:10px;
+  letter-spacing:.3em;
+  color:var(--muted);
+  font-weight:500;
+  animation:fadeIn 800ms var(--ease) 1250ms both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- التبويبان ---------- */
+.auth-tabs{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin:0 0 20px;
+  animation:riseIn 780ms var(--ease) 1350ms both;
+}
+.auth-tab{
+  position:relative;
+  border:0;
+  background:transparent;
+  padding:2px 0;
+  font-family:var(--ui);
+  font-size:15px;
+  font-weight:500;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color 240ms var(--ease);
+}
+.auth-tab:hover{color:var(--ink-soft)}
+.auth-tab.active{color:var(--ink);font-weight:700}
+.auth-tab::before{
+  content:"";
+  display:inline-block;
+  width:3px;
+  height:3px;
+  margin-inline-end:7px;
+  vertical-align:middle;
+  background:var(--accent);
+  opacity:0;
+  transition:opacity 240ms var(--ease);
+}
+.auth-tab.active::before{opacity:1}
+
+/* ---------- الحقول ---------- */
+.status-msg{
+  font-size:13.5px;
+  margin:0 0 4px;
+  color:var(--accent);
+  animation:riseIn 700ms var(--ease) 1400ms both;
+}
+.status-msg.ok{color:var(--muted)}
+.status-msg:empty{display:none}
+
+.auth-form{display:none}
+.auth-form.active{display:block}
+
+.field{margin-bottom:16px}
+#loginForm .field:nth-of-type(1){animation:riseIn 800ms var(--ease) 1460ms both}
+#loginForm .field:nth-of-type(2){animation:riseIn 800ms var(--ease) 1570ms both}
+#signupForm .field{animation:riseIn 620ms var(--ease) both}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:500;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+input{
+  width:100%;
+  padding:10px 12px;
+  font-family:var(--ui);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--ink);
+  background:#fffefb;
+  border:1px solid var(--hair-strong);
+  border-radius:2px;
+  transition:border-color 220ms var(--ease),background-color 220ms var(--ease);
+  appearance:none;
+}
+input::placeholder{color:#a7a396;font-size:14.5px}
+input:focus{outline:none;border-color:var(--ink);background:#fff}
+input:-webkit-autofill{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 40px var(--sheet) inset}
+
+.btn-primary{
+  width:100%;
+  margin-top:24px;
+  padding:13px;
+  font-family:var(--ui);
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:#fffdf8;
+  background:var(--ink);
+  border:1px solid var(--ink);
+  border-radius:2px;
+  cursor:pointer;
+  transition:background-color 240ms var(--ease),border-color 240ms var(--ease),transform 120ms var(--ease);
+}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn-primary:active{transform:scale(.994)}
+.btn-primary:disabled{opacity:.75;cursor:default}
+#loginBtn{animation:riseIn 800ms var(--ease) 1690ms both}
+
+.auth-foot{
+  margin-top:22px;
+  padding-top:12px;
+  border-top:1px solid var(--hair);
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-family:var(--brand);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--muted);
+  animation:fadeIn 800ms var(--ease) 1830ms both;
+}
+.auth-foot .folio{color:var(--accent);letter-spacing:.12em}
+
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- إنشاء الحساب ---------- */
+.step-progress{display:flex;gap:6px;margin:18px 0 18px;animation:riseIn 700ms var(--ease) 1400ms both}
+.step-progress i{display:block;width:24px;height:2px;background:var(--hair);transition:background-color 320ms var(--ease)}
+.step-progress i.on{background:var(--accent)}
+
+.signup-step{display:none}
+.signup-step.active{display:block}
+.step-title{
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+  margin:0 0 14px;
+}
+.btn-cancel{
+  width:100%;
+  margin-top:8px;
+  padding:9px;
+  background:transparent;
+  border:0;
+  font-family:var(--ui);
+  font-size:14.5px;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color 220ms var(--ease);
+}
+.btn-cancel:hover{color:var(--ink)}
+select{
+  width:100%;
+  padding:10px 12px;
+  font-family:var(--ui);
+  font-size:16px;
+  color:var(--ink);
+  background:#fffefb;
+  border:1px solid var(--hair-strong);
+  border-radius:2px;
+  appearance:none;
+}
+select:focus{outline:none;border-color:var(--ink)}
+
+/* ---------- شريط المعاينة ---------- */
+.replay{
+  position:fixed;
+  inset-inline:0;
+  bottom:14px;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  align-items:center;
+  font-family:var(--brand);
+  font-size:10.5px;
+  letter-spacing:.04em;
+  color:var(--muted);
+  opacity:.6;
+  pointer-events:none;
+}
+.replay button{
+  pointer-events:auto;
+  background:var(--paper);
+  border:1px solid var(--hair-strong);
+  border-radius:999px;
+  padding:4px 11px;
+  font-family:var(--brand);
+  font-size:10.5px;
+  color:var(--muted);
+  cursor:pointer;
+  transition:color 200ms var(--ease),border-color 200ms var(--ease);
+}
+.replay button:hover{color:var(--ink);border-color:var(--ink)}
+.replay .dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);
+  display:inline-block;
+  margin-inline-end:6px;
+  vertical-align:1px;
+}
+
+html.no-anim *{animation:none !important}
+
+@media (prefers-reduced-motion: reduce){
+  .back,.sheet,.bookmark,.wordmark .ltr,.brand-sub,.auth-tabs,.status-msg,
+  .field,.btn-primary,.auth-foot,.step-progress{
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+  .back{transform:rotate(1.8deg) !important}
+}
+@media (min-width:560px){
+  .sheet{padding:38px 32px 28px}
+}
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <div class="stage">
+    <div class="back" aria-hidden="true"></div>
+    <div class="sheet">
+      <span class="bookmark" aria-hidden="true"></span>
+
+      <div class="lockup">
+        <div class="wordmark" role="img" aria-label="CLEARNOTE">
+          <span class="ltr" style="--i:0">C</span><span class="ltr" style="--i:1">L</span><span class="ltr" style="--i:2">E</span><span class="ltr" style="--i:3">A</span><span class="ltr" style="--i:4">R</span><span class="ltr note" style="--i:5">N</span><span class="ltr note" style="--i:6">O</span><span class="ltr note" style="--i:7">T</span><span class="ltr note" style="--i:8">E</span>
+        </div>
+        <div class="brand-sub">STUDY PLATFORM</div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="الدخول أو إنشاء حساب">
+        <button class="auth-tab active" data-tab="login" role="tab" aria-selected="true">دخول</button>
+        <button class="auth-tab" data-tab="signup" role="tab" aria-selected="false">إنشاء حساب</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+
+      <form id="loginForm" class="auth-form active" novalidate>
+        <div class="field">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input type="text" id="loginEmail" placeholder="student@university.edu" dir="ltr" style="text-align:right" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="btn-primary" id="loginBtn" type="submit">دخول</button>
+      </form>
+
+      <form id="signupForm" class="auth-form" novalidate>
+        <div class="step-progress" id="stepProgress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+        <div class="signup-step active" id="step1">
+          <div class="step-title">البيانات الأساسية</div>
+          <div class="field">
+            <label for="su_name">الاسم الرباعي</label>
+            <input type="text" id="su_name" placeholder="محمد أحمد محمود">
+          </div>
+          <div class="field">
+            <label for="su_national">الرقم القومي</label>
+            <input type="text" id="su_national" placeholder="14 رقم" maxlength="14" dir="ltr" style="text-align:right">
+          </div>
+          <div class="field">
+            <label for="su_phone">رقم الهاتف</label>
+            <input type="tel" id="su_phone" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+          </div>
+          <button class="btn-primary" type="button" onclick="nextStep(2)">التالي</button>
+        </div>
+
+        <div class="signup-step" id="step2">
+          <div class="step-title">البيانات الأكاديمية</div>
+          <div class="field">
+            <label for="su_uniEmail">البريد الجامعي</label>
+            <input type="email" id="su_uniEmail" placeholder="student@university.edu" dir="ltr" style="text-align:right">
+          </div>
+          <div class="field">
+            <label for="su_university">الجامعة</label>
+            <input type="text" id="su_university" placeholder="جامعة القاهرة">
+          </div>
+          <div class="field">
+            <label for="su_role">الدور</label>
+            <select id="su_role">
+              <option value="student">طالب</option>
+              <option value="ta">معيد</option>
+              <option value="doctor">دكتور</option>
+            </select>
+          </div>
+          <button class="btn-primary" type="button" onclick="nextStep(3)">التالي</button>
+          <button class="btn-cancel" type="button" onclick="prevStep(1)">رجوع</button>
+        </div>
+
+        <div class="signup-step" id="step3">
+          <div class="step-title">بيانات الحساب</div>
+          <div class="field">
+            <label for="su_password">كلمة المرور</label>
+            <input type="password" id="su_password" placeholder="6 أحرف على الأقل">
+          </div>
+          <div class="field">
+            <label for="su_confirmPassword">تأكيد كلمة المرور</label>
+            <input type="password" id="su_confirmPassword" placeholder="أعد كتابة كلمة المرور">
+          </div>
+          <button class="btn-primary" id="signupBtn" type="submit">إنشاء الحساب</button>
+          <button class="btn-cancel" type="button" onclick="prevStep(2)">رجوع</button>
+        </div>
+      </form>
+
+      <div class="auth-foot">
+        <span>ClearNote · v1.0</span>
+        <span class="folio">٠١</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="replay">
+  <button type="button" id="replayBtn">إعادة الحركة</button>
+  <span><span class="dot"></span>معاينة · نسخة تجريبية</span>
+</div>
+
+<script>
+(function(){
+  var statusEl = document.getElementById('statusMsg');
+  function setStatus(msg, ok){
+    statusEl.className = 'status-msg' + (ok ? ' ok' : '');
+    statusEl.textContent = msg || '';
+  }
+
+  document.querySelectorAll('.auth-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var name = tab.getAttribute('data-tab');
+      document.querySelectorAll('.auth-tab').forEach(function(t){
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      document.querySelectorAll('.auth-form').forEach(function(f){ f.classList.remove('active'); });
+      document.getElementById(name + 'Form').classList.add('active');
+      setStatus('');
+    });
+  });
+
+  window.nextStep = function(step){
+    document.querySelectorAll('.signup-step').forEach(function(s){ s.classList.remove('active'); });
+    document.getElementById('step' + step).classList.add('active');
+    document.querySelectorAll('#stepProgress i').forEach(function(el, i){ el.classList.toggle('on', i < step); });
+  };
+  window.prevStep = function(step){ window.nextStep(step); };
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('loginEmail').value.trim();
+    var pass = document.getElementById('loginPassword').value;
+    var btn = document.getElementById('loginBtn');
+    if (!email || !pass) { setStatus('أدخل بيانات الدخول'); return; }
+    btn.disabled = true; btn.textContent = 'جاري الدخول…'; setStatus('');
+    setTimeout(function(){
+      setStatus('نسخة تجريبية: الشكل والحركة فقط، لا يتم تسجيل دخول فعلي.', true);
+      btn.disabled = false; btn.textContent = 'دخول';
+    }, 1100);
+  });
+
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var pass = document.getElementById('su_password').value;
+    var confirm = document.getElementById('su_confirmPassword').value;
+    var btn = document.getElementById('signupBtn');
+    if (!pass || pass.length < 6) { setStatus('كلمة المرور 6 أحرف على الأقل'); return; }
+    if (pass !== confirm) { setStatus('كلمتا المرور غير متطابقتين'); return; }
+    btn.disabled = true; btn.textContent = 'جاري الإنشاء…';
+    setTimeout(function(){
+      setStatus('نسخة تجريبية: لا يتم إنشاء حساب فعلي.', true);
+      btn.disabled = false; btn.textContent = 'إنشاء الحساب';
+    }, 1100);
+  });
+
+  document.getElementById('replayBtn').addEventListener('click', function(){
+    document.documentElement.classList.add('no-anim');
+    void document.body.offsetWidth;
+    document.documentElement.classList.remove('no-anim');
+  });
+})();
+</script>
+</body>
+</html>
