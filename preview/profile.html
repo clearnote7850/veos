@@ -294,7 +294,7 @@
   }
   .privacy-btn:hover { background: var(--line-soft); }
   .privacy-btn.public { color: #1f6b45; border-color: #c9e6d1; }
-  .privacy-btn.followers { color: #0d47a1; border-color: #b6c9f0; }
+  .privacy-btn.followers { color: #5b6068; border-color: #e0dcd3; }
   .privacy-btn.private { color: #7b1818; border-color: #f0c6c6; }
   .history-cta {
     display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -484,36 +484,36 @@
     opacity: 0.55; transform: scale(0.92); user-select: none; -webkit-user-select: none;
   }
   .plan-card.selected {
-    opacity: 1; transform: scale(1); border-color: #1da1f2; background: #fff;
-    box-shadow: 0 10px 26px rgba(29, 161, 242, 0.22);
+    opacity: 1; transform: scale(1); border-color: #8c2f39; background: #fff;
+    box-shadow: 0 10px 26px rgba(140, 47, 57, 0.16);
   }
   .plan-card .plan-check {
     position: absolute; top: -10px; right: -10px;
     width: 28px; height: 28px; border-radius: 50%;
-    background: linear-gradient(135deg, #1da1f2, #0d8ddb); color: #fff;
+    background: #8c2f39; color: #faf9f6;
     display: none; align-items: center; justify-content: center; font-size: 12px;
-    border: 3px solid #fff;
+    border: 3px solid #faf9f6;
   }
   .plan-card.selected .plan-check { display: flex; }
   .plan-popular {
     position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-    background: linear-gradient(135deg, var(--accent), var(--gold)); color: #fff;
+    background: #8c2f39; color: #faf9f6;
     padding: 3px 12px; border-radius: 20px; font-size: 10px; font-weight: 800; white-space: nowrap;
   }
   .pc-name { font-size: 15px; font-weight: 800; color: var(--navy); margin: 6px 0 10px; }
-  .pc-price { font-size: 32px; font-weight: 800; color: #1da1f2; line-height: 1; font-family: var(--head); }
+  .pc-price { font-size: 32px; font-weight: 800; color: #8c2f39; line-height: 1; font-family: var(--head); }
   .pc-price small { font-size: 14px; color: var(--text-muted); font-weight: 600; font-family: var(--font); }
   .pc-per { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
   .pc-save { display: inline-block; font-size: 11px; color: var(--green); font-weight: 800; margin-top: 8px; background: var(--green-bg); padding: 4px 10px; border-radius: 12px; }
   .carousel-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 14px; }
   .carousel-dots .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: all 0.25s; cursor: pointer; }
-  .carousel-dots .dot.active { background: #1da1f2; width: 24px; border-radius: 4px; }
+  .carousel-dots .dot.active { background: #8c2f39; width: 24px; border-radius: 4px; }
   .plan-selected-info {
     background: var(--soft); border: 1px solid var(--line); border-radius: 12px;
     padding: 12px 14px; text-align: center; font-size: 13px; color: var(--text-muted); font-weight: 700;
   }
   .plan-selected-info strong { color: var(--navy); font-size: 15px; }
-  .plan-selected-info .price-tag { color: #1da1f2; font-size: 18px; font-weight: 800; margin: 0 4px; }
+  .plan-selected-info .price-tag { color: #8c2f39; font-size: 18px; font-weight: 800; margin: 0 4px; }
   .pay-box { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
   .pay-box h5 { margin: 0 0 6px; font-size: 13px; color: var(--navy); }
   .pay-box p { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
@@ -528,15 +528,15 @@
     transition: border-color 0.15s, background 0.15s;
   }
   .privacy-option:hover { border-color: var(--navy2); }
-  .privacy-option.active { border-color: #1da1f2; background: #e7f5ff; }
+  .privacy-option.active { border-color: #8c2f39; background: #f2efe9; }
   .privacy-option .po-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
   .privacy-option.public .po-icon { background: var(--green-bg); color: #1f6b45; }
-  .privacy-option.followers .po-icon { background: #e3f2fd; color: #0d47a1; }
+  .privacy-option.followers .po-icon { background: #f2efe9; color: #5b6068; }
   .privacy-option.private .po-icon { background: var(--red-bg); color: #7b1818; }
   .privacy-option .po-text { flex: 1; min-width: 0; }
   .privacy-option .po-title { font-weight: 800; color: var(--navy); font-size: 13.5px; margin-bottom: 2px; }
   .privacy-option .po-sub { font-size: 11.5px; color: var(--text-muted); }
-  .privacy-option .po-check { font-size: 16px; color: #1da1f2; display: none; }
+  .privacy-option .po-check { font-size: 16px; color: #8c2f39; display: none; }
   .privacy-option.active .po-check { display: block; }
   /* ===== Bottom nav ===== */
   .bottom-nav {
@@ -785,7 +785,7 @@
       <p>حوّل المبلغ على رقم المحفظة:</p>
       <div class="wallet-num">01127875903</div>
     </div>
-    <div class="form-group"><label>المبلغ</label><input type="text" id="paymentAmount" readonly style="font-weight:800;color:#1da1f2;"></div>
+    <div class="form-group"><label>المبلغ</label><input type="text" id="paymentAmount" readonly style="font-weight:800;color:#8c2f39;"></div>
     <div class="form-group"><label>رقم محفظتك</label><input type="tel" id="paymentWallet" dir="ltr" style="text-align:right;"></div>
     <div class="form-group"><label>ملاحظات إضافية (اختياري)</label><textarea id="paymentNotes" style="min-height:60px;"></textarea></div>
     <div class="modal-actions">
