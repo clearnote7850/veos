@@ -207,7 +207,10 @@ service cloud.firestore {
     match /follows/{followId} {
       allow read: if isSignedIn();
       allow create: if request.resource.data.followerUid == request.auth.uid
-        && followId == request.resource.data.followerUid + '_' + request.resource.data.followedUid;
+        && request.resource.data.followedUid is string
+        && request.resource.data.followerUid != request.resource.data.followedUid
+        && followId == request.resource.data.followerUid + '_' + request.resource.data.followedUid
+        && request.resource.data.keys().hasOnly(['followerUid', 'followedUid', 'createdAt']);
       allow update: if false;
       allow delete: if resource.data.followerUid == request.auth.uid;
     }
@@ -224,6 +227,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(notifKeys())
         && request.resource.data.read == false
         && request.resource.data.createdAt == request.time
+        && request.resource.data.get('title', '') is string
+        && request.resource.data.get('message', '') is string
         && request.resource.data.get('title', '').size() <= 200
         && request.resource.data.get('message', '').size() <= 1000
         && (isAdmin() || request.resource.data.type in userNotifTypes());
@@ -443,7 +448,7 @@ service cloud.firestore {
       allow create: if request.resource.data.reporterUid == request.auth.uid
         && request.resource.data.keys().hasOnly(
              ['id', 'reporterUid', 'convId', 'msgId', 'reason', 'description',
-              'status', 'createdAt', 'targetType', 'targetId'])
+              'details', 'targetUid', 'status', 'createdAt', 'targetType', 'targetId'])
         && (!('targetType' in request.resource.data)
             || request.resource.data.targetType in ['user', 'message', 'conversation', 'chat']);
       allow read: if isAdmin() || resource.data.reporterUid == request.auth.uid;
