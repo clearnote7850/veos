@@ -392,3 +392,98 @@ html.cnp-js .cnp-in {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   14) شريط تقدم القراءة أعلى الصفحة
+   عنصر واحد يضيفه js/polish.js، ويتحرك مع التمرير عبر
+   animation-timeline (بلا JavaScript أثناء التمرير).
+   ========================================================= */
+.cnp-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: 2147483000;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right center;
+  background: linear-gradient(90deg, var(--cnp-gold), var(--cnp-gold-deep));
+  opacity: 0.9;
+}
+
+@supports (animation-timeline: scroll()) {
+  .cnp-progress {
+    animation: cnp-progress linear;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes cnp-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* =========================================================
+   15) مؤشر التبويب النشط: يظهر بحركة قصيرة بدل القفز
+   ========================================================= */
+.tab-btn {
+  position: relative;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  inset-inline: 22%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.55;
+  transform-origin: center;
+  animation: cnp-rule 320ms var(--cnp-ease) both;
+}
+
+/* =========================================================
+   16) ضغطة اللمس: استجابة فورية صغيرة (هاتف فقط)
+   ========================================================= */
+@media (hover: none) {
+  .card-item:active,
+  .stat-card:active,
+  .quick-card:active,
+  .help-tile:active {
+    transform: scale(0.985);
+    transition-duration: 90ms;
+  }
+}
+
+/* =========================================================
+   17) انتقال بين الصفحات (View Transitions)
+   يعمل في المتصفحات الداعمة فقط، وبدونه التنقل عادي تماماً.
+   المدة قصيرة حتى لا يبدو التنقل معلّقاً على شبكة بطيئة.
+   ========================================================= */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: cnp-vt-out 220ms var(--cnp-ease) both;
+}
+
+::view-transition-new(root) {
+  animation: cnp-vt-in 260ms var(--cnp-ease) both;
+}
+
+@keyframes cnp-vt-out {
+  to { opacity: 0; transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes cnp-vt-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cnp-progress { display: none; }
+  .tab-btn.active::after { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
