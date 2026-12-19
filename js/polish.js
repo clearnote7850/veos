@@ -153,8 +153,18 @@
     for (var i = 0; i < hidden.length; i++) reveal(hidden[i]);
   }, 5000);
 
+  /* ---------- 5ب) شريط تقدم القراءة ---------- */
+  function addProgressBar() {
+    if (document.querySelector('.cnp-progress')) return;
+    var bar = document.createElement('div');
+    bar.className = 'cnp-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+  }
+
   /* ---------- 6) التشغيل ---------- */
   function start() {
+    addProgressBar();
     initialScan();
     try {
       mo.observe(document.body, { childList: true, subtree: true });
