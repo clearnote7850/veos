@@ -6,8 +6,6 @@
 <title>ClearNote — منصة المذاكرة</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="css/polish.css">
-<script src="js/polish.js" defer></script>
 </head>
 <body>
 
@@ -25,8 +23,8 @@
 
     <!-- Login -->
     <div id="loginForm" class="auth-form active">
-      <label>البريد الإلكتروني</label>
-      <input type="text" id="loginEmail" placeholder="student@university.edu" dir="ltr" style="text-align: right;">
+      <label>البريد الإلكتروني أو الهاتف أو الرقم القومي</label>
+      <input type="text" id="loginEmail" placeholder="أدخل بيانات الدخول" dir="ltr" style="text-align: right;">
       <label>كلمة المرور</label>
       <input type="password" id="loginPassword" placeholder="••••••••">
       <button class="btn-primary" id="loginBtn" onclick="doLogin()">دخول</button>
@@ -97,7 +95,7 @@
 </div>
 
 <script type="module">
-import { auth, signIn, signUp, signOutUser, onAuth, isAdmin, goTo, showToast } from "./shared.js";
+import { auth, signIn, signUp, signOutUser, onAuth, checkIsAdmin, goTo, showToast } from "./shared.js";
 
 window.switchTab = function (tab) {
   document.querySelectorAll(".auth-tab").forEach(t => t.classList.remove("active"));
@@ -168,7 +166,7 @@ window.doSignup = async function () {
 
 window.doLogout = async function () { await signOutUser(); showToast("تم تسجيل الخروج"); };
 
-onAuth((user, userData) => {
+onAuth(async (user, userData) => {
   const authScreen = document.getElementById("authScreen");
   const welcomeScreen = document.getElementById("welcomeScreen");
   if (!user) {
@@ -189,8 +187,11 @@ onAuth((user, userData) => {
   document.getElementById("welcomeRole").textContent = roleText;
   
   document.getElementById("studentBtn").style.display = "block";
-  if (isAdmin(userData)) {
-    document.getElementById("adminBtn").style.display = "block";
+  // زر لوحة التحكم يظهر لمن هو موجود في config/admins فقط
+  const adminBtn = document.getElementById("adminBtn");
+  if (adminBtn) {
+    const isAdminUser = await checkIsAdmin(user.uid);
+    adminBtn.style.display = isAdminUser ? "block" : "none";
   }
 });
 </script>

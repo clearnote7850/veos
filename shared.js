@@ -185,7 +185,7 @@ export async function signUp(email, password, name, extraData = {}) {
     'new_student', 'طالب جديد',
     `${name} سجّل حساب (${extraData.role === 'ta' ? 'معيد' : extraData.role === 'doctor' ? 'دكتور' : 'طالب'})`,
     'admin.html', { uid }
-  ).catch(() => {});
+  ).catch((e) => reportWriteFailure(e, 'تم إنشاء الحساب، لكن تعذّر إبلاغ الإدارة. أبلغها بنفسك.'));
   return cred.user;
 }
 
@@ -212,7 +212,44 @@ export function onAuth(cb) {
   });
 }
 
+/* ملاحظة: isAdmin القديمة تعتمد على حقل role في وثيقة users.
+   لم تُحذف حتى لا ينكسر أي استدعاء قديم، لكن الفحص المعتمد الآن
+   هو checkIsAdmin لأنه لا يعتمد على وجود وثيقة المستخدم. */
 export function isAdmin(u) { return u && u.role === 'admin'; }
+
+/* ============================================================
+   المديرون — مصدر الحقيقة وثيقة واحدة: config/admins
+   { uids: ["uid1", "uid2"] }
+   لا تعتمد على وثيقة users حتى لا تتعطل لوحة الإدارة لو كانت
+   وثيقة المدير ناقصة أو بلا حقل role.
+   ============================================================ */
+export async function getAdminUids() {
+  try {
+    const snap = await getDoc(doc(db, 'config', 'admins'));
+    if (!snap.exists()) return [];
+    const data = snap.data() || {};
+    return Array.isArray(data.uids) ? data.uids.filter(u => typeof u === 'string') : [];
+  } catch (e) {
+    console.error('تعذّر قراءة قائمة المديرين من config/admins:', e);
+    return null; // null = تعذّر التحقق، وليست "لا يوجد مديرون"
+  }
+}
+
+export async function checkIsAdmin(uid) {
+  if (!uid) return false;
+  const uids = await getAdminUids();
+  return Array.isArray(uids) && uids.indexOf(uid) !== -1;
+}
+
+/* يسجّل فشل كتابة في الكونسول، ويُظهره للمستخدم عندما يكون للفشل أثر يراه.
+   يُستخدم بدل .catch(() => {}) الذي كان يخفي الأعطال تماماً. */
+export function reportWriteFailure(error, userMessage) {
+  console.error((userMessage || 'فشل حفظ البيانات'), error);
+  if (userMessage) {
+    try { showToast(userMessage, 'error'); } catch (e) { /* الواجهة غير جاهزة بعد */ }
+  }
+  return null;
+}
 export function goTo(page) { window.location.href = page; }
 
 /* ============================================================
@@ -281,7 +318,8 @@ export async function checkDeviceStatus(uid) {
   try {
     const devSnap = await getDoc(devRef);
     if (devSnap.exists()) {
-      await updateDoc(devRef, { lastSeen: serverTimestamp() }).catch(() => {});
+      await updateDoc(devRef, { lastSeen: serverTimestamp() })
+        .catch((e) => console.error('تعذّر تحديث آخر ظهور للجهاز:', e));
       const d = devSnap.data();
       return { status: d.status, fp, isPrimary: d.isPrimary || false };
     }
@@ -302,7 +340,8 @@ export async function checkDeviceStatus(uid) {
         'new_device', 'طلب جهاز جديد',
         `${userData?.name || 'طالب'} يحاول الدخول من جهاز جديد`,
         'admin.html', { uid, deviceId: fp, kind: 'device' }
-      ).catch(() => {});
+      ).catch((e) => reportWriteFailure(e, 'تعذّر إبلاغ الإدارة بطلب الجهاز الجديد، أبلغها بنفسك.'));
+
     }
     return { status: newStatus, fp, isPrimary };
   } catch (e) {
@@ -445,7 +484,8 @@ export async function requestSubscription(uid, userName, subjectId, subjectName,
     'new_subscription_request', 'طلب اشتراك جديد',
     `${userName} يطلب الاشتراك في "${subjectName}"`,
     'admin.html', { reqId: ref.id, uid, kind: 'subscription' }
-  ).catch(() => {});
+  ).catch((e) => reportWriteFailure(e, 'تم إرسال طلب الاشتراك، لكن تعذّر تنبيه الإدارة. تواصل معها.'));
+
   return ref.id;
 }
 
@@ -501,7 +541,8 @@ export async function requestVerification(uid, userName, role, type, plan, price
     type === 'free' ? 'طلب توثيق مجاني' : 'طلب توثيق مدفوع',
     `${userName} (${roleLabel}) - ${type === 'free' ? 'مجاني' : `${plan} - ${price}ج`}`,
     'admin.html', { reqId: ref.id, uid, kind: 'verification' }
-  ).catch(() => {});
+  ).catch((e) => reportWriteFailure(e, 'تم إرسال طلب التوثيق، لكن تعذّر تنبيه الإدارة. تواصل معها.'));
+
   return ref.id;
 }
 
@@ -758,7 +799,8 @@ export async function getOrCreateDM(uid, targetUid) {
     targetUid, 'message_request', '📩 طلب مراسلة جديد',
     `${myData.name} يريد مراسلتك`,
     'chat.html', { requestId: reqRef.id }
-  ).catch(() => {});
+  ).catch((e) => reportWriteFailure(e, 'تعذّر إرسال تنبيه طلب المراسلة.'));
+
   return { requestId: reqRef.id, status: 'request_sent' };
 }
 
@@ -1275,7 +1317,8 @@ export async function reportMessage(convId, msgId, reporterUid, reason, descript
     'new_report', 'بلاغ جديد',
     `بلاغ عن رسالة في محادثة`,
     'admin.html', { reportId: ref.id, convId, msgId }
-  ).catch(() => {});
+  ).catch((e) => reportWriteFailure(e, 'تم إرسال البلاغ، لكن تعذّر تنبيه الإدارة. تواصل معها.'));
+
   return ref.id;
 }
 

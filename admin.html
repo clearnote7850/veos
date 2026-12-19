@@ -277,8 +277,6 @@
   .history-item .hi-time { font-size: 10.5px; color: #8899aa; margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .history-item .hi-by { font-size: 10.5px; color: #8899aa; padding: 1px 8px; background: #f0f2f5; border-radius: 10px; font-weight: 700; }
 </style>
-<link rel="stylesheet" href="css/polish.css">
-<script src="js/polish.js" defer></script>
 </head>
 <body>
 <div class="loading-overlay" id="loadingOverlay">
@@ -405,7 +403,7 @@
 
 // ---------- الاستيرادات ----------
 import {
-  db, onAuth, isAdmin, goTo, showToast, signOutUser, activateSubscription,
+  db, onAuth, isAdmin, getAdminUids, goTo, showToast, signOutUser, activateSubscription,
   listenAdminNotifications, markAdminNotificationRead, markAllAdminNotificationsRead,
   createNotification, escapeHtml, getProfileHistory, uploadVideo,
   migrateSensitiveData, getPrivateData, getContactValue
@@ -498,17 +496,21 @@ onAuth(async (user) => {
     return;
   }
 
+  // صلاحية المدير من وثيقة واحدة: config/admins => { uids: [...] }
+  // لا نعتمد على وثيقة users، حتى تعمل اللوحة ولو كانت وثيقة المدير ناقصة.
   try {
-    const snap = await getDoc(doc(db, "users", user.uid));
-    const data = snap.exists() ? snap.data() : null;
-    if (!data || data.role !== "admin") {
+    const adminUids = await getAdminUids();
+    if (adminUids === null) {
+      showToast("تعذّر التحقق من صلاحيات المدير. تحقق من الاتصال ثم أعد تحميل الصفحة", "error");
+      return;
+    }
+    if (adminUids.indexOf(user.uid) === -1) {
       goTo("index.html");
       return;
     }
   } catch (e) {
-    console.error(e);
+    console.error("تعذّر التحقق من صلاحيات المدير:", e);
     showToast("تعذّر التحقق من الصلاحيات", "error");
-    goTo("index.html");
     return;
   }
 

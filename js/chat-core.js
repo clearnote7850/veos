@@ -624,7 +624,7 @@ export async function unblockUser(chatId) {
   await run(async () => {
     // أولاً تحديث المحادثة ثم حذف السجل
     await updateDoc(chatRef(chatId), { status: restore });
-    await deleteDoc(blockRef(uid, otherUid)).catch(() => {});
+    await deleteDoc(blockRef(uid, otherUid));
   }, 'تعذّر فك الحظر');
 
   S.blockedByMe.delete(chatId);
@@ -1028,7 +1028,7 @@ function notifyTyping(chatId = T.chatId) {
   if (now - T.lastTypingSent < CHAT_LIMITS.TYPING_GAP_MS) return;
   T.lastTypingSent = now;
   setDoc(doc(collection(chatRef(chatId), 'typing'), S.uid), { at: serverTimestamp() })
-    .catch(() => { /* تجاهل */ });
+    .catch((e) => console.error('تعذّر إرسال مؤشر الكتابة:', e));
 }
 
 /* ---------- القراءة ---------- */
@@ -1059,7 +1059,7 @@ function doRead(chatId) {
   if (msOf(view.readAt) >= latest.createdAt) return;
   S.readSent.set(chatId, Date.now());
   updateDoc(chatRef(chatId), { [`readAt.${S.uid}`]: serverTimestamp() })
-    .catch(() => { /* تجاهل */ });
+    .catch((e) => console.error('تعذّر حفظ آخر قراءة للمحادثة:', e));
 }
 
 /* ---------- الكتابة الفعلية للرسالة ---------- */
@@ -1270,7 +1270,7 @@ async function editMessage(chatId, id, rawText) {
     });
     if (view.lastMessageId === id) {
       updateDoc(chatRef(chatId), { lastMessage: previewOf({ text, attachment: m.attachment }) })
-        .catch(() => { /* معاينة غير حرجة */ });
+        .catch((e) => console.error('تعذّر تحديث معاينة آخر رسالة:', e));
     }
     return true;
   } catch (err) {

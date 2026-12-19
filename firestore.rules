@@ -1,0 +1,497 @@
+rules_version = '2';
+
+/* ============================================================
+   ClearNote — قواعد أمان Firestore
+   الملف: firestore.rules
+   ------------------------------------------------------------
+   هذه القواعد مكتوبة من الكود الفعلي للمشروع، لا من تخمين.
+   كل مجموعة (collection) هنا مذكورة في الكود، ومصدرها مكتوب
+   في تعليق فوقها. ما لم يكن واضحاً من الكود مكتوب صراحةً في
+   تعليق "غير واضح" بدل أن يُخمَّن.
+
+   المبدأ العام: المنع أولاً. كل ما ليس مسموحاً هنا مرفوض.
+
+   ملاحظات مهمة قبل النشر:
+   1) المجموعات الفرعية users/{uid}/private و contact و profile_history
+      مذكورة في shared.js (privateRef / contactRef / profile_history).
+   2) chats و chats/{id}/messages و chats/{id}/typing هي محرك الدردشة
+      المستخدم فعلاً في chat.html (js/chat-core.js).
+   3) conversations و message_requests و invites موجودة في shared.js
+      لكن لا صفحة في المشروع تستدعيها الآن. القواعد مكتوبة من كودها
+      حتى لا تتعطل لو أُعيد ربطها، وهي غير مستخدمة حالياً.
+   4) study_sessions و study_daily يكتبهما app.html ويقرأهما المرصد
+      في admin.html (js/marsad-data.js).
+   ============================================================ */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ---------------- دوال مساعدة ---------------- */
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && uid() == userId;
+    }
+
+    // المدير = uid موجود في مصفوفة uids داخل وثيقة واحدة: config/admins
+    // لا تعتمد على وثيقة users إطلاقاً، حتى لا تتعطل لوحة الإدارة لو
+    // كانت وثيقة المدير ناقصة أو بلا حقل role.
+    function adminUids() {
+      return get(/databases/$(database)/documents/config/admins).data.uids;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && uid() in adminUids();
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function changedOnly(keys) {
+      return changedKeys().hasOnly(keys);
+    }
+
+    /* ============================================================
+       users  —  الوثيقة العامة للمستخدم
+       المصدر: shared.js signUp / updateProfile / followUser،
+               profile.html، search.html، admin.html
+       ============================================================ */
+    match /users/{userId} {
+
+      // البحث والملف الشخصي ولوحة الإدارة تقرأ وثائق المستخدمين.
+      // الحقول الحساسة ليست هنا، بل في users/{uid}/private (انظر أسفل).
+      allow read: if isSignedIn();
+
+      // التسجيل: المستخدم ينشئ وثيقته بنفسه.
+      // role مقصور على 'student' حتى لا يسجّل أحد نفسه دكتوراً أو مديراً.
+      // ملاحظة: نموذج التسجيل في index.html يعرض اختيار (طالب/معيد/دكتور)،
+      // فبعد نشر هذه القواعد سيفشل تسجيل المعيد والدكتور من هذا النموذج.
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && (!('role' in request.resource.data) || request.resource.data.role == 'student')
+        && (!('isVerified' in request.resource.data) || request.resource.data.isVerified == false)
+        && !('nationalId' in request.resource.data)
+        && !('email' in request.resource.data)
+        && !('phone' in request.resource.data);
+
+      // التعديل:
+      //  أ) المدير يعدّل أي وثيقة (التوثيق، الأدوار، الحظر...).
+      //  ب) صاحب الوثيقة يعدّل بياناته، لكن لا يلمس الدور ولا التوثيق
+      //     ولا عدّاد المتابعين ولا uid/createdAt.
+      //  ج) عدّاد followersCount يكتبه الطرف الآخر عند المتابعة (+1/-1 فقط).
+      allow update: if isAdmin()
+        || (isOwner(userId)
+            && !changedKeys().hasAny(['uid', 'role', 'isVerified', 'verifiedAt', 'verifiedUntil', 'followersCount', 'createdAt']))
+        || (isSignedIn()
+            && changedOnly(['followersCount'])
+            && math.abs(request.resource.data.followersCount - resource.data.followersCount) == 1);
+
+      // لا يوجد في الكود أي حذف لمستخدم.
+      allow delete: if false;
+
+      // البيانات الحساسة: الرقم القومي والبريد (المالك والمدير فقط)
+      match /private/{docId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+
+      // بيانات التواصل: الهاتف والبريد الجامعي.
+      // الكود يقرأ هاتف وبريد الآخرين ويطبّق الخصوصية في الواجهة
+      // (canViewField في shared.js)، وليس في القواعد.
+      // غير واضح: هل المطلوب منع قراءة الهاتف من الخادم أيضاً؟
+      // لو أردت ذلك لاحقاً يجب نقل القيمة إلى وثيقة private بدل هذه.
+      match /contact/{field} {
+        allow read: if isSignedIn();
+        allow write: if isOwner(userId) || isAdmin();
+      }
+
+      // سجل تعديلات الملف الشخصي: يكتبه صاحبه، ويقرأه صاحبه والمدير
+      match /profile_history/{entryId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow create: if isOwner(userId);
+        allow update, delete: if false;
+      }
+    }
+
+    /* ============================================================
+       content_tree  —  شجرة المحتوى (سنوات/برامج/مواد/دروس)
+       المصدر: app.html (قراءة الشجرة كاملة)، admin.html (إنشاء وتعديل)
+       ============================================================ */
+    match /content_tree/{nodeId} {
+
+      // القراءة لكل من سجّل الدخول: التطبيق يقرأ المجموعة كاملة
+      // بلا فلترة getDocs(collection(db,'content_tree')) عند كل فتح.
+      // غير قادر على تقييد الدروس المدفوعة هنا: قاعدة تقرأ حقل access
+      // وترفض بعض الوثائق ستُفشل الاستعلام الكامل وتكسر شجرة المحتوى.
+      // القفل الحالي للمدفوع في app.html على جهاز الطالب فقط.
+      allow read: if isSignedIn();
+
+      allow write: if isAdmin();
+    }
+
+    /* ============================================================
+       subscriptions  —  سجل الاشتراك الحقيقي
+       المصدر: shared.js activateSubscription، app.html loadMySubscriptions
+       معرّف الوثيقة: {uid}_{subjectId}
+       ============================================================ */
+    match /subscriptions/{docId} {
+
+      // الطالب يقرأ اشتراكه فقط (استعلام app.html: where uid == uid)
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == uid());
+
+      // الاشتراك يُكتب من الإدارة فقط.
+      // ملاحظة: activateSubscription مُصدَّرة من shared.js ومستوردة في
+      // الصفحات، لكن أي طالب يستطيع استدعاءها من المتصفح. هذه القاعدة
+      // تغلق هذه الثغرة: الكتابة للمدير فقط.
+      allow create: if isAdmin()
+        && request.resource.data.uid is string
+        && docId == request.resource.data.uid + '_' + request.resource.data.subjectId;
+
+      allow update, delete: if isAdmin();
+    }
+
+    /* ============================================================
+       subscription_requests  —  طلبات الاشتراك
+       المصدر: shared.js requestSubscription، admin.html (قبول/رفض)
+       ============================================================ */
+    match /subscription_requests/{reqId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == uid());
+
+      allow create: if isSignedIn()
+        && request.resource.data.uid == uid()
+        && request.resource.data.status == 'pending';
+
+      // القبول والرفض من الإدارة فقط
+      allow update, delete: if isAdmin();
+    }
+
+    /* ============================================================
+       verification_requests  —  طلبات التوثيق
+       المصدر: shared.js requestVerification / rejectVerification،
+               admin.html (قبول/رفض)
+       ============================================================ */
+    match /verification_requests/{reqId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == uid());
+
+      allow create: if isSignedIn()
+        && request.resource.data.uid == uid()
+        && request.resource.data.status == 'pending';
+
+      allow update, delete: if isAdmin();
+    }
+
+    /* ============================================================
+       devices/{uid}/list/{deviceId}  —  أجهزة الدخول
+       المصدر: shared.js checkDeviceStatus، admin.html، profile.html
+       ============================================================ */
+    match /devices/{userId}/list/{deviceId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      // الكود يسمح للجهاز الأول بأن يسجّل نفسه 'approved' تلقائياً
+      // (autoApprove في checkDeviceStatus). لذلك لا يمكن حصر 'approved'
+      // على المدير دون كسر أول دخول. أي جهاز لاحق يسجّل 'pending'.
+      // غير واضح/ثغرة معروفة: طالب يعرف المعرّف يمكنه حذف أجهزته
+      // وإعادة التسجيل ليبدو جهازه الأول. الحل الحقيقي نقل الموافقة
+      // إلى Cloud Function.
+      allow create: if isOwner(userId)
+        && request.resource.data.status in ['approved', 'pending'];
+
+      // المالك يحدّث lastSeen فقط، والمدير يغيّر الحالة
+      allow update: if isAdmin()
+        || (isOwner(userId) && changedOnly(['lastSeen']));
+
+      allow delete: if isAdmin();
+    }
+
+    /* ============================================================
+       notifications/{uid}/items  —  صندوق إشعارات المستخدم
+       المصدر: shared.js createNotification (يكتب في صندوق غيره)،
+               admin.html notifyUser، profile.html (قراءة/تعليم كمقروء/حذف)
+       ============================================================ */
+    match /notifications/{userId}/items/{itemId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      // أي مستخدم مسجّل يكتب إشعاراً لغيره (طلب مراسلة، إضافة لمحادثة،
+      // إشعار من الإدارة). هذا ما يفعله الكود فعلاً.
+      // غير واضح/ثغرة معروفة: هذا يسمح بإرسال إشعارات مزعجة لأي حساب.
+      allow create: if isSignedIn()
+        && request.resource.data.read == false;
+
+      allow update, delete: if isOwner(userId) || isAdmin();
+    }
+
+    /* ============================================================
+       admin_notifications  —  صندوق إشعارات الإدارة
+       المصدر: shared.js createAdminNotification (من التسجيل والطلبات
+               والبلاغات)، admin.html (قراءة/حذف)
+       ============================================================ */
+    match /admin_notifications/{notifId} {
+      allow read, update, delete: if isAdmin();
+
+      // الطالب المسجّل ينشئ إشعارات الإدارة التي يكتبها التطبيق فعلاً:
+      // تسجيل جديد، جهاز جديد، طلب اشتراك، طلب توثيق، بلاغ.
+      // الأنواع محصورة في هذه القائمة حتى لا يُستخدم الصندوق كقناة عامة.
+      allow create: if isSignedIn()
+        && request.resource.data.type in [
+             'new_student', 'new_device', 'new_subscription_request',
+             'new_verification_request', 'new_report'
+           ]
+        && request.resource.data.read == false;
+    }
+
+    /* ============================================================
+       config/admins  —  مصدر الحقيقة الوحيد لصلاحية المدير
+       { uids: ["uid1", "uid2"] }
+       القراءة لكل مسجّل (الصفحات تحتاج معرفة هل هذا المستخدم مدير)،
+       والكتابة للمديرين الحاليين فقط.
+       مهم: أول مدير لا يستطيع إضافته أحد من التطبيق (لا مدير بعد)،
+       فيُضاف يدوياً من لوحة Firebase، وبعدها يمكنه إضافة غيره.
+       ============================================================ */
+    match /config/admins {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    /* ============================================================
+       follows  —  المتابعة، معرّف الوثيقة {follower}_{followed}
+       المصدر: shared.js followUser / unfollowUser، profile.html
+       ============================================================ */
+    match /follows/{edgeId} {
+      // قراءة عامة: صفحة الملف الشخصي تعرض المتابعين والمتابَعين
+      allow read: if isSignedIn();
+
+      allow create: if isSignedIn()
+        && request.resource.data.followerUid == uid()
+        && edgeId == uid() + '_' + request.resource.data.followedUid;
+
+      allow delete: if isSignedIn() && resource.data.followerUid == uid();
+
+      allow update: if false;
+    }
+
+    /* ============================================================
+       blocks  —  الحظر، معرّف الوثيقة {blocker}_{blocked}
+       المصدر: shared.js blockUser / unblockUser / isBlocked،
+               js/chat-core.js
+       ============================================================ */
+    match /blocks/{edgeId} {
+      // الكود يسأل "هل حظرني فلان؟" أي يقرأ وثيقة حظر طرف آخر.
+      // غير قادر على حصر القراءة على الحاظر دون كسر هذا الفحص.
+      allow read: if isSignedIn();
+
+      allow create: if isSignedIn() && request.resource.data.blockerUid == uid();
+      allow delete: if isSignedIn() && resource.data.blockerUid == uid();
+
+      allow update: if false;
+    }
+
+    /* ============================================================
+       reports  —  البلاغات
+       المصدر: js/chat-settings.js، shared.js reportMessage
+       ============================================================ */
+    match /reports/{reportId} {
+      allow create: if isSignedIn() && request.resource.data.reporterUid == uid();
+      allow read, update, delete: if isAdmin();
+    }
+
+    /* ============================================================
+       study_sessions  —  جلسات المذاكرة (المرصد)
+       المصدر: app.html openTrackDoc / flushTrack، js/marsad-data.js
+       ============================================================ */
+    match /study_sessions/{sessionId} {
+      allow create: if isSignedIn() && request.resource.data.uid == uid();
+
+      // التحديث يضيف الثواني ويحدّث end فقط، ولا يغيّر uid
+      allow update: if isSignedIn()
+        && resource.data.uid == uid()
+        && request.resource.data.uid == resource.data.uid;
+
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == uid());
+
+      allow delete: if false;
+    }
+
+    /* ============================================================
+       study_daily  —  إحصاء يوم لكل طالب، معرّف {uid}_{date}
+       المصدر: app.html addDaily (كتابة فقط، لا قراءة في الكود)
+       ============================================================ */
+    match /study_daily/{docId} {
+      allow create, update: if isSignedIn() && request.resource.data.uid == uid();
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == uid());
+      allow delete: if false;
+    }
+
+    /* ============================================================
+       chats  —  محرك الدردشة المستخدم في chat.html
+       معرّف الوثيقة: ترتيب أبجدي لمعرّفي الطرفين (chatIdFor)
+       الحقول: participants [uid, uid]، status: pending|active|blocked،
+               requesterUid، requestSent، readAt{uid: time}، lastMessage...
+       المصدر: js/chat-core.js
+       ============================================================ */
+    match /chats/{chatId} {
+
+      allow read: if isSignedIn() && uid() in resource.data.participants;
+
+      allow create: if isSignedIn()
+        && request.resource.data.participants.size() == 2
+        && uid() in request.resource.data.participants
+        && request.resource.data.requesterUid == uid()
+        && request.resource.data.status == 'pending';
+
+      // أي طرف في المحادثة يحدّث حالتها (قبول، حظر، إعادة، readAt،
+      // آخر رسالة)، بشرط ألا يتغيّر طرفا المحادثة ولا منشئ الطلب.
+      allow update: if isSignedIn()
+        && uid() in resource.data.participants
+        && request.resource.data.participants == resource.data.participants
+        && request.resource.data.get('requesterUid', null) == resource.data.get('requesterUid', null);
+
+      // لا حذف للمحادثة في الكود
+      allow delete: if false;
+
+      /* ---------- الرسائل ---------- */
+      match /messages/{msgId} {
+        function chatData() {
+          return get(/databases/$(database)/documents/chats/$(chatId)).data;
+        }
+
+        allow read: if isSignedIn() && uid() in chatData().participants;
+
+        allow create: if isSignedIn()
+          && uid() in chatData().participants
+          && request.resource.data.senderUid == uid();
+
+        // التفاعلات والتثبيت والإخفاء للطرفين، وتعديل النص لصاحبه فقط
+        allow update: if isSignedIn()
+          && uid() in chatData().participants
+          && (changedOnly(['reactions', 'hiddenFor', 'pinned', 'pinnedAt', 'pinnedBy'])
+              || (resource.data.senderUid == uid()
+                  && changedOnly(['text', 'isEdited', 'editedAt'])));
+
+        // الكود يسمح بحذف رسائل صاحبها فقط
+        allow delete: if isSignedIn()
+          && (resource.data.senderUid == uid() || isAdmin());
+      }
+
+      /* ---------- مؤشر الكتابة ---------- */
+      match /typing/{writerId} {
+        function chatData() {
+          return get(/databases/$(database)/documents/chats/$(chatId)).data;
+        }
+
+        allow read: if isSignedIn() && uid() in chatData().participants;
+        allow write: if isSignedIn()
+          && uid() in chatData().participants
+          && writerId == uid();
+      }
+    }
+
+    /* ============================================================
+       conversations  —  محرك دردشة قديم في shared.js
+       (لا صفحة تستدعيه الآن؛ القواعد من كوده فقط)
+       الحقول: type، ownerUid، memberUids[]، memberCount، settings...
+       ============================================================ */
+    match /conversations/{convId} {
+
+      allow read: if isSignedIn() && uid() in resource.data.memberUids;
+
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == uid()
+        && uid() in request.resource.data.memberUids;
+
+      // الأعضاء يحدّثون آخر رسالة وإعداداتهم؛ تغيير قائمة الأعضاء
+      // له مساره الخاص في members أدناه.
+      allow update: if isSignedIn() && uid() in resource.data.memberUids;
+
+      allow delete: if isAdmin();
+
+      match /members/{memberUid} {
+        function convData() {
+          return get(/databases/$(database)/documents/conversations/$(convId)).data;
+        }
+
+        allow read: if isSignedIn() && uid() in convData().memberUids;
+
+        // العضو يحدّث حالته (lastReadAt، notifMode، isPinned).
+        // إضافة أعضاء آخرين تتم من مالك المحادثة أو مديرها.
+        allow create, update: if isSignedIn()
+          && (memberUid == uid()
+              || convData().ownerUid == uid());
+
+        allow delete: if isSignedIn()
+          && (memberUid == uid() || convData().ownerUid == uid() || isAdmin());
+      }
+
+      match /messages/{msgId} {
+        function convData() {
+          return get(/databases/$(database)/documents/conversations/$(convId)).data;
+        }
+
+        allow read: if isSignedIn() && uid() in convData().memberUids;
+        allow create: if isSignedIn()
+          && uid() in convData().memberUids
+          && request.resource.data.senderUid == uid();
+        allow update: if isSignedIn()
+          && uid() in convData().memberUids
+          && (resource.data.senderUid == uid() || changedOnly(['reactions']));
+        allow delete: if isSignedIn()
+          && (resource.data.senderUid == uid() || isAdmin());
+      }
+
+      // جلسات البومودورو الجماعية
+      match /sessions/{sessionId} {
+        function convData() {
+          return get(/databases/$(database)/documents/conversations/$(convId)).data;
+        }
+
+        allow read: if isSignedIn() && uid() in convData().memberUids;
+        allow create: if isSignedIn()
+          && uid() in convData().memberUids
+          && request.resource.data.ownerUid == uid();
+        allow update: if isSignedIn() && uid() in convData().memberUids;
+        allow delete: if isAdmin();
+      }
+    }
+
+    /* ============================================================
+       message_requests  —  طلبات المراسلة (shared.js، غير مستخدمة الآن)
+       ============================================================ */
+    match /message_requests/{reqId} {
+      allow create: if isSignedIn()
+        && request.resource.data.fromUid == uid()
+        && request.resource.data.status == 'pending';
+
+      allow read: if isSignedIn()
+        && (resource.data.fromUid == uid() || resource.data.toUid == uid());
+
+      // القبول والرفض من المستلم فقط
+      allow update: if isSignedIn() && resource.data.toUid == uid();
+
+      allow delete: if isAdmin();
+    }
+
+    /* ============================================================
+       invites  —  روابط دعوة المحادثات (shared.js، غير مستخدمة الآن)
+       ============================================================ */
+    match /invites/{code} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.createdBy == uid();
+
+      // من ينضم عبر الرابط يزيد usedCount
+      allow update: if isSignedIn() && changedOnly(['usedCount']);
+
+      allow delete: if isAdmin();
+    }
+
+    /* ============================================================
+       أي مجموعة غير مذكورة أعلاه: مرفوضة بالكامل.
+       ============================================================ */
+  }
+}

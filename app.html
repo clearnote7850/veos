@@ -139,8 +139,6 @@
   .bday-text { margin: 0; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.8); }
   .bday-btn { margin-top: 20px; background: linear-gradient(135deg, #d8ad58, #a8741a); color: #152741; border: none; border-radius: 12px; padding: 11px 26px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 </style>
-<link rel="stylesheet" href="css/polish.css">
-<script src="js/polish.js" defer></script>
 </head>
 <body>
 <div class="loading-overlay" id="loadingOverlay">
@@ -1407,34 +1405,6 @@ async function addDaily(uid, date, inc) {
   }, { merge: true });
 }
 
-// ---------- مصدر الزيارة (يقرأه المرصد في لوحة التحكم) ----------
-// يُحسب مرة واحدة عند فتح جلسة المنصة، من ?utm_source أو ?ref،
-// وإلا من الصفحة التي جاء منها الطالب (document.referrer).
-function trafficSource() {
-  const SEARCH_HOSTS = ['google.com', 'google.com.eg', 'google.co.uk', 'bing.com', 'duckduckgo.com', 'search.yahoo.com', 'yahoo.com', 'yandex.com', 'yandex.ru', 'ecosia.org', 'baidu.com'];
-  const SOCIAL_HOSTS = ['whatsapp.com', 'facebook.com', 'fb.com', 'fb.me', 'twitter.com', 'x.com', 't.co', 'telegram.org', 't.me', 'linkedin.com', 'instagram.com'];
-  const match = (host, list) => list.some(d => host === d || host.endsWith('.' + d));
-  try {
-    const q = new URLSearchParams(location.search);
-    const tag = String(q.get('utm_source') || q.get('ref') || q.get('src') || '').trim().toLowerCase();
-    if (tag) {
-      if (/invite|invitation|دعو/.test(tag)) return 'invite';
-      if (/share|whatsapp|telegram|facebook|twitter|linkedin|instagram/.test(tag)) return 'share';
-      if (/google|bing|search|duckduckgo|yahoo/.test(tag)) return 'search';
-      return 'link';
-    }
-    const ref = document.referrer || '';
-    if (!ref) return 'direct';
-    const host = new URL(ref).hostname.replace(/^www\./, '');
-    if (!host || host === location.hostname.replace(/^www\./, '')) return 'direct';
-    if (match(host, SEARCH_HOSTS)) return 'search';
-    if (match(host, SOCIAL_HOSTS)) return 'share';
-    return 'link';
-  } catch (e) {
-    return 'direct';
-  }
-}
-
 // ---------- جلسات التتبع ----------
 // تفتح وثيقة جلسة جديدة في study_sessions
 async function openTrackDoc(kind, path) {
@@ -1498,7 +1468,7 @@ async function startPlatformSession() {
   if (platformTrack || !getTrackUid()) return;
   if (Date.now() - lastStartFailAt < SYNC_RETRY_MS) return;
   platformTrack = { pendingSec: 0, total: 0 }; // حارس يمنع الفتح المتكرر أثناء الكتابة
-  const t = await openTrackDoc('platform', 'app:' + trafficSource());
+  const t = await openTrackDoc('platform', 'app');
   platformTrack = t;
   if (!t) lastStartFailAt = Date.now();
   if (t && !birthdayChecked) {
@@ -1523,7 +1493,12 @@ async function endContentSession() {
 // أي نشاط (نقرة، كتابة، تمرير) يبقي جلسة المنصة حية
 function markActivity() {
   lastActivityAt = Date.now();
-  if (!platformTrack) startPlatformSession().catch(() => {});
+  if (!platformTrack) {
+    startPlatformSession().catch((e) => {
+      console.error('تعذّر بدء جلسة المذاكرة:', e);
+      showToast('تعذّر تسجيل وقت المذاكرة، تحقّق من الاتصال', 'error');
+    });
+  }
 }
 ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((ev) =>
   window.addEventListener(ev, markActivity, { capture: true, passive: true })
