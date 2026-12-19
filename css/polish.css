@@ -754,3 +754,108 @@ html[data-theme="dark"] {
 [class*="cs-bubble"] {
   box-shadow: none !important;
 }
+
+/* =========================================================
+   16) إصلاحات calm2: العلامة في كل مكان، والشرائط الملوّنة
+   ========================================================= */
+
+/* العلامة في بطاقة الدخول وبطاقة الترحيب: النص مكتوب بلون مضمّن
+   داخل HTML، لذلك نحتاج !important على العنصر وعلى الجزء الثاني */
+.auth-box .brand-name,
+.welcome-box .brand-name,
+.auth-box .brand-name span,
+.welcome-box .brand-name span {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.auth-box .brand-name,
+.welcome-box .brand-name {
+  color: var(--ink) !important;
+  font-size: 26px !important;
+}
+
+.auth-box .brand-name span,
+.welcome-box .brand-name span {
+  color: var(--accent-ink) !important;
+  font-weight: 500 !important;
+}
+
+/* إلغاء كل خلفيات التدرّج المتبقية في الصفحات */
+.cover,
+.cover::after,
+.avatar,
+.avatar-preview,
+.audio-art,
+.bday-box,
+.bday-btn,
+.bday-icon,
+.stat-icon,
+.quick-icon,
+.badge-founder,
+.badge-admin,
+.badge-doctor,
+.badge-ta,
+.badge-student,
+.primary-badge,
+.device-item .primary-badge,
+.role-founder,
+.st-av,
+.mr-head,
+.mr-bar {
+  background-image: none !important;
+}
+
+/* شريط الغلاف في الملف الشخصي: سطح ورق بخط فاصل */
+.cover {
+  background: var(--paper) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+  height: 96px !important;
+}
+
+.cover::after { display: none !important; }
+
+/* حلقة الصورة: قيمة لونية وخط، لا ذهب ولا تدرّج */
+.avatar,
+.avatar-preview {
+  background: #efece5 !important;
+  border: 1px solid var(--hairline-strong) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.avatar i,
+.avatar-preview i {
+  color: var(--ink-muted) !important;
+}
+
+/* الشارات: إطار رفيع ونص حبر */
+.badge-founder,
+.badge-admin,
+.badge-doctor,
+.badge-ta,
+.badge-student,
+.primary-badge,
+.device-item .primary-badge,
+.role-founder {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+/* بطاقة الصوت في app.html */
+.audio-art {
+  background: var(--paper) !important;
+  border: 1px solid var(--hairline) !important;
+}
+
+/* أيقونات بطاقات المساعدة: ورق بخط، لا مربّع كحلي */
+.help-ico {
+  background: var(--paper) !important;
+  border: 1px solid var(--hairline) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
