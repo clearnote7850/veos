@@ -9,19 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#faf9f6;
-  --ink:#14181d;
-  --ink-soft:rgba(20,24,29,.46);
-  --hair:rgba(20,24,29,.20);
-  --paper-soft:rgba(250,249,246,.60);
-  --paper-hair:rgba(250,249,246,.32);
+  --paper:#FCFCFC;
+  --ink:#111D2E;
+  --ink-deep:#0D1726;
+  --deep:#23395C;
+  --muted:#7E8B99;
+  --gold:#916720;
+  --ink-soft:rgba(17,29,46,.62);
+  --hair:#DDE0E6;
+  --paper-soft:rgba(252,252,252,.62);
+  --paper-hair:rgba(252,252,252,.28);
+  --cell:4px;
   --font:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
-  --paper-top:#fdfcfa;
-  --paper-warm:#f6f0e8;
-  --ink-lift:#221b20;
-  --grain:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACdklEQVR42nWXgXHkMAwDWQfrYP+t3cf5k7JawTfjnBNbogiCIFKfz6d+rqn/n/659v3z7Pms7+cZ7tfzCevX9bzzXPP9rrX/+lv9/vgG+V57EyxegXsFw6ajdY1DN/bvlawOtD97Y2TXCr425OLGumL2RA1r9/3eY8PxdwhCO8hyBeJhK2S5gwndAYr7kDujBSl4EA/ykmkvDrDe2nPEs2JGr7AudLjZygYJJA4QORN7k5ABWI5NQKCxucGgLBGRYLYsA8tThFA1amzqbIaXWM/3SUSW8u+wrL0yKCJBQgn6YUDqimrvRDY6znZwekLIPmZJDhSCjpgfB+kJsblQ7FUKDzTB742QIFcuYv+uIZGYLVAYiUeLpAWIxwdUt7XUtCkO3pTZGYmx1FIbJLHsLs6MQwk71HwUlDVm+7E1y+0oUrZlugLRRmLE+lteW1PPGZe44gMO26ffascyeE5w5L5MQwb0gKuURUvZEomueqs817pXwcIGh/K9TMDLZKglx3KtaXsR0yhcsAWBssZ7kF3MD/OlXQIKR1k8JCA0HmnCeaBdh/RQasuvWG8UOviGVjtOUNcJlu4QkPZQ4RQTxAfRmJXqewQWx44240utyVdB12Mwnak9BYPlcx7nDA9GtK0b0vdhe0ohj3dB5svXjXyAbdfheGReOsmujazbtOzjSThbdKKkoVRJK5yAuVKqab2QKA2eOHrtroJOzOENZDLKwkFfQKmWtapAxkkCp7Y/fVuw6JdBDZm2aj/B+5VVlGs6TMPjf0K54dS+JRJPcEmXqaUS9tvweJlmE8To2iN4hUpSbwG66p3sttquAyGPMS9O7N//AThLSKrgjV6cAAAAAElFTkSuQmCC");
-  --seam:330px;
+  --paper-top:#FDFDFD;
+  --paper-warm:#F7F8F9;
+  --ink-lift:#17273E;
+--seam:330px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -110,12 +114,12 @@ button{font-family:inherit}
 }
 .digit{
   display:grid;
-  grid-template-columns:repeat(3,4px);
-  grid-template-rows:repeat(5,4px);
+  grid-template-columns:repeat(3,var(--cell));
+  grid-template-rows:repeat(5,var(--cell));
   gap:2px;
 }
 .cell{
-  width:4px;height:4px;
+  width:var(--cell);height:var(--cell);
   background:var(--ink);
   opacity:0;
   transition:opacity 620ms var(--ease);
@@ -125,11 +129,11 @@ button{font-family:inherit}
   display:flex;
   flex-direction:column;
   justify-content:space-around;
-  height:28px;
+  height:calc(var(--cell) * 7);
   padding:2px 0;
 }
 .colon i{
-  width:4px;height:4px;
+  width:var(--cell);height:var(--cell);
   background:var(--ink);
   opacity:0;
   transition:opacity 620ms var(--ease);
@@ -148,7 +152,12 @@ button{font-family:inherit}
   position:relative;
   background:none;
   border:0;
-  padding:0 0 9px;
+  min-height:56px;
+  padding:0 10px 9px;
+  margin:0 -10px;
+  display:inline-flex;
+  align-items:flex-end;
+  justify-content:center;
   font-size:15px;
   font-weight:400;
   letter-spacing:.01em;
@@ -173,7 +182,7 @@ button{font-family:inherit}
 .inkzone{
   position:absolute;
   left:0;right:0;
-  top:calc(var(--seam) - 40px);
+  top:calc(var(--seam) - 80px);
   bottom:0;
   clip-path:inset(0 0 100% 0);
   transition:clip-path 1350ms cubic-bezier(.33,1,.68,1) 260ms;
@@ -183,22 +192,23 @@ button{font-family:inherit}
   position:absolute;
   top:0;left:0;
   width:100%;
-  height:120px;
+  height:160px;
   display:block;
 }
-.seam-fill path{fill:var(--ink)}
+.seam-fill .fill{fill:var(--ink)}
+.seam-fill .paperfall{fill:url(#seamfall)}
 .ink{
   position:absolute;
-  top:120px;left:0;right:0;bottom:0;
-  background:linear-gradient(180deg,var(--ink) 0%,var(--ink) 80%,var(--ink-lift) 100%);
+  top:160px;left:0;right:0;bottom:0;
+  background:linear-gradient(180deg,var(--ink) 0%,var(--ink) 88%,var(--ink-lift) 100%);
   color:var(--paper);
 }
 .seam-line{
   position:absolute;
   left:0;right:0;
-  top:calc(var(--seam) - 40px);
+  top:calc(var(--seam) - 80px);
   width:100%;
-  height:120px;
+  height:160px;
   display:block;
   pointer-events:none;
 }
@@ -234,7 +244,7 @@ button{font-family:inherit}
   font-size:13px;
   font-weight:400;
   letter-spacing:.02em;
-  color:rgba(250,249,246,.68);
+  color:var(--muted);
   margin-bottom:12px;
   opacity:0;
 }
@@ -251,7 +261,7 @@ button{font-family:inherit}
   font-weight:400;
   text-align:right;
 }
-.field input::placeholder{color:rgba(250,249,246,.30)}
+.field input::placeholder{color:rgba(126,139,153,.62)}
 .rule{
   position:relative;
   height:1px;
@@ -268,7 +278,7 @@ button{font-family:inherit}
   transition:opacity 280ms linear;
 }
 .wave svg{display:block;width:100%;height:10px}
-.wave path{fill:none;stroke:var(--paper);stroke-width:1.4;stroke-linecap:round}
+.wave path{fill:none;stroke:var(--gold);stroke-opacity:.80;stroke-width:1.4;stroke-linecap:round}
 .busy .wave{opacity:1}
 .busy .wave path{animation:waveMove 900ms linear infinite}
 @keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-12px)}}
@@ -276,7 +286,7 @@ button{font-family:inherit}
 .btn{
   position:relative;
   margin-top:6px;
-  height:54px;
+  height:56px;
   width:100%;
   border:0;
   background:none;
@@ -298,13 +308,13 @@ button{font-family:inherit}
   position:absolute;
   left:0;right:0;bottom:0;
   height:1.5px;
-  background:var(--paper);
+  background:var(--gold);
   transition:height 420ms var(--ease);
 }
 .btn:hover::after{height:2.5px}
 .btn:active::after{height:4px}
 .btn.quiet{
-  background:none;color:var(--paper-soft);font-weight:400;height:44px;margin-top:2px;padding-bottom:10px;
+  background:none;color:var(--paper-soft);font-weight:400;height:56px;margin-top:2px;padding-bottom:10px;
 }
 .btn.quiet::after{background:var(--paper-hair);height:1px}
 .btn.quiet:hover::after{height:1.5px}
@@ -322,17 +332,6 @@ button{font-family:inherit}
 @keyframes inkIn{from{opacity:0}to{opacity:1}}
 @keyframes drawRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-.login::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background-image:var(--grain);
-  background-size:16px 16px;
-  opacity:.085;
-  pointer-events:none;
-  z-index:6;
-  image-rendering:pixelated;
-}
 .dots{position:fixed;inset:0;pointer-events:none;z-index:5}
 .dots i{
   position:absolute;
@@ -344,6 +343,27 @@ button{font-family:inherit}
   will-change:transform,opacity;
 }
 .dots i.on-ink{background:var(--paper)}
+
+@media (min-width:900px){
+  :root{--cell:6px}
+  .paper{
+    align-items:flex-start;
+    padding:0 7vw 20px 0;
+  }
+  .lockup{text-align:right}
+  .mark{font-size:60px}
+  .sub{font-size:13px;margin-top:16px}
+  .clock{margin-top:22px}
+  .tabs{margin-top:34px}
+  .forms{
+    max-width:none;
+    margin:0;
+    padding:0 0 0 7vw;
+    align-items:flex-end;
+  }
+  .form{width:440px}
+  .field{margin-bottom:36px}
+}
 
 @media (prefers-reduced-motion: reduce){
   .dots{display:none}
@@ -381,7 +401,7 @@ button{font-family:inherit}
   </div>
 
   <div class="inkzone" id="inkzone">
-    <svg class="seam-fill" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d=""/></svg>
+    <svg class="seam-fill" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="seamfall" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="150"><stop offset="0" stop-color="#0D1726" stop-opacity=".62"/><stop offset=".32" stop-color="#0D1726" stop-opacity=".34"/><stop offset=".68" stop-color="#0D1726" stop-opacity=".12"/><stop offset="1" stop-color="#0D1726" stop-opacity="0"/></linearGradient></defs><path class="fill" d=""/><path class="paperfall" fill="url(#seamfall)" d=""/></svg>
     <div class="ink">
       <div class="forms">
 
@@ -451,7 +471,7 @@ button{font-family:inherit}
     </div>
   </div>
 
-  <svg class="seam-line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="line" d=""/></svg>
+  <svg class="seam-line" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path class="line" d=""/></svg>
 </section>
 
 <div class="dots" id="dots" aria-hidden="true"></div>
@@ -464,17 +484,19 @@ button{font-family:inherit}
   var inkzone = document.getElementById('inkzone');
   var fillEl = document.querySelector('.seam-fill .fill');
   var lineEl = document.querySelector('.seam-line .line');
+  var fallEl = document.querySelector('.seam-fill .paperfall');
   var root = document.documentElement;
 
   /* ---------- the living line ---------- */
-  var B = 52, TILT = 8, VW = 1000, VH = 120, HOLD = 40;
+  var B = 92, TILT = 8, VW = 1000, VH = 160;
   var cur = {amp:16, cx:.72, level:.355};
   var tgt = {amp:16, cx:.72, level:.355};
   var ease = .085;
 
   function levelFor(kind){
     var h = window.innerHeight || 844;
-    var f = kind === 'signup' ? .315 : .355;
+    var wide = (window.innerWidth || 390) >= 900;
+    var f = wide ? (kind === 'signup' ? .40 : .46) : (kind === 'signup' ? .315 : .355);
     var px = Math.round(h * f);
     px = Math.max(230, Math.min(px, Math.round(h * .46)));
     return {px:px, frac:px / h};
@@ -503,10 +525,12 @@ button{font-family:inherit}
     cur.cx  += (tgt.cx  - cur.cx)  * ease;
     cur.level += (tgt.level - cur.level) * ease;
 
-    var d = pathData(cur.amp, cur.cx);
+    var wf = Math.min(1.9, Math.max(1, (window.innerWidth || 390) / 700));
+    var d = pathData(cur.amp * wf, cur.cx);
     if(d !== last.d){
       fillEl.setAttribute('d', d + ' L ' + VW + ' ' + VH + ' L 0 ' + VH + ' Z');
       lineEl.setAttribute('d', d);
+      fallEl.setAttribute('d', d + ' L ' + VW + ' ' + VH + ' L 0 ' + VH + ' Z');
       last.d = d;
     }
     var seam = Math.max(-40, Math.round((window.innerHeight || 844) * cur.level));
@@ -725,9 +749,10 @@ button{font-family:inherit}
       var dur = g.ink ? 1250 : 900;
       var sx = 16 + Math.random() * (W - 32), sy = g.ink ? (30 + Math.random() * (seam - 90)) : (g.y + (Math.random() * 90 - 45));
       el.animate(
-        [{transform:'translate3d(' + sx + 'px,' + sy + 'px,0)', opacity:0},
-         {opacity:1, offset:.18},
-         {transform:'translate3d(' + g.x + 'px,' + g.y + 'px,0)', opacity:1}],
+        [{transform:'translate3d(' + sx + 'px,' + sy + 'px,0)', opacity:0, backgroundColor:'#916720'},
+         {opacity:1, offset:.18, backgroundColor:'#916720'},
+         {backgroundColor:'#916720', offset:.74},
+         {transform:'translate3d(' + g.x + 'px,' + g.y + 'px,0)', opacity:1, backgroundColor:'#111D2E'}],
         {duration:dur, delay:delay, easing:'cubic-bezier(.16,1,.3,1)', fill:'both'}
       );
       el.animate([{opacity:1},{opacity:0}],
