@@ -680,7 +680,7 @@
     <label for="recPhone">رقم الموبايل اللي سجلت بيه</label>
     <input type="tel" id="recPhone" placeholder="01xxxxxxxxx" dir="ltr" inputmode="numeric" autocomplete="tel" spellcheck="false">
     <label for="recCode">كود الطالب أو رقم الجلوس (اختياري)</label>
-    <input type="text" id="recCode" dir="ltr" spellcheck="false">
+    <input type="text" id="recCode" dir="ltr" spellcheck="false" maxlength="30">
     <p class="cn-msg" id="recMsg"></p>
     <button class="btn-primary" type="button" id="recBtn" onclick="submitRecovery()">ابعت الطلب</button>
     <button class="btn-cancel" type="button" onclick="closeSheet('recoverySheet')">إلغاء</button>
@@ -805,7 +805,9 @@ window.submitRecovery = async function () {
   const studentCode = document.getElementById("recCode").value.trim();
   const btn = document.getElementById("recBtn");
   if (!name) { setSheetMsg("recMsg", "اكتب اسمك زي ما سجلت بيه"); return; }
+  if (name.length < 2) { setSheetMsg("recMsg", "الاسم لازم حرفين على الأقل، اكتبه زي ما سجلت بيه"); return; }
   if (!/^01[0-9]{9}$/.test(phone)) { setSheetMsg("recMsg", "رقم الموبايل لازم 11 رقم ويبدأ بـ 01"); return; }
+  if (studentCode.length > 30) { setSheetMsg("recMsg", "كود الطالب أو رقم الجلوس لازم يكون 30 حرف على الأكثر"); return; }
   btn.disabled = true; btn.textContent = "جاري الإرسال…"; setSheetMsg("recMsg", "");
   try {
     await submitRecoveryRequest({ name: name, phone: phone, studentCode: studentCode });
