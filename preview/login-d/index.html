@@ -168,6 +168,7 @@ button{font-family:inherit}
 }
 .tab.active{color:var(--ink);font-weight:600}
 .tab-line{
+  pointer-events:none;
   position:absolute;
   bottom:0;
   height:2px;
@@ -184,11 +185,13 @@ button{font-family:inherit}
   left:0;right:0;
   top:calc(var(--seam) - 80px);
   bottom:0;
+  pointer-events:none;
   clip-path:inset(0 0 100% 0);
   transition:clip-path 1350ms cubic-bezier(.33,1,.68,1) 260ms;
 }
 .inkzone.flood{clip-path:inset(0 0 0 0)}
 .seam-fill{
+  pointer-events:none;
   position:absolute;
   top:0;left:0;
   width:100%;
@@ -200,6 +203,7 @@ button{font-family:inherit}
 .ink{
   position:absolute;
   top:160px;left:0;right:0;bottom:0;
+  pointer-events:auto;
   background:linear-gradient(180deg,var(--ink) 0%,var(--ink) 88%,var(--ink-lift) 100%);
   color:var(--paper);
 }
@@ -224,7 +228,7 @@ button{font-family:inherit}
 .forms{
   position:absolute;
   inset:0;
-  padding:0 26px;
+  padding:0 26px env(safe-area-inset-bottom,0px);
   max-width:430px;
   margin:0 auto;
   display:flex;
@@ -358,7 +362,7 @@ button{font-family:inherit}
   .forms{
     max-width:none;
     margin:0;
-    padding:0 0 0 7vw;
+    padding:0 0 env(safe-area-inset-bottom,0px) 7vw;
     align-items:flex-end;
   }
   .form{width:440px}
