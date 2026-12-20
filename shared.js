@@ -241,6 +241,9 @@ export function authErrorAr(err) {
     'auth/invalid-password': 'كلمة المرور مش صح',
     'auth/user-disabled': 'الحساب ده موقوف، كلمنا من صفحة المساعدة',
     'auth/requires-recent-login': 'لازم تدخل تاني عشان نتأكد إنك صاحب الحساب',
+    'auth/unauthorized-continue-uri': 'دومين الرجوع مش متاح للمشروع ده. اللينك اتبعت على صفحة Firebase، ولو المشكلة فضلت كلمنا من صفحة المساعدة',
+    'auth/invalid-continue-uri': 'دومين الرجوع مش متاح للمشروع ده. اللينك اتبعت على صفحة Firebase، ولو المشكلة فضلت كلمنا من صفحة المساعدة',
+    'auth/missing-continue-uri': 'دومين الرجوع مش متاح للمشروع ده. اللينك اتبعت على صفحة Firebase، ولو المشكلة فضلت كلمنا من صفحة المساعدة',
     'auth/operation-not-allowed': 'الطريقة دي مش متاحة دلوقتي، كلمنا من صفحة المساعدة',
     'auth/internal-error': 'حصل خطأ عندنا، جرب تاني بعد شوية'
   };
@@ -252,6 +255,14 @@ export function sendPasswordReset(email) {
   return sendPasswordResetEmail(auth, email, {
     url: APP_URL + '?reset=1',
     handleCodeInApp: false
+  }).catch(function (err) {
+    /* لو دومين الرجوع مش متسجل في المشروع، بنبعت اللينك من غير continueUrl
+       عشان الطالب يقدر يغير كلمة المرور من صفحة Firebase الافتراضية. */
+    const code = (err && err.code) || '';
+    if (code === 'auth/unauthorized-continue-uri' || code === 'auth/invalid-continue-uri') {
+      return sendPasswordResetEmail(auth, email);
+    }
+    throw err;
   });
 }
 
