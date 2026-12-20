@@ -477,6 +477,50 @@
     .cn-sheet-box{border:1px solid rgba(252,252,252,.12); animation:cnRise 420ms var(--ease) both}
   }
 
+  /* ---------- boot: the page builds itself, the dots gather ----------
+     نفس ترتيب الحركة الأصلية: الموجة تترسم من اليمين، الحبر يملا وراها،
+     والنقط بتتجمع على حروف اللوجو وعلى خطوط الفورم. */
+  .dots{position:fixed; inset:0; pointer-events:none; z-index:5}
+  .dots i{
+    position:absolute; left:0; top:0;
+    width:3px; height:3px; border-radius:50%;
+    background:var(--ink);
+    opacity:0;
+    will-change:transform,opacity;
+  }
+  .dots i.on-ink{background:var(--paper)}
+
+  .brand-name .ltr{display:inline-block; font-style:normal}
+  .brand-name .note{color:var(--ink); font-weight:600}
+
+  .cn-boot .cn-flood{clip-path:inset(0 0 100% 0); transition:clip-path 1350ms var(--ease) 260ms}
+  .cn-boot.cn-started .cn-flood{clip-path:inset(0 0 0 0)}
+  .cn-flood{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
+  .cn-boot .brand-name{animation:none}
+  .cn-boot .brand-name .ltr{opacity:0}
+  .cn-boot.cn-started .brand-name .ltr{animation:cnInk 520ms var(--ease) both}
+  .cn-boot .brand-sub{animation:none; opacity:0}
+  .cn-boot.cn-started .brand-sub{animation:cnInk 520ms var(--ease) both}
+  .cn-boot .auth-tabs{animation:none}
+  .cn-boot .auth-tab{opacity:0}
+  .cn-boot.cn-started .auth-tab{animation:cnInk 520ms var(--ease) both}
+  .cn-boot .ink .auth-form label,
+  .cn-boot .ink .auth-form input,
+  .cn-boot .ink .auth-form select,
+  .cn-boot .ink .btn-primary{opacity:0}
+  .cn-boot.cn-started .ink .auth-form label,
+  .cn-boot.cn-started .ink .auth-form input,
+  .cn-boot.cn-started .ink .auth-form select,
+  .cn-boot.cn-started .ink .btn-primary{animation:cnInk 520ms var(--ease) both}
+
+  @media (prefers-reduced-motion: reduce){
+    .dots{display:none}
+    .cn-boot .cn-flood{clip-path:none; transition:none}
+    .cn-boot .brand-name .ltr,.cn-boot .brand-sub,.cn-boot .auth-tab,
+    .cn-boot .ink .auth-form label,.cn-boot .ink .auth-form input,
+    .cn-boot .ink .auth-form select,.cn-boot .ink .btn-primary{opacity:1; animation:none}
+  }
+
   /* ---------- wide screens ---------- */
   @media (min-width:900px){
     .paper-band{
@@ -548,11 +592,13 @@
 </head>
 <body>
 
+<div class="dots" id="dots" aria-hidden="true"></div>
+
 <div id="authScreen" class="auth-screen">
   <div class="auth-box">
     <div class="paper-band">
     <div class="brand">
-      <div class="brand-name">CLEAR<span>NOTE</span></div>
+      <div class="brand-name" aria-label="CLEARNOTE"><i class="ltr">C</i><i class="ltr">L</i><i class="ltr">E</i><i class="ltr">A</i><i class="ltr">R</i><i class="ltr note">N</i><i class="ltr note">O</i><i class="ltr note">T</i><i class="ltr note">E</i></div>
       <div class="brand-sub">منصّة المذاكرة</div>
       <div class="clock" aria-hidden="true"></div>
     </div>
@@ -562,6 +608,7 @@
     </div>
     </div>
 
+    <div class="cn-flood">
     <svg class="seam" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path d="M 0.0 88.0 C 3.5 88.0 13.9 88.1 20.8 88.2 C 27.8 88.2 34.7 88.3 41.7 88.3 C 48.6 88.4 55.6 88.4 62.5 88.5 C 69.4 88.6 76.4 88.6 83.3 88.7 C 90.3 88.7 97.2 88.8 104.2 88.8 C 111.1 88.9 118.1 88.9 125.0 89.0 C 131.9 89.1 138.9 89.1 145.8 89.2 C 152.8 89.2 159.7 89.3 166.7 89.3 C 173.6 89.4 180.6 89.4 187.5 89.5 C 194.4 89.5 201.4 89.6 208.3 89.6 C 215.3 89.7 222.2 89.7 229.2 89.8 C 236.1 89.8 243.1 89.9 250.0 89.9 C 256.9 89.9 263.9 90.0 270.8 90.0 C 277.8 90.0 284.7 90.1 291.7 90.1 C 298.6 90.1 305.6 90.1 312.5 90.1 C 319.4 90.1 326.4 90.0 333.3 90.0 C 340.3 89.9 347.2 89.9 354.2 89.8 C 361.1 89.7 368.1 89.6 375.0 89.5 C 381.9 89.3 388.9 89.2 395.8 89.0 C 402.8 88.8 409.7 88.5 416.7 88.3 C 423.6 88.0 430.6 87.7 437.5 87.4 C 444.4 87.0 451.4 86.7 458.3 86.3 C 465.3 85.9 472.2 85.4 479.2 85.0 C 486.1 84.5 493.1 84.0 500.0 83.5 C 506.9 83.0 513.9 82.5 520.8 82.0 C 527.8 81.5 534.7 81.0 541.7 80.5 C 548.6 80.1 555.6 79.6 562.5 79.2 C 569.4 78.8 576.4 78.4 583.3 78.1 C 590.3 77.8 597.2 77.5 604.2 77.4 C 611.1 77.2 618.1 77.1 625.0 77.1 C 631.9 77.0 638.9 77.1 645.8 77.2 C 652.8 77.4 659.7 77.6 666.7 77.9 C 673.6 78.1 680.6 78.5 687.5 78.9 C 694.4 79.3 701.4 79.8 708.3 80.4 C 715.3 80.9 722.2 81.4 729.2 82.0 C 736.1 82.6 743.1 83.2 750.0 83.8 C 756.9 84.4 763.9 85.1 770.8 85.7 C 777.8 86.3 784.7 86.9 791.7 87.5 C 798.6 88.0 805.6 88.6 812.5 89.1 C 819.4 89.6 826.4 90.1 833.3 90.5 C 840.3 91.0 847.2 91.4 854.2 91.8 C 861.1 92.2 868.1 92.5 875.0 92.8 C 881.9 93.1 888.9 93.4 895.8 93.6 C 902.8 93.9 909.7 94.1 916.7 94.3 C 923.6 94.5 930.6 94.7 937.5 94.8 C 944.4 95.0 951.4 95.1 958.3 95.2 C 965.3 95.4 972.2 95.5 979.2 95.6 C 986.1 95.7 996.5 95.8 1000.0 95.8 L 1000 160 L 0 160 Z"/></svg>
 
     <div class="ink">
@@ -625,6 +672,7 @@
     </div>
 
     <div class="auth-foot">ClearNote · v1.0</div>
+    </div>
     </div>
   </div>
 </div>
@@ -914,7 +962,7 @@ onAuth((user, userData) => {
   var clockEl = document.querySelector('.clock');
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var digitEls = [], clockCells = [], i, r, c;
+  var digitEls = [], clockCells = [], i, r, c, paintClock = null, booted = false;
 
   if (clockEl) {
     for (i = 0; i < 4; i++) {
@@ -963,7 +1011,7 @@ onAuth((user, userData) => {
     if (!reduce) {
       for (i = 0; i < clockCells.length; i++) clockCells[i].style.transitionDelay = (i * 11) + 'ms';
     }
-    paint(false);
+    paintClock = function () { paint(false); };
     setTimeout(function () {
       for (var j = 0; j < clockCells.length; j++) clockCells[j].style.transitionDelay = '';
     }, 1400);
@@ -1018,14 +1066,118 @@ onAuth((user, userData) => {
 
   drawSeam();
   applyLevel();
-  window.addEventListener('resize', function () { drawSeam(); applyLevel(); });
-  var tabs = document.querySelectorAll('.auth-tab');
+  window.addEventListener('resize', function () { drawSeam(); applyLevel(); });  var tabs = document.querySelectorAll('.auth-tab');
   for (i = 0; i < tabs.length; i++) {
     tabs[i].addEventListener('click', function () { setTimeout(applyLevel, 0); });
   }
   requestAnimationFrame(function () {
     setTimeout(function () { root.classList.add('seam-ready'); }, 80);
   });
+
+  /* ---------- the intro: the page builds itself, the dots gather ---------- */
+  var EASE = 'cubic-bezier(.16,1,.3,1)';
+  var dotsBox = document.getElementById('dots');
+
+  function buildDots() {
+    if (!dotsBox || reduce) return;
+    var W = window.innerWidth;
+    var band = document.querySelector('.paper-band');
+    var seam = band ? Math.round(band.getBoundingClientRect().bottom) : Math.round((window.innerHeight || 844) * .35);
+    var groups = [];
+
+    var letters = document.querySelectorAll('.brand-name .ltr');
+    for (var a = 0; a < letters.length; a++) {
+      var lr = letters[a].getBoundingClientRect();
+      for (var b = 0; b < 4; b++) {
+        groups.push({ x: lr.left + lr.width * (.22 + .19 * b), y: lr.top + lr.height * .58, ink: true });
+      }
+    }
+    var activeTab = document.querySelector('.auth-tab.active');
+    if (activeTab) {
+      var tl = activeTab.getBoundingClientRect();
+      for (var m = 0; m < 6; m++) {
+        groups.push({ x: tl.left + tl.width * (m / 5), y: tl.bottom - 1, ink: true });
+      }
+    }
+    var fields = document.querySelectorAll('.auth-form.active input');
+    for (var n = 0; n < fields.length; n++) {
+      var fr = fields[n].getBoundingClientRect();
+      for (var p = 0; p < 9; p++) {
+        groups.push({ x: fr.left + fr.width * (.06 + .11 * p), y: fr.bottom - 1, ink: false });
+      }
+    }
+    var inkCount = 0;
+    for (var k = 0; k < groups.length; k++) { if (groups[k].ink) inkCount++; }
+
+    for (var q = 0; q < groups.length; q++) {
+      var g = groups[q];
+      var el = document.createElement('i');
+      if (!g.ink) el.className = 'on-ink';
+      el.style.transform = 'translate3d(' + (16 + Math.random() * (W - 32)) + 'px,' + (30 + Math.random() * (seam - 90)) + 'px,0)';
+      dotsBox.appendChild(el);
+      var delay = g.ink ? (560 + q * 9) : (1250 + (q - inkCount) * 22);
+      var dur = g.ink ? 1250 : 900;
+      var sx = 16 + Math.random() * (W - 32), sy = g.ink ? (30 + Math.random() * (seam - 90)) : (g.y + (Math.random() * 90 - 45));
+      el.animate(
+        [{ transform: 'translate3d(' + sx + 'px,' + sy + 'px,0)', opacity: 0, backgroundColor: '#916720' },
+         { opacity: 1, offset: .18, backgroundColor: '#916720' },
+         { backgroundColor: '#916720', offset: .74 },
+         { transform: 'translate3d(' + g.x + 'px,' + g.y + 'px,0)', opacity: 1, backgroundColor: '#111D2E' }],
+        { duration: dur, delay: delay, easing: EASE, fill: 'both' }
+      );
+      el.animate([{ opacity: 1 }, { opacity: 0 }],
+        { duration: 420, delay: delay + dur, easing: 'linear', fill: 'forwards' });
+    }
+    setTimeout(function () { if (dotsBox) dotsBox.innerHTML = ''; }, 3400);
+  }
+
+  function revealAt() {
+    var els = [
+      [document.querySelectorAll('.brand-name .ltr'), 0, 22],
+      [document.querySelectorAll('.brand-sub'), 90, 0],
+      [document.querySelectorAll('.auth-tab'), 120, 70],
+      [document.querySelectorAll('.ink .auth-form.active label'), 250, 70],
+      [document.querySelectorAll('.ink .auth-form.active input, .ink .auth-form.active select'), 300, 70],
+      [document.querySelectorAll('.ink .auth-form.active .btn-primary'), 380, 0]
+    ];
+    for (var a = 0; a < els.length; a++) {
+      var list = els[a][0], base = els[a][1], step = els[a][2];
+      for (var b = 0; b < list.length; b++) {
+        list[b].style.animationDelay = (base + b * step) + 'ms';
+      }
+    }
+  }
+
+  function boot() {
+    if (booted) return;
+    booted = true;
+    if (reduce) {
+      root.classList.add('cn-started');
+      if (paintClock) paintClock();
+      return;
+    }
+    root.classList.add('cn-boot');
+    try {
+      void document.body.offsetHeight;
+      buildDots();
+      revealAt();
+      root.classList.add('cn-started');
+      setTimeout(function () { if (paintClock) paintClock(); }, 1850);
+      setTimeout(function () { root.classList.remove('cn-boot'); }, 2600);
+    } catch (e) {
+      root.classList.remove('cn-boot');
+      root.classList.add('cn-started');
+      if (paintClock) paintClock();
+    }
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(boot, boot);
+  } else {
+    window.addEventListener('load', boot);
+  }
+  /* never leave the page waiting on fonts */
+  setTimeout(boot, 1600);
 })();
 </script>
 
