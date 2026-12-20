@@ -1380,7 +1380,7 @@ window.changeLoginEmail = async function() {
   } catch (e) {
     console.warn('email docs sync failed:', e);
   }
-  showToast(`تم. بقيت بتدخل بـ ${newEmail}`);
+  showToast(`تم. بقيت بتدخل بـ ${newEmail}.`);
   closeModal('emailModal');
   renderAll();
   btn.disabled = false; btn.textContent = 'تغيير';
