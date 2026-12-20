@@ -655,6 +655,7 @@
     <div class="settings-list">
       <button class="setting" type="button" onclick="openEditProfile()"><span class="s-text"><i class="fas fa-user-edit"></i> تعديل البيانات</span><i class="fas fa-chevron-left s-go"></i></button>
       <button class="setting" type="button" onclick="openPasswordChange()"><span class="s-text"><i class="fas fa-key"></i> تغيير كلمة المرور</span><i class="fas fa-chevron-left s-go"></i></button>
+      <button class="setting" type="button" onclick="openEmailChange()"><span class="s-text"><i class="fas fa-at"></i> تغيير إيميل الدخول</span><i class="fas fa-chevron-left s-go"></i></button>
       <a class="setting" href="about.html"><span class="s-text"><i class="fas fa-info-circle"></i> حول ClearNote</span><i class="fas fa-chevron-left s-go"></i></a>
       <a class="setting" href="support.html"><span class="s-text"><i class="fas fa-life-ring"></i> الدعم والمساعدة</span><i class="fas fa-chevron-left s-go"></i></a>
     </div>
@@ -702,6 +703,19 @@
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('passwordModal')">إلغاء</button>
       <button class="btn-save" id="changePassBtn" onclick="changePassword()">تغيير</button>
+    </div>
+  </div>
+</div>
+<!-- Login email -->
+<div class="modal-overlay" id="emailModal">
+  <div class="modal-box">
+    <h3>تغيير إيميل الدخول</h3>
+    <div class="form-group"><label>الإيميل الجديد</label><input type="email" id="newLoginEmail" dir="ltr" style="text-align:right;" placeholder="student@university.edu"></div>
+    <div class="form-group"><label>كلمة المرور الحالية</label><input type="password" id="emailPassword"></div>
+    <div class="form-hint" id="emailCurrentHint"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('emailModal')">إلغاء</button>
+      <button class="btn-save" id="changeEmailBtn" onclick="changeLoginEmail()">تغيير</button>
     </div>
   </div>
 </div>
@@ -787,7 +801,7 @@
 import {
   db, onAuth, goTo, showToast, signOutUser, getUserData,
   uploadAvatar, followUser, unfollowUser, checkIfFollowing,
-  listenUserSubscriptions, listenUserDevices, getDeviceFingerprint, escapeHtml,
+  listenUserSubscriptions, listenUserDevices, getDeviceFingerprint, escapeHtml, authErrorAr,
   requestVerification, checkPendingVerification,
   updateUserProfile, getProfileHistory, canViewField, searchUsers, getSuggestedUsers,
   PRIVACY_OPTIONS, DEFAULT_PRIVACY, FIELD_LABELS_AR
@@ -797,7 +811,7 @@ import {
   collection, getDocs, query, where, limit
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {
-  updatePassword, reauthenticateWithCredential, EmailAuthProvider
+  updatePassword, reauthenticateWithCredential, EmailAuthProvider, updateEmail
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 const VERIFICATION_PLANS = [
   { id: 'monthly', name: 'شهري', price: 60, days: 30, perMonth: 60, save: null, popular: false },
@@ -1253,6 +1267,16 @@ window.openPasswordChange = function() {
   document.getElementById('confirmPassword').value = '';
   document.getElementById('passwordModal').classList.add('active');
 };
+window.openEmailChange = function() {
+  closeModal('settingsModal');
+  document.getElementById('newLoginEmail').value = '';
+  document.getElementById('emailPassword').value = '';
+  const hint = document.getElementById('emailCurrentHint');
+  hint.textContent = currentUser && currentUser.email ? `بتدخل حاليًا بـ ${currentUser.email}` : '';
+  const btn = document.getElementById('changeEmailBtn');
+  btn.disabled = false; btn.textContent = 'تغيير';
+  document.getElementById('emailModal').classList.add('active');
+};
 window.handleAvatarUpload = async function(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -1324,6 +1348,42 @@ window.changePassword = async function() {
   } finally {
     btn.disabled = false; btn.textContent = 'تغيير';
   }
+};
+window.changeLoginEmail = async function() {
+  const newEmail = document.getElementById('newLoginEmail').value.trim();
+  const password = document.getElementById('emailPassword').value;
+  const btn = document.getElementById('changeEmailBtn');
+  if (!newEmail || !password) { showToast('اكتب الإيميل الجديد وكلمة المرور', 'error'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) { showToast('الإيميل مش مكتوب صح', 'error'); return; }
+  if (currentUser && newEmail.toLowerCase() === (currentUser.email || '').toLowerCase()) { showToast('ده نفس الإيميل اللي بتدخل بيه', 'error'); return; }
+  btn.disabled = true; btn.textContent = 'جاري...';
+  try {
+    const cred = EmailAuthProvider.credential(currentUser.email, password);
+    await reauthenticateWithCredential(currentUser, cred);
+    await updateEmail(currentUser, newEmail);
+  } catch (e) {
+    const msgs = {
+      'auth/wrong-password': 'كلمة المرور الحالية غير صحيحة',
+      'auth/invalid-credential': 'كلمة المرور الحالية غير صحيحة',
+      'auth/email-already-in-use': 'الإيميل ده مستخدم في حساب تاني',
+      'auth/invalid-email': 'الإيميل مش مكتوب صح',
+      'auth/requires-recent-login': 'لازم تدخل تاني عشان نتأكد إنك صاحب الحساب'
+    };
+    showToast(msgs[e.code] || authErrorAr(e), 'error');
+    btn.disabled = false; btn.textContent = 'تغيير';
+    return;
+  }
+  try {
+    await updateUserProfile(currentUser.uid, { email: newEmail, uniEmail: newEmail }, 'self');
+    profileData = { ...profileData, uniEmail: newEmail };
+    currentUserData = { ...currentUserData, uniEmail: newEmail };
+  } catch (e) {
+    console.warn('email docs sync failed:', e);
+  }
+  showToast(`تم. بقيت بتدخل بـ ${newEmail}`);
+  closeModal('emailModal');
+  renderAll();
+  btn.disabled = false; btn.textContent = 'تغيير';
 };
 /* ===== History ===== */
 window.openHistory = async function() {
