@@ -218,7 +218,16 @@ export function goTo(page) { window.location.href = page; }
 /* ============================================================
    Account recovery & email verification
    ============================================================ */
-export const APP_URL = 'https://clearnote7850.github.io/veos/';
+export const APP_URL = (function () {
+  /* العنوان بيتحسب من مكان الصفحة نفسها، عشان نفس النسخة تشتغل على أي دومين
+     وترجع الطالب لنفس المكان اللي دخل منه. */
+  try {
+    const u = new URL(window.location.href);
+    return u.origin + u.pathname.replace(/[^/]*$/, '');
+  } catch (e) {
+    return 'https://clearnote7850.github.io/veos/';
+  }
+})();
 
 /**
  * رسائل أخطاء Firebase بالعربي — مصدر واحد لكل الشاشات (دخول، تسجيل، تغيير إيميل).
