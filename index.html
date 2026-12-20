@@ -53,7 +53,7 @@
   }
   .auth-screen::before{content:none!important;display:none!important}
   .auth-screen .auth-box{
-    position:static;
+    position:relative;
     display:flex; flex-direction:column;
     width:100%; max-width:none; height:100%;
     background:none; border:0; border-radius:0; box-shadow:none;
@@ -207,7 +207,7 @@
     display:block; width:100%;
     padding:0 0 12px;
     background:none;
-    border:0; border-bottom:1px solid var(--paper-hair); border-radius:0;
+    border:0; border-radius:0;
     box-shadow:none;
     color:var(--paper);
     font-family:var(--font-login);
@@ -229,6 +229,15 @@
     background-position:left 2px center;
   }
   .ink .auth-form select option{background:var(--ink);color:var(--paper)}
+
+  /* خط الحقل: عنصر مستقل بيترسم من اليمين لليسار (drawRule زي الحركة الأصلية) */
+  .ink .auth-form .rule{
+    height:1px; margin:0;
+    background:var(--paper-hair);
+    transform-origin:right center;
+  }
+  .cn-boot .ink .auth-form .rule{transform:scaleX(0)}
+  .cn-boot.cn-started .ink .auth-form .rule{animation:cnDrawRule 760ms var(--ease) both}
 
   /* ---------- buttons: gold rule, label drops a hair ---------- */
   .ink .btn-primary{
@@ -364,6 +373,8 @@
 
   /* ---------- motion ---------- */
   @keyframes cnInk{from{opacity:0}to{opacity:1}}
+  @keyframes cnDrawRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes cnStrokeOut{from{opacity:1}to{opacity:0}}
   @keyframes cnSeam{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes cnRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -494,8 +505,13 @@
   .brand-name .note{color:var(--ink); font-weight:600}
 
   .cn-boot .cn-flood{clip-path:inset(0 0 100% 0); transition:clip-path 1350ms var(--ease) 260ms}
-  .cn-boot.cn-started .cn-flood{clip-path:inset(0 0 0 0)}
+  .cn-boot.cn-flooded .cn-flood{clip-path:inset(0 0 0 0)}
   .cn-flood{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
+  .seam-line{position:absolute; left:0; right:0; top:calc(var(--seam) - 80px); width:100%; height:160px; display:block; pointer-events:none; opacity:0}
+  .seam-line path{fill:none; stroke:var(--ink); stroke-width:1.6; stroke-linecap:round; vector-effect:non-scaling-stroke}
+  .cn-boot .seam-line{opacity:1; transition:none}
+  .cn-boot .seam-line path{stroke-dasharray:var(--seam-len); stroke-dashoffset:var(--seam-len); transition:stroke-dashoffset 1450ms var(--ease) 200ms}
+  .cn-boot.cn-started .seam-line path{stroke-dashoffset:0; animation:cnStrokeOut 420ms linear 1700ms both}
   .cn-boot .brand-name{animation:none}
   .cn-boot .brand-name .ltr{opacity:0}
   .cn-boot.cn-started .brand-name .ltr{animation:cnInk 520ms var(--ease) both}
@@ -505,20 +521,16 @@
   .cn-boot .auth-tab{opacity:0}
   .cn-boot.cn-started .auth-tab{animation:cnInk 520ms var(--ease) both}
   .cn-boot .ink .auth-form label,
-  .cn-boot .ink .auth-form input,
-  .cn-boot .ink .auth-form select,
   .cn-boot .ink .btn-primary{opacity:0}
   .cn-boot.cn-started .ink .auth-form label,
-  .cn-boot.cn-started .ink .auth-form input,
-  .cn-boot.cn-started .ink .auth-form select,
   .cn-boot.cn-started .ink .btn-primary{animation:cnInk 520ms var(--ease) both}
 
   @media (prefers-reduced-motion: reduce){
     .dots{display:none}
     .cn-boot .cn-flood{clip-path:none; transition:none}
+    .cn-boot .seam-line{display:none}
     .cn-boot .brand-name .ltr,.cn-boot .brand-sub,.cn-boot .auth-tab,
-    .cn-boot .ink .auth-form label,.cn-boot .ink .auth-form input,
-    .cn-boot .ink .auth-form select,.cn-boot .ink .btn-primary{opacity:1; animation:none}
+    .cn-boot .ink .auth-form label,.cn-boot .ink .btn-primary{opacity:1; animation:none}
   }
 
   /* ---------- wide screens ---------- */
@@ -589,6 +601,19 @@
     .ink .btn-primary,.ink .btn-cancel{transition:none!important}
   }
 </style>
+<script>
+/* أول فريم مرسوم يبقى أول فريم في الحركة، مش صفحة عادية بتنط */
+(function () {
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('cn-boot');
+    window.__cnBootTimer = setTimeout(function () {
+      document.documentElement.classList.remove('cn-boot');
+      document.documentElement.classList.add('cn-started');
+    }, 3000);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
@@ -619,8 +644,10 @@
       <div class="cn-reset-note" id="resetNote" hidden>كلمة المرور اتغيرت ✓ ادخل بيها دلوقتي</div>
       <label>البريد الإلكتروني</label>
       <input type="text" id="loginEmail" placeholder="student@university.edu" dir="ltr">
+      <div class="rule"></div>
       <label>كلمة المرور</label>
       <input type="password" id="loginPassword" placeholder="••••••••">
+      <div class="rule"></div>
       <button class="btn-primary" id="loginBtn" onclick="doLogin()">دخول</button>
       <div class="cn-links">
         <button class="cn-link" type="button" onclick="openForgotSheet()">نسيت كلمة المرور؟</button>
@@ -637,10 +664,13 @@
         <div class="step-title">البيانات الأساسية</div>
         <label>الاسم الرباعي</label>
         <input type="text" id="su_name" placeholder="محمد أحمد محمود">
+        <div class="rule"></div>
         <label>الرقم القومي</label>
         <input type="text" id="su_national" placeholder="14 رقم" maxlength="14" dir="ltr">
+        <div class="rule"></div>
         <label>رقم الهاتف</label>
         <input type="tel" id="su_phone" placeholder="01xxxxxxxxx" dir="ltr">
+        <div class="rule"></div>
         <button class="btn-primary" onclick="nextStep(2)">التالي</button>
       </div>
 
@@ -648,14 +678,17 @@
         <div class="step-title">البيانات الأكاديمية</div>
         <label>البريد الجامعي</label>
         <input type="email" id="su_uniEmail" placeholder="student@university.edu" dir="ltr">
+        <div class="rule"></div>
         <label>الجامعة</label>
         <input type="text" id="su_university" placeholder="جامعة القاهرة">
+        <div class="rule"></div>
         <label>الدور</label>
         <select id="su_role">
           <option value="student">طالب</option>
           <option value="ta">معيد</option>
           <option value="doctor">دكتور</option>
         </select>
+        <div class="rule"></div>
         <button class="btn-primary" onclick="nextStep(3)">التالي</button>
         <button class="btn-cancel" onclick="prevStep(1)">رجوع</button>
       </div>
@@ -664,8 +697,10 @@
         <div class="step-title">بيانات الحساب</div>
         <label>كلمة المرور</label>
         <input type="password" id="su_password" placeholder="6 أحرف على الأقل">
+        <div class="rule"></div>
         <label>تأكيد كلمة المرور</label>
         <input type="password" id="su_confirmPassword" placeholder="أعد كتابة كلمة المرور">
+        <div class="rule"></div>
         <button class="btn-primary" id="signupBtn" onclick="doSignup()">إنشاء الحساب</button>
         <button class="btn-cancel" onclick="prevStep(2)">رجوع</button>
       </div>
@@ -674,6 +709,7 @@
     <div class="auth-foot">ClearNote · v1.0</div>
     </div>
     </div>
+    <svg class="seam-line" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
   </div>
 </div>
 
@@ -1021,6 +1057,7 @@ onAuth((user, userData) => {
   /* ---------- the seam: one curve, drawn the same way ---------- */
   var B = 92, TILT = 8, VW = 1000, VH = 160;
   var seamPath = document.querySelector('.seam path');
+  var seamStroke = document.querySelector('.seam-line path');
 
   var pathData = function (amp, cx) {
     var n = 48, pts = [], i, x, y;
@@ -1036,13 +1073,18 @@ onAuth((user, userData) => {
       var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
       d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
     }
-    return d + ' L 1000 160 L 0 160 Z';
+    return d;
   };
 
   var drawSeam = function () {
     if (!seamPath) return;
     var wf = Math.min(1.9, Math.max(1, (window.innerWidth || 390) / 700));
-    seamPath.setAttribute('d', pathData(16 * wf, .72));
+    var open = pathData(16 * wf, .72);
+    seamPath.setAttribute('d', open + ' L 1000 160 L 0 160 Z');
+    if (seamStroke) {
+      seamStroke.setAttribute('d', open);
+      try { root.style.setProperty('--seam-len', seamStroke.getTotalLength() + 'px'); } catch (e) {}
+    }
   };
 
   var levelFor = function (kind) {
@@ -1137,7 +1179,7 @@ onAuth((user, userData) => {
       [document.querySelectorAll('.brand-sub'), 90, 0],
       [document.querySelectorAll('.auth-tab'), 120, 70],
       [document.querySelectorAll('.ink .auth-form.active label'), 250, 70],
-      [document.querySelectorAll('.ink .auth-form.active input, .ink .auth-form.active select'), 300, 70],
+      [document.querySelectorAll('.ink .auth-form.active .rule'), 300, 90],
       [document.querySelectorAll('.ink .auth-form.active .btn-primary'), 380, 0]
     ];
     for (var a = 0; a < els.length; a++) {
@@ -1159,11 +1201,13 @@ onAuth((user, userData) => {
     root.classList.add('cn-boot');
     try {
       void document.body.offsetHeight;
+      if (window.__cnBootTimer) { clearTimeout(window.__cnBootTimer); window.__cnBootTimer = null; }
       buildDots();
       revealAt();
-      root.classList.add('cn-started');
+      setTimeout(function () { root.classList.add('cn-flooded'); }, 340);
+      setTimeout(function () { root.classList.add('cn-started'); }, 1650);
       setTimeout(function () { if (paintClock) paintClock(); }, 1850);
-      setTimeout(function () { root.classList.remove('cn-boot'); }, 2600);
+      setTimeout(function () { root.classList.remove('cn-boot'); root.classList.remove('cn-flooded'); }, 2600);
     } catch (e) {
       root.classList.remove('cn-boot');
       root.classList.add('cn-started');
@@ -1177,7 +1221,7 @@ onAuth((user, userData) => {
     window.addEventListener('load', boot);
   }
   /* never leave the page waiting on fonts */
-  setTimeout(boot, 1600);
+  setTimeout(boot, 1200);
 })();
 </script>
 
