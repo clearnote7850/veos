@@ -158,7 +158,7 @@
   /* ---------- the seam ---------- */
   .seam{
     display:block; width:100%; height:160px; flex:0 0 auto;
-    margin-top:-80px;
+    margin-top:0;
     color:var(--ink);
     pointer-events:none;
     animation:cnSeam 820ms var(--ease) both;
@@ -176,7 +176,7 @@
     overflow-y:auto; -webkit-overflow-scrolling:touch;
   }
   .ink > *{width:100%; max-width:430px; margin-inline:auto}
-  .ink .auth-form.active{margin-bottom:auto}
+  .ink .auth-form.active{margin-bottom:0}
   .is-signup .ink .auth-foot{opacity:0;pointer-events:none}
   .is-signup .ink .auth-form label{margin-top:22px}
   .is-signup .ink .signup-step .step-title + label{margin-top:14px}
@@ -292,8 +292,8 @@
   .ink .signup-step .step-title + label{margin-top:20px}
 
   .ink .auth-foot{
-    position:absolute; left:0; right:0;
-    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    flex:0 0 auto;
+    margin:auto 0 0;
     text-align:center;
     transition:opacity 420ms var(--ease);
     font-size:11.5px; letter-spacing:.08em;
@@ -506,12 +506,11 @@
 
   .cn-boot .cn-flood{clip-path:inset(0 0 100% 0); transition:clip-path 1350ms var(--ease) 260ms}
   .cn-boot.cn-flooded .cn-flood{clip-path:inset(0 0 0 0)}
-  .cn-flood{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
+  .cn-flood{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; margin-top:-80px}
   .seam-line{position:absolute; left:0; right:0; top:calc(var(--seam) - 80px); width:100%; height:160px; display:block; pointer-events:none; opacity:0}
   .seam-line path{fill:none; stroke:var(--ink); stroke-width:1.6; stroke-linecap:round; vector-effect:non-scaling-stroke}
   .cn-boot .seam-line{opacity:1; transition:none}
-  .cn-boot .seam-line path{stroke-dasharray:var(--seam-len); stroke-dashoffset:var(--seam-len); transition:stroke-dashoffset 1450ms var(--ease) 200ms}
-  .cn-boot.cn-started .seam-line path{stroke-dashoffset:0; animation:cnStrokeOut 420ms linear 1700ms both}
+  .cn-boot.cn-started .seam-line path{animation:cnStrokeOut 420ms linear 1700ms both}
   .cn-boot .brand-name{animation:none}
   .cn-boot .brand-name .ltr{opacity:0}
   .cn-boot.cn-started .brand-name .ltr{animation:cnInk 520ms var(--ease) both}
@@ -599,6 +598,36 @@
     .ink .auth-form.active,.ink .signup-step.active{animation:none!important}
     .paper-band .auth-tab::after,.ink .step-progress-bar,
     .ink .btn-primary,.ink .btn-cancel{transition:none!important}
+  }
+  /* ---------- the login has to fit above the version line at every height ----------
+     نفس المقاسات والألوان والخطوط، بس المسافات الرأسية بتقصر لما الطول مايكفيش. */
+  @media (max-height:820px){
+    .ink .auth-form label{margin:12px 0 6px}
+    .ink .auth-form input,.ink .auth-form select{padding-bottom:7px}
+    .ink .btn-primary{margin-top:16px; height:46px}
+    .ink .cn-links{margin-top:10px}
+    .ink .cn-link-note{margin-top:4px; line-height:1.5}
+    .ink .status-msg{min-height:14px; margin-bottom:2px}
+  }
+  @media (max-height:700px){
+    .ink .auth-form label{margin:9px 0 5px}
+    .ink .auth-form input,.ink .auth-form select{padding-bottom:5px}
+    .ink .btn-primary{margin-top:12px; height:44px}
+    .ink .cn-links{margin-top:8px}
+    .ink .cn-link-note{margin-top:3px; font-size:11px; line-height:1.4}
+    /* the signup steps are the tallest thing on the page; they get the same treatment */
+    .is-signup .ink .auth-form label{margin:5px 0 3px}
+    .is-signup .ink .auth-form input,
+    .is-signup .ink .auth-form select{padding-bottom:3px}
+    .is-signup .ink .btn-primary{margin-top:8px; height:42px}
+    .is-signup .ink .btn-cancel{height:32px}
+    .is-signup .ink .step-progress{margin-bottom:4px}
+    .is-signup .ink .step-title{font-size:14px}
+  }
+  @media (min-width:900px) and (min-height:821px) and (max-height:1000px){
+    .ink .auth-form label{margin-top:22px}
+    .ink .btn-primary{margin-top:28px}
+    .ink .cn-links{margin-top:14px}
   }
 </style>
 <script>
@@ -1141,15 +1170,13 @@ onAuth((user, userData) => {
         groups.push({ x: tl.left + tl.width * (m / 5), y: tl.bottom - 1, ink: true });
       }
     }
-    var fields = document.querySelectorAll('.auth-form.active input');
-    for (var n = 0; n < fields.length; n++) {
-      var fr = fields[n].getBoundingClientRect();
+    var rules = document.querySelectorAll('.auth-form.active .rule');
+    for (var n = 0; n < rules.length; n++) {
+      var rr = rules[n].getBoundingClientRect();
       for (var p = 0; p < 9; p++) {
-        groups.push({ x: fr.left + fr.width * (.06 + .11 * p), y: fr.bottom - 1, ink: false });
+        groups.push({ x: rr.left + rr.width * (.06 + .11 * p), y: rr.top + 1, ink: false });
       }
     }
-    var inkCount = 0;
-    for (var k = 0; k < groups.length; k++) { if (groups[k].ink) inkCount++; }
 
     for (var q = 0; q < groups.length; q++) {
       var g = groups[q];
@@ -1157,7 +1184,7 @@ onAuth((user, userData) => {
       if (!g.ink) el.className = 'on-ink';
       el.style.transform = 'translate3d(' + (16 + Math.random() * (W - 32)) + 'px,' + (30 + Math.random() * (seam - 90)) + 'px,0)';
       dotsBox.appendChild(el);
-      var delay = g.ink ? (560 + q * 9) : (1250 + (q - inkCount) * 22);
+      var delay = g.ink ? (560 + q * 9) : (1250 + (q - 42) * 22);
       var dur = g.ink ? 1250 : 900;
       var sx = 16 + Math.random() * (W - 32), sy = g.ink ? (30 + Math.random() * (seam - 90)) : (g.y + (Math.random() * 90 - 45));
       el.animate(
@@ -1202,9 +1229,18 @@ onAuth((user, userData) => {
     try {
       void document.body.offsetHeight;
       if (window.__cnBootTimer) { clearTimeout(window.__cnBootTimer); window.__cnBootTimer = null; }
+      /* the seam draws itself, the ink floods behind it (the demo's own sequence) */
+      var len = seamStroke ? seamStroke.getTotalLength() : 0;
+      if (seamStroke && len) {
+        seamStroke.style.strokeDasharray = len + ' ' + len;
+        seamStroke.style.strokeDashoffset = len;
+        seamStroke.getBoundingClientRect();
+        seamStroke.style.transition = 'stroke-dashoffset 1450ms var(--ease) 200ms';
+        seamStroke.style.strokeDashoffset = '0';
+      }
+      setTimeout(function () { root.classList.add('cn-flooded'); }, 340);
       buildDots();
       revealAt();
-      setTimeout(function () { root.classList.add('cn-flooded'); }, 340);
       setTimeout(function () { root.classList.add('cn-started'); }, 1650);
       setTimeout(function () { if (paintClock) paintClock(); }, 1850);
       setTimeout(function () { root.classList.remove('cn-boot'); root.classList.remove('cn-flooded'); }, 2600);
