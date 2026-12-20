@@ -28,6 +28,9 @@
 --seam:330px;
 }
 *{box-sizing:border-box}
+html,body,button,input,a,label{-webkit-tap-highlight-color:transparent}
+button,input{outline:none}
+button:focus-visible,input:focus-visible{outline:none}
 html,body{margin:0;padding:0}
 html{background:var(--paper)}
 body{
@@ -167,16 +170,28 @@ button{font-family:inherit}
   transition:color 420ms var(--ease),font-weight 0ms;
 }
 .tab.active{color:var(--ink);font-weight:600}
+.tab:active{opacity:.72}
+.tab:focus-visible::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:2px;
+  background:var(--ink);
+  opacity:.45;
+}
 .tab-line{
   pointer-events:none;
   position:absolute;
   bottom:0;
   height:2px;
   background:var(--ink);
-  width:0;
+  width:92px;
   right:0;
   opacity:0;
-  transition:width 560ms var(--ease),right 560ms var(--ease),opacity 300ms linear;
+  transform-origin:right center;
+  transform:translateX(0) scaleX(1);
+  transition:transform 560ms var(--ease),opacity 300ms linear;
+  will-change:transform;
 }
 
 /* ---------- the seam ---------- */
@@ -187,7 +202,7 @@ button{font-family:inherit}
   bottom:0;
   pointer-events:none;
   clip-path:inset(0 0 100% 0);
-  transition:clip-path 1350ms cubic-bezier(.33,1,.68,1) 260ms;
+  transition:clip-path 1350ms var(--ease) 260ms;
 }
 .inkzone.flood{clip-path:inset(0 0 0 0)}
 .seam-fill{
@@ -266,6 +281,7 @@ button{font-family:inherit}
   text-align:right;
 }
 .field input::placeholder{color:rgba(126,139,153,.62)}
+.field:focus-within .rule{height:2px}
 .rule{
   position:relative;
   height:1px;
@@ -313,15 +329,24 @@ button{font-family:inherit}
   left:0;right:0;bottom:0;
   height:1.5px;
   background:var(--gold);
-  transition:height 420ms var(--ease);
+  transform:scaleY(1);
+  transform-origin:center bottom;
+  transition:transform 420ms var(--ease);
 }
-.btn:hover::after{height:2.5px}
-.btn:active::after{height:4px}
+.btn:hover::after{transform:scaleY(1.6)}
+.btn:active::after{transform:scaleY(2)}
+.btn:focus-visible::after{transform:scaleY(1.6)}
+.btn > span{
+  display:block;
+  transform:translateY(0);
+  transition:transform 420ms var(--ease);
+}
+.btn:active > span{transform:translateY(1px)}
 .btn.quiet{
   background:none;color:var(--paper-soft);font-weight:400;height:56px;margin-top:2px;padding-bottom:10px;
 }
 .btn.quiet::after{background:var(--paper-hair);height:1px}
-.btn.quiet:hover::after{height:1.5px}
+.btn.quiet:hover::after{transform:scaleY(1.5)}
 .steps{display:flex;gap:6px;margin-bottom:26px}
 .steps i{height:2px;flex:1;background:var(--paper-hair)}
 .steps i.on{background:var(--paper)}
@@ -420,7 +445,7 @@ button{font-family:inherit}
             <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
             <div class="rule"></div>
           </div>
-          <button class="btn" id="loginBtn" type="submit">دخول</button>
+          <button class="btn" id="loginBtn" type="submit"><span>دخول</span></button>
         </form>
 
         <form class="form" id="signupForm" novalidate>
@@ -437,7 +462,7 @@ button{font-family:inherit}
               <input type="text" id="su_email" placeholder="student@university.edu" dir="ltr">
               <div class="rule"></div>
             </div>
-            <button class="btn" type="button" onclick="goStep(2)">التالي</button>
+            <button class="btn" type="button" onclick="goStep(2)"><span>التالي</span></button>
           </div>
 
           <div class="step" id="step2">
@@ -452,7 +477,7 @@ button{font-family:inherit}
               <div class="rule"></div>
             </div>
             <button class="btn" type="button" onclick="goStep(3)">التالي</button>
-            <button class="btn quiet" type="button" onclick="goStep(1)">رجوع</button>
+            <button class="btn quiet" type="button" onclick="goStep(1)"><span>رجوع</span></button>
           </div>
 
           <div class="step" id="step3">
@@ -466,8 +491,8 @@ button{font-family:inherit}
               <input type="password" id="su_pass2" placeholder="أعد كتابة كلمة المرور">
               <div class="rule"></div>
             </div>
-            <button class="btn" type="submit">إنشاء الحساب</button>
-            <button class="btn quiet" type="button" onclick="goStep(2)">رجوع</button>
+            <button class="btn" type="submit"><span>إنشاء الحساب</span></button>
+            <button class="btn quiet" type="button" onclick="goStep(2)"><span>رجوع</span></button>
           </div>
         </form>
 
@@ -484,6 +509,7 @@ button{font-family:inherit}
 (function(){
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(.16,1,.3,1)';
   var sheet = document.getElementById('sheet');
   var inkzone = document.getElementById('inkzone');
   var fillEl = document.querySelector('.seam-fill .fill');
@@ -524,24 +550,41 @@ button{font-family:inherit}
   }
 
   var last = {d:'', seam:-1};
-  function frame(){
-    cur.amp += (tgt.amp - cur.amp) * ease;
-    cur.cx  += (tgt.cx  - cur.cx)  * ease;
-    cur.level += (tgt.level - cur.level) * ease;
-
+  var running = false;
+  var builtFor = {amp:-999, cx:-999};
+  function draw(){
     var wf = Math.min(1.9, Math.max(1, (window.innerWidth || 390) / 700));
-    var d = pathData(cur.amp * wf, cur.cx);
-    if(d !== last.d){
-      fillEl.setAttribute('d', d + ' L ' + VW + ' ' + VH + ' L 0 ' + VH + ' Z');
-      lineEl.setAttribute('d', d);
-      fallEl.setAttribute('d', d + ' L ' + VW + ' ' + VH + ' L 0 ' + VH + ' Z');
-      last.d = d;
+    var a = cur.amp * wf;
+    if(!(last.d && Math.abs(a - builtFor.amp) < .12 && Math.abs(cur.cx - builtFor.cx) < .0004)){
+      builtFor.amp = a; builtFor.cx = cur.cx;
+      var d = pathData(a, cur.cx);
+      if(d !== last.d){
+        fillEl.setAttribute('d', d + ' L ' + VW + ' ' + VH + ' L 0 ' + VH + ' Z');
+        lineEl.setAttribute('d', d);
+        fallEl.setAttribute('d', d + ' L ' + VW + ' ' + VH + ' L 0 ' + VH + ' Z');
+        last.d = d;
+      }
     }
     var seam = Math.max(-40, Math.round((window.innerHeight || 844) * cur.level));
     if(seam !== last.seam){
       root.style.setProperty('--seam', seam + 'px');
       last.seam = seam;
     }
+  }
+  function frame(){
+    var da = tgt.amp - cur.amp, dc = tgt.cx - cur.cx, dl = tgt.level - cur.level;
+    var moving = (Math.abs(da) > .06 || Math.abs(dc) > .0004 || Math.abs(dl) > .0004);
+    if(moving){
+      cur.amp += da * ease; cur.cx += dc * ease; cur.level += dl * ease;
+    } else {
+      cur.amp = tgt.amp; cur.cx = tgt.cx; cur.level = tgt.level;
+    }
+    draw();
+    if(moving){ requestAnimationFrame(frame); } else { running = false; }
+  }
+  function start(){
+    if(running) return;
+    running = true;
     requestAnimationFrame(frame);
   }
 
@@ -553,13 +596,14 @@ button{font-family:inherit}
     return Math.max(.12, Math.min(.88, cx));
   }
 
+  var LINE_BASE = 92;
   function placeTabLine(){
     var el = document.querySelector('.tab.active');
     var line = document.querySelector('.tab-line');
     if(!el || !line) return;
     var t = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect();
-    line.style.width = t.width + 'px';
-    line.style.right = (p.right - t.right) + 'px';
+    var dx = -(p.right - t.right);
+    line.style.transform = 'translateX(' + dx.toFixed(2) + 'px) scaleX(' + (t.width / LINE_BASE).toFixed(4) + ')';
     line.style.opacity = '1';
   }
 
@@ -580,6 +624,7 @@ button{font-family:inherit}
     document.getElementById('loginForm').classList.toggle('active', kind === 'login');
     document.getElementById('signupForm').classList.toggle('active', kind === 'signup');
     placeTabLine();
+    start();
   }
 
   var tabs = document.querySelectorAll('.tab');
@@ -600,6 +645,7 @@ button{font-family:inherit}
       marks[j].classList.toggle('on', j < n);
     }
     tgt.amp = 20;
+    start();
   };
 
   /* the ink leans on the field he is in */
@@ -609,10 +655,12 @@ button{font-family:inherit}
       tgt.amp = 34;
       var lv = levelFor(mode);
       tgt.level = lv.frac - .012;
+      start();
     });
     inputs[k].addEventListener('blur', function(){
       tgt.amp = mode === 'signup' ? 20 : 16;
       tgt.level = levelFor(mode).frac;
+      start();
     });
   }
 
@@ -731,9 +779,9 @@ button{font-family:inherit}
         groups.push({x: r.left + r.width * (.22 + .19 * j), y: r.top + r.height * .58, ink: true});
       }
     }
-    var tl = document.querySelector('.tab-line').getBoundingClientRect();
+    var tl = document.querySelector('.tab.active').getBoundingClientRect();
     for(var m = 0; m < 6; m++){
-      groups.push({x: tl.left + tl.width * (m / 5), y: tl.top + 1, ink: true});
+      groups.push({x: tl.left + tl.width * (m / 5), y: tl.bottom - 1, ink: true});
     }
     var rules = document.querySelectorAll('.form.active .rule');
     for(var n = 0; n < rules.length; n++){
@@ -757,7 +805,7 @@ button{font-family:inherit}
          {opacity:1, offset:.18, backgroundColor:'#916720'},
          {backgroundColor:'#916720', offset:.74},
          {transform:'translate3d(' + g.x + 'px,' + g.y + 'px,0)', opacity:1, backgroundColor:'#111D2E'}],
-        {duration:dur, delay:delay, easing:'cubic-bezier(.16,1,.3,1)', fill:'both'}
+        {duration:dur, delay:delay, easing:EASE, fill:'both'}
       );
       el.animate([{opacity:1},{opacity:0}],
         {duration:420, delay:delay + dur, easing:'linear', fill:'forwards'});
@@ -788,7 +836,7 @@ button{font-family:inherit}
     busy = true;
     sheet.classList.add('busy');
     ease = .11;
-    setTimeout(function(){ tgt.level = -0.14; }, 620);
+    setTimeout(function(){ tgt.level = -0.14; start(); }, 620);
     setTimeout(function(){ sheet.classList.add('away'); }, 1580);
   }
   document.getElementById('loginForm').addEventListener('submit', function(e){ e.preventDefault(); submit(); });
@@ -802,7 +850,7 @@ button{font-family:inherit}
     cur.level = tgt.level = lv.frac;
     root.style.setProperty('--seam', lv.px + 'px');
     tgt.cx = cur.cx = tabCentre('login');
-    frame();
+    draw();
 
     if(reduce){
       document.querySelector('.tab-line').style.opacity = '1';
@@ -819,7 +867,7 @@ button{font-family:inherit}
     lineEl.style.strokeDasharray = len + ' ' + len;
     lineEl.style.strokeDashoffset = len;
     lineEl.getBoundingClientRect();
-    lineEl.style.transition = 'stroke-dashoffset 1450ms cubic-bezier(.33,1,.68,1) 200ms';
+    lineEl.style.transition = 'stroke-dashoffset 1450ms var(--ease) 200ms';
     lineEl.style.strokeDashoffset = '0';
 
     setTimeout(function(){ inkzone.classList.add('flood'); }, 340);
@@ -841,6 +889,7 @@ button{font-family:inherit}
       tgt.cx = tabCentre(mode);
       placeTabLine();
       buildWaves();
+      start();
     }, 160);
   });
 
