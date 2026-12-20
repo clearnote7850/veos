@@ -587,7 +587,6 @@ service cloud.firestore {
         && request.resource.data.phone is string
         && request.resource.data.phone.matches('^01[0-9]{9}$')
         && request.resource.data.studentCode is string
-        && request.resource.data.studentCode.size() >= 1
         && request.resource.data.studentCode.size() <= 30;
       allow read, update, delete: if isAdmin();
     }
