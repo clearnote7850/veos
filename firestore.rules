@@ -1,0 +1,607 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    /* ========================================================
+       دوال مساعدة
+       ======================================================== */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwnerOf(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function isFollowing(followerUid, followedUid) {
+      return exists(/databases/$(database)/documents/follows/$(followerUid + '_' + followedUid));
+    }
+    // الحقول الحساسة: ممنوع كتابتها في وثيقة المستخدم العامة
+    function sensitiveKeys() {
+      return ['nationalId', 'email', 'phone', 'uniEmail'];
+    }
+    // ما لا يستطيع المستخدم تغييره بنفسه في وثيقته
+    // ملاحظة: badgeType مضاف هنا لأنه يتحكم في شارة "المؤسس" وشارات الأدوار
+    // في الواجهة، وكان المالك يقدر يكتبها لنفسه قبل كده
+    function ownerLockedKeys() {
+      return ['role', 'isVerified', 'verifiedAt', 'verifiedUntil', 'badgeType',
+              'followersCount', 'followingCount',
+              'nationalId', 'email', 'phone', 'uniEmail'];
+    }
+    // تغيير العداد بخطوة واحدة فقط (+1 أو -1)
+    function counterStepOk(field) {
+      return (request.resource.data.get(field, 0) - resource.data.get(field, 0)) in [-1, 0, 1];
+    }
+    // هل يحق للمشاهد رؤية حقل اتصال (هاتف/بريد جامعي) حسب إعداد صاحبه؟
+    function contactVisible(uid, field) {
+      let level = get(/databases/$(database)/documents/users/$(uid)).data
+        .get('privacy', {}).get(field, 'private');
+      return level == 'public'
+        || (level == 'followers' && isFollowing(request.auth.uid, uid));
+    }
+    // أنواع الإشعارات التي يحق للمستخدم العادي إنشاءها لغيره
+    // ملاحظة: إشعارات الإدارة (اعتماد، رفض، رسالة إدارية) تُكتب بحساب المدير فقط
+    // وتمر من خلال isAdmin() مباشرة، فلا تُدرج هنا حتى لا يستطيع طالب تزييفها
+    function userNotifTypes() {
+      return ['chat_added', 'message_request', 'message_request_accepted', 'mention'];
+    }
+    // أنواع أحداث الإدارة التي يحق للمستخدم العادي إنشاؤها (مثل تسجيل حساب جديد)
+    function adminEventTypes() {
+      return ['new_student', 'new_device', 'new_subscription_request',
+              'new_verification_request', 'new_report'];
+    }
+    function notifKeys() {
+      return ['id', 'type', 'title', 'message', 'link', 'meta', 'read', 'createdAt'];
+    }
+    /* ----- دوال التتبع (المرصد) ----- */
+    function trackKeys() {
+      return ['uid', 'kind', 'date', 'start', 'end', 'duration', 'path', 'updatedAt'];
+    }
+    function dailyKeys() {
+      return ['uid', 'date', 'platformSec', 'contentSec', 'sessions', 'entries', 'updatedAt'];
+    }
+    // حدود معقولة لكل يوم: تمنع التلاعب بالأرقام
+    function dailyCapsOk() {
+      return request.resource.data.get('platformSec', 0) >= 0
+        && request.resource.data.get('platformSec', 0) <= 86400
+        && request.resource.data.get('contentSec', 0) >= 0
+        && request.resource.data.get('contentSec', 0) <= 86400
+        && request.resource.data.get('sessions', 0) <= 500
+        && request.resource.data.get('entries', 0) <= 500;
+    }
+    /* ----- دوال المحادثات (conversations) ----- */
+    function isMemberOf(convId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/conversations/$(convId)/members/$(request.auth.uid));
+    }
+    function roleIn(convId, roles) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/conversations/$(convId)/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/conversations/$(convId)/members/$(request.auth.uid)).data.role in roles;
+    }
+    function canWriteConv(convId) {
+      return get(/databases/$(database)/documents/conversations/$(convId)).data
+               .get('settings', {}).get('whoCanWrite', 'all') != 'admins'
+        || roleIn(convId, ['owner', 'admin', 'moderator']);
+    }
+    function convMsgKeys() {
+      return ['id', 'senderUid', 'senderName', 'senderAvatarUrl', 'type', 'content', 'media',
+              'replyTo', 'mentions', 'reactions', 'isPinned', 'isEdited', 'isDeleted',
+              'forwardedFrom', 'poll', 'quiz', 'task', 'createdAt',
+              'editedAt', 'deletedAt', 'pinnedAt', 'pinnedBy'];
+    }
+    function selfJoinOrLeave() {
+      let before = resource.data.memberUids;
+      let after = request.resource.data.memberUids;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids', 'memberCount'])
+        && ((request.auth.uid in after && !(request.auth.uid in before))
+            || (!(request.auth.uid in after) && request.auth.uid in before));
+    }
+    /* ----- دوال الشات الفردي (chats) ----- */
+    function chatParticipant(chatId) {
+      return isSignedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+    }
+    function chatStatusIs(chatId, s) {
+      return get(/databases/$(database)/documents/chats/$(chatId)).data.status == s;
+    }
+    function blockedBetween(chatId) {
+      let p = get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+      return exists(/databases/$(database)/documents/blocks/$(p[0] + '_' + p[1]))
+        || exists(/databases/$(database)/documents/blocks/$(p[1] + '_' + p[0]));
+    }
+    // هل أنا من حظر الطرف الآخر؟
+    function iBlockedOther(chatId) {
+      let p = get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+      return exists(/databases/$(database)/documents/blocks/$(request.auth.uid + '_' + p[0]))
+        || exists(/databases/$(database)/documents/blocks/$(request.auth.uid + '_' + p[1]));
+    }
+    // لا يتغير من الحقل إلا مفتاح المستخدم الحالي
+    function onlyMyKey(field) {
+      return request.resource.data.get(field, {})
+        .diff(resource.data.get(field, {}))
+        .affectedKeys().hasOnly([request.auth.uid]);
+    }
+    function chatPreviewKeys() {
+      return ['lastMessageAt', 'lastMessagePreview', 'lastMessageSender', 'updatedAt', 'lastMessage', 'lastSenderUid', 'lastMessageId'];
+    }
+    function chatMsgKeys() {
+      return ['senderUid', 'text', 'createdAt', 'isEdited', 'replyTo', 'reactions',
+              'attachment', 'forwardedFrom', 'hiddenFor', 'pinned', 'pinnedAt', 'pinnedBy', 'editedAt'];
+    }
+    // يحق للمستخدم الإرسال إذا كانت المحادثة نشطة، أو كان هو المرسل الأول والطلب لم يُرسل بعد
+    function canSendMsg(chatId) {
+      let c = get(/databases/$(database)/documents/chats/$(chatId)).data;
+      return c.status == 'active'
+        || (c.status == 'pending' && c.requesterUid == request.auth.uid
+            && c.get('requestSent', false) != true);
+    }
+    // مرفقات مسموحة فقط من Cloudinary الخاص بالمشروع، وبحد الحجم المحدد
+    function isValidAttachment(a) {
+      return a is map
+        && a.get('kind', '') in ['image', 'video', 'audio', 'pdf', 'file']
+        && a.get('url', '').matches('https://res.cloudinary.com/nopxs3zt/.*')
+        && ((a.get('kind', '') == 'video' && a.get('size', 0) <= 104857600)
+            || (a.get('kind', '') != 'video' && a.get('size', 0) <= 52428800));
+    }
+    /* ========================================================
+       المستخدمون
+       ======================================================== */
+    match /users/{uid} {
+      // وثيقة المستخدم تحتوي الآن على البيانات العامة فقط بعد الترحيل
+      allow read: if isSignedIn();
+      allow create: if isOwnerOf(uid)
+        && request.resource.data.keys().hasAll(['name', 'role', 'isVerified'])
+        && !request.resource.data.keys().hasAny(sensitiveKeys())
+        && request.resource.data.role in ['student', 'ta', 'doctor']
+        && request.resource.data.isVerified == false
+        && request.resource.data.get('followersCount', 0) == 0
+        && request.resource.data.get('followingCount', 0) == 0
+        && request.resource.data.get('postsCount', 0) == 0;
+      allow update: if isAdmin()
+        // المالك يعدّل بياناته العامة فقط
+        || (isOwnerOf(uid)
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(ownerLockedKeys()))
+        // أي مستخدم مسجل يغيّر عداد المتابعين بخطوة واحدة فقط
+        || (isSignedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followersCount', 'followingCount'])
+            && counterStepOk('followersCount')
+            && counterStepOk('followingCount'));
+      allow delete: if isAdmin();
+      /* ----- سجل التعديلات ----- */
+      match /profile_history/{hid} {
+        allow read: if isOwnerOf(uid) || isAdmin();
+        allow create: if (isOwnerOf(uid) || isAdmin())
+          && request.resource.data.keys().hasOnly(['field', 'fieldLabel', 'oldValue', 'newValue', 'editedAt', 'editedBy']);
+        allow update, delete: if isAdmin();
+      }
+      /* ----- البيانات الخاصة: الرقم القومي والبريد (المالك والمدير فقط) ----- */
+      match /private/data {
+        allow read: if isOwnerOf(uid) || isAdmin();
+        allow create: if (isOwnerOf(uid) || isAdmin())
+          && request.resource.data.keys().hasOnly(['nationalId', 'email', 'createdAt', 'updatedAt'])
+          && request.resource.data.get('nationalId', '').size() <= 20
+          && request.resource.data.get('email', '').size() <= 200;
+        allow update: if isAdmin()
+          || (isOwnerOf(uid)
+              && request.resource.data.keys().hasOnly(['nationalId', 'email', 'createdAt', 'updatedAt'])
+              && request.resource.data.get('nationalId', '') == resource.data.get('nationalId', ''));
+        allow delete: if isAdmin();
+      }
+      /* ----- الهاتف والبريد الجامعي: حسب إعداد الخصوصية ----- */
+      match /contact/{field} {
+        allow read: if isSignedIn()
+          && field in ['phone', 'uniEmail']
+          && (isOwnerOf(uid) || isAdmin() || contactVisible(uid, field));
+        allow create, update: if (isOwnerOf(uid)
+            && field in ['phone', 'uniEmail']
+            && request.resource.data.keys().hasOnly(['value', 'updatedAt'])
+            && request.resource.data.value.size() <= 120)
+          || isAdmin();
+        allow delete: if isOwnerOf(uid) || isAdmin();
+      }
+    }
+    /* ========================================================
+       المتابعة
+       ======================================================== */
+    match /follows/{followId} {
+      allow read: if isSignedIn();
+      allow create: if request.resource.data.followerUid == request.auth.uid
+        && request.resource.data.followedUid is string
+        && request.resource.data.followerUid != request.resource.data.followedUid
+        && followId == request.resource.data.followerUid + '_' + request.resource.data.followedUid
+        && request.resource.data.keys().hasOnly(['followerUid', 'followedUid', 'createdAt']);
+      allow update: if false;
+      allow delete: if resource.data.followerUid == request.auth.uid;
+    }
+    /* ========================================================
+       الإشعارات
+       ======================================================== */
+    match /notifications/{uid}/items/{itemId} {
+      allow read: if isOwnerOf(uid);
+      allow update: if isOwnerOf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read == true;
+      // إنشاء الإشعار مقيّد: مدير، أو نوع مسموح مع حدود للطول
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(notifKeys())
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.get('title', '') is string
+        && request.resource.data.get('message', '') is string
+        && request.resource.data.get('title', '').size() <= 200
+        && request.resource.data.get('message', '').size() <= 1000
+        && (isAdmin() || request.resource.data.type in userNotifTypes());
+      allow delete: if isOwnerOf(uid) || isAdmin();
+    }
+    /* ========================================================
+       إشعارات الإدارة
+       ======================================================== */
+    match /admin_notifications/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if isSignedIn()
+        && (isAdmin()
+            || (request.resource.data.keys().hasOnly(notifKeys())
+                && request.resource.data.read == false
+                && request.resource.data.createdAt == request.time
+                && request.resource.data.get('title', '').size() <= 200
+                && request.resource.data.get('message', '').size() <= 1000
+                && request.resource.data.type in adminEventTypes()));
+    }
+    /* ========================================================
+       المحتوى والاشتراكات
+       ======================================================== */
+    match /content_tree/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+    match /subscriptions/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+    match /subscription_requests/{reqId} {
+      allow create: if request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if resource.data.uid == request.auth.uid || isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt']);
+      allow delete: if isAdmin();
+    }
+    /* ========================================================
+       طلبات التوثيق
+       ======================================================== */
+    match /verification_requests/{reqId} {
+      allow create: if request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if resource.data.uid == request.auth.uid || isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'rejectReason', 'reviewedAt']);
+      allow delete: if isAdmin();
+    }
+    /* ========================================================
+       الأجهزة
+       ======================================================== */
+    match /devices/{uid}/list/{fp} {
+      allow read, write: if isOwnerOf(uid) || isAdmin();
+    }
+    /* ========================================================
+       بيانات التتبع (المرصد)
+       ======================================================== */
+    // جلسة واحدة: منصة (kind = platform) أو محتوى (kind = content)
+    match /study_sessions/{sid} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(trackKeys())
+        && request.resource.data.kind in ['platform', 'content']
+        && request.resource.data.get('date', '').size() == 10
+        && request.resource.data.get('path', '').size() <= 300
+        && request.resource.data.duration is number
+        && request.resource.data.duration >= 0
+        && request.resource.data.duration <= 21600;
+      // تحديث الجلسة نفسها: مدة تزيد فقط، ولا تتغير الهوية أو النوع أو المسار
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(trackKeys())
+        && request.resource.data.kind == resource.data.kind
+        && request.resource.data.get('path', '') == resource.data.get('path', '')
+        && request.resource.data.duration is number
+        && request.resource.data.duration >= resource.data.duration
+        && request.resource.data.duration <= 21600;
+      allow delete: if isAdmin();
+    }
+    // مجموع يومي: وثيقة واحدة لكل طالب في كل يوم، معرّفها uid_YYYY-MM-DD
+    match /study_daily/{docId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && docId == request.resource.data.uid + '_' + request.resource.data.date
+        && request.resource.data.keys().hasOnly(dailyKeys())
+        && dailyCapsOk();
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.date == resource.data.date
+        && request.resource.data.keys().hasOnly(dailyKeys())
+        && dailyCapsOk();
+      allow delete: if isAdmin();
+    }
+    /* ========================================================
+       المحادثات الجماعية (conversations)
+       ======================================================== */
+    match /conversations/{convId} {
+      allow read: if isSignedIn()
+        && (request.auth.uid in resource.data.memberUids
+            || resource.data.visibility == 'public'
+            || isAdmin());
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.memberUids.hasAll([request.auth.uid])
+        && request.resource.data.memberCount is int
+        && request.resource.data.type in ['group', 'channel', 'study_room', 'dm']
+        && request.resource.data.visibility in ['public', 'private', 'invite-only'];
+      allow update: if isAdmin()
+        // المالك والمشرف: الإعدادات وبيانات المحادثة
+        || roleIn(convId, ['owner', 'admin'])
+        // الأعضاء: تحديث معاينة آخر رسالة فقط
+        || (request.auth.uid in resource.data.memberUids
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['lastMessageAt', 'lastMessagePreview', 'lastMessageSender', 'updatedAt']))
+        // المنظّم: تثبيت الرسائل
+        || (roleIn(convId, ['owner', 'admin', 'moderator'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pinnedMessageIds', 'updatedAt']))
+        // الانضمام والمغادرة الذاتية
+        || selfJoinOrLeave();
+      allow delete: if resource.data.ownerUid == request.auth.uid || isAdmin();
+      match /members/{memberUid} {
+        allow read: if isMemberOf(convId) || isAdmin();
+        allow create: if isAdmin()
+          || (memberUid == request.auth.uid
+              && request.resource.data.role == 'owner'
+              && get(/databases/$(database)/documents/conversations/$(convId)).data.ownerUid == request.auth.uid)
+          || (memberUid == request.auth.uid
+              && request.resource.data.role == 'member'
+              && get(/databases/$(database)/documents/conversations/$(convId)).data.visibility != 'private')
+          || roleIn(convId, ['owner', 'admin']);
+        allow update: if isAdmin()
+          || roleIn(convId, ['owner'])
+          || (memberUid == request.auth.uid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastReadAt', 'notifMode', 'isPinned']));
+        allow delete: if isAdmin()
+          || memberUid == request.auth.uid
+          || roleIn(convId, ['owner', 'admin']);
+      }
+      match /messages/{msgId} {
+        allow read: if isMemberOf(convId) || isAdmin();
+        allow create: if isMemberOf(convId)
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly(convMsgKeys())
+          && request.resource.data.content.size() <= 4000
+          && canWriteConv(convId);
+        allow update: if isAdmin()
+          // المرسل يعدّل نصه خلال 15 دقيقة فقط
+          || (resource.data.senderUid == request.auth.uid
+              && request.time < resource.data.createdAt + duration.value(15, 'm')
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['content', 'isEdited', 'editedAt']))
+          // أي عضو يتفاعل
+          || (isMemberOf(convId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions']))
+          // التثبيت للمنظّمين فقط
+          || (roleIn(convId, ['owner', 'admin', 'moderator'])
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPinned', 'pinnedAt', 'pinnedBy']))
+          // الحذف المرن: المرسل أو المنظّم
+          || ((resource.data.senderUid == request.auth.uid || roleIn(convId, ['owner', 'admin', 'moderator']))
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'content', 'media', 'deletedAt']))
+          // التصويت والإجابات والمهام
+          || (isMemberOf(convId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['poll']))
+          || (isMemberOf(convId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quiz']))
+          || (isMemberOf(convId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['task']));
+        allow delete: if resource.data.senderUid == request.auth.uid
+          || roleIn(convId, ['owner', 'admin'])
+          || isAdmin();
+      }
+      match /sessions/{sid} {
+        allow read: if isMemberOf(convId);
+        allow create: if isMemberOf(convId)
+          && request.resource.data.ownerUid == request.auth.uid;
+        allow update: if isMemberOf(convId);
+        allow delete: if roleIn(convId, ['owner', 'admin']) || isAdmin();
+      }
+    }
+    /* ========================================================
+       الدعوات
+       ======================================================== */
+    match /invites/{code} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.usedCount == 0
+        && roleIn(request.resource.data.convId, ['owner', 'admin', 'moderator']);
+      allow update: if isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount'])
+        && request.resource.data.usedCount == resource.data.usedCount + 1;
+      allow delete: if resource.data.createdBy == request.auth.uid || isAdmin();
+    }
+    /* ========================================================
+       الحظر
+       ======================================================== */
+    match /blocks/{blockId} {
+      allow read: if resource == null
+        || resource.data.blockerUid == request.auth.uid
+        || resource.data.blockedUid == request.auth.uid
+        || isAdmin();
+      allow create: if request.resource.data.blockerUid == request.auth.uid
+        && blockId == request.auth.uid + '_' + request.resource.data.blockedUid;
+      allow delete: if resource.data.blockerUid == request.auth.uid;
+    }
+    /* ========================================================
+       البلاغات
+       ======================================================== */
+    match /reports/{reportId} {
+      allow create: if request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(
+             ['id', 'reporterUid', 'convId', 'msgId', 'reason', 'description',
+              'details', 'targetUid', 'status', 'createdAt', 'targetType', 'targetId'])
+        && (!('targetType' in request.resource.data)
+            || request.resource.data.targetType in ['user', 'message', 'conversation', 'chat']);
+      allow read: if isAdmin() || resource.data.reporterUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+    /* ========================================================
+       طلبات المراسلة
+       ======================================================== */
+    match /message_requests/{reqId} {
+      allow create: if request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if resource.data.fromUid == request.auth.uid
+        || resource.data.toUid == request.auth.uid
+        || isAdmin();
+      allow update: if resource.data.status == 'pending'
+        && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid)
+        && request.resource.data.status in ['accepted', 'rejected', 'cancelled'];
+      allow delete: if resource.data.fromUid == request.auth.uid
+        || resource.data.toUid == request.auth.uid
+        || isAdmin();
+    }
+    /* ========================================================
+       الشات الفردي (chats)
+       ======================================================== */
+    match /chats/{chatId} {
+      allow get: if resource == null || chatParticipant(chatId);
+      allow list: if isSignedIn() && request.auth.uid in resource.data.participants;
+      allow create: if request.resource.data.participants.size() == 2
+        && request.resource.data.participants[0] < request.resource.data.participants[1]
+        && chatId == request.resource.data.participants[0] + '_' + request.resource.data.participants[1]
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.requestSent == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.readAt.keys().hasOnly([request.auth.uid]);
+      allow update:
+        // 1) معاينة المحادثة النشطة
+        if (resource.data.status == 'active'
+            && chatParticipant(chatId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(chatPreviewKeys()))
+        // 1ب) المرسل الأول في طلب معلق (يضبط requestSent من false إلى true)
+        || (resource.data.status == 'pending'
+            && resource.data.requesterUid == request.auth.uid
+            && resource.data.requestSent == false
+            && request.resource.data.requestSent == true
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(chatPreviewKeys().concat(['requestSent'])))
+        // 2) وقت آخر قراءة لي فقط
+        || (chatParticipant(chatId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+            && onlyMyKey('readAt'))
+        // 3) قبول الطرف الآخر للطلب
+        || (resource.data.status == 'pending'
+            && chatParticipant(chatId)
+            && resource.data.requesterUid != request.auth.uid
+            && request.resource.data.status == 'active'
+            && request.resource.data.acceptedAt == request.time
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'acceptedAt', 'updatedAt']))
+        // 4) الحظر: من حظر الطرف الآخر
+        || (chatParticipant(chatId)
+            && request.resource.data.status == 'blocked'
+            && iBlockedOther(chatId)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'prevStatus', 'updatedAt']))
+        // 5) رفع الحظر: العودة إلى الحالة السابقة
+        || (chatParticipant(chatId)
+            && resource.data.status == 'blocked'
+            && request.resource.data.status == resource.data.prevStatus
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'prevStatus', 'updatedAt']))
+        // 6) تفضيلات المستخدم الشخصية
+        || (chatParticipant(chatId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['userPrefs'])
+            && onlyMyKey('userPrefs'));
+      allow delete: if false;
+      match /typing/{uid} {
+        allow read: if chatParticipant(chatId);
+        allow create, update: if uid == request.auth.uid
+          && chatParticipant(chatId)
+          && request.resource.data.at == request.time;
+        allow delete: if uid == request.auth.uid;
+      }
+      match /messages/{msgId} {
+        allow read: if chatParticipant(chatId);
+        allow create: if chatParticipant(chatId)
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly(chatMsgKeys())
+          && (!('text' in request.resource.data) || request.resource.data.text.size() <= 4000)
+          && (!('attachment' in request.resource.data)
+              || request.resource.data.attachment == null
+              || isValidAttachment(request.resource.data.attachment))
+          && canSendMsg(chatId);
+        allow update: if chatParticipant(chatId) && (
+          // إخفاء الرسالة لي فقط
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hiddenFor'])
+            && request.auth.uid in request.resource.data.hiddenFor)
+          // تعديل النص من مرسلها، والمحادثة غير محظورة
+          || (resource.data.senderUid == request.auth.uid
+              && !blockedBetween(chatId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'isEdited', 'editedAt'])
+              && request.resource.data.text.size() <= 4000)
+          // التفاعل: يغيّر مفتاحي فقط، والمحادثة نشطة
+          || (chatStatusIs(chatId, 'active')
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+              && onlyMyKey('reactions'))
+          // التثبيت: والمحادثة نشطة
+          || (chatStatusIs(chatId, 'active')
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pinned', 'pinnedAt', 'pinnedBy']))
+        );
+        allow delete: if resource.data.senderUid == request.auth.uid;
+      }
+    }
+    /* ========================================================
+       طلبات استعادة كلمة السر (recovery_requests)
+       ======================================================== */
+    /* وثيقة واحدة لكل طلب، وبالحقول المتفق عليها بس:
+       name, phone, studentCode, createdAt, status
+       الطالب اللي مش مسجل بيدخل الطلب بحالة pending وبس.
+       بعد كده الـ workflow (بـ Admin SDK) هو اللي بيحط
+       link و linkExpiresAt ويحوّلها ready، والمدير بيحوّلها done.
+       ملاحظة: Admin SDK بيتخطى القواعد، فالتحديث ده مقصود للمدير بس. */
+    match /recovery_requests/{reqId} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'studentCode', 'createdAt', 'status'])
+        && request.resource.data.keys().hasAll(['name', 'phone', 'studentCode', 'createdAt', 'status'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^01[0-9]{9}$')
+        && request.resource.data.studentCode is string
+        && request.resource.data.studentCode.size() >= 1
+        && request.resource.data.studentCode.size() <= 30;
+      allow read, update, delete: if isAdmin();
+    }
+    /* بيانات الحساب اللي اتطابق في الـ workflow (إيميل الدخول، التوثيق،
+       آخر دخول) — تُكتب بـ Admin SDK فقط، وتُقرأ للمدير فقط. */
+    match /recovery_meta/{docId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+    /* ========================================================
+       الافتراضي: كل ما لم يُذكر مغلق
+       ======================================================== */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
