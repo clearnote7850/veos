@@ -1,0 +1,57 @@
+name: Recovery links
+
+# بيشتغل كل 5 دقايق، أو يدوي من تبويب Actions لعمل لينك لحساب واحد.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      email:
+        description: 'إيميل حساب واحد لعمل لينك يدوي (سيبه فاضي عشان تشتغل على الطلبات المعلقة)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# دورة واحدة بس في نفس الوقت، عشان ميحصلش لينكين لنفس الطلب
+concurrency:
+  group: recovery-links
+  cancel-in-progress: false
+
+jobs:
+  mint:
+    name: توليد اللينكات
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: تنزيل الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: scripts/recovery/package-lock.json
+
+      - name: التأكد من وجود السر
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::السر FIREBASE_SERVICE_ACCOUNT مش موجود في المستودع. ضيفه من Settings → Secrets and variables → Actions. الخطوات في docs/recovery-setup.md"
+            exit 1
+          fi
+
+      - name: تثبيت الحزم
+        working-directory: scripts/recovery
+        run: npm ci --no-audit --no-fund
+
+      - name: توليد اللينكات
+        working-directory: scripts/recovery
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          RECOVERY_EMAIL: ${{ inputs.email }}
+        run: node mint-links.mjs
