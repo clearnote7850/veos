@@ -449,7 +449,8 @@ table.nums td.v{font-size:15px}
         + '<p class="why"><b>لماذا:</b> '+esc(it.w)+'</p>';
     });
     ex.essay.forEach(function(it, idx){
-      var q = document.getElementById('e-'+ei+'-'+idx+1);
+      var q = document.getElementById('e-'+ei+'-'+(idx+1));
+      if(!q) return;
       q.classList.add('marked');
       var ta = q.querySelector('textarea'); if(ta) ta.readOnly = true;
       var badge = q.querySelector('.badge'); badge.className='badge'; badge.textContent='راجع إجابتك على النموذج';
