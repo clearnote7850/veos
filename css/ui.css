@@ -1,5 +1,5 @@
 /* =========================================================
-   ClearNote — طبقة الواجهة (Dot loader + Morphing tab bar)
+   ClearNote — طبقة الواجهة (Dot loader + Morphing rail)
    الملف: css/ui.css
    ---------------------------------------------------------
    - طبقة إضافية فقط، بادئة cnu- لتفادي أي تعارض.
@@ -13,6 +13,25 @@
   --cnu-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --cnu-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
   --cnu-loader-size: 56px;
+  --cnu-rail-w: 84px;
+  --cnu-rail-top: var(--navbar-h, 60px);
+  --cnu-bar-h: 60px;
+}
+
+/* ---------- 0) انتقال الصفحات (View Transitions) ----------
+   نفس المستند لا يلزم: المتصفح يصل الصفحة القديمة بالجديدة بتلاشٍ
+   قصير بدل وميض أبيض. المتصفحات التي لا تدعمه تتجاهل السطر. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
 }
 
 /* ---------- 1) مؤشر التحميل: تجمّع النقاط ---------- */
@@ -71,8 +90,7 @@
   50%  { transform: translate(var(--x), var(--y)) scale(0.86); }
   64%  { transform: translate(calc(var(--x) * 0.9), calc(var(--y) * 0.9)) scale(1.45); }
   76%  { transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.55)) scale(0.98); }
-  64%  { transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.55)) scale(0.88); opacity: 1; }
-  78%  { transform: translate(calc(var(--x) * 0.2), calc(var(--y) * 0.2)) scale(0.7); opacity: 0; }
+  88%  { transform: translate(calc(var(--x) * 0.2), calc(var(--y) * 0.2)) scale(0.7); opacity: 0; }
   100% { transform: translate(0px, 0px) scale(0); opacity: 0; }
 }
 
@@ -94,86 +112,90 @@
   .cnu-loader .cnu-dot--core { transform: scale(1); }
 }
 
-/* ---------- 2) شريط التنقّل السفلي: حبّة عائمة مع فتحة تنتقل ---------- */
-.cnu-nav {
-  position: fixed;
-  left: 10px;
-  right: 10px;
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  height: 60px;
-  margin: 0;
-  padding: 0 20px;
-  display: flex;
-  align-items: stretch;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0;
-  box-shadow: none !important;
-  overflow: visible;
-  z-index: 100;
-  filter: drop-shadow(0 4px 10px rgba(15, 30, 51, 0.08));
+/* ---------- 1ب) شاشة الانتظار: لا تحجب، ولا تظهر إلا إذا احتاجت ---------- */
+#loadingOverlay,
+#csBoot {
+  transition: opacity 200ms ease;
 }
-.cnu-nav-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.cnu-nav-path { fill: var(--cnu-navy); }
+/* لا تلتقط أي ضغطة أبدًا */
+#loadingOverlay { pointer-events: none; }
 
-.cnu-nav .nav-item,
-.cnu-nav > a,
-.cnu-nav > button {
-  position: relative;
-  z-index: 2;
-  flex: 1 1 0;
-  min-width: 0;
+/* الكمبيوتر: الصفحة السريعة لا ترى شاشة انتظار إطلاقًا.
+   تظهر فقط إذا تجاوز التحميل 200ms، وتختفي لحظة الجهوزية. */
+@media (min-width: 900px) {
+  #loadingOverlay {
+    opacity: 0;
+    animation: cnu-appear 150ms linear 320ms forwards;
+  }
+  #loadingOverlay.cnu-gone { animation: none; opacity: 0; }
+}
+
+/* تنقّل داخلي بين تبويبين: نفس المنطق على كل المقاسات */
+html.cnu-internal #loadingOverlay,
+html.cnu-internal #csBoot {
+  opacity: 0;
+  animation: cnu-appear 150ms linear 240ms forwards;
+}
+html.cnu-internal #loadingOverlay.cnu-gone,
+html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
+
+@keyframes cnu-appear { to { opacity: 1; } }
+
+/* إخفاء ناعم بعد الجهوزية */
+.cnu-gone {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 180ms ease;
+}
+.cnu-gone.cnu-slow .cnu-slow-box { display: none; }
+
+/* شبكة أمان عند بطء الاتصال */
+.cnu-slow-box {
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 12px 0 0;
+  gap: 8px;
+  margin-top: 4px;
+}
+.cnu-slow-text {
   margin: 0;
-  background: none !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  color: rgba(255, 255, 255, 0.66);
-  font-family: var(--font-ar, inherit);
-  font-size: 10.5px;
+  font-size: 12.5px;
+  color: var(--text-muted, #5b6472);
+}
+.cnu-retry {
+  padding: 8px 18px;
+  border: 1px solid rgba(21, 39, 65, 0.18);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cnu-navy);
+  font-family: inherit;
+  font-size: 12.5px;
   font-weight: 700;
-  text-decoration: none;
   cursor: pointer;
-  transition: color 260ms var(--cnu-ease-soft);
+}
+.cnu-retry:hover { background: var(--cnu-navy); color: #fff; border-color: var(--cnu-navy); }
+
+/* ---------- 2) الرف: شريط أفقي / رف عمودي بروح واحدة ---------- */
+.cnu-rail {
+  position: fixed;
+  z-index: 100;
+  margin: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
   -webkit-tap-highlight-color: transparent;
 }
-.cnu-nav .nav-item i,
-.cnu-nav > a i,
-.cnu-nav > button i {
-  font-size: 19px;
-  line-height: 1;
-  transition: opacity 220ms var(--cnu-ease-soft), transform 320ms var(--cnu-ease);
+.cnu-rail-svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
 }
-.cnu-nav .nav-item span,
-.cnu-nav > a span,
-.cnu-nav > button span {
-  font-size: 10.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: opacity 220ms var(--cnu-ease-soft);
-}
-.cnu-nav .nav-item::before,
-.cnu-nav > a::before,
-.cnu-nav > button::before { display: none !important; }
+.cnu-rail-path { fill: var(--cnu-navy); }
 
-.cnu-nav .cnu-is-active,
-.cnu-nav .cnu-is-active span { color: #fff; }
-.cnu-nav .cnu-is-active i { animation: cnu-icon-hide 200ms var(--cnu-ease-soft) forwards; }
-
-.cnu-bubble {
+.cnu-disc {
   position: absolute;
   top: 0;
   left: 0;
@@ -189,33 +211,146 @@
   z-index: 3;
   pointer-events: none;
   will-change: transform;
+  box-shadow: 0 3px 9px rgba(15, 30, 51, 0.16);
 }
-.cnu-bubble i { line-height: 1; }
-.cnu-bubble.cnu-swap i { animation: cnu-icon-swap 470ms var(--cnu-ease-soft); }
+.cnu-disc i,
+.cnu-disc svg { font-size: 18px; line-height: 1; width: 20px; height: 20px; }
+.cnu-disc.cnu-swap i,
+.cnu-disc.cnu-swap svg { animation: cnu-disc-in 420ms var(--cnu-ease-soft); }
 
-@keyframes cnu-icon-hide {
-  from { opacity: 1; transform: none; }
-  to   { opacity: 0; transform: translateY(-4px) scale(0.8); }
-}
-@keyframes cnu-icon-swap {
-  0%   { opacity: 1; }
-  38%  { opacity: 0.1; }
-  62%  { opacity: 0.1; }
-  100% { opacity: 1; }
+@keyframes cnu-disc-in {
+  0%   { opacity: 0; transform: scale(0.72); }
+  45%  { opacity: 0.35; transform: scale(0.9); }
+  100% { opacity: 1; transform: none; }
 }
 
-@media (min-width: 900px) {
-  .cnu-nav { display: none; }
+.cnu-rail > .nav-item,
+.cnu-rail > a,
+.cnu-rail > button {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.66);
+  font-family: var(--font-ar, inherit);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 260ms var(--cnu-ease-soft);
 }
+.cnu-rail > .nav-item::before,
+.cnu-rail > a::before,
+.cnu-rail > button::before { display: none !important; }
+
+.cnu-rail > .nav-item i,
+.cnu-rail > a i,
+.cnu-rail > button i,
+.cnu-rail > .nav-item svg,
+.cnu-rail > a svg,
+.cnu-rail > button svg {
+  font-size: 19px;
+  line-height: 1;
+  width: 21px;
+  height: 21px;
+  transition: opacity 220ms var(--cnu-ease-soft), transform 320ms var(--cnu-ease);
+}
+.cnu-rail > .nav-item span,
+.cnu-rail > a span,
+.cnu-rail > button span {
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 220ms var(--cnu-ease-soft);
+}
+.cnu-rail > .cnu-on,
+.cnu-rail > .cnu-on span { color: #fff; }
+.cnu-rail > .cnu-on i,
+.cnu-rail > .cnu-on svg {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.8);
+}
+
+/* 2أ) الشريط الأفقي (الهاتف) */
+.cnu-rail--h {
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  height: var(--cnu-bar-h);
+  padding: 0 20px;
+  display: flex;
+  align-items: stretch;
+}
+.cnu-rail--h > .nav-item,
+.cnu-rail--h > a,
+.cnu-rail--h > button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 0 0;
+  font-size: 10.5px;
+}
+
+/* 2ب) الرف العمودي (الكمبيوتر) */
+.cnu-rail--v {
+  top: calc(var(--cnu-rail-top) + 10px);
+  bottom: auto;
+  inset-inline-start: 10px;
+  width: var(--cnu-rail-w);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 60px 0;
+  border-radius: 16px;
+}
+.cnu-rail--v {
+  box-shadow: 0 12px 30px rgba(15, 30, 51, 0.14), 0 2px 6px rgba(15, 30, 51, 0.08) !important;
+}
+.cnu-rail--v > .nav-item,
+.cnu-rail--v > a,
+.cnu-rail--v > button {
+  width: 64px;
+  height: 58px;
+  font-size: 10px;
+}
+
+/* الرف الذي يغطي الشاشة كلها (صفحات بلا شريط علوي) */
+.cnu-rail--full { --cnu-rail-top: 0px; }
+/* رف مثبّت في الزاوية السفلية (صفحة لها غلاف داكن في الأعلى) */
+.cnu-rail--bottom { top: auto; bottom: 10px; }
 
 @media (max-width: 899px) {
-  .app-main { padding-bottom: calc(var(--bottomnav-h) + 28px + env(safe-area-inset-bottom, 0px)); }
+  .cnu-rail--v { display: none; }
+}
+@media (min-width: 900px) {
+  .cnu-rail--h { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cnu-nav .nav-item,
-  .cnu-nav .nav-item span,
-  .cnu-bubble.cnu-swap i { animation: none !important; }
+/* مساحة المحتوى: لا شيء يغطيه الرف أو الشريط */
+@media (max-width: 899px) {
+  .app-main { padding-bottom: calc(var(--bottomnav-h) + 28px + env(safe-area-inset-bottom, 0px)); }
+  body[data-cnu-side] { padding-bottom: calc(var(--cnu-bar-h) + 34px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 900px) {
+  .app-main { padding-inline-start: calc(var(--cnu-rail-w) + 12px); }
 }
 
 .cnu-slot { display: inline-flex; align-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cnu-rail > .nav-item,
+  .cnu-rail > .nav-item span,
+  .cnu-disc.cnu-swap i,
+  .cnu-disc.cnu-swap svg { animation: none !important; transition: none !important; }
+  #loadingOverlay,
+  #csBoot { transition: none; }
+}

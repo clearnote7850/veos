@@ -144,6 +144,11 @@ export function runSplash(options = {}) {
   if (!force && storageGet(KEYS.splash) === '1') {
     return Promise.resolve(false);
   }
+  // على الكمبيوتر لا شاشة افتتاحية: الصفحة تُفتح فورًا.
+  // الإيقاع المقصود يبقى على الهاتف كما هو.
+  if (!force && window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
+    return Promise.resolve(false);
+  }
   storageSet(KEYS.splash, '1');
 
   const logoSrc = options.logoSrc || SPLASH_LOGO;

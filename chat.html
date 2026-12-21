@@ -113,9 +113,16 @@
        أدوات الشاشة الأولى
        ========================================================== */
     function hideBoot() {
-      if (window.CNU) { CNU.afterMin(function () { bootEl.classList.add('is-hidden'); }, 900); return; }
+      if (window.CNU) { CNU.afterMin(function () { CNU.hide(bootEl); }, 900); return; }
       bootEl.classList.add('is-hidden');
     }
+    /* شبكة أمان: إن طال الانتظار يظهر زر إعادة المحاولة بدل التعليق */
+    window.setTimeout(function () {
+      if (bootEl.getAttribute('data-cnu-gone') === '1' || bootEl.classList.contains('is-hidden')) return;
+      if (bootEl.classList.contains('is-error')) return;
+      bootText.textContent = 'الاتصال بطيء… إذا وقفت الصفحة، اضغط إعادة المحاولة.';
+      bootRetry.hidden = false;
+    }, 6000);
     function showBootError(message) {
       bootEl.classList.add('is-error');
       bootEl.classList.remove('is-hidden');

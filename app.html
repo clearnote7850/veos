@@ -142,7 +142,7 @@
 <link rel="stylesheet" href="css/ui.css">
 <script src="js/ui.js" defer></script>
 </head>
-<body>
+<body data-cnu-prefetch="chat.html profile.html">
 <div class="loading-overlay" id="loadingOverlay">
   <div data-cnu-loader="lg"></div>
   <div style="color:var(--text-muted);font-size:14px;">جارٍ التحميل...</div>
@@ -477,7 +477,7 @@ startPlatformSession();
 
 function hideLoading() {
   var el = document.getElementById('loadingOverlay');
-  if (window.CNU) { CNU.afterMin(function () { el.classList.add('hide'); }, 860); return; }
+  if (window.CNU) { CNU.afterMin(function () { CNU.hide(el); }, 860); return; }
   el.classList.add('hide');
 }
 

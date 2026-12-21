@@ -472,7 +472,7 @@ window.switchTab = function (tab) {
 // ---------- أدوات صغيرة ----------
 function hideLoading() {
   const el = document.getElementById("loadingOverlay");
-  if (el && window.CNU) { window.CNU.afterMin(() => { el.style.display = "none"; }, 860); return; }
+  if (el && window.CNU) { window.CNU.afterMin(() => { window.CNU.hide(el); }, 860); return; }
   if (el) el.style.display = "none";
 }
 
