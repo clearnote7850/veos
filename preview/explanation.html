@@ -46,7 +46,58 @@ table.nums td.v{font-family:'Alexandria';font-weight:600;color:var(--ink-deep);w
 .exam[open]{border-color:var(--ink-deep)}
 .exam .body{padding:4px 15px 16px;border-top:1px solid var(--hair)}
 @media print{ body{font-size:11pt} .wrap{max-width:none;padding:0} h1{font-size:20pt} }
+/* ---- print composition ---- */
+@media print{
+  .front{min-height:245mm;display:flex;flex-direction:column;justify-content:flex-start;padding-top:58mm;border-bottom:none;break-after:page;page-break-after:always}
+  .front .foot{margin-top:auto;border-top:1px solid var(--hair);padding-top:10px}
+  .front ol{margin:22px 0 0}
+  .front .foot{margin-top:28px}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  .rule{break-after:avoid;page-break-after:avoid}
+  .def{break-inside:avoid;page-break-inside:avoid}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  table.nums{break-inside:auto}
+  .unit{break-before:page;page-break-before:always}
+  p{orphans:3;widows:3}
+  ul.tight,ol.tight{break-inside:auto}
+  li{break-inside:avoid}
+}
 </style><style>
+/* ---- header ---- */
+.hdr{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--hair);overflow-x:clip}
+.hdr .row{display:flex;align-items:center;gap:11px;padding:11px 0 10px;direction:rtl}
+.hdr .mk{order:1}.hdr .brand{order:2}.hdr .div{order:3}.hdr .ttlwrap{order:4;min-width:0;flex:0 1 auto;overflow:hidden}.hdr .tools{order:5;margin-left:auto}
+.hdr .mk{width:26px;height:26px;border:1.6px solid var(--gold);position:relative;flex:0 0 auto}
+.hdr .mk i{position:absolute;inset:6px;background:var(--gold);display:block}
+.hdr .brand{font-family:'Alexandria';font-weight:700;font-size:14.5px;letter-spacing:.02em;color:var(--ink-deep);direction:ltr}
+.hdr .div{width:1px;height:22px;background:var(--hair);flex:0 0 auto}
+.hdr .ttl{display:block;font-family:'Alexandria';font-weight:700;font-size:15.5px;color:var(--ink-deep);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .tools{display:flex;gap:8px;align-items:center}
+.hdr .themebtn{width:32px;height:32px;border:1px solid var(--hair);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.hdr .themebtn:hover{border-color:var(--ink)}
+.hdr .themebtn:active{background:var(--wash)}
+/* pills */
+.navpills{display:flex;gap:7px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none;-ms-overflow-style:none;border-bottom:1px solid var(--hair)}
+.navpills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;font-family:'Alexandria';font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--hair);
+  background:transparent;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}
+.pill:hover{border-color:var(--ink);transform:translateY(-1px)}
+.pill:active{transform:translateY(0) scale(.985)}
+.pill[aria-current="true"]{background:var(--ink-deep);color:var(--paper);border-color:var(--ink-deep)}
+/* motion */
+@media screen and (prefers-reduced-motion: no-preference){
+  .hdr{transform:translateY(-6px);opacity:0}
+  body.loaded .hdr{transform:none;opacity:1;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .45s ease}
+  .pill{opacity:0;transform:translateY(5px)}
+  body.loaded .pill{opacity:1;transform:none;transition:opacity .35s ease,transform .35s cubic-bezier(.22,.61,.36,1)}
+  html.motion .unit>*, html.motion .front>*, html.motion .sec{opacity:0;transform:translateY(10px)}
+  .in{opacity:1!important;transform:none!important;transition:opacity .5s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
+}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+@media print{ .hdr,.navpills{display:none!important} .unit>*, .front>*, .sec{opacity:1!important;transform:none!important} }
 .wrap{max-width:860px}
 .unit{margin-bottom:38px}
 .hint{font-size:13.5px;color:var(--muted);border-top:1px solid var(--hair);padding-top:10px;margin-top:8px}
@@ -95,7 +146,20 @@ table.nums td.v{font-size:15px}
   ul.tight li,ol.tight li{margin-bottom:1px}
   .front{break-after:page;page-break-after:always}
 }
-</style></head><body><div class="wrap"><div class="navbar"><div class="navscroll"><button class="chip" data-target="u1" aria-current="false">السكان</button><button class="chip" data-target="u2" aria-current="false">حقوق الإنسان</button><button class="chip" data-target="u3" aria-current="false">الشفافية</button><button class="chip" data-target="u4" aria-current="false">سماحة الأديان</button><button class="chip" data-target="u5" aria-current="false">العاملون</button></div><button class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button></div><div class="front"><h1>القضايا المجتمعية</h1><div class="sub">شرح مكثف للمقرر في خمس وحدات، بلا حشو. التعريفات منقولة بنصها من الملخص، وأُصلح فيها ما كسره الناسخ أو الطباعة فقط.</div><ol><li>السكان في مصر</li><li>حقوق الإنسان</li><li>الشفافية ومكافحة الفساد</li><li>سماحة الأديان وآداب الحوار مع الآخر</li><li>حقوق وواجبات العاملين بالقطاعات الطبية والهندسية والتكنولوجية</li></ol><div class="foot">هذه الوحدات الخمس هي التي لها أصل مكتوب في المادة. أما الديمقراطية والمواطنة، والشباب والبطالة، وتعليم الكبار ومحو الأمية، والتاريخ المصري القديم، والمتحف المصري الكبير، فلها أسئلة في المادة بلا نص شرح، ولم تُدرج هنا.</div></div><div class="unit" id="u1">
+@media print{
+  .front{min-height:238mm;display:flex;flex-direction:column;justify-content:flex-start;padding:52mm 0 0;border-bottom:none;break-after:page;page-break-after:always}
+  .front .foot{margin-top:auto;border-top:1px solid #DDE0E6;padding-top:10px}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  .rule{break-after:avoid;page-break-after:avoid}
+  .def{break-inside:avoid;page-break-inside:avoid}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  .unit{break-before:page;page-break-before:always}
+  p{orphans:3;widows:3}
+  li{break-inside:avoid}
+  .navbar{display:none!important}
+}
+</style></head><body><div class="wrap"><header class="hdr"><div class="row"><span class="mk"><i></i></span><span class="brand">ClearNote</span><span class="div"></span><span class="ttlwrap"><span class="ttl">القضايا المجتمعية</span><span class="sub">شرح مكثف · خمس وحدات</span></span><span class="tools"><button class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button></span></div><nav class="navpills"><button class="pill" data-target="u1" aria-current="false">السكان</button><button class="pill" data-target="u2" aria-current="false">حقوق الإنسان</button><button class="pill" data-target="u3" aria-current="false">الشفافية</button><button class="pill" data-target="u4" aria-current="false">سماحة الأديان</button><button class="pill" data-target="u5" aria-current="false">العاملون</button></nav></header><div class="front"><h1>القضايا المجتمعية</h1><div class="sub">شرح مكثف للمقرر في خمس وحدات، بلا حشو. التعريفات منقولة بنصها من الملخص، وأُصلح فيها ما كسره الناسخ أو الطباعة فقط.</div><ol><li>السكان في مصر</li><li>حقوق الإنسان</li><li>الشفافية ومكافحة الفساد</li><li>سماحة الأديان وآداب الحوار مع الآخر</li><li>حقوق وواجبات العاملين بالقطاعات الطبية والهندسية والتكنولوجية</li></ol><div class="foot">هذه الوحدات الخمس هي التي لها أصل مكتوب في المادة. أما الديمقراطية والمواطنة، والشباب والبطالة، وتعليم الكبار ومحو الأمية، والتاريخ المصري القديم، والمتحف المصري الكبير، فلها أسئلة في المادة بلا نص شرح، ولم تُدرج هنا.</div></div><div class="unit" id="u1">
 <div class="cover"><div class="kicker">القضايا المجتمعية · الوحدة الأولى</div><h1>السكان في مصر</h1><div class="meta"><span><b>٦</b> صفحات أصلية</span><span><b>١٠</b> مباحث</span><span><b>٢٣</b> سؤالًا في البنكين</span></div></div>
 <div class="rule"><span class="num">١</span><h2>الصورة الكبيرة</h2></div>
 <p>بلغ عدد سكان مصر بالداخل نحو <b>٩٤٫٨ مليون</b> نسمة، أي نحو تسعة أضعاف ما كان عليه في بداية القرن الماضي. وهي المرتبة <b>١٦</b> بين دول العالم في عدد السكان، والثالثة أفريقيًا بعد نيجيريا وإثيوبيا.</p>
@@ -127,7 +191,7 @@ table.nums td.v{font-size:15px}
 <p>النتيجة: زيادة حجم قوة العمل المنتجة وانخفاض حجم فئة الأطفال المستهلكة، فيتحول جزء من موارد المجتمع إلى استثمارات إضافية ترفع جودة التعليم وتخلق فرص عمل، ويزيد الناتج القومي. وهو ما استفادت منه بلدان شرق آسيا فيما عرف بالمعجزة الآسيوية.</p>
 <p>وتنقسم السياسات المطلوبة إلى: <b>سياسات سكانية</b> تهدف إلى الحد من النمو وخفض الكثافة وإعادة التوزيع والارتقاء بخصائص السكان، و<b>سياسات تنمية بشرية</b> تهدف إلى حياة صحية مديدة، وتعليم ومعرفة، وموارد تكفي مستوى معيشة لائق.</p>
 <div class="rule"><span class="num">١٠</span><h2>أرقام الوحدة</h2></div>
-<table class="nums"><tr><th>الرقم</th><th>يدل على إيه</th></tr><tr><td class="v">٩٤٫٨ مليون</td><td>عدد سكان مصر بالداخل</td></tr><tr><td class="v">١٦</td><td>المرتبة العالمية في عدد السكان</td></tr><tr><td class="v">٧٫٨٪</td><td>المساحة المأهولة من مساحة مصر</td></tr><tr><td class="v">٩٨٫٤ نسمة/كم²</td><td>الكثافة السكانية الكلية</td></tr><tr><td class="v">٤٢٫٣٪</td><td>نسبة سكان الحضر</td></tr><tr><td class="v">٥٫٧ في الألف</td><td>معدل الوفيات عام ٢٠١٩، بعد أن كان ١٧</td></tr><tr><td class="v">١٥٫٤ في الألف</td><td>وفيات الأطفال دون الخامسة عام ٢٠١٩</td></tr><tr><td class="v">٧٣ / ٧٥ سنة</td><td>توقع الحياة عند الميلاد للذكور وللإناث</td></tr><tr><td class="v">٣٤٫٧٪</td><td>نسبة من هم أقل من ١٥ سنة عام ٢٠١٧، بعد ٤٠٪ عام ١٩٨٦</td></tr><tr><td class="v">٢٥٫٨٪</td><td>نسبة الأمية عام ٢٠١٧</td></tr><tr><td class="v">١٨٫٣٪</td><td>مساهمة المرأة في قوة العمل</td></tr><tr><td class="v">٩٫٩٪</td><td>معدل البطالة عام ٢٠١٨</td></tr><tr><td class="v">٢٩٫٧٪</td><td>نسبة الفقر عام ٢٠١٩</td></tr><tr><td class="v">٥٠٠ م³</td><td>نصيب الفرد من المياه سنويًا، مقابل ١٠٠٠ م³ خط الفقر المائي</td></tr><tr><td class="v">٥٥ مليار م³</td><td>الموارد المائية المصرية سنويًا</td></tr><tr><td class="v">٠٫١ فدان</td><td>نصيب الفرد من الأرض الزراعية</td></tr><tr><td class="v">٦٠٪</td><td>العجز الغذائي من جملة الإنتاج</td></tr><tr><td class="v">١١٤ / ١٤٠ مليونًا</td><td>السكان المتوقعون، ثم العدد المتوقع عام ٢٠٥٠</td></tr><tr><td class="v">٩٫٥ مليون</td><td>عدد المصريين المهاجرين، منهم ٦٫٢ مليونًا في الدول العربية</td></tr></table>
+<table class="nums"><thead><tr><th>الرقم</th><th>يدل على إيه</th></tr></thead><tbody><tr><td class="v">٩٤٫٨ مليون</td><td>عدد سكان مصر بالداخل</td></tr><tr><td class="v">١٦</td><td>المرتبة العالمية في عدد السكان</td></tr><tr><td class="v">٧٫٨٪</td><td>المساحة المأهولة من مساحة مصر</td></tr><tr><td class="v">٩٨٫٤ نسمة/كم²</td><td>الكثافة السكانية الكلية</td></tr><tr><td class="v">٤٢٫٣٪</td><td>نسبة سكان الحضر</td></tr><tr><td class="v">٥٫٧ في الألف</td><td>معدل الوفيات عام ٢٠١٩، بعد أن كان ١٧</td></tr><tr><td class="v">١٥٫٤ في الألف</td><td>وفيات الأطفال دون الخامسة عام ٢٠١٩</td></tr><tr><td class="v">٧٣ / ٧٥ سنة</td><td>توقع الحياة عند الميلاد للذكور وللإناث</td></tr><tr><td class="v">٣٤٫٧٪</td><td>نسبة من هم أقل من ١٥ سنة عام ٢٠١٧، بعد ٤٠٪ عام ١٩٨٦</td></tr><tr><td class="v">٢٥٫٨٪</td><td>نسبة الأمية عام ٢٠١٧</td></tr><tr><td class="v">١٨٫٣٪</td><td>مساهمة المرأة في قوة العمل</td></tr><tr><td class="v">٩٫٩٪</td><td>معدل البطالة عام ٢٠١٨</td></tr><tr><td class="v">٢٩٫٧٪</td><td>نسبة الفقر عام ٢٠١٩</td></tr><tr><td class="v">٥٠٠ م³</td><td>نصيب الفرد من المياه سنويًا، مقابل ١٠٠٠ م³ خط الفقر المائي</td></tr><tr><td class="v">٥٥ مليار م³</td><td>الموارد المائية المصرية سنويًا</td></tr><tr><td class="v">٠٫١ فدان</td><td>نصيب الفرد من الأرض الزراعية</td></tr><tr><td class="v">٦٠٪</td><td>العجز الغذائي من جملة الإنتاج</td></tr><tr><td class="v">١١٤ / ١٤٠ مليونًا</td><td>السكان المتوقعون، ثم العدد المتوقع عام ٢٠٥٠</td></tr><tr><td class="v">٩٫٥ مليون</td><td>عدد المصريين المهاجرين، منهم ٦٫٢ مليونًا في الدول العربية</td></tr></tbody></table>
 </div>
 <div class="unit" id="u2">
 <div class="cover"><div class="kicker">القضايا المجتمعية · الوحدة الثانية</div><h1>حقوق الإنسان</h1><div class="meta"><span><b>٣</b> صفحات أصلية</span><span><b>٣</b> خصائص</span><span><b>١٤٨</b> سؤالًا في البنكين</span></div></div>
@@ -154,7 +218,7 @@ table.nums td.v{font-size:15px}
 <div class="def"><span class="lbl">اللائحة</span><q>مجموعة قواعد قانونية عامة مجردة تتضمن جزاء على من يخالف أحكامها، إلا أنها تصدر من السلطة التنفيذية. ولا يجوز للائحة أن تخالف القانون.</q></div>
 <p>ترتيب المصادر الوطنية يحدد من يحكم من: الدستور أعلاها، ثم القانون، ثم اللائحة التي لا تخالفه. وهذا الترتيب نفسه سؤال متكرر في الامتحانات.</p>
 <div class="rule"><span class="num">٧</span><h2>أرقام الوحدة</h2></div>
-<table class="nums"><tr><th>التاريخ</th><th>الحدث</th></tr><tr><td class="v">١٩٤٨</td><td>الإعلان العالمي لحقوق الإنسان</td></tr><tr><td class="v">٣٠ مادة</td><td>عدد مواد الإعلان العالمي</td></tr><tr><td class="v">١٩٦٦</td><td>العهد الدولي للحقوق المدنية والسياسية</td></tr><tr><td class="v">١٩٦٦ / ١٩٧٦</td><td>العهد الدولي للحقوق الاقتصادية والاجتماعية والثقافية: الصدور والنفاذ</td></tr><tr><td class="v">١٩٦٥ / ١٩٦٩</td><td>اتفاقية القضاء على التمييز العنصري</td></tr><tr><td class="v">١٩٧٩ / ١٩٨١</td><td>اتفاقية القضاء على التمييز ضد المرأة</td></tr><tr><td class="v">١٩٨٤ / ١٩٨٧</td><td>اتفاقية مناهضة التعذيب</td></tr><tr><td class="v">١٩٨٩</td><td>اتفاقية حقوق الطفل</td></tr></table>
+<table class="nums"><thead><tr><th>التاريخ</th><th>الحدث</th></tr></thead><tbody><tr><td class="v">١٩٤٨</td><td>الإعلان العالمي لحقوق الإنسان</td></tr><tr><td class="v">٣٠ مادة</td><td>عدد مواد الإعلان العالمي</td></tr><tr><td class="v">١٩٦٦</td><td>العهد الدولي للحقوق المدنية والسياسية</td></tr><tr><td class="v">١٩٦٦ / ١٩٧٦</td><td>العهد الدولي للحقوق الاقتصادية والاجتماعية والثقافية: الصدور والنفاذ</td></tr><tr><td class="v">١٩٦٥ / ١٩٦٩</td><td>اتفاقية القضاء على التمييز العنصري</td></tr><tr><td class="v">١٩٧٩ / ١٩٨١</td><td>اتفاقية القضاء على التمييز ضد المرأة</td></tr><tr><td class="v">١٩٨٤ / ١٩٨٧</td><td>اتفاقية مناهضة التعذيب</td></tr><tr><td class="v">١٩٨٩</td><td>اتفاقية حقوق الطفل</td></tr></tbody></table>
 </div>
 <div class="unit" id="u3">
 <div class="cover"><div class="kicker">القضايا المجتمعية · الوحدة الثالثة</div><h1>الشفافية ومكافحة الفساد</h1><div class="meta"><span><b>٥</b> صفحات أصلية</span><span><b>٦</b> مباحث</span><span><b>٢٦</b> سؤالًا في البنكين</span></div></div>
@@ -196,7 +260,7 @@ table.nums td.v{font-size:15px}
 <h3>سادسًا: وسائل أخرى</h3>
 <ul class="tight"><li>تشديد الجزاء الجنائي والمدني وتعظيم المسؤولية عن كافة صور الفساد، ومنها الفساد المعلوماتي والدخول غير المصرح به للأنظمة الإلكترونية.</li><li>إصدار قانون شامل لمكافحة الفساد يوفر الإطار القانوني لتعديل قواعد القانون المدني، والتوافق مع اتفاقية الأمم المتحدة لمكافحة الفساد لعام ٢٠٠٣.</li><li>التنسيق وتعزيز التعاون الدولي قضائيًا وإجرائيًا.</li><li>الأخذ بنظام المصادرة العينية للموجودات وعائدات الفساد.</li></ul>
 <div class="rule"><span class="num">٦</span><h2>أرقام الوحدة</h2></div>
-<table class="nums"><tr><th>الرقم</th><th>يدل على إيه</th></tr><tr><td class="v">٧</td><td>عدد الأجهزة الرقابية</td></tr><tr><td class="v">٥</td><td>قيم تقوم عليها الشفافية</td></tr><tr><td class="v">٣</td><td>أطراف جريمة الرشوة</td></tr><tr><td class="v">٣</td><td>أنواع الفساد</td></tr><tr><td class="v">٢٠</td><td>المادة في اتفاقية مكافحة الفساد الخاصة بالإثراء غير المشروع</td></tr><tr><td class="v">٢٠٠٣</td><td>اتفاقية الأمم المتحدة لمكافحة الفساد</td></tr><tr><td class="v">سنتان</td><td>مدة الحكم برد الإثراء غير المشروع بعد وفاة المتهم</td></tr></table>
+<table class="nums"><thead><tr><th>الرقم</th><th>يدل على إيه</th></tr></thead><tbody><tr><td class="v">٧</td><td>عدد الأجهزة الرقابية</td></tr><tr><td class="v">٥</td><td>قيم تقوم عليها الشفافية</td></tr><tr><td class="v">٣</td><td>أطراف جريمة الرشوة</td></tr><tr><td class="v">٣</td><td>أنواع الفساد</td></tr><tr><td class="v">٢٠</td><td>المادة في اتفاقية مكافحة الفساد الخاصة بالإثراء غير المشروع</td></tr><tr><td class="v">٢٠٠٣</td><td>اتفاقية الأمم المتحدة لمكافحة الفساد</td></tr><tr><td class="v">سنتان</td><td>مدة الحكم برد الإثراء غير المشروع بعد وفاة المتهم</td></tr></tbody></table>
 </div>
 <div class="unit" id="u4">
 <div class="cover"><div class="kicker">القضايا المجتمعية · الوحدة الرابعة</div><h1>سماحة الأديان وآداب الحوار مع الآخر</h1><div class="meta"><span><b>٩</b> صفحات أصلية</span><span><b>١٤</b> مطلبًا</span><span><b>٨</b> أسئلة فقط</span></div></div>
@@ -269,7 +333,7 @@ table.nums td.v{font-size:15px}
 <h3>سادسًا: الانتهاء كالابتداء بأليق من الأخلاق</h3>
 <p>حسن الخواتيم دائمًا، وخاصة مع كل بداية كانت مسالمة أو طيبة أو جميلة، فإنها بحكم الآداب والأصول يجب أن تُختم بالأفضل والأطيب والأجمل. والغاية صيانة الإنسانية النبيلة التي تحترم آدمية الآخر في الشدة والرخاء، وفي العسر واليسر، وفي الغضب والرضا.</p>
 <div class="rule"><span class="num">٩</span><h2>أرقام الوحدة</h2></div>
-<table class="nums"><tr><th>الرقم</th><th>يدل على إيه</th></tr><tr><td class="v">١٦ نوفمبر</td><td>اليوم الدولي للتسامح</td></tr><tr><td class="v">١٩٩٥</td><td>سنة الأمم المتحدة للتسامح</td></tr><tr><td class="v">٢١ سبتمبر</td><td>اليوم العالمي للسلام</td></tr><tr><td class="v">٤ فبراير ٢٠١٩</td><td>توقيع وثيقة الأخوة الإنسانية في أبو ظبي</td></tr><tr><td class="v">١٠ ديسمبر ١٩٤٨</td><td>اعتماد إعلان مبادئ حقوق الإنسان</td></tr><tr><td class="v">٥٤</td><td>مادة الدستور في الحرية الشخصية</td></tr><tr><td class="v">١٧</td><td>مادة الدستور في مواجهة الإرهاب</td></tr></table>
+<table class="nums"><thead><tr><th>الرقم</th><th>يدل على إيه</th></tr></thead><tbody><tr><td class="v">١٦ نوفمبر</td><td>اليوم الدولي للتسامح</td></tr><tr><td class="v">١٩٩٥</td><td>سنة الأمم المتحدة للتسامح</td></tr><tr><td class="v">٢١ سبتمبر</td><td>اليوم العالمي للسلام</td></tr><tr><td class="v">٤ فبراير ٢٠١٩</td><td>توقيع وثيقة الأخوة الإنسانية في أبو ظبي</td></tr><tr><td class="v">١٠ ديسمبر ١٩٤٨</td><td>اعتماد إعلان مبادئ حقوق الإنسان</td></tr><tr><td class="v">٥٤</td><td>مادة الدستور في الحرية الشخصية</td></tr><tr><td class="v">١٧</td><td>مادة الدستور في مواجهة الإرهاب</td></tr></tbody></table>
 </div>
 <div class="unit" id="u5">
 <div class="cover"><div class="kicker">القضايا المجتمعية · الوحدة الخامسة</div><h1>حقوق وواجبات العاملين بالقطاعات الطبية والهندسية والتكنولوجية</h1><div class="meta"><span><b>١٥</b> صفحة أصلية</span><span><b>٣</b> مباحث</span><span><b>٥٠</b> سؤالًا بلا إجابات</span></div></div>
@@ -320,16 +384,16 @@ table.nums td.v{font-size:15px}
 <p>العلاقة بين القانون والمهن ليست علاقة خارجية بين «المهنة» و«القانون»، بل القانون أصبح جزءًا من البنية الداخلية للممارسة المهنية: فالطبيب الذي يعرف القانون يحمي مريضه ويحمي نفسه في الوقت ذاته، والمهندس الذي يعرف القانون يدرك حدود مسؤوليته تجاه المشروع وصاحب العمل والمجتمع، والمتخصص التكنولوجي الذي يعرف القانون يبتكر ويستخدم البيانات دون أن يتحول الابتكار إلى مصدر للمسؤولية.</p>
 <p>والمهنية الحقيقية في القرن الحادي والعشرين تقوم على ثلاثة أضلاع متكاملة: <b>العلم</b> الذي يحدد ما يستطيع المهني أن يفعله، و<b>الأخلاق</b> التي تحدد ما ينبغي له أن يفعله، و<b>القانون</b> الذي يحدد ما يجوز له أن يفعله وما يترتب على تجاوزه الحدود المشروعة.</p>
 <div class="rule"><span class="num">١٤</span><h2>أرقام الوحدة</h2></div>
-<table class="nums"><tr><th>الرقم</th><th>يدل على إيه</th></tr><tr><td class="v">١٤ لسنة ٢٠٢٥</td><td>قانون العمل، صدر ٣ مايو ٢٠٢٥ ونفذ ١ سبتمبر ٢٠٢٥</td></tr><tr><td class="v">١٣ لسنة ٢٠٢٥</td><td>تنظيم المسؤولية الطبية وسلامة المريض، بدأ تطبيقه أكتوبر ٢٠٢٥</td></tr><tr><td class="v">٤١٥ لسنة ١٩٥٤</td><td>مزاولة مهنة الطب، وعُدل بـ١٥٣ لسنة ٢٠١٩</td></tr><tr><td class="v">١٢٧ لسنة ١٩٥٥</td><td>مزاولة مهنة الصيدلة</td></tr><tr><td class="v">٢ لسنة ٢٠١٨</td><td>التأمين الصحي الشامل، وعُدل بـ١٥٥ لسنة ٢٠٢٦</td></tr><tr><td class="v">٦٦ لسنة ١٩٧٤</td><td>نقابة المهندسين</td></tr><tr><td class="v">١١٩ لسنة ٢٠٠٨</td><td>البناء ولائحته التنفيذية</td></tr><tr><td class="v">٤ لسنة ١٩٩٤</td><td>حماية البيئة</td></tr><tr><td class="v">٥ لسنة ٢٠١٥</td><td>تفضيل المنتجات المصرية، وعُدل بـ٩٠ لسنة ٢٠١٨</td></tr><tr><td class="v">١٠ لسنة ٢٠٠٣</td><td>تنظيم الاتصالات، وعُدل بـ١٧٢ لسنة ٢٠٢٢</td></tr><tr><td class="v">١٧٥ لسنة ٢٠١٨</td><td>مكافحة جرائم تقنية المعلومات</td></tr><tr><td class="v">١٥١ لسنة ٢٠٢٠</td><td>حماية البيانات الشخصية</td></tr><tr><td class="v">٨٢ لسنة ٢٠٠٢</td><td>حماية حقوق الملكية الفكرية، وأربعة كتب</td></tr><tr><td class="v">٢٠١٤</td><td>الدستور المصري</td></tr></table>
+<table class="nums"><thead><tr><th>الرقم</th><th>يدل على إيه</th></tr></thead><tbody><tr><td class="v">١٤ لسنة ٢٠٢٥</td><td>قانون العمل، صدر ٣ مايو ٢٠٢٥ ونفذ ١ سبتمبر ٢٠٢٥</td></tr><tr><td class="v">١٣ لسنة ٢٠٢٥</td><td>تنظيم المسؤولية الطبية وسلامة المريض، بدأ تطبيقه أكتوبر ٢٠٢٥</td></tr><tr><td class="v">٤١٥ لسنة ١٩٥٤</td><td>مزاولة مهنة الطب، وعُدل بـ١٥٣ لسنة ٢٠١٩</td></tr><tr><td class="v">١٢٧ لسنة ١٩٥٥</td><td>مزاولة مهنة الصيدلة</td></tr><tr><td class="v">٢ لسنة ٢٠١٨</td><td>التأمين الصحي الشامل، وعُدل بـ١٥٥ لسنة ٢٠٢٦</td></tr><tr><td class="v">٦٦ لسنة ١٩٧٤</td><td>نقابة المهندسين</td></tr><tr><td class="v">١١٩ لسنة ٢٠٠٨</td><td>البناء ولائحته التنفيذية</td></tr><tr><td class="v">٤ لسنة ١٩٩٤</td><td>حماية البيئة</td></tr><tr><td class="v">٥ لسنة ٢٠١٥</td><td>تفضيل المنتجات المصرية، وعُدل بـ٩٠ لسنة ٢٠١٨</td></tr><tr><td class="v">١٠ لسنة ٢٠٠٣</td><td>تنظيم الاتصالات، وعُدل بـ١٧٢ لسنة ٢٠٢٢</td></tr><tr><td class="v">١٧٥ لسنة ٢٠١٨</td><td>مكافحة جرائم تقنية المعلومات</td></tr><tr><td class="v">١٥١ لسنة ٢٠٢٠</td><td>حماية البيانات الشخصية</td></tr><tr><td class="v">٨٢ لسنة ٢٠٠٢</td><td>حماية حقوق الملكية الفكرية، وأربعة كتب</td></tr><tr><td class="v">٢٠١٤</td><td>الدستور المصري</td></tr></tbody></table>
 </div><div class="hint">الشرح مبني على ملخص المادة كما وصل، والتعريفات منقولة بنصها. الوحدات المغطاة خمس: السكان، حقوق الإنسان، الشفافية ومكافحة الفساد، سماحة الأديان وآداب الحوار، حقوق وواجبات العاملين بالقطاعات الطبية والهندسية والتكنولوجية.</div></div>
 <script>
 (function(){
-  var root=document.documentElement;
+  var root=document.documentElement, body=document.body;
   try{ if(localStorage.getItem('nasq-theme')==='dark'){root.setAttribute('data-theme','dark');} }catch(e){}
   var b=document.getElementById('themebtn');
   function paint(){var d=root.getAttribute('data-theme')==='dark';
     b.setAttribute('aria-pressed',d?'true':'false');
-    b.innerHTML=d?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';}
+    b.innerHTML=d?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';}
   paint();
   b.addEventListener('click',function(){
     var d=root.getAttribute('data-theme')==='dark';
@@ -337,15 +401,33 @@ table.nums td.v{font-size:15px}
     try{localStorage.setItem('nasq-theme',d?'light':'dark');}catch(e){}
     paint();
   });
-  var chips=[].slice.call(document.querySelectorAll('.chip'));
-  var secs=chips.map(function(c){return document.getElementById(c.getAttribute('data-target'));});
-  function setActive(id){chips.forEach(function(c){c.setAttribute('aria-current',c.getAttribute('data-target')===id?'true':'false');});}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setActive(e.target.id);}});},{rootMargin:'-45% 0px -50% 0px',threshold:0});
-    secs.forEach(function(s){if(s){io.observe(s);}});
+  var pills=[].slice.call(document.querySelectorAll('.pill'));
+  pills.forEach(function(p,i){p.style.transitionDelay=(i*55)+'ms';});
+  requestAnimationFrame(function(){body.classList.add('loaded');});
+  var secs=pills.map(function(p){return document.getElementById(p.getAttribute('data-target'));});
+  function setActive(id){pills.forEach(function(p){p.setAttribute('aria-current',p.getAttribute('data-target')===id?'true':'false');});}
+  function reveal(el){
+    var kids=[].slice.call(el.children);
+    kids.forEach(function(k,i){k.style.transitionDelay=(i*28)+'ms';k.classList.add('in');});
   }
-  chips.forEach(function(c){c.addEventListener('click',function(){
-    var t=document.getElementById(c.getAttribute('data-target'));
+  var reduce=false;
+  try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  if('IntersectionObserver' in window && !reduce){
+    root.classList.add('motion');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){ reveal(e.target); io.unobserve(e.target); }
+    });},{rootMargin:'0px 0px -12% 0px',threshold:0.01});
+    [].slice.call(document.querySelectorAll('.unit,.front')).forEach(function(u){io.observe(u);});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setActive(e.target.id);}});},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    secs.forEach(function(s){if(s){io2.observe(s);}});
+  } else {
+    [].slice.call(document.querySelectorAll('.unit,.front')).forEach(reveal);
+  }
+  setTimeout(function(){ [].slice.call(document.querySelectorAll('.unit,.front')).forEach(function(u){
+    if(!u.querySelector('.in')){ reveal(u); }
+  }); }, 1400);
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    var t=document.getElementById(p.getAttribute('data-target'));
     if(t){t.scrollIntoView({behavior:'smooth',block:'start'});setActive(t.id);}
   });});
 })();
