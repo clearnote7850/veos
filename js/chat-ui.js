@@ -1160,10 +1160,8 @@ function buildRoom() {
     h('span', { class: 'cs-pinned-count' }));
   pinBar.hidden = true;
 
-  const cnuSpin = h('span', { class: 'cnu-slot', 'aria-hidden': 'true' });
-  cnuSpin.innerHTML = window.CNU ? window.CNU.inline('sm') : '';
   const loader = h('div', { class: 'cs-loader', role: 'status' },
-    cnuSpin,
+    h('span', { class: 'cs-spinner', 'aria-hidden': 'true' }),
     h('span', { text: 'جارٍ تحميل الرسائل السابقة…' }));
   loader.hidden = true;
 

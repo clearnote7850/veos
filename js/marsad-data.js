@@ -371,11 +371,7 @@
     const count = {};
     Object.keys(SOURCE_LABELS).forEach(k => { count[k] = 0; });
     list.forEach(s => {
-      // app.html يكتب 'app' في الجلسات القديمة، و'app:<المصدر>' بعد الإصلاح.
-      const p = String(s.path || '').trim();
-      const raw = p.startsWith('app:')
-        ? p.slice(4).trim().toLowerCase()
-        : (p === 'app' || p === '' ? 'direct' : 'link');
+      const raw = s.path.startsWith('app:') ? s.path.slice(4) : 'direct';
       const key = Object.prototype.hasOwnProperty.call(SOURCE_LABELS, raw) ? raw : 'link';
       count[key]++;
     });
