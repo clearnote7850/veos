@@ -88,6 +88,9 @@ export async function uploadToCloudinary(file, type = 'post', onProgress) {
 
 export async function uploadAvatar(file) { return uploadToCloudinary(file, 'avatar'); }
 export async function uploadVideo(file, onProgress) { return uploadToCloudinary(file, 'video', onProgress); }
+/* ملف HTML كبير: يترفع خام على Cloudinary (نفس الحساب المستخدم في الشات والصور)،
+   والمستند يحتفظ باللينك بدل الكود، فمايتعداش حد فايربيز 1 ميجا. */
+export async function uploadHtmlFile(file, onProgress) { return cloudinaryUpload(file, 'raw', 'clearnote/html', onProgress); }
 export async function uploadChatImage(file) { return uploadToCloudinary(file, 'chat_image'); }
 export async function uploadChatFile(file) { return uploadToCloudinary(file, 'chat_file'); }
 
@@ -1801,3 +1804,32 @@ export const MEMBER_ROLE_LABELS = {
   subscriber: 'مشترك',
   guest: 'زائر'
 };
+
+/* ============================================================
+   نسختا الاشتراك في بيلد المعاينة الواحد
+   فرع الاشتراك بيعرض مواد متعددة، ونسخة fork main بتفعّل مادة واحدة.
+   الاتنين موجودين هنا عشان لوحة الإدارة وصفحة الاشتراك يشتغلوا مع بعض.
+   ============================================================ */
+export async function activateSubscription(uid, subjectId, durationDays = 30) {
+  const expiresAt = new Date();
+  expiresAt.setDate(expiresAt.getDate() + durationDays);
+  await setDoc(doc(db, 'subscriptions', `${uid}_${subjectId}`), {
+    uid, subjectId, status: 'active', createdAt: serverTimestamp(), expiresAt
+  });
+}
+
+
+export async function requestSubscription(uid, userName, subjectId, subjectName, notes) {
+  const ref = doc(collection(db, 'subscription_requests'));
+  await setDoc(ref, {
+    id: ref.id, uid, userName, subjectId, subjectName, notes,
+    status: 'pending', createdAt: serverTimestamp()
+  });
+  await createAdminNotification(
+    'new_subscription_request', 'طلب اشتراك جديد',
+    `${userName} يطلب الاشتراك في "${subjectName}"`,
+    'admin.html', { reqId: ref.id, uid, kind: 'subscription' }
+  ).catch(() => {});
+  return ref.id;
+}
+
