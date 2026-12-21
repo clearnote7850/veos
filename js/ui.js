@@ -49,34 +49,21 @@
      1) مؤشر التحميل: تجمّع النقاط
      ========================================================= */
   var START = now();
-  var uid = 0;
 
-  /* هندسة النقاط: قلب + حلقة داخلية + حلقة خارجية */
-  var R_IN = 6.8, R_OUT = 16.2;
-  var dots = [{ x: 0, y: 0, core: true }];
-  for (var k = 0; k < 4; k++) {
-    var a = (Math.PI / 4) + k * (Math.PI / 2);
-    dots.push({ x: +(Math.cos(a) * R_IN).toFixed(2), y: +(Math.sin(a) * R_IN).toFixed(2) });
-  }
-  for (var j = 0; j < 8; j++) {
-    var b = j * (Math.PI / 4) + Math.PI / 8;
-    dots.push({ x: +(Math.cos(b) * R_OUT).toFixed(2), y: +(Math.sin(b) * R_OUT).toFixed(2) });
+  /* هندسة المؤشر: ٨ دواير على حلقة، وقلب في النص، ودايرة حسم.
+     نفس الشكل اللي في css/ui.css — الحركة كلها هناك. */
+  var RING = [];
+  for (var k = 0; k < 8; k++) {
+    var a = k * Math.PI / 4;
+    RING.push({ x: +(Math.cos(a) * 15.2).toFixed(2), y: +(Math.sin(a) * 15.2).toFixed(2) });
   }
 
   function svgMarkup() {
-    var id = 'cnu-goo-' + (++uid);
-    var out = '<svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false">';
-    out += '<defs><filter id="' + id + '" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">';
-    out += '<feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="blur"/>';
-    out += '<feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -8.4"/>';
-    out += '</filter></defs><g filter="url(#' + id + ')">';
-    for (var i = 0; i < dots.length; i++) {
-      var d = dots[i];
-      out += '<circle class="cnu-dot' + (d.core ? ' cnu-dot--core' : '') + '" r="4.6" cx="0" cy="0"' +
-        ' style="--x:' + d.x + 'px;--y:' + d.y + 'px;--i:' + i + '"/>';
+    var out = '<svg viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><g class="lf-ring">';
+    for (var i = 0; i < RING.length; i++) {
+      out += '<circle class="lf-dot" r="4.6" style="--x:' + RING[i].x + 'px;--y:' + RING[i].y + 'px;--i:' + i + '"/>';
     }
-    out += '</g>';
-    out += '<circle class="cnu-resolve" cx="0" cy="0" r="11.5"/></svg>';
+    out += '</g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg>';
     return out;
   }
 
@@ -110,7 +97,7 @@
      - لو الصفحة مش جاهزة (تحميل بطيء): الستارة تفضل لحد ما تجهز،
        مع إعادة المحاولة زي ما هي.
      ========================================================= */
-  var CYCLE = 1700;   /* مدة دورة المؤشر في css/ui.css */
+  var CYCLE = 2200;   /* مدة دورة المؤشر في css/ui.css */
 
   function holdFor(ms) {
     var base = (typeof ms === 'number' && ms >= 0) ? ms : 820;
@@ -435,7 +422,7 @@
     var bar = doc.querySelector('.bottom-nav');
     if (!bar) return;
     var side = doc.createElement('aside');
-    side.className = 'cnu-rail cnu-rail--v cnu-rail--full cnu-rail--bottom';
+    side.className = 'cnu-rail cnu-rail--v cnu-rail--full';
     side.setAttribute('aria-label', bar.getAttribute('aria-label') || 'التنقل الرئيسي');
     var items = itemsOf(bar);
     for (var i = 0; i < items.length; i++) {

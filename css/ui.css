@@ -12,7 +12,6 @@
   --cnu-navy-deep: #0f1e33;
   --cnu-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --cnu-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
-  --cnu-loader-size: 56px;
   --cnu-rail-w: 72px;
   --cnu-rail-top: var(--navbar-h, 60px);
   --cnu-bar-h: 60px;
@@ -32,84 +31,6 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
-}
-
-/* ---------- 1) مؤشر التحميل: تجمّع النقاط ---------- */
-.cnu-loader {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--cnu-size, var(--cnu-loader-size));
-  height: var(--cnu-size, var(--cnu-loader-size));
-  color: var(--cnu-navy);
-  flex: 0 0 auto;
-  line-height: 0;
-  contain: layout paint;
-}
-.cnu-loader svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.cnu-loader .cnu-dot { fill: currentColor; transform-box: fill-box; transform-origin: center; }
-
-.cnu-loader--xs { --cnu-size: 15px; }
-/* في المقاسات الصغيرة جدًا نُبقي النقطة المركزية فقط: أوضح وأهدأ */
-.cnu-loader--xs .cnu-dot:not(.cnu-dot--core) { display: none; }
-.cnu-loader--sm { --cnu-size: 28px; }
-.cnu-loader--md { --cnu-size: 40px; }
-.cnu-loader--lg { --cnu-size: 56px; }
-.cnu-loader--onDark { color: #fff; }
-
-.cnu-loader .cnu-dot {
-  animation: cnu-assemble 1700ms var(--cnu-ease-soft) infinite;
-  animation-delay: calc(var(--i, 0) * 14ms);
-  will-change: transform;
-}
-.cnu-loader .cnu-dot--core {
-  animation-name: cnu-assemble-core;
-  animation-delay: 0ms;
-}
-
-/* الدائرة النهائية: تُنهي التجمّع بشكل نظيف بدل كتلة غير منتظمة */
-.cnu-loader .cnu-resolve {
-  fill: currentColor;
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: cnu-resolve 1700ms var(--cnu-ease-soft) infinite;
-}
-@keyframes cnu-resolve {
-  0%, 46% { opacity: 0; transform: scale(0.45); }
-  60%     { opacity: 1; transform: scale(1.16); }
-  74%, 93% { opacity: 1; transform: scale(1); }
-  100%    { opacity: 0; transform: scale(0.5); }
-}
-
-@keyframes cnu-assemble {
-  0%   { transform: translate(0px, 0px) scale(0); }
-  10%  { transform: translate(0px, 0px) scale(0.42); }
-  22%  { transform: translate(calc(var(--x) * 0.34), calc(var(--y) * 0.34)) scale(0.5); }
-  38%  { transform: translate(var(--x), var(--y)) scale(0.85); }
-  50%  { transform: translate(var(--x), var(--y)) scale(0.86); }
-  64%  { transform: translate(calc(var(--x) * 0.9), calc(var(--y) * 0.9)) scale(1.45); }
-  76%  { transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.55)) scale(0.98); }
-  88%  { transform: translate(calc(var(--x) * 0.2), calc(var(--y) * 0.2)) scale(0.7); opacity: 0; }
-  100% { transform: translate(0px, 0px) scale(0); opacity: 0; }
-}
-
-@keyframes cnu-assemble-core {
-  0%   { transform: scale(0.55); }
-  10%  { transform: scale(1); }
-  46%  { transform: scale(1); }
-  66%  { transform: scale(1.02); }
-  88%  { transform: scale(0.92); }
-  100% { transform: scale(0.55); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cnu-loader .cnu-resolve { animation: none !important; opacity: 1; transform: none; }
-  .cnu-loader .cnu-dot {
-    animation: none !important;
-    transform: translate(var(--x, 0px), var(--y, 0px)) scale(0.62);
-  }
-  .cnu-loader .cnu-dot--core { transform: scale(1); }
 }
 
 /* ---------- 1ب) شاشة الانتظار: لا تحجب، ولا تظهر إلا إذا احتاجت ---------- */
@@ -233,6 +154,11 @@ html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
 .cnu-disc.cnu-swap i,
 .cnu-disc.cnu-swap svg { animation: cnu-disc-in 420ms var(--cnu-ease-soft); }
 
+/* الرف العمودي: حبّة 30px في فتحة قطرها 40px — لازم تطابق RV/RGV في js/ui.js */
+.cnu-rail--v .cnu-disc { width: 30px; height: 30px; }
+.cnu-rail--v .cnu-disc i,
+.cnu-rail--v .cnu-disc svg { font-size: 14px; width: 16px; height: 16px; }
+
 @keyframes cnu-disc-in {
   0%   { opacity: 0; transform: scale(0.72); }
   45%  { opacity: 0.35; transform: scale(0.9); }
@@ -317,8 +243,10 @@ html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
    وحشو رأسي 26px — وزن قريب من الشريط القديم اللي كان 84px.
    نفس الفكرة (كحلي + حبّة بارزة + فتحة بتنتقل) بمقاسات أخف. */
 .cnu-rail--v {
-  top: calc(var(--cnu-rail-top) + 10px);
+  /* الرف العمودي في نص الشاشة رأسيًا في كل الصفحات، مهما كان عدد عناصره */
+  top: 50%;
   bottom: auto;
+  transform: translateY(-50%);
   inset-inline-start: 10px;
   width: var(--cnu-rail-w);
   height: auto;
@@ -381,8 +309,6 @@ html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
 
 /* الرف الذي يغطي الشاشة كلها (صفحات بلا شريط علوي) */
 .cnu-rail--full { --cnu-rail-top: 0px; }
-/* رف مثبّت في الزاوية السفلية (صفحة لها غلاف داكن في الأعلى) */
-.cnu-rail--bottom { top: auto; bottom: 10px; }
 
 @media (max-width: 899px) {
   .cnu-rail--v { display: none; }

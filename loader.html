@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#152741">
+<title>ClearNote — معاينة مؤشر التحميل</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f4f6f8;color:#1a1a1a;font-family:"Cairo","Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:34px 20px 70px}
+.hero{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.hero-mark{width:52px;height:52px;border-radius:15px;background:#152741;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:0 0 auto;letter-spacing:.5px}
+.hero h1{margin:0;font-size:25px;font-weight:800;color:#152741;letter-spacing:-.2px}
+.hero p{margin:4px 0 0;font-size:14.5px;color:#5b6472;max-width:640px}
+.rule{height:1px;background:#e2e5ea;margin:22px 0 26px}
+.card{background:#fff;border:1px solid #e2e5ea;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 2px 10px rgba(21,39,65,.05)}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{width:30px;height:30px;border-radius:50%;background:#152741;color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.card-h h2{margin:0;font-size:18.5px;font-weight:800;color:#152741}
+.tag-live{font-size:11px;font-weight:800;color:#1f6b45;background:#e7f4ed;border:1px solid #c7e6d6;border-radius:999px;padding:3px 10px;margin-inline-start:auto}
+.card-desc{margin:0 0 18px;font-size:14px;color:#5b6472}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stage{position:relative;border-radius:14px;height:186px;display:flex;align-items:center;justify-content:center;border:1px solid #e2e5ea;overflow:hidden}
+.stage--light{background:#f4f6f8}
+.stage--light::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#e7ebf0 1px,transparent 1px),linear-gradient(90deg,#e7ebf0 1px,transparent 1px);background-size:28px 28px;opacity:.55}
+.stage--dark{background:#152741;border-color:#152741}
+.stage .cnu-loader{position:relative}
+.stage-tag{position:absolute;bottom:9px;inset-inline-start:12px;font-size:11px;font-weight:700;letter-spacing:.2px;color:#8899aa}
+.stage--dark .stage-tag{color:rgba(255,255,255,.55)}
+.sizes{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:#fafbfc;border:1px dashed #e2e5ea;border-radius:12px}
+.size-item{display:flex;align-items:center;gap:9px}
+.size-item b{font-size:11px;font-weight:700;color:#8899aa}
+.card-f{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid rgba(21,39,65,.2);background:#fff;color:#152741;font-family:inherit;font-size:13px;font-weight:800;padding:9px 20px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.btn:hover{background:#152741;color:#fff;border-color:#152741}
+.btn--solid{background:#152741;color:#fff;border-color:#152741}
+.btn--solid:hover{background:#0f1e33}
+.hint{font-size:12.5px;color:#8899aa}
+.frame{border:1px solid #e2e5ea;border-radius:14px;overflow:hidden;background:#fff}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#eef1f5;border-bottom:1px solid #e2e5ea}
+.dot{width:9px;height:9px;border-radius:50%;background:#c9d1db}
+.url{margin-inline-start:8px;font-size:11px;color:#5b6472;background:#fff;border:1px solid #e2e5ea;border-radius:999px;padding:2px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr}
+.screen{position:relative;height:300px;background:#fff;overflow:hidden}
+.screen .boot{position:absolute;inset:0;background:#f4f6f8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:2;transition:background .35s ease}
+.screen .boot.is-clear{background:transparent;pointer-events:none}
+.screen .boot.is-clear .boot-t{opacity:0;transition:opacity .25s ease}
+.boot-t{margin:0;font-size:12.5px;font-weight:700;color:#5b6472}
+.skel{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:12px;opacity:0;transition:opacity .4s ease}
+.skel.is-on{opacity:1}
+.skel-top{display:flex;align-items:center;gap:10px}
+.skel-ava{width:34px;height:34px;border-radius:50%;background:#e7ebf0}
+.skel-l{height:10px;border-radius:6px;background:#eef1f5}
+.skel-l.w1{width:120px}.skel-l.w2{width:70%}.skel-l.w3{width:88%}.skel-l.w4{width:54%}
+.skel-card{height:66px;border-radius:12px;background:#f4f6f8;border:1px solid #eef1f5}
+.note{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e5ea;border-radius:14px;padding:14px 16px;font-size:13px;color:#5b6472}
+.note b{color:#152741}
+.note-mark{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#152741;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.foot{font-size:12.5px;color:#8899aa;text-align:center;margin-top:26px}
+.foot code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:#eef1f5;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.status{font-size:12.5px;font-weight:700;color:#1f6b45;min-height:20px}
+@media (max-width:720px){
+  .stages{grid-template-columns:1fr}
+  .stage{height:150px}
+  .hero h1{font-size:21px}
+  .screen{height:260px}
+}
+@media (prefers-reduced-motion:reduce){
+  .screen .boot,.skel,.btn{transition:none!important}
+}
+
+/* ===== ١) التجمّع — نقطة، بتبلوم لدواير، بتلحم في كتلة عضوية، بعدين بتحسم لدايرة ===== */
+.cnu-loader{display:inline-flex;align-items:center;justify-content:center;width:var(--cnu-size,56px);height:var(--cnu-size,56px);color:#152741;line-height:0;flex:0 0 auto;contain:layout paint}
+.cnu-loader svg{width:100%;height:100%;display:block;overflow:visible}
+.cnu-loader svg *{transform-box:fill-box;transform-origin:center}
+.cnu-loader--xs{--cnu-size:15px}
+.cnu-loader--sm{--cnu-size:28px}
+.cnu-loader--md{--cnu-size:40px}
+.cnu-loader--lg{--cnu-size:56px}
+.cnu-loader--xl{--cnu-size:72px}
+.cnu-loader--onDark{color:#fff}
+/* على ١٥px الحلقة بتبقى نقط صغيرة مش مقروءة، فبنشيلها ونسيب القلب */
+.cnu-loader--xs .lf-ring{display:none}
+.lf-core,.lf-dot,.lf-solid{fill:currentColor}
+.lf-core{transform:scale(.9);animation:lf-core 2200ms cubic-bezier(.45,0,.25,1) infinite}
+.lf-ring{animation:lf-spin 2200ms cubic-bezier(.45,0,.25,1) infinite}
+.lf-dot{transform:translate(0,0) scale(0);opacity:0;animation:lf-dot 2200ms cubic-bezier(.45,0,.25,1) infinite;animation-delay:calc(var(--i,0) * 16ms)}
+.lf-solid{transform:scale(.92);opacity:0;animation:lf-solid 2200ms cubic-bezier(.45,0,.25,1) infinite}
+@keyframes lf-core{
+  0%{transform:scale(.9)}
+  12%{transform:scale(1)}
+  26%{transform:scale(.52)}
+  60%{transform:scale(.56)}
+  72%{transform:scale(1.04)}
+  86%{transform:scale(1)}
+  100%{transform:scale(.9)}
+}
+@keyframes lf-spin{
+  0%{transform:rotate(0deg) scale(1)}
+  34%{transform:rotate(-26deg) scale(1)}
+  46%{transform:rotate(-14deg) scale(1.05)}
+  64%{transform:rotate(10deg) scale(.98)}
+  100%{transform:rotate(0deg) scale(1)}
+}
+@keyframes lf-dot{
+  0%{transform:translate(0,0) scale(0);opacity:0}
+  7%{transform:translate(0,0) scale(.34);opacity:1}
+  21%{transform:translate(calc(var(--x) * .6),calc(var(--y) * .6)) scale(.62);opacity:1}
+  34%{transform:translate(var(--x),var(--y)) scale(.8);opacity:1}
+  45%{transform:translate(calc(var(--x) * 1.04),calc(var(--y) * 1.04)) scale(.86);opacity:1}
+  62%{transform:translate(calc(var(--x) * .42),calc(var(--y) * .42)) scale(1.18);opacity:1}
+  71%{transform:translate(0,0) scale(1.02);opacity:.85}
+  78%{transform:translate(0,0) scale(.9);opacity:0}
+  100%{transform:translate(0,0) scale(0);opacity:0}
+}
+@keyframes lf-solid{
+  0%,64%{transform:scale(.92);opacity:0}
+  72%{transform:scale(1);opacity:1}
+  80%{transform:scale(1.035);opacity:1}
+  88%{transform:scale(1);opacity:1}
+  95%{transform:scale(.58);opacity:0}
+  100%{transform:scale(.5);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .cnu-loader svg *{animation:none!important}
+  .lf-dot{transform:translate(var(--x),var(--y)) scale(.9);opacity:1}
+  .lf-core{transform:scale(.62);opacity:.85}
+  .lf-solid{opacity:0}
+}
+
+/* ===== ٢) المدار — ستة شرر بتلف وتتوسّع، بعدين بتنط على القلب وتضرب حلقة ===== */
+.lo-dot,.lo-core{fill:currentColor}
+.lo-spin{animation:lo-spin 2000ms cubic-bezier(.5,.02,.5,.98) infinite}
+.lo-dot{transform:translate(0,0) scale(.28);opacity:.35;animation:lo-dot 2000ms cubic-bezier(.4,0,.25,1) infinite;animation-delay:calc(var(--i,0) * 16ms)}
+.lo-core{transform:scale(.55);opacity:.45;animation:lo-core 2000ms cubic-bezier(.4,0,.25,1) infinite}
+.lo-halo{transform:scale(.45);opacity:0;animation:lo-halo 2000ms cubic-bezier(.4,0,.25,1) infinite}
+@keyframes lo-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes lo-dot{
+  0%{transform:translate(0,0) scale(.28);opacity:.35}
+  9%{transform:translate(calc(var(--x) * .5),calc(var(--y) * .5)) scale(.6);opacity:1}
+  27%{transform:translate(calc(var(--x) * 1.35),calc(var(--y) * 1.35)) scale(1);opacity:1}
+  52%{transform:translate(calc(var(--x) * 1.3),calc(var(--y) * 1.3)) scale(.86);opacity:1}
+  67%{transform:translate(0,0) scale(.92);opacity:1}
+  75%{transform:translate(0,0) scale(.28);opacity:0}
+  100%{transform:translate(0,0) scale(.28);opacity:.35}
+}
+@keyframes lo-core{
+  0%{transform:scale(.55);opacity:.45}
+  30%{transform:scale(.5);opacity:0}
+  58%{transform:scale(.5);opacity:0}
+  70%{transform:scale(.85);opacity:.7}
+  76%{transform:scale(1.18);opacity:1}
+  86%{transform:scale(1);opacity:1}
+  95%{transform:scale(.6);opacity:.5}
+  100%{transform:scale(.55);opacity:.45}
+}
+@keyframes lo-halo{
+  0%,74%{transform:scale(.45);opacity:0}
+  79%{transform:scale(.95);opacity:.5}
+  95%{transform:scale(1.95);opacity:0}
+  100%{transform:scale(1.95);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .cnu-loader svg *{animation:none!important}
+  .lo-dot{transform:translate(calc(var(--x) * 1.35),calc(var(--y) * 1.35)) scale(.9);opacity:1}
+  .lo-core{transform:scale(.8);opacity:.55}
+  .lo-halo{opacity:0}
+}
+
+/* ===== ٣) الطيّ — تلات سطور بتتفتح من نقطة، بتتطبق سطر واحد، وبعدين بلفّة بتبقى نقطة ===== */
+.ls-bar,.ls-core{fill:currentColor}
+.ls-bars{animation:ls-turn 2000ms cubic-bezier(.5,0,.2,1) infinite}
+.ls-bar{transform:translate(0,0) scaleX(0);opacity:0;animation:ls-bar 2000ms cubic-bezier(.5,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 70ms)}
+.ls-core{transform:scale(1);opacity:1;animation:ls-core 2000ms cubic-bezier(.5,0,.2,1) infinite}
+.ls-halo{transform:scale(.4);opacity:0;animation:ls-halo 2000ms cubic-bezier(.5,0,.2,1) infinite}
+@keyframes ls-turn{
+  0%,54%{transform:rotate(0deg)}
+  64%,100%{transform:rotate(90deg)}
+}
+@keyframes ls-bar{
+  0%{transform:translate(0,0) scaleX(0);opacity:0}
+  9%{transform:translate(0,0) scaleX(1);opacity:1}
+  30%{transform:translate(0,var(--y)) scaleX(1);opacity:1}
+  46%{transform:translate(0,calc(var(--y) * 1)) scaleX(.78);opacity:1}
+  56%{transform:translate(0,0) scaleX(.66);opacity:1}
+  64%{transform:translate(0,0) scaleX(.04);opacity:0}
+  100%{transform:translate(0,0) scaleX(0);opacity:0}
+}
+@keyframes ls-core{
+  0%{transform:scale(1);opacity:1}
+  10%{transform:scale(.12);opacity:0}
+  58%{transform:scale(.12);opacity:0}
+  66%{transform:scale(1.16);opacity:1}
+  74%{transform:scale(.96);opacity:1}
+  82%{transform:scale(1);opacity:1}
+  92%{transform:scale(1.07);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes ls-halo{
+  0%,64%{transform:scale(.4);opacity:0}
+  70%{transform:scale(.9);opacity:.45}
+  86%{transform:scale(1.7);opacity:0}
+  100%{transform:scale(1.7);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .cnu-loader svg *{animation:none!important}
+  .ls-bar{transform:translate(0,var(--y)) scaleX(1);opacity:1}
+  .ls-core{opacity:0}
+  .ls-halo{opacity:0}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-mark">CN</div>
+    <div>
+      <h1>مؤشر التحميل — معاينة لوحده</h1>
+      <p>الصفحة دي مخصصة للمؤشر بس. مفيش تسجيل دخول، مفيش Firebase، ومفيش أي ملف أو خط أو صورة بتتحمّل من النت: كل الشكل والحركة SVG وCSS جوه الصفحة نفسها، فبيظهر حتى لو الإنترنت واقع.</p>
+    </div>
+  </header>
+
+  <div class="rule"></div>
+
+  
+<section class="card" data-dir="1">
+  <div class="card-h"><span class="num">١</span><h2>التجمّع</h2><span class="tag-live">المستخدم على الموقع</span></div>
+  <p class="card-desc">نقطة واحدة في النص. بتنبض وتتفجّر لدواير حوالين نفسها، الدواير بتلف شوية وهي بتكبر، بعدين بترجع تنط على بعضها وتلحم في كتلة واحدة عضوية — وبعدها الكتلة بتحسم لدايرة نضيفة، والدايرة بترجع تنضغط للنقطة من الأول. الحكاية: المنصة بتتجمّع نفسها في ثانية.</p>
+  <div class="stages"><div class="stage stage--light"><span class="cnu-loader cnu-loader--xl" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span><span class="stage-tag">على الفاتح</span></div><div class="stage stage--dark"><span class="cnu-loader cnu-loader--xl cnu-loader--onDark" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span><span class="stage-tag">على الداكن</span></div></div>
+  <div class="sizes"><div class="size-item"><span class="cnu-loader cnu-loader--xs" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span><b>15px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--sm" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span><b>28px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--md" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span><b>40px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--lg" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span><b>56px</b></div><span class="hint">نفس الشكل على المقاسات الصغيرة</span></div>
+  <div class="card-f">
+    <button class="btn" type="button" data-replay="1">إعادة التشغيل</button>
+    <span class="hint">دورة كاملة: 2.2 ثانية</span>
+  </div>
+</section>
+
+  
+<section class="card" data-dir="2">
+  <div class="card-h"><span class="num">٢</span><h2>المدار</h2></div>
+  <p class="card-desc">ستة شرر بتطلع من النص وتلف في مدار، المدار بيوسّع نفسه وبيبطّأ وهي بتلف، بعدين الشرر كله بينط على القلب مرة واحدة. القلب بيكبر ويضرب حلقة رقيقة برّه ويسيبها تتلاشى. الحكاية: حاجة بتدور وتستقر، مش سبينر بيلف وخلاص.</p>
+  <div class="stages"><div class="stage stage--light"><span class="cnu-loader cnu-loader--xl" role="status" aria-label="جارٍ التحميل"><svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false"><g class="lo-spin"><circle class="lo-dot" r="4.4" style="--x:0.0px;--y:-14.0px;--i:0"/><circle class="lo-dot" r="4.0" style="--x:12.12px;--y:-7.0px;--i:1"/><circle class="lo-dot" r="3.4" style="--x:12.12px;--y:7.0px;--i:2"/><circle class="lo-dot" r="2.9" style="--x:0.0px;--y:14.0px;--i:3"/><circle class="lo-dot" r="2.5" style="--x:-12.12px;--y:7.0px;--i:4"/><circle class="lo-dot" r="2.2" style="--x:-12.12px;--y:-7.0px;--i:5"/></g><circle class="lo-core" r="6.2"/><circle class="lo-halo" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="stage-tag">على الفاتح</span></div><div class="stage stage--dark"><span class="cnu-loader cnu-loader--xl cnu-loader--onDark" role="status" aria-label="جارٍ التحميل"><svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false"><g class="lo-spin"><circle class="lo-dot" r="4.4" style="--x:0.0px;--y:-14.0px;--i:0"/><circle class="lo-dot" r="4.0" style="--x:12.12px;--y:-7.0px;--i:1"/><circle class="lo-dot" r="3.4" style="--x:12.12px;--y:7.0px;--i:2"/><circle class="lo-dot" r="2.9" style="--x:0.0px;--y:14.0px;--i:3"/><circle class="lo-dot" r="2.5" style="--x:-12.12px;--y:7.0px;--i:4"/><circle class="lo-dot" r="2.2" style="--x:-12.12px;--y:-7.0px;--i:5"/></g><circle class="lo-core" r="6.2"/><circle class="lo-halo" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="stage-tag">على الداكن</span></div></div>
+  <div class="sizes"><div class="size-item"><span class="cnu-loader cnu-loader--xs" role="status" aria-label="جارٍ التحميل"><svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false"><g class="lo-spin"><circle class="lo-dot" r="4.4" style="--x:0.0px;--y:-14.0px;--i:0"/><circle class="lo-dot" r="4.0" style="--x:12.12px;--y:-7.0px;--i:1"/><circle class="lo-dot" r="3.4" style="--x:12.12px;--y:7.0px;--i:2"/><circle class="lo-dot" r="2.9" style="--x:0.0px;--y:14.0px;--i:3"/><circle class="lo-dot" r="2.5" style="--x:-12.12px;--y:7.0px;--i:4"/><circle class="lo-dot" r="2.2" style="--x:-12.12px;--y:-7.0px;--i:5"/></g><circle class="lo-core" r="6.2"/><circle class="lo-halo" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>15px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--sm" role="status" aria-label="جارٍ التحميل"><svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false"><g class="lo-spin"><circle class="lo-dot" r="4.4" style="--x:0.0px;--y:-14.0px;--i:0"/><circle class="lo-dot" r="4.0" style="--x:12.12px;--y:-7.0px;--i:1"/><circle class="lo-dot" r="3.4" style="--x:12.12px;--y:7.0px;--i:2"/><circle class="lo-dot" r="2.9" style="--x:0.0px;--y:14.0px;--i:3"/><circle class="lo-dot" r="2.5" style="--x:-12.12px;--y:7.0px;--i:4"/><circle class="lo-dot" r="2.2" style="--x:-12.12px;--y:-7.0px;--i:5"/></g><circle class="lo-core" r="6.2"/><circle class="lo-halo" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>28px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--md" role="status" aria-label="جارٍ التحميل"><svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false"><g class="lo-spin"><circle class="lo-dot" r="4.4" style="--x:0.0px;--y:-14.0px;--i:0"/><circle class="lo-dot" r="4.0" style="--x:12.12px;--y:-7.0px;--i:1"/><circle class="lo-dot" r="3.4" style="--x:12.12px;--y:7.0px;--i:2"/><circle class="lo-dot" r="2.9" style="--x:0.0px;--y:14.0px;--i:3"/><circle class="lo-dot" r="2.5" style="--x:-12.12px;--y:7.0px;--i:4"/><circle class="lo-dot" r="2.2" style="--x:-12.12px;--y:-7.0px;--i:5"/></g><circle class="lo-core" r="6.2"/><circle class="lo-halo" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>40px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--lg" role="status" aria-label="جارٍ التحميل"><svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false"><g class="lo-spin"><circle class="lo-dot" r="4.4" style="--x:0.0px;--y:-14.0px;--i:0"/><circle class="lo-dot" r="4.0" style="--x:12.12px;--y:-7.0px;--i:1"/><circle class="lo-dot" r="3.4" style="--x:12.12px;--y:7.0px;--i:2"/><circle class="lo-dot" r="2.9" style="--x:0.0px;--y:14.0px;--i:3"/><circle class="lo-dot" r="2.5" style="--x:-12.12px;--y:7.0px;--i:4"/><circle class="lo-dot" r="2.2" style="--x:-12.12px;--y:-7.0px;--i:5"/></g><circle class="lo-core" r="6.2"/><circle class="lo-halo" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>56px</b></div><span class="hint">نفس الشكل على المقاسات الصغيرة</span></div>
+  <div class="card-f">
+    <button class="btn" type="button" data-replay="2">إعادة التشغيل</button>
+    <span class="hint">دورة كاملة: 2.0 ثانية</span>
+  </div>
+</section>
+
+  
+<section class="card" data-dir="3">
+  <div class="card-h"><span class="num">٣</span><h2>الطيّ</h2></div>
+  <p class="card-desc">تلات سطور بتتفتح من نقطة واحدة، واحد ورا التاني زي سطور بتتكتب. السطور بتتطبق على بعضها، وبعدين بلفّة واحدة حاسمة بتبقى نقطة. الحكاية: الصفحة بتتبني سطر سطر وبعدين بتلمّ نفسها في نقطة.</p>
+  <div class="stages"><div class="stage stage--light"><span class="cnu-loader cnu-loader--xl" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="ls-bars"><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:-8.5px;--i:0"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:0px;--i:1"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:8.5px;--i:2"/></g><circle class="ls-halo" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle class="ls-core" r="4.6"/></svg></span><span class="stage-tag">على الفاتح</span></div><div class="stage stage--dark"><span class="cnu-loader cnu-loader--xl cnu-loader--onDark" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="ls-bars"><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:-8.5px;--i:0"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:0px;--i:1"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:8.5px;--i:2"/></g><circle class="ls-halo" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle class="ls-core" r="4.6"/></svg></span><span class="stage-tag">على الداكن</span></div></div>
+  <div class="sizes"><div class="size-item"><span class="cnu-loader cnu-loader--xs" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="ls-bars"><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:-8.5px;--i:0"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:0px;--i:1"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:8.5px;--i:2"/></g><circle class="ls-halo" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle class="ls-core" r="4.6"/></svg></span><b>15px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--sm" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="ls-bars"><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:-8.5px;--i:0"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:0px;--i:1"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:8.5px;--i:2"/></g><circle class="ls-halo" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle class="ls-core" r="4.6"/></svg></span><b>28px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--md" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="ls-bars"><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:-8.5px;--i:0"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:0px;--i:1"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:8.5px;--i:2"/></g><circle class="ls-halo" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle class="ls-core" r="4.6"/></svg></span><b>40px</b></div><div class="size-item"><span class="cnu-loader cnu-loader--lg" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="ls-bars"><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:-8.5px;--i:0"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:0px;--i:1"/><rect class="ls-bar" x="-16" y="-2" width="32" height="4" rx="2" style="--y:8.5px;--i:2"/></g><circle class="ls-halo" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle class="ls-core" r="4.6"/></svg></span><b>56px</b></div><span class="hint">نفس الشكل على المقاسات الصغيرة</span></div>
+  <div class="card-f">
+    <button class="btn" type="button" data-replay="3">إعادة التشغيل</button>
+    <span class="hint">دورة كاملة: 2.0 ثانية</span>
+  </div>
+</section>
+
+  <section class="card" data-dir="demo">
+    <div class="card-h"><span class="num">٤</span><h2>لو النت ضعيف</h2></div>
+    <p class="card-desc">المؤشر مش مستني أي حاجة. ده نفس اللي بيحصل على الصفحة الحقيقية: المؤشر بيظهر من أول لحظة، والستارة بتفضل لحد ما الصفحة تجهز، والمؤشر بيكمل دورته فوق الصفحة بعد كده.</p>
+    <div class="frame">
+      <div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">clearnote7850.github.io/veos/app.html</span></div>
+      <div class="screen" id="screen">
+        <div class="skel" id="skel">
+          <div class="skel-top"><div class="skel-ava"></div><div style="flex:1"><div class="skel-l w1"></div></div></div>
+          <div class="skel-card"></div>
+          <div class="skel-l w2"></div>
+          <div class="skel-l w3"></div>
+          <div class="skel-l w4"></div>
+        </div>
+        <div class="boot" id="boot">
+          <span class="cnu-loader cnu-loader--xl" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span>
+          <p class="boot-t">جارٍ التحميل…</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-f">
+      <button class="btn btn--solid" type="button" id="demoGo">جرّب اتصال بطيء</button>
+      <span class="status" id="demoStatus"></span>
+    </div>
+  </section>
+
+  <div class="note"><span class="note-mark">!</span><div><b>اللي على الموقع:</b> الاتجاه الأول (التجمّع) هو اللي اتحط في الصفحات كلها، جوه الـHTML نفسه فوق أي ملف خارجي. الاتنين التانيين جاهزين بنفس الحجم والكود — التبديل بينهم سطر واحد.</div></div>
+
+  <p class="foot">صفحة معاينة: <code>loader.html</code> — مفيش أي اعتماديات خارجية. الحركة كلها transform و opacity بس، و<code>prefers-reduced-motion</code> متجاهَلة الحركة فيه.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* إعادة التشغيل: نوقف الحركة لحظة ونشيلها، فالمتصفح يبدأ الدورة من أولها */
+  function replay(scope) {
+    var nodes = scope.querySelectorAll('.cnu-loader svg *');
+    for (var i = 0; i < nodes.length; i++) nodes[i].style.animation = 'none';
+    void scope.offsetWidth;
+    for (var j = 0; j < nodes.length; j++) nodes[j].style.animation = '';
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-replay]');
+    if (!b) return;
+    replay(b.closest('.card'));
+    b.textContent = 'اتعادت';
+    window.setTimeout(function () { b.textContent = 'إعادة التشغيل'; }, 900);
+  });
+
+  /* عرض الاتصال البطيء: الستارة والمؤشر بيظهروا فورًا، والمحتوى بيوصل بعد ٣.٢ ثانية */
+  var boot = document.getElementById('boot');
+  var skel = document.getElementById('skel');
+  var status = document.getElementById('demoStatus');
+  var go = document.getElementById('demoGo');
+  var timers = [];
+
+  function clearTimers() { timers.forEach(window.clearTimeout); timers = []; }
+
+  function runDemo() {
+    clearTimers();
+    boot.classList.remove('is-clear');
+    boot.style.opacity = '1';
+    skel.classList.remove('is-on');
+    status.textContent = 'بيحمّل… (شبكة بطيئة)';
+    replay(boot);
+    timers.push(window.setTimeout(function () {
+      skel.classList.add('is-on');
+      boot.classList.add('is-clear');
+      status.textContent = 'ظهر المحتوى بعد ٣.٢ ثانية — والمؤشر لسه بيكمل دورته فوق الصفحة';
+      timers.push(window.setTimeout(function () { boot.style.opacity = '0'; }, 1500));
+    }, 3200));
+  }
+
+  go.addEventListener('click', runDemo);
+  window.setTimeout(runDemo, 700);
+})();
+</script>
+</body>
+</html>

@@ -284,8 +284,83 @@
 <script src="js/ui.js" defer></script>
 </head>
 <body>
+<style id="cnu-boot">
+/* ===== مؤشر التحميل + ستارة الانتظار — كود جوه الصفحة، مفيش أي طلب خارجي ===== */
+/* ===== ١) التجمّع — نقطة، بتبلوم لدواير، بتلحم في كتلة عضوية، بعدين بتحسم لدايرة ===== */
+.cnu-loader{display:inline-flex;align-items:center;justify-content:center;width:var(--cnu-size,56px);height:var(--cnu-size,56px);color:#152741;line-height:0;flex:0 0 auto;contain:layout paint}
+.cnu-loader svg{width:100%;height:100%;display:block;overflow:visible}
+.cnu-loader svg *{transform-box:fill-box;transform-origin:center}
+.cnu-loader--xs{--cnu-size:15px}
+.cnu-loader--sm{--cnu-size:28px}
+.cnu-loader--md{--cnu-size:40px}
+.cnu-loader--lg{--cnu-size:56px}
+.cnu-loader--xl{--cnu-size:72px}
+.cnu-loader--onDark{color:#fff}
+/* على ١٥px الحلقة بتبقى نقط صغيرة مش مقروءة، فبنشيلها ونسيب القلب */
+.cnu-loader--xs .lf-ring{display:none}
+.lf-core,.lf-dot,.lf-solid{fill:currentColor}
+.lf-core{transform:scale(.9);animation:lf-core 2200ms cubic-bezier(.45,0,.25,1) infinite}
+.lf-ring{animation:lf-spin 2200ms cubic-bezier(.45,0,.25,1) infinite}
+.lf-dot{transform:translate(0,0) scale(0);opacity:0;animation:lf-dot 2200ms cubic-bezier(.45,0,.25,1) infinite;animation-delay:calc(var(--i,0) * 16ms)}
+.lf-solid{transform:scale(.92);opacity:0;animation:lf-solid 2200ms cubic-bezier(.45,0,.25,1) infinite}
+@keyframes lf-core{
+  0%{transform:scale(.9)}
+  12%{transform:scale(1)}
+  26%{transform:scale(.52)}
+  60%{transform:scale(.56)}
+  72%{transform:scale(1.04)}
+  86%{transform:scale(1)}
+  100%{transform:scale(.9)}
+}
+@keyframes lf-spin{
+  0%{transform:rotate(0deg) scale(1)}
+  34%{transform:rotate(-26deg) scale(1)}
+  46%{transform:rotate(-14deg) scale(1.05)}
+  64%{transform:rotate(10deg) scale(.98)}
+  100%{transform:rotate(0deg) scale(1)}
+}
+@keyframes lf-dot{
+  0%{transform:translate(0,0) scale(0);opacity:0}
+  7%{transform:translate(0,0) scale(.34);opacity:1}
+  21%{transform:translate(calc(var(--x) * .6),calc(var(--y) * .6)) scale(.62);opacity:1}
+  34%{transform:translate(var(--x),var(--y)) scale(.8);opacity:1}
+  45%{transform:translate(calc(var(--x) * 1.04),calc(var(--y) * 1.04)) scale(.86);opacity:1}
+  62%{transform:translate(calc(var(--x) * .42),calc(var(--y) * .42)) scale(1.18);opacity:1}
+  71%{transform:translate(0,0) scale(1.02);opacity:.85}
+  78%{transform:translate(0,0) scale(.9);opacity:0}
+  100%{transform:translate(0,0) scale(0);opacity:0}
+}
+@keyframes lf-solid{
+  0%,64%{transform:scale(.92);opacity:0}
+  72%{transform:scale(1);opacity:1}
+  80%{transform:scale(1.035);opacity:1}
+  88%{transform:scale(1);opacity:1}
+  95%{transform:scale(.58);opacity:0}
+  100%{transform:scale(.5);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .cnu-loader svg *{animation:none!important}
+  .lf-dot{transform:translate(var(--x),var(--y)) scale(.9);opacity:1}
+  .lf-core{transform:scale(.62);opacity:.85}
+  .lf-solid{opacity:0}
+}
+/* ---------- ستارة التحميل: جوه الصفحة، قبل أي ملف خارجي ---------- */
+#cnuBoot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f4f6f8;font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;pointer-events:none;transition:background .3s ease,opacity .3s ease}
+#cnuBoot.is-clear{background:transparent}
+#cnuBoot.is-clear .cnu-boot-t{opacity:0}
+#cnuBoot.is-gone{opacity:0}
+.cnu-boot-t{margin:0;font-size:13px;font-weight:700;color:#5b6472;transition:opacity .22s ease}
+.cnu-boot-slow{display:none;flex-direction:column;align-items:center;gap:8px}
+#cnuBoot.is-slow .cnu-boot-slow{display:flex}
+#cnuBoot.is-slow .cnu-boot-t{opacity:0}
+.cnu-boot-slow p{margin:0;font-size:12.5px;color:#5b6472}
+.cnu-boot-slow button{pointer-events:auto;font-family:inherit;font-size:12.5px;font-weight:800;color:#152741;background:#fff;border:1px solid rgba(21,39,65,.2);border-radius:999px;padding:8px 18px;cursor:pointer}
+
+/* شبكة أمان: الستارة تفضل ستارة حتى لو ملفات الستايل الخارجية ما وصلتش */
+#loadingOverlay{background:#f4f6f8}
+</style>
 <div class="loading-overlay" id="loadingOverlay">
-  <div data-cnu-loader="lg"></div>
+  <span class="cnu-loader cnu-loader--xl" role="status" aria-label="جارٍ التحميل"><svg viewBox="-22 -22 44 44" aria-hidden="true" focusable="false"><g class="lf-ring"><circle class="lf-dot" r="4.6" style="--x:15.2px;--y:0.0px;--i:0"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:10.75px;--i:1"/><circle class="lf-dot" r="4.6" style="--x:0.0px;--y:15.2px;--i:2"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:10.75px;--i:3"/><circle class="lf-dot" r="4.6" style="--x:-15.2px;--y:0.0px;--i:4"/><circle class="lf-dot" r="4.6" style="--x:-10.75px;--y:-10.75px;--i:5"/><circle class="lf-dot" r="4.6" style="--x:-0.0px;--y:-15.2px;--i:6"/><circle class="lf-dot" r="4.6" style="--x:10.75px;--y:-10.75px;--i:7"/></g><circle class="lf-core" r="4.2"/><circle class="lf-solid" r="11.2"/></svg></span>
   <div style="color:var(--muted);font-size:14px;">جاري التحميل...</div>
 </div>
 
