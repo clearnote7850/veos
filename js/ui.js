@@ -102,15 +102,21 @@
   /* =========================================================
      2) شاشة الانتظار: كم تبقى ظاهرة؟
      ---------------------------------------------------------
-     - على الكمبيوتر: صفر. تختفي في اللحظة التي تجهز فيها الصفحة.
-     - على الهاتف، أول فتح: الإيقاع المقصود كما هو.
-     - على الهاتف، تنقّل داخلي بين تبويبين: نبضة قصيرة جدًا.
+     - أول فتح للصفحة (أي مقاس): المؤشر بيلعب دورة كاملة قبل
+       ما يختفي، حتى لو الصفحة فتحت بسرعة — عشان ما يقفلش قبل
+       ما يخلص. الدورة ديكور: الصفحة تحته شغالة من أول لحظة.
+     - تنقّل داخلي بين تبويبين: الصفحة مخزّنة بالفعل، نبضة قصيرة.
+     - في كل الحالات: الإخفاء بيحصل لما الصفحة تجهز + الدورة
+       تخلص، ومفيش أي حاجة في الصفحة بتستنى المؤشر.
      ========================================================= */
+  var CYCLE = 1700;   /* مدة دورة المؤشر في css/ui.css */
+
   function holdFor(ms) {
     var base = (typeof ms === 'number' && ms >= 0) ? ms : 820;
-    if (isWide()) return 0;
+    /* لو الجهاز طالب تقليل الحركة، مفيش دورة بنستناها أصلًا */
+    if (isReduced()) return 0;
     if (fromApp) return Math.min(base, 240);
-    return base;
+    return Math.max(base, CYCLE);
   }
 
   function afterMin(fn, ms) {
@@ -118,13 +124,51 @@
     return window.setTimeout(fn, wait);
   }
 
+  /* هل خلصت دورة كاملة من حركة المؤشر اللي جوه العنصر؟
+     بنسأل الحركة نفسها (Web Animations API) بدل ما نفترض توقيت.
+     لو المتصفح ما بيدعمهاش، أو مفيش حركة، نكمّل فورًا. */
+  function cycleDone(el) {
+    if (!el || !el.getAnimations) return true;
+    var list;
+    try { list = el.getAnimations({ subtree: true }); } catch (e) { return true; }
+    if (!list || !list.length) return true;
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      var t = (a.effect && a.effect.getTiming) ? a.effect.getTiming() : null;
+      if (!t || !t.iterations) continue;
+      var dur = t.duration;
+      if (typeof dur !== 'number' || !isFinite(dur) || dur <= 0) continue;
+      /* currentTime لازم يعدّي المدة + تأخير النقطة دي، يعني دورة كاملة */
+      if ((a.currentTime || 0) < dur + (t.delay || 0)) return false;
+    }
+    return true;
+  }
+
   /* إخفاء ناعم: لا يقبل اللمس أبدًا، ويخرج من الرسم بعد التلاشي */
-  function hide(el) {
-    if (!el || el.getAttribute('data-cnu-gone') === '1') return;
+  function fadeOut(el) {
     el.setAttribute('data-cnu-gone', '1');
     el.setAttribute('aria-hidden', 'true');
     el.classList.add('cnu-gone');
     window.setTimeout(function () { el.style.display = 'none'; }, 240);
+  }
+
+  function hide(el) {
+    if (!el || el.getAttribute('data-cnu-gone') === '1' || el.getAttribute('data-cnu-wait') === '1') return;
+    /* التنقّل الداخلي: الصفحة مخزّنة بالفعل، فمفيش دورة بنستناها */
+    if (fromApp || cycleDone(el)) { fadeOut(el); return; }
+    /* لسه في نص الدورة: بنستنى باقيها، وما بنستنهاش بحركة الصفحة.
+       سقف أمان 4 ثوانٍ: لو الحركة متوقفة (تاب في الخلفية مثلاً)
+       الشاشة تختفي برضه، وما تفضلش معلّقة أبدًا. */
+    el.setAttribute('data-cnu-wait', '1');
+    var deadline = now() + 4000;
+    (function poll() {
+      if (cycleDone(el) || now() > deadline) {
+        el.removeAttribute('data-cnu-wait');
+        fadeOut(el);
+        return;
+      }
+      window.setTimeout(poll, 40);
+    })();
   }
 
   /* شبكة أمان: إذا طال الانتظار تظهر إعادة المحاولة بدل التعليق */
@@ -157,7 +201,11 @@
      حافة الرف حولها، والفتحة تنتقل بحركة واحدة عند تغيير العنصر.
      ========================================================= */
   var NS = 'http://www.w3.org/2000/svg';
+  /* الشريط الأفقي (الهاتف): حبّة 40px وفتحة نصف قطرها 27px */
   var R = 20, GAP = 7, RG = R + GAP, OUT = 2, CR = 12, CRV = 16;
+  /* الرف العمودي (الكمبيوتر): نفس الهندسة بمقاسات أنحف —
+     حبّة 30px وفتحة نصف قطرها 20px. لازم تطابق css/ui.css */
+  var RV = 15, RGV = 20, CRV_V = 14;
 
   function arcSeg(cx, cy, r, a0, a1, out) {
     var n = Math.max(1, Math.ceil(Math.abs(a1 - a0) / (Math.PI / 2)));
@@ -203,7 +251,7 @@
      الحبّة تجلس في منتصفها، نصفها داخل الرف ونصفها ناحية المحتوى،
      وحولها فاصل من لون الصفحة — نفس فكرة الشريط السفلي بالضبط. */
   function pathV(W, H, y, side) {
-    var c = CRV, d = [];
+    var c = CRV_V, d = [];
     if (side === 'right') {
       d.push('M' + (W - c) + ',0');
       d.push('L' + c + ',0');
@@ -212,16 +260,16 @@
       d.push('A' + c + ',' + c + ' 0 0 0 ' + c + ',' + H);
       d.push('L' + (W - c) + ',' + H);
       d.push('A' + c + ',' + c + ' 0 0 0 ' + W + ',' + (H - c));
-      d.push('L' + W + ',' + (y + RG).toFixed(2));
-      arcSeg(W, y, RG, Math.PI / 2, 3 * Math.PI / 2, d);
+      d.push('L' + W + ',' + (y + RGV).toFixed(2));
+      arcSeg(W, y, RGV, Math.PI / 2, 3 * Math.PI / 2, d);
       d.push('L' + W + ',' + c);
       d.push('A' + c + ',' + c + ' 0 0 0 ' + (W - c) + ',0 Z');
     } else {
       d.push('M' + (W - c) + ',0');
       d.push('L' + c + ',0');
       d.push('A' + c + ',' + c + ' 0 0 0 0,' + c);
-      d.push('L0,' + (y - RG).toFixed(2));
-      arcSeg(0, y, RG, -Math.PI / 2, Math.PI / 2, d);
+      d.push('L0,' + (y - RGV).toFixed(2));
+      arcSeg(0, y, RGV, -Math.PI / 2, Math.PI / 2, d);
       d.push('L0,' + (H - c));
       d.push('A' + c + ',' + c + ' 0 0 0 ' + c + ',' + H);
       d.push('L' + (W - c) + ',' + H);
@@ -256,6 +304,8 @@
     var vertical = String(window.getComputedStyle(nav).flexDirection || '').indexOf('column') === 0;
     nav.classList.add('cnu-rail', vertical ? 'cnu-rail--v' : 'cnu-rail--h');
     if (vertical) nav.classList.add(sideOf(nav) === 'right' ? 'cnu-notch-right' : 'cnu-notch-left');
+    /* نصف قطر الفتحة متاح للتنسيق والقياس (نفس الرقم المستخدم في الرسم) */
+    nav.style.setProperty('--cnu-notch-r', (vertical ? RGV : RG) + 'px');
 
     var svg = doc.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'cnu-rail-svg');
@@ -293,7 +343,7 @@
     function paint(pos) {
       cur = pos;
       if (vertical) {
-        disc.style.transform = 'translate3d(' + (-R) + 'px,' + (pos - R).toFixed(2) + 'px,0)';
+        disc.style.transform = 'translate3d(' + (-RV) + 'px,' + (pos - RV).toFixed(2) + 'px,0)';
         path.setAttribute('d', pathV(W, H, pos, side));
       } else {
         disc.style.transform = 'translate3d(' + (pos - R).toFixed(2) + 'px,' + (-OUT - R) + 'px,0)';

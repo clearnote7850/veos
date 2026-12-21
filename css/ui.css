@@ -13,7 +13,7 @@
   --cnu-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --cnu-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
   --cnu-loader-size: 56px;
-  --cnu-rail-w: 84px;
+  --cnu-rail-w: 72px;
   --cnu-rail-top: var(--navbar-h, 60px);
   --cnu-bar-h: 60px;
 }
@@ -117,16 +117,19 @@
 #csBoot {
   transition: opacity 200ms ease;
 }
-/* لا تلتقط أي ضغطة أبدًا */
-#loadingOverlay { pointer-events: none; }
+/* لا تلتقط أي ضغطة أبدًا: الصفحة تقبل الضغط والتمرير من أول لحظة.
+   المؤشر ديكور فقط، ولا شيء ينتظره. */
+#loadingOverlay,
+#csBoot { pointer-events: none; }
+/* زر إعادة المحاولة وحده يقبل الضغط */
+#csBootRetry,
+.cs-boot-retry { pointer-events: auto; }
 
-/* الكمبيوتر: الصفحة السريعة لا ترى شاشة انتظار إطلاقًا.
-   تظهر فقط إذا تجاوز التحميل 200ms، وتختفي لحظة الجهوزية. */
+/* الكمبيوتر: شاشة الانتظار ظاهرة من أول لحظة، والمؤشر بيلعب دورة
+   كاملة قبل ما تختفي — حتى لو الصفحة فتحت بسرعة. الصفحة تحتها شغالة
+   من أول لحظة، والدورة كلها ديكور: مفيش أي حاجة بتستناها. */
 @media (min-width: 900px) {
-  #loadingOverlay {
-    opacity: 0;
-    animation: cnu-appear 150ms linear 320ms forwards;
-  }
+  #loadingOverlay { opacity: 1; }
   #loadingOverlay.cnu-gone { animation: none; opacity: 0; }
 }
 
@@ -297,7 +300,10 @@ html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
   font-size: 10.5px;
 }
 
-/* 2ب) الرف العمودي (الكمبيوتر) */
+/* 2ب) الرف العمودي (الكمبيوتر)
+   نحيف ومضبوط: عرض 68px، حبّة 32px، أيقونة 16px، اسم 9.5px،
+   وحشو رأسي 26px — وزن قريب من الشريط القديم اللي كان 84px.
+   نفس الفكرة (كحلي + حبّة بارزة + فتحة بتنتقل) بمقاسات أخف. */
 .cnu-rail--v {
   top: calc(var(--cnu-rail-top) + 10px);
   bottom: auto;
@@ -308,29 +314,58 @@ html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
-  padding: 60px 0;
-  border-radius: 16px;
+  gap: 6px;
+  padding: 24px 0;
+  border-radius: 14px;
 }
 .cnu-rail--v {
-  box-shadow: 0 12px 30px rgba(15, 30, 51, 0.14), 0 2px 6px rgba(15, 30, 51, 0.08) !important;
+  box-shadow: 0 8px 22px rgba(15, 30, 51, 0.10), 0 1px 3px rgba(15, 30, 51, 0.06) !important;
 }
 .cnu-rail--v > .nav-item,
 .cnu-rail--v > a,
 .cnu-rail--v > button {
-  width: 64px;
-  height: 68px;
-  font-size: 10px;
-  /* الحبّة قطرها 40px ومركزها على الأيقونة: المسافة دي بتخلّي
+  width: 44px;
+  height: 54px;
+  font-size: 9px;
+  /* الحبّة قطرها 30px ومركزها على الأيقونة: المسافة دي بتخلّي
      اسم العنصر النشط تحت الحبّة بفاصل واضح، فالاسم يفضل مقروء */
-  gap: 17px;
+  gap: 13px;
+}
+.cnu-rail--v > .nav-item i,
+.cnu-rail--v > a i,
+.cnu-rail--v > button i,
+.cnu-rail--v > .nav-item svg,
+.cnu-rail--v > a svg,
+.cnu-rail--v > button svg {
+  font-size: 16px;
+  width: 17px;
+  height: 17px;
+}
+.cnu-rail--v > .nav-item span,
+.cnu-rail--v > a span,
+.cnu-rail--v > button span {
+  font-size: 9px;
+}
+/* الحبّة على الكمبيوتر أصغر: 30px بدل 40px */
+.cnu-rail--v .cnu-disc {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  box-shadow: 0 2px 6px rgba(15, 30, 51, 0.14);
+}
+.cnu-rail--v .cnu-disc i,
+.cnu-rail--v .cnu-disc svg {
+  font-size: 15px;
+  width: 17px;
+  height: 17px;
 }
 
-/* الحبّة وفتحتها بياخدوا 27px من الحافة الداخلية للرف. الـ padding ده
-   بيبعد محتوى العناصر (الأيقونة والاسم) عن الحافة دي، فالفتحة وهي
-   بتنتقل بين العناصر مش بتمس أي اسم. JS بيحدد الناحية حسب اتجاه الصفحة */
-.cnu-rail--v.cnu-notch-left { padding-left: 20px; padding-right: 0; }
-.cnu-rail--v.cnu-notch-right { padding-right: 20px; padding-left: 0; }
+/* الحبّة وفتحتها بياخدوا 20px من الحافة الداخلية للرف (نصف قطر الفتحة
+   --cnu-notch-r). حشو 20px من ناحية الفتحة بيبعد محتوى العناصر عنها،
+   فالفتحة وهي بتنتقل بين العناصر مش بتمس أي اسم. حشو 8px من الناحية
+   التانية بيسيب مساحة تنفّس للاسم. JS بيحدد الناحية حسب اتجاه الصفحة. */
+.cnu-rail--v.cnu-notch-left { padding-left: 20px; padding-right: 8px; }
+.cnu-rail--v.cnu-notch-right { padding-right: 20px; padding-left: 8px; }
 
 /* الرف الذي يغطي الشاشة كلها (صفحات بلا شريط علوي) */
 .cnu-rail--full { --cnu-rail-top: 0px; }
