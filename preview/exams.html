@@ -69,8 +69,9 @@ table.nums td.v{font-family:'Alexandria';font-weight:600;color:var(--ink-deep);w
 .hdr .row{display:flex;align-items:center;gap:11px;padding:11px 0 10px;direction:rtl}
 .hdr .lockup{order:1;display:inline-flex;align-items:center;gap:7px;flex:0 0 auto}
 .hdr .div{order:2}.hdr .ttlwrap{order:3;min-width:0;flex:1 1 auto;overflow:hidden}.hdr .tools{order:4;margin-left:auto;flex:0 0 auto}
-.hdr .mk{width:26px;height:26px;border:1.6px solid var(--gold);position:relative;flex:0 0 auto}
-.hdr .mk i{position:absolute;inset:6px;background:var(--gold);display:block}
+.hdr .mk{width:26px;height:26px;flex:0 0 auto;color:var(--gold);display:grid;place-items:center}
+.hdr .mk svg{width:26px;height:26px;display:block}
+.hdr .lockup{direction:rtl}
 .hdr .brand{font-family:'Alexandria';font-weight:700;font-size:14.5px;letter-spacing:.02em;color:var(--ink-deep);direction:ltr}
 .hdr .div{width:1px;height:22px;background:var(--hair);flex:0 0 auto}
 .hdr .ttl{display:block;font-family:'Alexandria';font-weight:600;font-size:13.5px;color:var(--muted);color:var(--ink-deep);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -87,7 +88,7 @@ table.nums td.v{font-family:'Alexandria';font-weight:600;color:var(--ink-deep);w
 .pill{flex:0 0 auto;scroll-snap-align:start;font-family:'Alexandria';font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--hair);
   background:transparent;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
   transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}
-.pill:hover{border-color:var(--ink);transform:translateY(-1px)}
+.pill:hover{border-color:var(--gold);transform:translateY(-1px)}
 .pill:active{transform:translateY(0) scale(.985)}
 .pill[aria-current="true"]{background:var(--ink-deep);color:var(--paper);border-color:var(--ink-deep)}
 /* motion */
@@ -105,6 +106,15 @@ table.nums td.v{font-family:'Alexandria';font-weight:600;color:var(--ink-deep);w
 .unit{margin-bottom:38px}
 .hint{font-size:13.5px;color:var(--muted);border-top:1px solid var(--hair);padding-top:10px;margin-top:8px}
 .def q{quotes:"«" "»";font-weight:400}
+/* softer document feel */
+.def{border-radius:12px;border-color:var(--hair);background:transparent;box-shadow:none}
+table.tbl,table.traps,table.tw,table{border-radius:12px}
+.unit{margin-bottom:54px}
+.sec{margin:28px 0 12px}
+.hint{border-radius:12px}
+blockquote,.box,.card,.note{border-radius:12px;border-color:var(--hair);box-shadow:none}
+.pill{padding:7px 16px}
+.btn{border-radius:999px}
 .def q::before{content:"«"}.def q::after{content:"»"}
 table.nums td.v{font-size:15px}
 .mini{font-size:14.5px;color:var(--muted);margin:-6px 0 10px}
@@ -162,7 +172,7 @@ table.nums td.v{font-size:15px}
 .exhead .tag{font-size:12px;color:var(--muted)}
 .exmeta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-bottom:12px}
 .exmeta b{color:var(--ink);font-weight:600}
-.gate{border:1px solid var(--hair);padding:18px 16px;margin:12px 0 4px;background:transparent}
+.gate{border:1px solid var(--hair);border-radius:16px;padding:22px 20px;margin:14px 0 6px;background:transparent}
 .gate p{margin:0 0 12px;font-size:13.5px;line-height:1.9;color:var(--ink)}
 .btn{font-family:'Alexandria';font-weight:600;font-size:14px;border:1px solid var(--ink-deep);background:var(--ink-deep);color:var(--paper);
   padding:10px 18px;border-radius:999px;cursor:pointer;transition:transform .12s ease,opacity .18s ease}
@@ -182,19 +192,22 @@ table.nums td.v{font-size:15px}
 .sech{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink-deep);padding-bottom:5px;margin-bottom:4px}
 .sech h3{font-family:'Alexandria';font-size:16px;margin:0;color:var(--ink-deep)}
 .sech span{font-size:12px;color:var(--muted)}
-.q{border:1px solid var(--hair);border-radius:10px;padding:12px 13px;margin:9px 0;background:transparent;scroll-margin-top:70px}
+.q{border:1px solid var(--hair);border-radius:14px;padding:15px 16px;margin:12px 0;box-shadow:none;background:transparent;scroll-margin-top:70px}
 .q.ok{border-color:#2f6b3d}
 .q.no{border-color:#9b1c1c}
+.q.skip{border-color:#c3c7cf}
 .qh{display:flex;gap:9px;font-size:14.5px;line-height:1.85;font-weight:600}
 .qn{font-family:'Alexandria';font-size:12px;color:var(--muted);flex:0 0 auto;min-width:18px;text-align:center;padding-top:3px}
 .opts{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}
-.opt{display:flex;gap:9px;font-size:14px;line-height:1.7;border:1px solid var(--hair);border-radius:8px;padding:7px 10px;cursor:pointer;
+.opt{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.7;border:1px solid var(--hair);border-radius:10px;padding:9px 12px;cursor:pointer;
   transition:border-color .15s ease,background .15s ease}
 .opt:hover{border-color:var(--ink)}
 .ol{font-family:'Alexandria';font-size:12px;color:var(--muted);flex:0 0 auto;padding-top:2px}
 .opt.sel{border-color:var(--ink-deep);background:rgba(17,29,46,.06)}
-.opt.right{border-color:#2f6b3d;background:rgba(47,107,61,.09)}
-.opt.wrong{border-color:#9b1c1c;background:rgba(155,28,28,.07)}
+.opt.right{border-color:#2f6b3d;background:rgba(47,107,61,.10)}
+.opt.right::after{content:'✓';margin-inline-start:auto;color:#2f6b3d;font-weight:700}
+.opt.wrong{border-color:#9b1c1c;background:rgba(155,28,28,.08)}
+.opt.wrong::after{content:'✕';margin-inline-start:auto;color:#9b1c1c;font-weight:700}
 .opt.lock{cursor:default}
 .tfrow{display:flex;gap:8px;margin-top:9px}
 .tfbtn{font-family:'Alexandria';font-size:13px;border:1px solid var(--hair);background:transparent;color:var(--ink);
@@ -216,9 +229,10 @@ table.nums td.v{font-size:15px}
 .badge{font-family:'Alexandria';font-size:11px;border:1px solid var(--hair);border-radius:999px;padding:2px 9px;color:var(--muted);margin-inline-start:auto}
 .badge.ok{color:#2f6b3d;border-color:#2f6b3d}
 .badge.no{color:#9b1c1c;border-color:#9b1c1c}
-.score{display:none;border:1px solid var(--ink-deep);border-radius:12px;padding:14px 15px;margin:12px 0 6px}
+.badge.skip{color:var(--muted);border-color:#c3c7cf;background:rgba(120,126,138,.07)}
+.score{display:none;border:1px solid var(--hair);border-radius:16px;padding:20px 20px;margin:16px 0 8px;box-shadow:none}
 .score.show{display:block}
-.score .big{font-family:'Alexandria';font-size:31px;font-weight:700;line-height:1.1;color:var(--ink-deep)}
+.score .big{font-family:'Alexandria';font-size:44px;font-weight:700;line-height:1;color:var(--ink-deep);letter-spacing:-.01em}
 .score .lbl{font-size:13.5px;color:var(--ink);line-height:1.9;margin-top:4px}
 .score .rows{display:grid;gap:4px;margin-top:9px;font-size:13px;color:var(--muted)}
 .score .rows b{color:var(--ink)}
@@ -246,7 +260,7 @@ table.nums td.v{font-size:15px}
   li{break-inside:avoid}
   .navbar{display:none!important}
 }
-</style></head><body><div class="wrap"><header class="hdr"><div class="row"><span class="lockup"><span class="mk"><i></i></span><span class="brand">ClearNote</span></span><span class="div"></span><span class="ttlwrap"><span class="ttl">خمس أوراق</span></span><span class="tools"><button class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button></span></div><nav class="navpills" id="navpills"><button class="pill" data-target="exam-1" aria-current="false">الاختبار الأول</button><button class="pill" data-target="exam-2" aria-current="false">الاختبار الثاني</button><button class="pill" data-target="exam-3" aria-current="false">الاختبار الثالث</button><button class="pill" data-target="exam-4" aria-current="false">الاختبار الرابع</button><button class="pill" data-target="exam-5" aria-current="false">الاختبار الخامس</button></nav></header><div class="front"><h1>اختبارات القضايا المجتمعية</h1><div class="sub">خمس أوراق على الوحدات الخمس. كل ورقة سبعون سؤال اختيار، وعشرة صح وخطأ، ومقاليان. الدرجة مئة، والزمن ثلاثون دقيقة تبدأ عند ضغطك على الزر.</div><ul class="rules"><li><b>الزمن</b> يبدأ عند الضغط على «ابدأ الاختبار»، ويظهر أعلى الورقة، وعند الصفر تُسلَّم تلقائيًا.</li><li><b>قبل التسليم</b> لا إجابة ولا سبب ولا تلميح ظاهر على الورقة.</li><li><b>بعد التسليم</b> تُصحح الورقة في مكانها بلا إعادة تحميل: الصحيح والأخطاء على كل سؤال، ودرجتك، والشرح تحت كل سؤال.</li><li><b>الشرح</b> يبين لماذا الإجابة صحيحة، ولماذا كل خيار من الخيارات الأخرى خطأ.</li><li><b>المقاليان</b> لا يصححان آليًا: تظهر الإجابة النموذجية بعد التسليم لتراجع إجابتك عليها، وعشر درجات لكل سؤال.</li></ul></div><section class="exam" id="exam-1"><div class="exhead"><h2>الاختبار الأول</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-1"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="1">ابدأ الاختبار</button></div><div class="exbar" id="bar-1" style="display:none"><span class="timer" id="timer-1">٣٠:٠٠</span><span class="barlab" id="prog-1"></span><span class="barsp"></span><button class="btn" id="submit-1" data-submit="1" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-1"></div><div id="body-1" style="display:none"></div></section><section class="exam" id="exam-2"><div class="exhead"><h2>الاختبار الثاني</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-2"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="2">ابدأ الاختبار</button></div><div class="exbar" id="bar-2" style="display:none"><span class="timer" id="timer-2">٣٠:٠٠</span><span class="barlab" id="prog-2"></span><span class="barsp"></span><button class="btn" id="submit-2" data-submit="2" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-2"></div><div id="body-2" style="display:none"></div></section><section class="exam" id="exam-3"><div class="exhead"><h2>الاختبار الثالث</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-3"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="3">ابدأ الاختبار</button></div><div class="exbar" id="bar-3" style="display:none"><span class="timer" id="timer-3">٣٠:٠٠</span><span class="barlab" id="prog-3"></span><span class="barsp"></span><button class="btn" id="submit-3" data-submit="3" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-3"></div><div id="body-3" style="display:none"></div></section><section class="exam" id="exam-4"><div class="exhead"><h2>الاختبار الرابع</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-4"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="4">ابدأ الاختبار</button></div><div class="exbar" id="bar-4" style="display:none"><span class="timer" id="timer-4">٣٠:٠٠</span><span class="barlab" id="prog-4"></span><span class="barsp"></span><button class="btn" id="submit-4" data-submit="4" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-4"></div><div id="body-4" style="display:none"></div></section><section class="exam" id="exam-5"><div class="exhead"><h2>الاختبار الخامس</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-5"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="5">ابدأ الاختبار</button></div><div class="exbar" id="bar-5" style="display:none"><span class="timer" id="timer-5">٣٠:٠٠</span><span class="barlab" id="prog-5"></span><span class="barsp"></span><button class="btn" id="submit-5" data-submit="5" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-5"></div><div id="body-5" style="display:none"></div></section></div>
+</style></head><body><div class="wrap"><header class="hdr"><div class="row"><span class="lockup"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.6v14.2"/><path d="M7.6 18.8h8.8"/><path d="M4.2 7.4h15.6"/><path d="M4.2 7.4 2 12.4a2.2 2.2 0 0 0 4.4 0z"/><path d="M19.8 7.4 17.6 12.4a2.2 2.2 0 0 0 4.4 0z"/></svg></span><span class="brand">ClearNote</span></span><span class="div"></span><span class="ttlwrap"><span class="ttl">خمس أوراق</span></span><span class="tools"><button class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button></span></div><nav class="navpills" id="navpills"><button class="pill" data-target="exam-1" aria-current="false">الاختبار الأول</button><button class="pill" data-target="exam-2" aria-current="false">الاختبار الثاني</button><button class="pill" data-target="exam-3" aria-current="false">الاختبار الثالث</button><button class="pill" data-target="exam-4" aria-current="false">الاختبار الرابع</button><button class="pill" data-target="exam-5" aria-current="false">الاختبار الخامس</button></nav></header><div class="front"><h1>اختبارات القضايا المجتمعية</h1><div class="sub">خمس أوراق على الوحدات الخمس. كل ورقة سبعون سؤال اختيار، وعشرة صح وخطأ، ومقاليان. الدرجة مئة، والزمن ثلاثون دقيقة تبدأ عند ضغطك على الزر.</div><ul class="rules"><li><b>الزمن</b> يبدأ عند الضغط على «ابدأ الاختبار»، ويظهر أعلى الورقة، وعند الصفر تُسلَّم تلقائيًا.</li><li><b>قبل التسليم</b> لا إجابة ولا سبب ولا تلميح ظاهر على الورقة.</li><li><b>بعد التسليم</b> تُصحح الورقة في مكانها بلا إعادة تحميل: الصحيح والأخطاء على كل سؤال، ودرجتك، والشرح تحت كل سؤال.</li><li><b>الشرح</b> يبين لماذا الإجابة صحيحة، ولماذا كل خيار من الخيارات الأخرى خطأ.</li><li><b>المقاليان</b> لا يصححان آليًا: تظهر الإجابة النموذجية بعد التسليم لتراجع إجابتك عليها، وعشر درجات لكل سؤال.</li></ul></div><section class="exam" id="exam-1"><div class="exhead"><h2>الاختبار الأول</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-1"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="1">ابدأ الاختبار</button></div><div class="exbar" id="bar-1" style="display:none"><span class="timer" id="timer-1">٣٠:٠٠</span><span class="barlab" id="prog-1"></span><span class="barsp"></span><button class="btn" id="submit-1" data-submit="1" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-1"></div><div id="body-1" style="display:none"></div></section><section class="exam" id="exam-2"><div class="exhead"><h2>الاختبار الثاني</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-2"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="2">ابدأ الاختبار</button></div><div class="exbar" id="bar-2" style="display:none"><span class="timer" id="timer-2">٣٠:٠٠</span><span class="barlab" id="prog-2"></span><span class="barsp"></span><button class="btn" id="submit-2" data-submit="2" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-2"></div><div id="body-2" style="display:none"></div></section><section class="exam" id="exam-3"><div class="exhead"><h2>الاختبار الثالث</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-3"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="3">ابدأ الاختبار</button></div><div class="exbar" id="bar-3" style="display:none"><span class="timer" id="timer-3">٣٠:٠٠</span><span class="barlab" id="prog-3"></span><span class="barsp"></span><button class="btn" id="submit-3" data-submit="3" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-3"></div><div id="body-3" style="display:none"></div></section><section class="exam" id="exam-4"><div class="exhead"><h2>الاختبار الرابع</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-4"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="4">ابدأ الاختبار</button></div><div class="exbar" id="bar-4" style="display:none"><span class="timer" id="timer-4">٣٠:٠٠</span><span class="barlab" id="prog-4"></span><span class="barsp"></span><button class="btn" id="submit-4" data-submit="4" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-4"></div><div id="body-4" style="display:none"></div></section><section class="exam" id="exam-5"><div class="exhead"><h2>الاختبار الخامس</h2><span class="tag">ورقة كاملة · تصحيح فوري بعد التسليم</span></div><div class="exmeta"><span><b>الاختيار</b> ٧٠ سؤالًا</span><span><b>صح وخطأ</b> ١٠ أسئلة</span><span><b>المقاليان</b> سؤالان</span><span><b>الزمن</b> ٣٠ دقيقة</span><span><b>الدرجة</b> ١٠٠</span></div><div class="gate" id="gate-5"><p>الزمن ثلاثون دقيقة يبدأ عند الضغط على الزر ويظهر أعلى الورقة، وينتهي الاختبار تلقائيًا عند الصفر. لا تظهر إجابة ولا سبب قبل التسليم. بعد التسليم تُصحح الورقة في مكانها: الصحيح والأخطاء على كل سؤال، ودرجتك، وتحت كل سؤال سبب الإجابة الصحيحة وسبب كل خيار خطأ.</p><button class="btn" data-start="5">ابدأ الاختبار</button></div><div class="exbar" id="bar-5" style="display:none"><span class="timer" id="timer-5">٣٠:٠٠</span><span class="barlab" id="prog-5"></span><span class="barsp"></span><button class="btn" id="submit-5" data-submit="5" style="display:none">سلّم الاختبار</button></div><div class="score" id="score-5"></div><div id="body-5" style="display:none"></div></section></div>
 <script>
 (function(){
   var root=document.documentElement, body=document.body;
@@ -423,7 +437,7 @@ table.nums td.v{font-size:15px}
       });
       var badge = q.querySelector('.badge');
       if(ua === it.c){ right++; q.classList.add('ok'); badge.className='badge ok'; badge.textContent='صحيح'; }
-      else if(ua === undefined){ blank++; q.classList.add('no'); badge.className='badge no'; badge.textContent='لم تُجب'; }
+      else if(ua === undefined){ blank++; q.classList.add('skip'); badge.className='badge skip'; badge.textContent='لم تُجب'; }
       else { wrong++; q.classList.add('no'); badge.className='badge no'; badge.textContent='خطأ'; }
       var fb = q.querySelector('.fb');
       var lis = '';
@@ -449,7 +463,7 @@ table.nums td.v{font-size:15px}
       });
       var badge = q.querySelector('.badge');
       if(uv === it.a){ tr++; q.classList.add('ok'); badge.className='badge ok'; badge.textContent='صحيح'; }
-      else if(uv === undefined){ tb++; q.classList.add('no'); badge.className='badge no'; badge.textContent='لم تُجب'; }
+      else if(uv === undefined){ tb++; q.classList.add('skip'); badge.className='badge skip'; badge.textContent='لم تُجب'; }
       else { tw++; q.classList.add('no'); badge.className='badge no'; badge.textContent='خطأ'; }
       var fb = q.querySelector('.fb');
       fb.innerHTML = '<p class="why"><b>الصواب: '+(it.a ? 'صح' : 'خطأ')+'</b></p>'
