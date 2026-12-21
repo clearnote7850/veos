@@ -319,9 +319,18 @@ html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
 .cnu-rail--v > a,
 .cnu-rail--v > button {
   width: 64px;
-  height: 58px;
+  height: 68px;
   font-size: 10px;
+  /* الحبّة قطرها 40px ومركزها على الأيقونة: المسافة دي بتخلّي
+     اسم العنصر النشط تحت الحبّة بفاصل واضح، فالاسم يفضل مقروء */
+  gap: 17px;
 }
+
+/* الحبّة وفتحتها بياخدوا 27px من الحافة الداخلية للرف. الـ padding ده
+   بيبعد محتوى العناصر (الأيقونة والاسم) عن الحافة دي، فالفتحة وهي
+   بتنتقل بين العناصر مش بتمس أي اسم. JS بيحدد الناحية حسب اتجاه الصفحة */
+.cnu-rail--v.cnu-notch-left { padding-left: 20px; padding-right: 0; }
+.cnu-rail--v.cnu-notch-right { padding-right: 20px; padding-left: 0; }
 
 /* الرف الذي يغطي الشاشة كلها (صفحات بلا شريط علوي) */
 .cnu-rail--full { --cnu-rail-top: 0px; }

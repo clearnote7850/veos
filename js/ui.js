@@ -255,6 +255,7 @@
     nav.dataset.cnuRail = '1';
     var vertical = String(window.getComputedStyle(nav).flexDirection || '').indexOf('column') === 0;
     nav.classList.add('cnu-rail', vertical ? 'cnu-rail--v' : 'cnu-rail--h');
+    if (vertical) nav.classList.add(sideOf(nav) === 'right' ? 'cnu-notch-right' : 'cnu-notch-left');
 
     var svg = doc.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'cnu-rail-svg');
