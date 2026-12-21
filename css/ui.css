@@ -144,6 +144,18 @@ html.cnu-internal #csBoot.is-hidden { animation: none; opacity: 0; }
 
 @keyframes cnu-appear { to { opacity: 1; } }
 
+/* الصفحة جاهزة والمؤشر لسه بيكمل دورته:
+   الستارة (الخلفية والنص) تتشال في نفس اللحظة فالصفحة تبان،
+   والمؤشر بيكمل دورته فوق الصفحة وبعدها يتلاشى. المؤشر ديكور فقط. */
+.cnu-clear {
+  background-color: transparent !important;
+  transition: background-color 160ms linear;
+}
+.cnu-clear > :not(.cnu-loader-slot) {
+  opacity: 0 !important;
+  transition: opacity 160ms linear;
+}
+
 /* إخفاء ناعم بعد الجهوزية */
 .cnu-gone {
   opacity: 0 !important;
