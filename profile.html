@@ -564,6 +564,8 @@
 </style>
 <link rel="stylesheet" href="css/polish.css">
 <script src="js/polish.js" defer></script>
+<link rel="stylesheet" href="css/ui.css">
+<script src="js/ui.js" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -587,11 +589,11 @@
   <section class="profile-card">
     <div class="hero">
       <div class="avatar-wrap">
-        <div class="avatar" id="avatar"><i class="fas fa-spinner fa-spin"></i></div>
+        <div class="avatar" id="avatar" data-cnu-loader="md onDark"></div>
         <button class="avatar-edit-btn" id="avatarEditBtn" onclick="openEditProfile()" aria-label="تغيير الصورة"><i class="fas fa-camera"></i></button>
       </div>
       <div class="hero-info">
-        <h1 class="hero-name" id="profileName">جاري التحميل...</h1>
+        <h1 class="hero-name" id="profileName"><span data-cnu-loader="sm"></span></h1>
         <div class="hero-username" id="profileUsername"></div>
         <div class="hero-badges">
           <span id="profileBadge"></span>
@@ -669,7 +671,7 @@
     <h3>تعديل البيانات</h3>
     <div class="avatar-preview-wrap">
       <div class="avatar-preview" id="editAvatarPreview">?</div>
-      <div class="avatar-progress" id="avatarProgress"><i class="fas fa-spinner fa-spin"></i><span>جاري الرفع...</span></div>
+      <div class="avatar-progress" id="avatarProgress"><span data-cnu-loader="xs onDark"></span><span>جاري الرفع...</span></div>
     </div>
     <div class="form-group">
       <label>الصورة الشخصية</label>
@@ -1388,7 +1390,7 @@ window.changeLoginEmail = async function() {
 /* ===== History ===== */
 window.openHistory = async function() {
   const container = document.getElementById('historyContainer');
-  container.innerHTML = '<p style="text-align:center;padding:20px;color:var(--text-muted)">جاري التحميل...</p>';
+  container.innerHTML = '<div style="display:flex;justify-content:center;padding:18px">' + (window.CNU ? CNU.inline('sm') : '') + '</div>';
   document.getElementById('historyModal').classList.add('active');
   try {
     const history = await getProfileHistory(profileUid, 100);
@@ -1424,7 +1426,7 @@ window.openHistory = async function() {
 window.openList = async function(type) {
   document.getElementById('listTitle').textContent = type === 'followers' ? 'المتابعون' : 'يتابع';
   const container = document.getElementById('listContainer');
-  container.innerHTML = '<p style="text-align:center;padding:20px;color:var(--text-muted)">جاري التحميل...</p>';
+  container.innerHTML = '<div style="display:flex;justify-content:center;padding:18px">' + (window.CNU ? CNU.inline('sm') : '') + '</div>';
   document.getElementById('listModal').classList.add('active');
   try {
     const field = type === 'followers' ? 'followedUid' : 'followerUid';
@@ -1677,10 +1679,15 @@ function setSearchMsg(text) {
   results.hidden = false;
   results.innerHTML = `<div class="search-msg">${escapeHtml(text)}</div>`;
 }
+function setSearchLoader() {
+  const results = document.getElementById('searchResults');
+  results.hidden = false;
+  results.innerHTML = '<div style="display:flex;justify-content:center;padding:18px">' + (window.CNU ? CNU.inline('sm') : '') + '</div>';
+}
 /* Shows two random verified accounts (excluding the current user) when the box is empty. */
 async function showSuggestions() {
   const seq = ++searchSeq;
-  setSearchMsg('جاري التحميل...');
+  setSearchLoader();
   try {
     const list = await getSuggestedUsers(SUGGEST_COUNT, currentUser?.uid || '');
     if (seq !== searchSeq) return;

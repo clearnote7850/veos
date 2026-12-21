@@ -26,8 +26,6 @@
   /* ===== التحميل والشريط العلوي ===== */
   .loading-overlay { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; z-index: 9000; }
   .loading-overlay.hide { display: none; }
-  .loading-spinner { width: 44px; height: 44px; border: 4px solid var(--line); border-top-color: var(--navy); border-radius: 50%; animation: spin 0.8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
   .admin-topbar { background: var(--navy); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
   .admin-brand { font-family: Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: 1px; }
   .admin-brand span { color: var(--accent); }
@@ -282,10 +280,12 @@
 </style>
 <link rel="stylesheet" href="css/polish.css">
 <script src="js/polish.js" defer></script>
+<link rel="stylesheet" href="css/ui.css">
+<script src="js/ui.js" defer></script>
 </head>
 <body>
 <div class="loading-overlay" id="loadingOverlay">
-  <div class="loading-spinner"></div>
+  <div data-cnu-loader="lg"></div>
   <div style="color:var(--muted);font-size:14px;">جاري التحميل...</div>
 </div>
 
@@ -472,14 +472,17 @@ window.switchTab = function (tab) {
 // ---------- أدوات صغيرة ----------
 function hideLoading() {
   const el = document.getElementById("loadingOverlay");
+  if (el && window.CNU) { window.CNU.afterMin(() => { el.style.display = "none"; }, 860); return; }
   if (el) el.style.display = "none";
 }
 
 function showSkeletons() {
-  const spinner = `<div class="empty-box"><i class="fa-solid fa-spinner fa-spin"></i> جارٍ التحميل...</div>`;
+  const spinner = `<div class="empty-box"><span data-cnu-loader="sm"></span> جارٍ التحميل...</div>`;
   ["treeContainer", "studentsContainer", "requestsContainer"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.innerHTML = spinner;
+    if (!el) return;
+    el.innerHTML = spinner;
+    if (window.CNU) window.CNU.mount(el);
   });
 }
 
@@ -1146,10 +1149,10 @@ window.handleVideoFileSelect = async function(input) {
   preview.dataset.filename = file.name;
   preview.textContent = `${icon} ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} ميجا)`;
   status.style.color = 'var(--accent)';
-  status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع... 0%';
+  status.innerHTML = '<span data-cnu-loader="xs"></span> جاري الرفع... 0%';
   try {
     const url = await uploadVideo(file, (pct) => {
-      status.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري الرفع... ${pct}%`;
+      status.innerHTML = `<span data-cnu-loader="xs"></span> جاري الرفع... ${pct}%`;
     });
     hiddenUrl.value = url;
     hiddenUrl.dataset.mediaType = mediaType;
@@ -1701,9 +1704,9 @@ function stuDataRowsHTML(u) {
     .map(k => stuKvRow(escapeHtml(STU_FIELD_LABELS[k] || k), stuFieldVal(k, u[k]), k === "bio"))
     .join("");
   return rows
-    + stuKvRow("البريد الإلكتروني", `<span id="stuEmail">جارٍ التحميل...</span>`)
-    + stuKvRow("الهاتف", `<span id="stuPhone">جارٍ التحميل...</span>`)
-    + stuKvRow("البريد الجامعي", `<span id="stuUniEmail">جارٍ التحميل...</span>`);
+    + stuKvRow("البريد الإلكتروني", `<span id="stuEmail" data-cnu-loader="xs"></span>`)
+    + stuKvRow("الهاتف", `<span id="stuPhone" data-cnu-loader="xs"></span>`)
+    + stuKvRow("البريد الجامعي", `<span id="stuUniEmail" data-cnu-loader="xs"></span>`);
 }
 
 /* ===== تفاصيل الطالب: عرض كامل + تحليل العمر + عرض الصورة ===== */
@@ -1896,8 +1899,8 @@ function stuModalHTML(u, uid) {
     row("المعرّف (uid)", `<span class="stx-mono">${esc(uid)}</span>`),
     row("رقم الهوية الوطنية", nid ? `<span class="stx-mono">${esc(nid)}</span>` : "—"),
     row("البريد الإلكتروني", `<span id="stuEmail">${email ? esc(email) : "—"}</span>`),
-    row("رقم الهاتف", `<span id="stuPhone">جارٍ التحميل…</span>`),
-    row("البريد الجامعي", `<span id="stuUniEmail">جارٍ التحميل…</span>`)
+    row("رقم الهاتف", `<span id="stuPhone" data-cnu-loader="xs"></span>`),
+    row("البريد الجامعي", `<span id="stuUniEmail" data-cnu-loader="xs"></span>`)
   ].join("");
 
   const an = stuXAnalyze(nid, stuXDup(nid));
@@ -2123,7 +2126,7 @@ function stuHistRowHTML(h) {
 async function loadStuHistory(uid) {
   const box = document.getElementById("stuHistoryBox");
   if (!box) return;
-  box.innerHTML = `<div class="st-hint"><i class="fas fa-spinner fa-spin"></i> جارٍ التحميل...</div>`;
+  box.innerHTML = `<div class="st-hint"><span data-cnu-loader="xs"></span> جارٍ التحميل...</div>`;
   try {
     const items = await getProfileHistory(uid, 100);
     if (stuOpenUid !== uid) return;
@@ -3023,7 +3026,7 @@ Object.assign(window, {
     ensureRecoveryStyles();
 
     if (recLoading && !recLoaded) {
-      box.innerHTML = `<div class="empty-box"><i class="fa-solid fa-spinner fa-spin"></i> جارٍ التحميل...</div>`;
+      box.innerHTML = `<div class="empty-box"><span data-cnu-loader="sm"></span> جارٍ التحميل...</div>`;
       return;
     }
 

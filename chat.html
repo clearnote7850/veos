@@ -49,15 +49,6 @@
       background: inherit;
     }
     .cs-boot.is-hidden { display: none; }
-    .cs-boot-spinner {
-      width: 32px;
-      height: 32px;
-      border: 3px solid currentColor;
-      border-inline-end-color: transparent;
-      border-radius: 50%;
-      opacity: .6;
-      animation: cs-boot-spin .8s linear infinite;
-    }
     .cs-boot-text { margin: 0; font-size: 15px; line-height: 1.7; opacity: .85; max-width: 420px; }
     .cs-boot-retry {
       margin-top: 4px;
@@ -70,14 +61,11 @@
       font-size: 14px;
       cursor: pointer;
     }
-    .cs-boot.is-error .cs-boot-spinner { display: none; }
-    @keyframes cs-boot-spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) {
-      .cs-boot-spinner { animation-duration: 2.4s; }
-    }
   </style>
 <link rel="stylesheet" href="css/polish.css">
 <script src="js/polish.js" defer></script>
+<link rel="stylesheet" href="css/ui.css">
+<script src="js/ui.js" defer></script>
 </head>
 <body>
   <noscript>
@@ -87,7 +75,7 @@
   </noscript>
   <!-- شاشة التحميل: تُخفى عند جهوزية ChatCore، وتعرض الخطأ عند الفشل -->
   <div id="csBoot" class="cs-boot" role="status" aria-live="polite">
-    <div class="cs-boot-spinner" aria-hidden="true"></div>
+    <div data-cnu-loader="md"></div>
     <p id="csBootText" class="cs-boot-text">جارٍ تحميل الدردشات…</p>
     <button id="csBootRetry" class="cs-boot-retry" type="button" hidden>إعادة المحاولة</button>
   </div>
@@ -125,6 +113,7 @@
        أدوات الشاشة الأولى
        ========================================================== */
     function hideBoot() {
+      if (window.CNU) { CNU.afterMin(function () { bootEl.classList.add('is-hidden'); }, 900); return; }
       bootEl.classList.add('is-hidden');
     }
     function showBootError(message) {
