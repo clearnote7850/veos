@@ -1,0 +1,162 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخص القضايا المجتمعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><style>:root{
+  --paper:#FCFCFC; --ink:#111D2E; --ink-deep:#0D1726; --muted:#5b6472;
+  --gold:#916720; --gold-soft:#b58a2e; --hair:#DDE0E6; --wash:#F4F6F8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16.5px;line-height:1.95;
+  direction:rtl;text-align:right;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:28px 26px 64px}
+h1,h2,h3,h4{font-family:'Alexandria',sans-serif;color:var(--ink-deep);line-height:1.45;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:-.2px}
+h2{font-size:21px;font-weight:700;margin:34px 0 10px}
+h3{font-size:17.5px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 10px}
+small{font-size:13.5px;color:var(--muted)}
+.cover{border-bottom:2px solid var(--ink-deep);padding-bottom:16px;margin-bottom:26px}
+.cover .kicker{font-size:13px;letter-spacing:.06em;color:var(--gold);font-weight:600;margin-bottom:8px}
+.cover .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.cover .meta b{color:var(--ink);font-weight:600}
+.rule{display:flex;align-items:center;gap:10px;margin:30px 0 8px;border-top:1px solid var(--hair);padding-top:14px}
+.rule .num{font-family:'Alexandria';font-size:13px;font-weight:700;color:#fff;background:var(--ink-deep);
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.rule h2{margin:0;font-size:20px}
+.def{border-right:3px solid var(--gold);background:var(--wash);padding:10px 14px;margin:10px 0 14px;
+  font-size:16px;line-height:1.85}
+.def .lbl{display:block;font-family:'Alexandria';font-size:12.5px;font-weight:600;color:var(--gold);margin-bottom:2px}
+ul.tight{margin:4px 0 12px;padding-right:18px}
+ul.tight li{margin:0 0 3px}
+ol.tight{margin:4px 0 12px;padding-right:20px}
+ol.tight li{margin:0 0 4px}
+b,strong{font-weight:600}
+table.nums{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+table.nums th{font-family:'Alexandria';font-size:13px;font-weight:600;text-align:right;color:var(--muted);
+  border-bottom:1px solid var(--hair);padding:6px 8px}
+table.nums td{border-bottom:1px solid var(--hair);padding:7px 8px;vertical-align:top}
+table.nums td.v{font-family:'Alexandria';font-weight:600;color:var(--ink-deep);white-space:nowrap}
+.exam{border:1px solid var(--hair);margin:0 0 10px;background:#fff}
+.exam>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 15px}
+.exam>summary::-webkit-details-marker{display:none}
+.exam .lk{width:20px;height:20px;flex:0 0 auto;color:var(--gold)}
+.exam .t{flex:1;font-family:'Alexandria';font-weight:600;font-size:16px}
+.exam .t small{display:block;font-family:'IBM Plex Sans Arabic';font-weight:400;margin-top:2px}
+.exam .ch{color:var(--muted);transition:transform .25s ease}
+.exam[open] .ch{transform:rotate(180deg)}
+.exam[open]{border-color:var(--ink-deep)}
+.exam .body{padding:4px 15px 16px;border-top:1px solid var(--hair)}
+@media print{ body{font-size:11pt} .wrap{max-width:none;padding:0} h1{font-size:20pt} }
+</style>
+<style>
+.wrap{max-width:860px}
+.unit{margin-bottom:38px}
+.hint{font-size:13.5px;color:var(--muted);border-top:1px solid var(--hair);padding-top:10px;margin-top:8px}
+.def q{quotes:"«" "»";font-weight:400}
+.def q::before{content:"«"}.def q::after{content:"»"}
+table.nums td.v{font-size:15px}
+.mini{font-size:14.5px;color:var(--muted);margin:-6px 0 10px}
+/* ---- top nav ---- */
+.navbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--gold);
+  display:flex;align-items:center;gap:8px;padding:8px 0;margin:0 0 18px}
+.navscroll{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;-ms-overflow-style:none}
+.navscroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-family:'Alexandria';font-size:13px;font-weight:600;color:var(--ink);
+  border:1px solid var(--hair);background:transparent;padding:7px 12px;border-radius:0;cursor:pointer;
+  white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-current="true"]{background:var(--ink-deep);color:var(--paper);border-color:var(--ink-deep)}
+.themebtn{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--hair);
+  background:transparent;cursor:pointer;color:var(--ink)}
+.themebtn:hover{border-color:var(--ink)}
+@media print{.navbar{display:none!important}}
+/* ---- dark ---- */
+@media screen{
+  html[data-theme="dark"]{--paper:#0D1726;--ink:#EDE7DA;--ink-deep:#FBF7EE;--muted:#9FAABB;
+    --gold:#C79A3B;--hair:#26364C;--wash:#14233A}
+  html[data-theme="dark"] .exam{background:#122036}
+  html[data-theme="dark"] .bname,html[data-theme="dark"] .leaf,html[data-theme="dark"] .mm .root{background:#122036}
+}
+.front{padding:10px 0 18px;border-bottom:1px solid var(--hair);margin-bottom:22px}
+.front .brand{font-family:'Alexandria';font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--gold)}
+.front h1{font-size:34px;margin:8px 0 6px}
+.front .sub{font-size:16px;color:var(--muted);max-width:560px}
+.front ol{margin:18px 0 0;padding-right:20px}
+.front ol li{margin:0 0 5px}
+.front .foot{margin-top:26px;border-top:1px solid var(--hair);padding-top:10px;font-size:13px;color:var(--muted)}
+@media print{
+  @page{size:A4;margin:15mm 14mm 14mm}
+  body{font-size:10.6pt;line-height:1.72}
+  .wrap{max-width:none;padding:0}
+  .unit{break-before:page;page-break-before:always;margin:0}
+  .cover{padding-bottom:10px;margin-bottom:14px}
+  .rule{margin:18px 0 6px;padding-top:9px}
+  h2{font-size:14pt}.hint{font-size:9pt}
+  .def{padding:7px 11px;margin:7px 0 10px;font-size:10.6pt}
+  table.nums{font-size:9.8pt}table.nums td{padding:4px 7px}
+  ul.tight li,ol.tight li{margin-bottom:1px}
+  .front{break-after:page;page-break-after:always}
+}
+</style>
+<style>
+.pts{font-size:16px;line-height:1.85}
+.mapwrap{margin:14px 0 10px;border:1px solid var(--hair);padding:10px;background:#fff}
+.mapwrap svg{width:100%;height:auto;display:block}
+.mm{display:flex;align-items:center;gap:0;padding:6px 0}
+.mm .root{flex:0 0 auto;border:2.5px solid var(--ink-deep);outline:1px solid var(--gold);outline-offset:3px;padding:16px 18px;font-family:'Alexandria';font-weight:700;font-size:17px;line-height:1.5;text-align:center;background:#fff;margin-left:26px}
+.mm .spine{flex:1;border-right:2px solid var(--ink-deep);padding-right:0}
+.mm .branches{display:flex;flex-direction:column;gap:12px;padding-right:16px}
+.br{display:flex;align-items:center;gap:12px;position:relative}
+.br::before{content:"";position:absolute;right:-16px;top:50%;width:16px;border-top:2px solid var(--ink-deep)}
+.bname{flex:0 0 190px;border:1.5px solid var(--ink-deep);padding:8px 10px;font-family:'Alexandria';font-weight:600;font-size:14px;text-align:center;background:#fff}
+.leaves{display:flex;flex-wrap:wrap;gap:6px;flex:1;border-right:1px dashed var(--hair);padding-right:10px}
+.leaf{border:1px solid var(--hair);padding:4px 9px;font-size:13px;background:#fff}
+.traps{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}
+.traps th{font-family:'Alexandria';font-size:13px;color:var(--muted);text-align:right;border-bottom:1px solid var(--hair);padding:6px 8px}
+.traps td{border-bottom:1px solid var(--hair);padding:7px 8px;vertical-align:top}
+.traps td.v{font-family:'Alexandria';font-weight:600;white-space:nowrap;color:var(--ink-deep)}
+.trapshead{margin:20px 0 6px}
+@media print{.trapshead{break-before:page;page-break-before:always}}
+@media print{.unit{break-before:page;page-break-before:always} .mapwrap{break-inside:avoid} body{font-size:10.6pt;line-height:1.6}}
+</style></head><body><div class="wrap">
+<div class="navbar"><div class="navscroll"><button class="chip" data-target="u1" aria-current="false">السكان</button><button class="chip" data-target="u2" aria-current="false">حقوق</button><button class="chip" data-target="u3" aria-current="false">الشفافية</button><button class="chip" data-target="u4" aria-current="false">سماحة</button><button class="chip" data-target="u5" aria-current="false">حقوق</button></div><button class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button></div>
+<div class="front"><h1>ملخص القضايا المجتمعية</h1>
+<div class="sub">الملخص في نقاط قصيرة، ثم خريطة ذهنية للوحدات الخمس، ثم فخاخ الكلمات.</div></div>
+<div class="unit" id="u1"><div class="cover"><h1>السكان في مصر</h1></div><ul class="tight pts"><li>٩٤٫٨ مليون نسمة، المرتبة ١٦ عالميًا والثالثة أفريقيًا.</li><li>الزيادة = المواليد − الوفيات + صافي الهجرة، والهجرة الخارجية حديثة وقليلة الأثر.</li><li>السبب الحقيقي: انخفاض كبير في الوفيات مع انخفاض محدود في المواليد.</li><li>الوفيات من ١٧ إلى ٥٫٧ في الألف، وتوقع الحياة ٧٣ و٧٥ سنة.</li><li>المأهول ٧٫٨٪ من المساحة فقط، والكثافة ٩٨٫٤ نسمة/كم².</li><li>سبعة مظاهر لانخفاض الخصائص: أمية ٢٥٫٨٪، مساهمة الإناث ١٨٫٣٪، بطالة ٩٫٩٪، سوء تغذية، فقر ٢٩٫٧٪، عشوائيات، اختلال التركيب العمري.</li><li>من هم أقل من ١٥ سنة: ٤٠٪ عام ١٩٨٦ ثم ٣٤٫٧٪ عام ٢٠١٧.</li><li>التداعيات: مياه ٥٠٠ م³ مقابل ١٠٠٠، أرض ٠٫١ فدان، عجز غذائي ٦٠٪، زحام، فصول، طاقة.</li><li>السياسات من الستينيات إلى استراتيجية ٢٠١٥–٢٠٣٠، وأثرها محدود.</li><li>التوقعات: ١١٤ مليونًا ثم ١٤٠ مليونًا عام ٢٠٥٠.</li><li>الهبة الديموغرافية: استغلال جيل الأطفال الحالي + استراتيجيات تخفض المواليد.</li><li>شرطها: نمو اقتصادي ثلاثة أمثال النمو السكاني، ودخل للفرد ١٥٠٪ مما هو عليه.</li></ul></div><div class="unit" id="u2"><div class="cover"><h1>حقوق الإنسان</h1></div><ul class="tight pts"><li>التعريف: ضمانات قانونية عامة وعالمية تثبت لكل إنسان بمجرد ولادته، بلا تمييز.</li><li>ثلاث خصائص: عامة، غير قابلة للتجزئة ومترابطة، غير قابلة للتصرف.</li><li>الإعلان العالمي ١٩٤٨، وثلاثون مادة، وأخذت به معظم دول العالم.</li><li>العهد الدولي للحقوق المدنية والسياسية ١٩٦٦: التنقل، قرينة البراءة، حرية الفكر، حظر التعذيب، منع الاعتقال التعسفي.</li><li>العهد الاقتصادي والاجتماعي والثقافي ١٩٦٦ ونفذ ١٩٧٦: الملكية، الضمان الاجتماعي، الصحة، التعليم.</li><li>التمييز العنصري ١٩٦٥ ونفذ ١٩٦٩.</li><li>التمييز ضد المرأة ١٩٧٩ ونفذت ١٩٨١.</li><li>مناهضة التعذيب ١٩٨٤ ونفذت ١٩٨٧.</li><li>حقوق الطفل ١٩٨٩.</li><li>المصادر الوطنية بالترتيب: الدستور، ثم القانون، ثم اللائحة التي لا تخالفه.</li><li>الدستور أعلى تشريع ويحتاج موافقة الشعب.</li><li>القانون يصدر من مجلس النواب ويوقعه رئيس الجمهورية وينشر في الجريدة الرسمية.</li></ul></div><div class="unit" id="u4"><div class="cover"><h1>الشفافية ومكافحة الفساد</h1></div><ul class="tight pts"><li>الشفافية: أداة للحد من الفساد، تقوم على العلانية والوضوح والمكاشفة والمصداقية والإفصاح والقانونية.</li><li>الشفافية نظم وإجراءات عملية، والنزاهة قيم معنوية.</li><li>النزاهة: الالتزام بالقيم وأخلاقيات العمل، والصدق والأمانة وعدم الإضرار بالآخرين.</li><li>الفساد: سوء استخدام المنصب العام لمصلحة خاصة، أو إساءة استعمال الوظيفة للإثراء.</li><li>ثلاثة أنواع: مالي، وإداري، وسياسي.</li><li>المالي: الرشوة، والاختلاس، وغسل الأموال، والكسب غير المشروع.</li><li>الرشوة ثلاثة أطراف: مرتشٍ، وراشٍ، ووسيط شريك.</li><li>الإداري: استغلال النفوذ الوظيفي، والمحسوبية والمحاباة والواسطة.</li><li>السياسي: دوافعه سياسية، بالتنصل من الواجبات لمصلحة حزب أو مجموعة.</li><li>سبعة أجهزة رقابية: نيابة الأموال العامة، وجهاز الكسب غير المشروع، والجهاز المركزي للمحاسبات، وهيئة الرقابة الإدارية، ومحاكم الأموال العامة، والنيابة الإدارية، والمجالس المحلية.</li><li>وسائل المكافحة: وقائية، وتعويض، واسترداد، ومصادرة، وبطلان العقود، وتشديد الجزاء والتعاون الدولي.</li><li>المادة ٢٠ من اتفاقية مكافحة الفساد ٢٠٠٣: الإثراء غير المشروع.</li><li>بعد الوفاة: رد الإثراء غير المشروع خلال سنتين.</li></ul></div><div class="unit" id="u5"><div class="cover"><h1>سماحة الأديان وآداب الحوار</h1></div><ul class="tight pts"><li>السماحة لغة: السهولة واللين. وتعاملاً: حسن المعاملة وترك المشاحة.</li><li>أهميتها: النجاة، وحب الناس، وفتح الرزق، والتنزه عن الشح، وأفضل الأعمال.</li><li>١٦ نوفمبر اليوم الدولي للتسامح، و١٩٩٥ سنة التسامح.</li><li>الدين لغة: ما يتدين به. واصطلاحًا: الخضوع للشعائر والتسليم بالكتب.</li><li>العقيدة: اسم مصدر من عَقَدَ يَعْقِدُ، ومصادرها أربعة، آخرها العلم الباطني والفراسة والرؤية المنامية.</li><li>الآداب: جمع الأدب، وأصله الدعاء، ومنه المأدبة. وإطلاقها عام وخاص.</li><li>مصادر الآداب ثلاثة: الفطرة، والعرف، والدين.</li><li>الحوار: المجاوبة ومراجعة الكلام. والجدال: المخاصمة والمنازعة.</li><li>الحوار لبيان الحجة، والجدال للمغالبة.</li><li>الحُوار بالضم: ولد الناقة. والحِوار بالكسر: المراجعة.</li><li>الآخر: الغير، وأصله أَأْخَر على وزن أَفْعَل، وتصغيره أُخَيِّر.</li><li>في المعاملات: تيسير العقود مع الآخر وتيسيط الإجراءات، ودليلها العقلي وجهان.</li><li>في الاجتماعيات: البر والإحسان، وتقديم الاجتماعيات على النوافل.</li><li>العنف: شدة تستهدف النفس أو الآخر. والإرهاب: إحداث القتل أو التخريب للضغط على الإدارة الحاكمة.</li><li>التكفير: الحكم بجحود الآخر للدين، أو ستر الذنب بالكفارات.</li><li>آداب الحوار ستة: الاعتراف بالآخر، وثقافة السلام، والاستفادة من الثقافات، والإصغاء، وضبط النفس، والانتهاء كالابتداء.</li><li>٢١ سبتمبر اليوم العالمي للسلام، و٤ فبراير ٢٠١٩ وثيقة الأخوة، و١٠ ديسمبر ١٩٤٨ الإعلان العالمي.</li><li>مادتا الدستور: ٥٤ للحرية الشخصية، و١٧ لمواجهة الإرهاب.</li></ul></div><div class="unit" id="u7"><div class="cover"><h1>حقوق وواجبات العاملين</h1></div><ul class="tight pts"><li>المعرفة القانونية صارت جزءًا من الكفاءة المهنية، لا معرفة هامشية.</li><li>قانون العمل ١٤ لسنة ٢٠٢٥ صدر ٣ مايو ونفذ ١ سبتمبر ٢٠٢٥.</li><li>قانون المسؤولية الطبية ١٣ لسنة ٢٠٢٥ بدأ تطبيقه أكتوبر ٢٠٢٥.</li><li>الخطأ المهني لا يُقاس بالمعايير الفنية وحدها، بل له آثار مدنية وجنائية وتأديبية وإدارية.</li><li>خمسة حدود فاصلة: العمل المشروع، والخطأ المهني، والإهمال، والمخالفة التأديبية، والجريمة.</li><li>النتيجة السيئة وحدها لا تعني خطأً ولا جريمة.</li><li>ثلاثة عشر حقًا للعامل، أولها الأجر وآخرها النشاط النقابي.</li><li>خمسة حقوق عامة: العمل والأجر، وبيئة آمنة، وعدم التمييز، والتدريب، والدفاع والتظلم.</li><li>خمسة واجبات عامة: الأصول المهنية، والترخيص، والأسرار، وحماية البيانات، والملكية الفكرية.</li><li>القوانين المشتركة: الدستور ٢٠١٤، وقانون العمل ١٤/٢٠٢٥.</li><li>الطبي: ٤١٥/١٩٥٤ و١٥٣/٢٠١٩، و١٢٧/١٩٥٥، و١٣/٢٠٢٥، و٢/٢٠١٨ و١٥٥/٢٠٢٦.</li><li>الهندسي: ٦٦/١٩٧٤، و١١٩/٢٠٠٨، و٤/١٩٩٤، و٥/٢٠١٥ و٩٠/٢٠١٨.</li><li>التكنولوجي: ١٠/٢٠٠٣ و١٧٢/٢٠٢٢، و١٧٥/٢٠١٨، و١٥١/٢٠٢٠، و٨٢/٢٠٠٢.</li><li>ثمانية مبادئ مشتركة: الترخيص، والكفاءة، والعناية، والتوثيق، والسرية، والبيانات، والملكية الفكرية، والمسؤولية.</li><li>ثلاثة أضلاع: العلم ما تستطيع، والأخلاق ما ينبغي، والقانون ما يجوز.</li></ul></div>
+<div class="unit"><div class="cover"><h1>الخريطة الذهنية</h1></div>
+<div class="mapwrap"><div class="mm"><div class="root">القضايا<br>المجتمعية</div><div class="spine"><div class="branches"><div class="br"><div class="bname">السكان في مصر</div><div class="leaves"><span class="leaf">٩٤٫٨ مليون نسمة</span><span class="leaf">الزيادة = مواليد − وفيات</span><span class="leaf">٧٫٨٪ مساحة مأهولة</span><span class="leaf">الهبة الديموغرافية</span></div></div><div class="br"><div class="bname">حقوق الإنسان</div><div class="leaves"><span class="leaf">ضمانات عامة وعالمية</span><span class="leaf">٣ خصائص</span><span class="leaf">الإعلان العالمي ١٩٤٨</span><span class="leaf">العهدان ١٩٦٦</span></div></div><div class="br"><div class="bname">الشفافية والفساد</div><div class="leaves"><span class="leaf">الشفافية نظم، والنزاهة قيم</span><span class="leaf">٣ أنواع للفساد</span><span class="leaf">٧ أجهزة رقابية</span><span class="leaf">٦ وسائل للمكافحة</span></div></div><div class="br"><div class="bname">سماحة الأديان والحوار</div><div class="leaves"><span class="leaf">السماحة والدين والعقيدة</span><span class="leaf">المعاملات والاجتماعيات</span><span class="leaf">نبذ العنف والتكفير</span><span class="leaf">٦ آداب للحوار</span></div></div><div class="br"><div class="bname">حقوق وواجبات العاملين</div><div class="leaves"><span class="leaf">القانون جزء من الكفاءة</span><span class="leaf">٥ حقوق و٥ واجبات</span><span class="leaf">قوانين القطاعات الثلاثة</span><span class="leaf">٨ مبادئ مشتركة</span></div></div></div></div></div></div>
+<div class="trapshead"><h2 style="margin:0">فخاخ الكلمات</h2></div>
+<table class="traps"><tr><th>الفخ</th><th>الضبط</th></tr><tr><td class="v">الشفافية / النزاهة</td><td>الشفافية إجراءات، والنزاهة قيم.</td></tr><tr><td class="v">١٩٦٥ و١٩٧٩</td><td>العنصري ١٩٦٥ ونفذ ١٩٦٩، والمرأة ١٩٧٩ ونفذت ١٩٨١.</td></tr><tr><td class="v">١٩٨٤ و١٩٨٩</td><td>التعذيب ١٩٨٤، والطفل ١٩٨٩.</td></tr><tr><td class="v">الرقابة الإدارية / المحاسبات</td><td>كلاهما في السبعة، والخلط بينهما هو الفخ.</td></tr><tr><td class="v">الحوار / الجدال</td><td>الحوار لبيان الحجة، والجدال للمغالبة.</td></tr><tr><td class="v">١٤ / ١٣ لسنة ٢٠٢٥</td><td>١٤ قانون العمل، و١٣ المسؤولية الطبية.</td></tr><tr><td class="v">٤١٥ / ١٢٧</td><td>٤١٥ الطب ١٩٥٤، و١٢٧ الصيدلة ١٩٥٥.</td></tr><tr><td class="v">٥٠٠ / ١٠٠٠ م³</td><td>٥٠٠ نصيب الفرد، و١٠٠٠ خط الفقر المائي.</td></tr><tr><td class="v">٣٤٫٧٪ / ٤٠٪</td><td>٤٠٪ عام ١٩٨٦، و٣٤٫٧٪ عام ٢٠١٧.</td></tr></table>
+</div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{ if(localStorage.getItem('nasq-theme')==='dark'){root.setAttribute('data-theme','dark');} }catch(e){}
+  var b=document.getElementById('themebtn');
+  function paint(){var d=root.getAttribute('data-theme')==='dark';
+    b.setAttribute('aria-pressed',d?'true':'false');
+    b.innerHTML=d?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';}
+  paint();
+  b.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d){root.removeAttribute('data-theme');}else{root.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('nasq-theme',d?'light':'dark');}catch(e){}
+    paint();
+  });
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var secs=chips.map(function(c){return document.getElementById(c.getAttribute('data-target'));});
+  function setActive(id){chips.forEach(function(c){c.setAttribute('aria-current',c.getAttribute('data-target')===id?'true':'false');});}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setActive(e.target.id);}});},{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    secs.forEach(function(s){if(s){io.observe(s);}});
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var t=document.getElementById(c.getAttribute('data-target'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});setActive(t.id);}
+  });});
+})();
+</script>
+</body></html>
