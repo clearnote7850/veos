@@ -67,21 +67,24 @@ table.nums td.v{font-family:'Alexandria';font-weight:600;color:var(--ink-deep);w
 /* ---- header ---- */
 .hdr{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--hair);overflow-x:clip}
 .hdr .row{display:flex;align-items:center;gap:11px;padding:11px 0 10px;direction:rtl}
-.hdr .mk{order:1}.hdr .brand{order:2}.hdr .div{order:3}.hdr .ttlwrap{order:4;min-width:0;flex:0 1 auto;overflow:hidden}.hdr .tools{order:5;margin-left:auto}
+.hdr .lockup{order:1;display:inline-flex;align-items:center;gap:7px;flex:0 0 auto}
+.hdr .div{order:2}.hdr .ttlwrap{order:3;min-width:0;flex:1 1 auto;overflow:hidden}.hdr .tools{order:4;margin-left:auto;flex:0 0 auto}
 .hdr .mk{width:26px;height:26px;border:1.6px solid var(--gold);position:relative;flex:0 0 auto}
 .hdr .mk i{position:absolute;inset:6px;background:var(--gold);display:block}
 .hdr .brand{font-family:'Alexandria';font-weight:700;font-size:14.5px;letter-spacing:.02em;color:var(--ink-deep);direction:ltr}
 .hdr .div{width:1px;height:22px;background:var(--hair);flex:0 0 auto}
-.hdr .ttl{display:block;font-family:'Alexandria';font-weight:700;font-size:15.5px;color:var(--ink-deep);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .ttl{display:block;font-family:'Alexandria';font-weight:600;font-size:13.5px;color:var(--muted);color:var(--ink-deep);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr .tools{display:flex;gap:8px;align-items:center}
 .hdr .themebtn{width:32px;height:32px;border:1px solid var(--hair);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .18s ease,background .18s ease}
 .hdr .themebtn:hover{border-color:var(--ink)}
 .hdr .themebtn:active{background:var(--wash)}
 /* pills */
-.navpills{display:flex;gap:7px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none;-ms-overflow-style:none;border-bottom:1px solid var(--hair)}
+.navpills{display:flex;gap:7px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none;-ms-overflow-style:none;border-bottom:1px solid var(--hair);
+  scroll-snap-type:x proximity;scroll-padding-inline:2px;padding-inline-end:26px;
+  -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%)}
 .navpills::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;font-family:'Alexandria';font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--hair);
+.pill{flex:0 0 auto;scroll-snap-align:start;font-family:'Alexandria';font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--hair);
   background:transparent;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
   transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}
 .pill:hover{border-color:var(--ink);transform:translateY(-1px)}
@@ -159,7 +162,7 @@ table.nums td.v{font-size:15px}
   li{break-inside:avoid}
   .navbar{display:none!important}
 }
-</style></head><body><div class="wrap"><header class="hdr"><div class="row"><span class="mk"><i></i></span><span class="brand">ClearNote</span><span class="div"></span><span class="ttlwrap"><span class="ttl">القضايا المجتمعية</span><span class="sub">شرح مكثف · خمس وحدات</span></span><span class="tools"><button class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button></span></div><nav class="navpills"><button class="pill" data-target="u1" aria-current="false">السكان</button><button class="pill" data-target="u2" aria-current="false">حقوق الإنسان</button><button class="pill" data-target="u3" aria-current="false">الشفافية</button><button class="pill" data-target="u4" aria-current="false">سماحة الأديان</button><button class="pill" data-target="u5" aria-current="false">العاملون</button></nav></header><div class="front"><h1>القضايا المجتمعية</h1><div class="sub">شرح مكثف للمقرر في خمس وحدات، بلا حشو. التعريفات منقولة بنصها من الملخص، وأُصلح فيها ما كسره الناسخ أو الطباعة فقط.</div><ol><li>السكان في مصر</li><li>حقوق الإنسان</li><li>الشفافية ومكافحة الفساد</li><li>سماحة الأديان وآداب الحوار مع الآخر</li><li>حقوق وواجبات العاملين بالقطاعات الطبية والهندسية والتكنولوجية</li></ol><div class="foot">هذه الوحدات الخمس هي التي لها أصل مكتوب في المادة. أما الديمقراطية والمواطنة، والشباب والبطالة، وتعليم الكبار ومحو الأمية، والتاريخ المصري القديم، والمتحف المصري الكبير، فلها أسئلة في المادة بلا نص شرح، ولم تُدرج هنا.</div></div><div class="unit" id="u1">
+</style></head><body><div class="wrap"><header class="hdr"><div class="row"><span class="lockup"><span class="mk"><i></i></span><span class="brand">ClearNote</span></span><span class="div"></span><span class="ttlwrap"><span class="ttl">شرح مكثف</span></span><span class="tools"><button class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي" aria-pressed="false"></button></span></div><nav class="navpills" id="navpills"><button class="pill" data-target="u1" aria-current="false">السكان</button><button class="pill" data-target="u2" aria-current="false">حقوق الإنسان</button><button class="pill" data-target="u3" aria-current="false">الشفافية</button><button class="pill" data-target="u4" aria-current="false">سماحة الأديان</button><button class="pill" data-target="u5" aria-current="false">العاملون</button></nav></header><div class="front"><h1>القضايا المجتمعية</h1><div class="sub">شرح مكثف للمقرر في خمس وحدات، بلا حشو. التعريفات منقولة بنصها من الملخص، وأُصلح فيها ما كسره الناسخ أو الطباعة فقط.</div><ol><li>السكان في مصر</li><li>حقوق الإنسان</li><li>الشفافية ومكافحة الفساد</li><li>سماحة الأديان وآداب الحوار مع الآخر</li><li>حقوق وواجبات العاملين بالقطاعات الطبية والهندسية والتكنولوجية</li></ol><div class="foot">هذه الوحدات الخمس هي التي لها أصل مكتوب في المادة. أما الديمقراطية والمواطنة، والشباب والبطالة، وتعليم الكبار ومحو الأمية، والتاريخ المصري القديم، والمتحف المصري الكبير، فلها أسئلة في المادة بلا نص شرح، ولم تُدرج هنا.</div></div><div class="unit" id="u1">
 <div class="cover"><div class="kicker">القضايا المجتمعية · الوحدة الأولى</div><h1>السكان في مصر</h1><div class="meta"><span><b>٦</b> صفحات أصلية</span><span><b>١٠</b> مباحث</span><span><b>٢٣</b> سؤالًا في البنكين</span></div></div>
 <div class="rule"><span class="num">١</span><h2>الصورة الكبيرة</h2></div>
 <p>بلغ عدد سكان مصر بالداخل نحو <b>٩٤٫٨ مليون</b> نسمة، أي نحو تسعة أضعاف ما كان عليه في بداية القرن الماضي. وهي المرتبة <b>١٦</b> بين دول العالم في عدد السكان، والثالثة أفريقيًا بعد نيجيريا وإثيوبيا.</p>
@@ -401,7 +404,10 @@ table.nums td.v{font-size:15px}
     try{localStorage.setItem('nasq-theme',d?'light':'dark');}catch(e){}
     paint();
   });
+  var nav=document.getElementById('navpills');
   var pills=[].slice.call(document.querySelectorAll('.pill'));
+  if(nav&&pills.length){var act=nav.querySelector('.pill[aria-current="true"]')||pills[0];
+    nav.scrollLeft = act.offsetLeft - nav.clientWidth/2 + act.clientWidth/2;}
   pills.forEach(function(p,i){p.style.transitionDelay=(i*55)+'ms';});
   requestAnimationFrame(function(){body.classList.add('loaded');});
   var secs=pills.map(function(p){return document.getElementById(p.getAttribute('data-target'));});
