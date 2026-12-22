@@ -19,7 +19,10 @@
 
 import { appendFileSync } from 'node:fs';
 
-const RESET_URL = 'https://clearnote7850.github.io/veos/index.html?reset=1';
+// الموقع الحقيقي اللي الطلبة بتستخدمه. لتغييره من غير كود: حط متغيّر
+// RECOVERY_RESET_URL في Settings → Secrets and variables → Actions → Variables.
+const DEFAULT_RESET_URL = 'https://kh0102442-bit.github.io/clearnote/index.html?reset=1';
+const RESET_URL = (process.env.RECOVERY_RESET_URL || '').trim() || DEFAULT_RESET_URL;
 const LINK_TTL_MS = 60 * 60 * 1000; // ساعة
 const MAX_PER_RUN = 10;
 const PHONE_RE = /^01[0-9]{9}$/;
@@ -32,6 +35,15 @@ function flushSummary() {
   const path = process.env.GITHUB_STEP_SUMMARY;
   if (!path || summaryLines.length === 0) return;
   appendFileSync(path, summaryLines.join('\n') + '\n');
+}
+
+// الترتيب بقى هنا بدل orderBy في Firestore، عشان الاستعلام ميحتجش فهرس مركّب.
+function toMillis(value) {
+  if (!value) return Number.MAX_SAFE_INTEGER; // اللي من غير تاريخ يروح الآخر
+  if (typeof value.toMillis === 'function') return value.toMillis();
+  if (value instanceof Date) return value.getTime();
+  const t = new Date(value).getTime();
+  return Number.isNaN(t) ? Number.MAX_SAFE_INTEGER : t;
 }
 
 function maskPhone(phone) {
@@ -67,7 +79,9 @@ export async function run({ deps, mode = 'pending', email = '', now = Date.now()
     return result;
   }
 
-  const pending = await deps.listPending(MAX_PER_RUN);
+  const pending = (await deps.listPending(MAX_PER_RUN))
+    .slice()
+    .sort((a, b) => toMillis(a.createdAt) - toMillis(b.createdAt));
   result.scanned = pending.length;
 
   if (pending.length === 0) {
@@ -219,10 +233,12 @@ async function buildRealDeps(env) {
 
   return {
     async listPending(limit) {
+      // من غير orderBy: الترتيب على createdAt كان محتاج فهرس مركّب
+      // (status + createdAt) ومكانش متعمل، فكان بيرجع FAILED_PRECONDITION
+      // وكل دورة تفشل. بنجيب المعلّق بس ونرتّب هنا.
       const snap = await db
         .collection('recovery_requests')
         .where('status', '==', 'pending')
-        .orderBy('createdAt', 'asc')
         .limit(limit)
         .get();
       return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -388,10 +404,22 @@ async function main() {
 }
 
 const isMain = process.argv[1] && process.argv[1].endsWith('mint-links.mjs');
+function explainError(e) {
+  const msg = String((e && e.message) || e || '');
+  if (msg.includes('RESOURCE_EXHAUSTED') || msg.includes('Quota exceeded')) {
+    return `Firestore رفض القراءة — كوتة المشروع اليومية خلصت (${msg}). المشروع على الخطة المجانية: ` +
+      'فعّل Blaze من Firebase Console → Usage and billing، أو استنى إعادة الضبط ١٠ صباحاً بتوقيت مصر.';
+  }
+  if (msg.includes('FAILED_PRECONDITION') && /index/i.test(msg)) {
+    return `الاستعلام محتاج فهرس ناقص (${msg}). افتح اللينك اللي في الرسالة واعمل الفهرس.`;
+  }
+  return msg;
+}
+
 if (isMain) {
   main().catch((e) => {
     flushSummary();
-    console.error(`::error::${e.message}`);
+    console.error(`::error::${explainError(e)}`);
     process.exit(1);
   });
 }
