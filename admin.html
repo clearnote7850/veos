@@ -4625,13 +4625,13 @@ async function markAllRead() {
     return;
   }
   try {
-    await markAllAdminNotificationsRead();
+    await markAllAdminNotificationsRead(adminNotifs);
     adminNotifs.forEach((n) => { n.read = true; });
     ntRefresh();
     showToast("تم تعليم الكل كمقروء");
   } catch (e) {
     console.error(e);
-    showToast("تعذّر تحديث الإشعارات");
+    showToast("تعذّر تحديث الإشعارات", "error");
   }
 }
 
