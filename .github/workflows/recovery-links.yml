@@ -1,9 +1,9 @@
 name: Recovery links
 
-# بيشتغل كل 5 دقايق، أو يدوي من تبويب Actions لعمل لينك لحساب واحد.
+# بيشتغل كل ربع ساعة، أو يدوي من تبويب Actions لعمل لينك لحساب واحد.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       email:
@@ -54,4 +54,5 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           RECOVERY_EMAIL: ${{ inputs.email }}
+          RECOVERY_RESET_URL: ${{ vars.RECOVERY_RESET_URL }}
         run: node mint-links.mjs
