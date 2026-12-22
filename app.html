@@ -828,6 +828,33 @@ function applyRoute(key) {
   } else {
     showView(key || 'home');
   }
+  syncRouteUrl(key);
+}
+
+/* العنوان يمشي مع اللي الطالب فاتحه: العقدة الحالية بتتكتب في اللينك،
+   فالريفريش بيرجّعه لنفس المكان بدل أول البرنامج. */
+let lastContentRoute = 'content:root';
+
+function syncRouteUrl(key) {
+  try {
+    const u = new URL(location.href);
+    const p = u.searchParams;
+    if (key && key.startsWith('content:')) {
+      lastContentRoute = key;
+      const id = key.slice('content:'.length);
+      if (id && id !== 'root') { p.set('node', id); p.delete('view'); }
+      else { p.delete('node'); p.set('view', 'content'); }
+    } else if (key === 'pomodoro') {
+      p.delete('node'); p.set('view', 'pomodoro');
+    } else if (!key || key === 'home') {
+      p.delete('node'); p.delete('view');
+    }
+    const q = p.toString();
+    const next = u.pathname + (q ? '?' + q : '') + u.hash;
+    if (next !== location.pathname + location.search + location.hash) {
+      history.replaceState(history.state, '', next);
+    }
+  } catch (e) { /* تجاهل */ }
 }
 
 function showView(view) {
@@ -1218,6 +1245,14 @@ function openPlayer(node) {
   document.getElementById('playerTitle').textContent = node.title || 'المحتوى';
   document.getElementById('lessonPlayer').classList.add('active');
   NavBack.openLayer('player', hidePlayer);
+
+  /* اللينك يحمل الدرس المفتوح، عشان الريفريش يرجّعه لنفس الدرس */
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set('node', node.id);
+    u.searchParams.delete('view');
+    history.replaceState(history.state, '', u.pathname + u.search);
+  } catch (e) { /* تجاهل */ }
 
   const listBox = document.getElementById('videoListContainer');
   const area = document.getElementById('videoPlayerArea');
@@ -1652,6 +1687,9 @@ window.closePlayer = function() {
 function hidePlayer() {
   const lp = document.getElementById('lessonPlayer');
   if (!lp.classList.contains('active')) return;
+
+  /* رجوع اللينك للمستوى اللي كان فيه الطالب */
+  syncRouteUrl(lastContentRoute || 'content:root');
 
   // 1) حفظ التقدم أولاً، وهو ما يحسب الفيديو المكتمل قبل المزامنة
   saveVideoProgress();
