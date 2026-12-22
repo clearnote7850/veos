@@ -449,6 +449,7 @@ import {
   collection, getDocs, query, where, doc, getDoc, setDoc, updateDoc, increment, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { NavBack } from "./js/nav-back.js";
+import { loadContentTree, contentTreeChanged } from "./js/content-cache.js";
 
 /* ===== غلاف آمن لمحرك الحركة =====
    إذا تعطّل motion.js لأي سبب تعمل الصفحة بشكلها الطبيعي */
@@ -524,9 +525,10 @@ function afterIntro(fn) {
   obs.observe(document.body, { childList: true, subtree: false });
 }
 
-/* ===== المحتوى: مزامنة حقيقية =====
-   onSnapshot بدل قراءة واحدة: أي تعديل من لوحة التحكم يوصل للصفحة
-   المفتوحة ويحدّث اللي على الشاشة من غير إعادة تحميل. */
+/* ===== المحتوى: تحميل من الكاش + نسخة =====
+   الشجرة بتتقرا مرة وتتخزن على الجهاز. مع كل فتحة بنقرا وثيقة نسخة
+   واحدة بس، ولو الأدمن عدّل المحتوى بنقرا الشجرة من جديد.
+   رجوع الطالب للتاب بيقرا النسخة (قراءة واحدة) ويحدّث لو اتغيرت. */
 let treeUnsub = null;
 
 function treeStamp(nodes) {
@@ -535,9 +537,9 @@ function treeStamp(nodes) {
 
 function startTreeSync() {
   if (treeUnsub) return;
+  treeUnsub = true;   // علامة إن المزامنة اشتغلت (مفيش unsub حقيقي بعد كده)
   let stamp = treeStamp(treeData);
-  treeUnsub = onSnapshot(collection(db, 'content_tree'), (snap) => {
-    const next = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const apply = (next) => {
     next.sort((a, b) => (a.order || 0) - (b.order || 0));
     const nextStamp = treeStamp(next);
     treeData = next;
@@ -550,7 +552,17 @@ function startTreeSync() {
       const m = /^content:(.+)$/.exec(cur || '');
       if (m) { renderLevel(m[1] === 'root' ? 'root' : m[1]); updateBreadcrumbs(m[1] === 'root' ? null : m[1]); }
     } catch (e) { /* ignore */ }
-  }, (e) => console.warn('content listener failed:', e));
+  };
+  /* الشجرة من الكاش: قراءة واحدة لوثيقة النسخة بدل تحميل الشجرة كلها مع كل فتحة.
+     أول مرة على الجهاز بتيجي الشجرة كاملة مرة واحدة وبتتخزن. */
+  loadContentTree(db).then(apply).catch((e) => console.warn('content load failed:', e));
+  /* لو المحتوى اتغير والطالب رجع للتاب: قراءة واحدة للنسخة وبنحدّث لو مختلفة */
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || !treeUnsub) return;
+    try {
+      if (await contentTreeChanged(db)) apply(await loadContentTree(db));
+    } catch (e) { /* ignore */ }
+  });
 }
 
 /* ===== Init ===== */

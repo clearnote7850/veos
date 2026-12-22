@@ -889,6 +889,7 @@ import {
   doc, getDoc, updateDoc,
   collection, getDocs, query, where, limit, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { loadContentTree } from "./js/content-cache.js";
 import {
   updatePassword, reauthenticateWithCredential, EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -1213,11 +1214,10 @@ async function loadSubsAndDevices() {
     });
   } catch (e) { console.warn('devices listener failed:', e); }
   try {
-    // اشتراك حقيقي: عناوين الاشتراكات ما تبقاش قديمة
-    onSnapshot(collection(db, 'content_tree'), (snap) => {
-      contentTree = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderSubs();
-    }, (e) => console.warn('content_tree listener failed:', e));
+    // الشجرة من الكاش: قراءة واحدة للنسخة بدل تحميل الشجرة كلها مع كل فتحة بروفايل
+    loadContentTree(db)
+      .then((nodes) => { contentTree = nodes; renderSubs(); })
+      .catch((e) => console.warn('content_tree load failed:', e));
   } catch (e) { console.warn('content_tree load failed:', e); }
 }
 function findNodeById(id) { return contentTree.find(n => n.id === id); }

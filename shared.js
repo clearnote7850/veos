@@ -1,7 +1,7 @@
 // ClearNote shared.js v5.0 — Privacy split (sensitive fields separated)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, serverTimestamp, collection, getDocs, addDoc, query, where, orderBy, limit, startAfter, onSnapshot, writeBatch, increment, arrayUnion, arrayRemove, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, serverTimestamp, collection, getDocs, getCountFromServer, addDoc, query, where, orderBy, limit, startAfter, onSnapshot, writeBatch, increment, arrayUnion, arrayRemove, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 export const firebaseConfig = {
   apiKey: "AIzaSyCHspBBXBG8DmLPOfKcqE8H8SmAjw5HGpQ",
@@ -755,6 +755,32 @@ export async function createAdminNotification(type, title, message, link = '', m
 
 export function listenUserNotifications(uid, cb) {
   const q = query(collection(db, 'notifications', uid, 'items'), orderBy('createdAt', 'desc'), limit(50));
+  return onSnapshot(q,
+    s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))),
+    e => { console.warn(e); cb([]); }
+  );
+}
+
+/** الإشعارات مرة واحدة — بتتنادى لما لوحة الإشعارات تفتح بس، مش مع كل صفحة */
+export async function fetchUserNotifications(uid, max = 50) {
+  const q = query(collection(db, 'notifications', uid, 'items'), orderBy('createdAt', 'desc'), limit(max));
+  const snap = await getDocs(q);
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+/** عدد غير المقروء — تجميع على السيرفر: تكلفته قراءة واحدة لكل ألف وثيقة، مش وثيقة لكل إشعار */
+export async function countUnreadNotifications(uid) {
+  try {
+    const snap = await getCountFromServer(query(collection(db, 'notifications', uid, 'items'), where('read', '==', false)));
+    return snap.data().count;
+  } catch (e) {
+    return 0;
+  }
+}
+
+/** متابعة غير المقروء بس (حد أقصى 5) — بدل قراءة 50 إشعار في كل صفحة مفتوحة */
+export function listenUnreadNotifications(uid, cb, max = 5) {
+  const q = query(collection(db, 'notifications', uid, 'items'), where('read', '==', false), limit(max));
   return onSnapshot(q,
     s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))),
     e => { console.warn(e); cb([]); }
@@ -1849,3 +1875,27 @@ export async function requestSubscription(uid, userName, subjectId, subjectName,
   return ref.id;
 }
 
+
+/* ============================================================
+   نسخة المحتوى — وثيقة واحدة في content_tree بترقّم الشجرة
+   الأدمن بيكتبها بعد أي تعديل، والطالب بيقراها (قراءة واحدة)
+   عشان يعرف يستخدم الكاش ولا يقرا الشجرة من جديد.
+   ============================================================ */
+export async function syncContentVersion(nodes) {
+  const clean = (nodes || []).filter(n => n && n.id && n.id !== '_meta');
+  let body;
+  try { body = JSON.stringify(clean); } catch (e) { body = String(clean.length); }
+  let h = 5381;
+  for (let i = 0; i < body.length; i++) h = (((h << 5) + h) ^ body.charCodeAt(i)) >>> 0;
+  const version = String(h);
+  const ref = doc(db, 'content_tree', '_meta');
+  try {
+    const cur = await getDoc(ref);
+    if (!cur.exists() || String(cur.data().version || '') !== version) {
+      await setDoc(ref, { version, count: clean.length, updatedAt: serverTimestamp() }, { merge: true });
+    }
+  } catch (e) {
+    console.warn('content version sync failed:', e);
+  }
+  return version;
+}

@@ -470,7 +470,7 @@ import {
   listenAdminNotifications, markAdminNotificationRead, markAllAdminNotificationsRead,
   listenAdminSubscriptionRequests, listenAdminVerificationRequests,
   createNotification, escapeHtml, getProfileHistory, uploadVideo, uploadHtmlFile,
-  migrateSensitiveData, getPrivateData, getContactValue
+  migrateSensitiveData, getPrivateData, getContactValue, syncContentVersion
 } from "./shared.js";
 
 import {
@@ -685,6 +685,8 @@ async function loadAllData() {
         if (typeof n.order !== "number") n.order = i;
       });
       treeData.sort((a, b) => a.order - b.order);
+      // رقم نسخة المحتوى: بيتكتب لما الشجرة تتغير بس، والطالب بيقراه عشان الكاش
+      try { await syncContentVersion(treeData); } catch (e) { console.warn('version sync failed:', e); }
     } else {
       failed.push("المحتوى");
     }
