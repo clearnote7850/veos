@@ -9,7 +9,7 @@
    يعتمد على shared.js بس. لو الصفحة عندها لوحة جاهزة
    (#notifPanel) بيستخدمها زي ما هي بدل ما يبني واحدة تانية.
    ========================================================= */
-import { onAuth, listenUserNotifications, markNotificationRead, markAllNotificationsRead, escapeHtml } from '../shared.js';
+import { onAuth, listenUnreadNotifications, countUnreadNotifications, fetchUserNotifications, markNotificationRead, markAllNotificationsRead, escapeHtml } from '../shared.js';
 
 const CSS = `
 .cnn-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;background:none;color:inherit;font-size:17px;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
@@ -54,6 +54,9 @@ let panel, overlay, body, badge, bell, list = [];
 let adopted = false;
 let firstSnapshot = true;
 let toastTimer = 0;
+/* العدّاد بيتجاب بتجميع واحد على السيرفر، والقائمة نفسها بتتقرا لما اللوحة تفتح بس */
+let unreadTotal = 0;
+let listLoaded = false;
 
 function buildPanel() {
   if (document.getElementById('notifPanel')) {
@@ -121,10 +124,11 @@ function fmt(n) {
 
 function render() {
   if (!badge) return;
-  const unread = list.filter((n) => !n.read).length;
+  const unread = unreadTotal;
   badge.textContent = unread > 9 ? '9+' : String(unread);
   badge.classList.toggle('show', unread > 0);
   if (!body) return;
+  if (!listLoaded) return;   // اللوحة لسه ما اتفتحتش: مش بنقرا الإشعارات إلا لما تفتح
   if (!list.length) {
     body.innerHTML = '<div class="cnn-empty">لا توجد إشعارات</div>';
     return;
@@ -161,10 +165,17 @@ function toast(n) {
   toastTimer = setTimeout(() => el.classList.remove('on'), 6000);
 }
 
-function open() {
+async function open() {
   if (!panel) return;
   panel.classList.add('active');
   if (overlay) overlay.classList.add('active');
+  if (!listLoaded && uid) {
+    try {
+      list = await fetchUserNotifications(uid, 50);
+      listLoaded = true;
+      render();
+    } catch (e) { console.warn('notifications load failed:', e); }
+  }
 }
 
 function close() {
@@ -175,16 +186,21 @@ function close() {
 
 let uid = null;
 
+async function refreshCount() {
+  if (!uid) return;
+  try { unreadTotal = await countUnreadNotifications(uid); render(); } catch (e) { /* ignore */ }
+}
+
 async function handleItem(id) {
   close();
   const n = list.find((x) => x.id === id);
   if (n && n.link) { window.location.href = n.link; return; }
-  if (uid) { try { await markNotificationRead(uid, id); } catch (e) { /* ignore */ } }
+  if (uid) { try { await markNotificationRead(uid, id); listLoaded = false; refreshCount(); } catch (e) { /* ignore */ } }
 }
 
 async function markAll() {
   if (!uid) return;
-  try { await markAllNotificationsRead(uid, list); } catch (e) { /* ignore */ }
+  try { await markAllNotificationsRead(uid, list); listLoaded = false; refreshCount(); } catch (e) { /* ignore */ }
 }
 
 function start() {
@@ -201,14 +217,20 @@ function start() {
     }
     uid = user.uid;
     if (bell) bell.style.display = '';
+    refreshCount();
     try {
-      listenUserNotifications(user.uid, (notifs) => {
+      /* بنتابع غير المقروء بس (حد أقصى 5) عشان الجرس ما يقراش 50 إشعار مع كل صفحة */
+      listenUnreadNotifications(user.uid, (notifs) => {
         const before = new Set(list.map((n) => n.id));
         const fresh = notifs.filter((n) => !before.has(n.id));
         const first = firstSnapshot;
         firstSnapshot = false;
-        list = notifs;
-        render();
+        if (fresh.length && listLoaded) {
+          const seen = new Set(list.map((n) => n.id));
+          fresh.forEach((n) => { if (!seen.has(n.id)) list.unshift(n); });
+          render();
+        }
+        refreshCount();
         if (!first && fresh.length) toast(fresh[0]);
       });
     } catch (e) {
