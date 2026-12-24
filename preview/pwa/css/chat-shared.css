@@ -1,0 +1,4923 @@
+/* ============================================================
+   css/chat-shared.css — الجزء 1/4
+   المحتوى: المتغيرات (فاتح/داكن/النظام)، الأساس، [hidden]،
+            الأيقونات، الأزرار، الصور الرمزية، الحركات المشتركة.
+   الأجزاء التالية:
+     2/4: الهيكل العام، الشريط الجانبي، التبويبات، الصفوف،
+          الحالات الفارغة، الهيكل الانتقالي، الإشعارات.
+     3/4: الغرفة (الترويسة، الشريط المثبَّت، التحميل، الرسائل،
+          الرد والتعديل، المحرر).
+     4/4: القوائم، الحوارات، شريط التفاعل، بحث المحادثة،
+          الوسائط، الإعدادات، التجاوب، تقليل الحركة.
+   الدمج: يُستبدل الملف القديم كاملاً بالأجزاء الأربعة بالترتيب.
+   ============================================================ */
+
+/* ---------- 1. المتغيرات ---------- */
+:root {
+  --cs-font: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+
+  --cs-bg: #eef2f6;
+  --cs-surface: #ffffff;
+  --cs-surface-2: #f5f7fa;
+  --cs-surface-3: #e9eef4;
+  --cs-border: #dfe5ec;
+  --cs-text: #111827;
+  --cs-text-2: #4b5563;
+  --cs-text-3: #7f8b9b;
+
+  --cs-primary: #2481cc;
+  --cs-primary-hover: #1b6cb0;
+  --cs-primary-soft: rgba(36, 129, 204, 0.12);
+  --cs-primary-contrast: #ffffff;
+  --cs-success: #2fa84f;
+  --cs-warning: #d98a1b;
+  --cs-danger: #e5484d;
+  --cs-danger-soft: rgba(229, 72, 77, 0.12);
+
+  --cs-bubble-mine: #d9efff;
+  --cs-bubble-mine-text: #0f172a;
+  --cs-bubble-theirs: #ffffff;
+  --cs-bubble-theirs-text: #111827;
+  --cs-meta: #7f8b9b;
+  --cs-tick: #7f8b9b;
+  --cs-tick-read: #2481cc;
+  --cs-day-bg: rgba(20, 28, 40, 0.3);
+  --cs-day-text: #ffffff;
+  --cs-wallpaper-color: #e6ecf2;
+  --cs-wallpaper-image: none;
+  --cs-overlay: rgba(15, 23, 42, 0.45);
+
+  --cs-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --cs-shadow-2: 0 4px 16px rgba(15, 23, 42, 0.12);
+  --cs-shadow-3: 0 16px 40px rgba(15, 23, 42, 0.22);
+
+  --cs-radius-xl: 20px;
+  --cs-radius-lg: 14px;
+  --cs-radius-md: 10px;
+  --cs-radius-sm: 6px;
+
+  --cs-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cs-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --cs-dur-fast: 140ms;
+  --cs-dur: 220ms;
+  --cs-dur-slow: 340ms;
+
+  --cs-header-h: 60px;
+  --cs-tabs-h: 48px;
+  --cs-sidebar-w: 360px;
+  --cs-kb: 0px;
+
+  /* أسماء مختصرة مستقرة تعتمد على المتغيرات أعلاه */
+  --cs-accent: var(--cs-primary);
+  --cs-accent-soft: var(--cs-primary-soft);
+  --cs-chip: var(--cs-surface-2);
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --cs-bg: #0e1621;
+  --cs-surface: #17212b;
+  --cs-surface-2: #1e2c3a;
+  --cs-surface-3: #243447;
+  --cs-border: #2b3b4e;
+  --cs-text: #f5f7fa;
+  --cs-text-2: #aebccc;
+  --cs-text-3: #7d8da0;
+
+  --cs-primary: #3a9de0;
+  --cs-primary-hover: #56afeb;
+  --cs-primary-soft: rgba(58, 157, 224, 0.16);
+  --cs-primary-contrast: #ffffff;
+  --cs-success: #4fbf6a;
+  --cs-warning: #e0a13a;
+  --cs-danger: #ef5f63;
+  --cs-danger-soft: rgba(239, 95, 99, 0.16);
+
+  --cs-bubble-mine: #2b5278;
+  --cs-bubble-mine-text: #ffffff;
+  --cs-bubble-theirs: #182533;
+  --cs-bubble-theirs-text: #f5f7fa;
+  --cs-meta: #8ea1b5;
+  --cs-tick: #8ea1b5;
+  --cs-tick-read: #6ec1ff;
+  --cs-day-bg: rgba(15, 23, 33, 0.55);
+  --cs-day-text: #ffffff;
+  --cs-wallpaper-color: #0b1218;
+  --cs-overlay: rgba(0, 0, 0, 0.6);
+
+  --cs-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --cs-shadow-2: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --cs-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    --cs-bg: #0e1621;
+    --cs-surface: #17212b;
+    --cs-surface-2: #1e2c3a;
+    --cs-surface-3: #243447;
+    --cs-border: #2b3b4e;
+    --cs-text: #f5f7fa;
+    --cs-text-2: #aebccc;
+    --cs-text-3: #7d8da0;
+
+    --cs-primary: #3a9de0;
+    --cs-primary-hover: #56afeb;
+    --cs-primary-soft: rgba(58, 157, 224, 0.16);
+    --cs-primary-contrast: #ffffff;
+    --cs-success: #4fbf6a;
+    --cs-warning: #e0a13a;
+    --cs-danger: #ef5f63;
+    --cs-danger-soft: rgba(239, 95, 99, 0.16);
+
+    --cs-bubble-mine: #2b5278;
+    --cs-bubble-mine-text: #ffffff;
+    --cs-bubble-theirs: #182533;
+    --cs-bubble-theirs-text: #f5f7fa;
+    --cs-meta: #8ea1b5;
+    --cs-tick: #8ea1b5;
+    --cs-tick-read: #6ec1ff;
+    --cs-day-bg: rgba(15, 23, 33, 0.55);
+    --cs-day-text: #ffffff;
+    --cs-wallpaper-color: #0b1218;
+    --cs-overlay: rgba(0, 0, 0, 0.6);
+
+    --cs-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --cs-shadow-2: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --cs-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+    color-scheme: dark;
+  }
+}
+
+/* ---------- 2. الأساس وإعادة الضبط ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--cs-font);
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+input,
+textarea {
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+textarea {
+  resize: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--cs-primary);
+}
+
+::selection {
+  background: var(--cs-primary-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+/* سمة hidden يجب أن تتغلب على أي display في الواجهة */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 3. الأيقونات ----------
+   كل أيقونة تُنشأ داخل <span class="cs-ico"> يحوي <svg>.
+   الحجم يُضبط على الغلاف، وSVG يملأ الغلاف دائماً.
+   ---------------------------------------------------------- */
+.cs-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  line-height: 0;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.cs-ico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* قاعدة احتياطية: أي SVG داخل الواجهة خارج .cs-ico يأخذ 20px */
+.cs-root svg,
+.cs-overlay svg,
+.cs-menu svg,
+.cs-reactbar svg,
+.cs-toasts svg {
+  width: 20px;
+  height: 20px;
+  max-width: 100%;
+  flex: 0 0 auto;
+}
+
+.cs-ico-xs {
+  width: 13px;
+  height: 13px;
+}
+
+.cs-ico-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.cs-ico-lg {
+  width: 40px;
+  height: 40px;
+  color: var(--cs-text-3);
+}
+
+.cs-ico-xl {
+  width: 56px;
+  height: 56px;
+  color: var(--cs-text-3);
+}
+
+/* علامة التوثيق بجانب الاسم */
+.cs-verified {
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 4px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+}
+
+/* ---------- 4. الأزرار ---------- */
+.cs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--cs-text-2);
+  transition:
+    background var(--cs-dur-fast) var(--cs-ease),
+    color var(--cs-dur-fast) var(--cs-ease),
+    transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-icon-btn:hover:not(:disabled) {
+  background: var(--cs-surface-3);
+  color: var(--cs-text);
+}
+
+.cs-icon-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.cs-icon-btn-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.cs-icon-btn-accent {
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+}
+
+.cs-icon-btn-accent:hover:not(:disabled) {
+  background: var(--cs-primary-hover);
+  color: var(--cs-primary-contrast);
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background var(--cs-dur-fast) var(--cs-ease),
+    transform var(--cs-dur-fast) var(--cs-ease),
+    filter var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cs-btn-primary {
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+}
+
+.cs-btn-primary:hover:not(:disabled) {
+  background: var(--cs-primary-hover);
+}
+
+.cs-btn-ghost {
+  background: var(--cs-surface-3);
+  color: var(--cs-text);
+}
+
+.cs-btn-ghost:hover:not(:disabled) {
+  background: var(--cs-border);
+}
+
+.cs-btn-danger {
+  background: var(--cs-danger);
+  color: #ffffff;
+}
+
+.cs-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+/* ---------- 5. الصور الرمزية ----------
+   اللون يأتي من --hue الذي تضعه الواجهة لكل صورة.
+   ---------------------------------------------------------- */
+.cs-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  background: linear-gradient(
+    135deg,
+    hsl(var(--hue, 200) 62% 60%),
+    hsl(var(--hue, 200) 60% 42%)
+  );
+}
+
+.cs-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-avatar-sm {
+  width: 48px;
+  height: 48px;
+  font-size: 17px;
+}
+
+.cs-avatar-md {
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+}
+
+.cs-avatar-lg {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+/* ---------- 6. الحركات المشتركة ----------
+   تُستعمل من الأجزاء اللاحقة. لا تُعرَّف الحركة نفسها أكثر من مرة.
+   ---------------------------------------------------------- */
+@keyframes cs-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cs-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes cs-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cs-pop {
+  0% {
+    transform: scale(0.97);
+  }
+  55% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cs-heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.06);
+  }
+  60% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cs-flash {
+  0% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  20% {
+    box-shadow: 0 0 0 6px var(--cs-primary-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes cs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cs-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes cs-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cs-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+@keyframes cs-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cs-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes cs-list-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cs-badge-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cs-react-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cs-jump-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cs-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* ============================================================
+   css/chat-shared.css — الجزء 2/4
+   يحتوي: 7) الهيكل العام والتجاوب، 8) الشريط الجانبي والبحث،
+   9) التبويبات، 10) صفوف المحادثات، 11) الحالات الفارغة،
+   12) الهيكل الانتقالي، 13) الإشعارات.
+   الجزء 1/4 يحتوي المتغيرات والأيقونات والأزرار والصور الرمزية والحركات المشتركة.
+   ============================================================ */
+
+/* ---------- 7) الهيكل العام ---------- */
+.cs-root {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font-family: var(--cs-font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--cs-surface);
+}
+
+.cs-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--cs-bg);
+}
+
+/* حاوية الغرفة: تملأ المساحة المتبقية داخل المحتوى الرئيسي */
+.cs-room-host {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* الهاتف: القائمة شاشة كاملة، والمحادثة تنزلق فوقها */
+@media (max-width: 819px) {
+  .cs-sidebar {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .cs-main {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    visibility: hidden;
+    transform: translate3d(-100%, 0, 0);
+    transition:
+      transform var(--cs-dur-slow) var(--cs-ease),
+      visibility 0s linear var(--cs-dur-slow);
+    will-change: transform;
+  }
+
+  :dir(ltr) .cs-main {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  .cs-main.has-chat {
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--cs-dur-slow) var(--cs-ease),
+      visibility 0s;
+  }
+
+  :dir(ltr) .cs-main.has-chat {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .cs-root.has-chat .cs-sidebar {
+    visibility: hidden;
+    transition: visibility 0s linear var(--cs-dur-slow);
+  }
+}
+
+/* الكمبيوتر والجهاز اللوحي: الشريطان جنباً إلى جنب */
+@media (min-width: 820px) {
+  .cs-sidebar {
+    flex: 0 0 var(--cs-sidebar-w);
+    width: var(--cs-sidebar-w);
+    border-inline-end: 1px solid var(--cs-border);
+  }
+
+  .cs-main {
+    position: relative;
+    flex: 1 1 auto;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cs-root {
+    --cs-sidebar-w: 380px;
+  }
+}
+
+/* ---------- 8) الشريط الجانبي والبحث ---------- */
+.cs-side-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 56px;
+  padding-block: 10px 6px;
+  padding-inline: 14px 12px;
+}
+
+.cs-side-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--cs-text);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-side-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+}
+
+.cs-search {
+  position: relative;
+  flex: none;
+  max-height: 0;
+  padding-inline: 12px;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transition:
+    max-height var(--cs-dur) var(--cs-ease),
+    padding var(--cs-dur) var(--cs-ease),
+    opacity var(--cs-dur-fast) var(--cs-ease),
+    visibility 0s linear var(--cs-dur);
+}
+
+.cs-search.is-open {
+  max-height: 72px;
+  padding-block: 4px 10px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    max-height var(--cs-dur) var(--cs-ease),
+    padding var(--cs-dur) var(--cs-ease),
+    opacity var(--cs-dur-fast) var(--cs-ease),
+    visibility 0s;
+}
+
+.cs-search-input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin: 0;
+  padding-inline: 40px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 16px; /* 16px يمنع التكبير التلقائي على iOS */
+  outline: none;
+  transition:
+    background var(--cs-dur-fast) var(--cs-ease),
+    border-color var(--cs-dur-fast) var(--cs-ease),
+    box-shadow var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-search-input::placeholder {
+  color: var(--cs-text-3);
+}
+
+.cs-search-input:focus {
+  background: var(--cs-surface);
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-primary-soft);
+}
+
+.cs-search-ico {
+  position: absolute;
+  inset-inline-start: 26px;
+  top: calc(4px + 21px);
+  transform: translateY(-50%);
+  color: var(--cs-text-3);
+  pointer-events: none;
+}
+
+/* ---------- 9) التبويبات ---------- */
+/* على الكمبيوتر يظهر شريط تمرير رفيع، والعجلة الأفقية والسحب يعملان */
+.cs-tabs {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 2px;
+  height: var(--cs-tabs-h);
+  padding-inline: 6px;
+  border-bottom: 1px solid var(--cs-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cs-border) transparent;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.cs-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.cs-tabs::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--cs-border);
+}
+
+.cs-tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1 0 max-content;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  margin: 0;
+  padding-inline: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--cs-text-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: color var(--cs-dur-fast) var(--cs-ease), opacity var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-tab:hover {
+  color: var(--cs-text);
+}
+
+.cs-tab:active {
+  opacity: 0.7;
+}
+
+.cs-tab:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: -4px;
+  border-radius: var(--cs-radius-sm);
+}
+
+.cs-tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--cs-primary);
+  transform: scaleX(0);
+  transition: transform var(--cs-dur) var(--cs-ease);
+}
+
+.cs-tab.is-active {
+  color: var(--cs-text);
+  font-weight: 700;
+}
+
+.cs-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.cs-tab-label {
+  white-space: nowrap;
+}
+
+.cs-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: var(--cs-surface-3);
+  color: var(--cs-text-2);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-tab.is-active .cs-tab-count {
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+}
+
+/* ---------- 10) صفوف المحادثات ---------- */
+.cs-list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-block: 4px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cs-border) transparent;
+  transition: opacity var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-list.is-switching {
+  opacity: 0.35;
+}
+
+.cs-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: background var(--cs-dur-fast) var(--cs-ease);
+}
+
+/* فاصل خفيف يبدأ بعد الصورة الرمزية */
+.cs-row::after {
+  content: "";
+  position: absolute;
+  inset-inline: 76px 14px;
+  bottom: 0;
+  height: 1px;
+  background: var(--cs-border);
+  pointer-events: none;
+}
+
+.cs-row:last-child::after {
+  display: none;
+}
+
+@media (hover: hover) {
+  .cs-row:hover {
+    background: var(--cs-surface-2);
+  }
+}
+
+.cs-row:active {
+  background: var(--cs-surface-2);
+}
+
+.cs-row:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--cs-primary);
+  outline-offset: -2px;
+}
+
+.cs-row.is-pinned {
+  background: color-mix(in srgb, var(--cs-surface-2) 55%, transparent);
+}
+
+.cs-row.is-active,
+.cs-row.is-active:hover {
+  background: var(--cs-primary-soft);
+}
+
+/* طلب محادثة وارد: شريط بارز على الحافة */
+.cs-row.is-request::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--cs-primary);
+}
+
+.cs-row.is-blocked .cs-row-avatar {
+  filter: grayscale(0.8);
+  opacity: 0.55;
+}
+
+.cs-row.is-blocked .cs-row-title {
+  color: var(--cs-text-3);
+}
+
+.cs-row.is-enter {
+  animation: cs-list-in var(--cs-dur) var(--cs-ease) both;
+}
+
+.cs-row.is-leaving {
+  pointer-events: none;
+  animation: cs-row-out 200ms var(--cs-ease) both;
+}
+
+.cs-row-avatar {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.cs-row-avatar > .cs-avatar,
+.cs-row-avatar > .cs-avatar-sm,
+.cs-row-avatar > .cs-avatar-md,
+.cs-row-avatar > .cs-avatar-lg {
+  width: 100%;
+  height: 100%;
+}
+
+.cs-row-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cs-row-top,
+.cs-row-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-row-bottom {
+  min-height: 20px;
+}
+
+.cs-row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--cs-text);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-row-top .cs-verified {
+  flex: none;
+  margin-inline-start: 4px;
+  vertical-align: -3px;
+}
+
+.cs-row-time {
+  flex: none;
+  color: var(--cs-text-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cs-row.has-unread .cs-row-title {
+  font-weight: 800;
+}
+
+.cs-row.has-unread .cs-row-time {
+  color: var(--cs-primary);
+  font-weight: 700;
+}
+
+.cs-row-preview {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--cs-text-2);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-row-preview.is-accent {
+  color: var(--cs-primary);
+}
+
+.cs-row-preview.is-muted {
+  color: var(--cs-text-3);
+}
+
+.cs-row-preview.is-typing {
+  color: var(--cs-primary);
+  font-weight: 600;
+}
+
+.cs-row-badges {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+}
+
+.cs-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: cs-badge-pop var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-badge.is-muted {
+  background: var(--cs-surface-3);
+  color: var(--cs-text-2);
+}
+
+.cs-badge-ico {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: var(--cs-text-3);
+}
+
+.cs-badge-ico > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cs-list-empty {
+  margin: 0;
+  padding: 40px 24px;
+  color: var(--cs-text-3);
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@keyframes cs-row-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- 11) الحالات الفارغة ---------- */
+.cs-empty {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 32px 24px;
+  color: var(--cs-text-2);
+  text-align: center;
+  animation: cs-in var(--cs-dur-slow) var(--cs-ease) both;
+}
+
+.cs-empty-art {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  color: var(--cs-primary);
+  background: radial-gradient(circle at 30% 25%, var(--cs-primary-soft), var(--cs-surface-2) 75%);
+  box-shadow: var(--cs-shadow-1);
+  animation: cs-float 4.2s ease-in-out infinite;
+}
+
+.cs-root .cs-empty-art svg {
+  width: 52px;
+  height: 52px;
+}
+
+.cs-empty-title {
+  margin: 0;
+  color: var(--cs-text);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.cs-empty-sub {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--cs-text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@keyframes cs-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* ---------- 12) الهيكل الانتقالي ---------- */
+/* البنية المتوقعة: .cs-skel-row يحتوي .cs-skel-avatar وغلافاً (div) فيه .cs-skel-line */
+.cs-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  padding-inline: 14px;
+}
+
+.cs-skel-row > div {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-skel,
+.cs-skel-avatar,
+.cs-skel-line {
+  background: linear-gradient(
+    90deg,
+    var(--cs-surface-2) 0%,
+    var(--cs-surface-3) 50%,
+    var(--cs-surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: cs-skel-sweep 1.3s linear infinite;
+}
+
+.cs-skel {
+  display: block;
+  border-radius: var(--cs-radius-sm);
+}
+
+.cs-skel-avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.cs-skel-line {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.cs-skel-line.w-60 {
+  width: 60%;
+}
+
+.cs-skel-line.w-85 {
+  width: 85%;
+}
+
+@keyframes cs-skel-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- 13) الإشعارات ---------- */
+.cs-toasts {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + var(--cs-kb, 0px));
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px;
+  pointer-events: none;
+}
+
+.cs-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(440px, 100%);
+  min-height: 44px;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  box-shadow: var(--cs-shadow-2);
+  pointer-events: auto;
+  animation: cs-toast-in var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-toast.is-success {
+  border-color: color-mix(in srgb, var(--cs-success) 40%, var(--cs-border));
+}
+
+.cs-toast.is-danger {
+  border-color: color-mix(in srgb, var(--cs-danger) 40%, var(--cs-border));
+}
+
+.cs-toast.is-leaving {
+  animation: cs-toast-out var(--cs-dur-fast) var(--cs-ease) both;
+}
+
+.cs-toast-ico {
+  display: inline-flex;
+  flex: none;
+  color: var(--cs-primary);
+}
+
+.cs-toast-ico > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cs-toast.is-success .cs-toast-ico {
+  color: var(--cs-success);
+}
+
+.cs-toast.is-danger .cs-toast-ico {
+  color: var(--cs-danger);
+}
+
+.cs-toast.is-info .cs-toast-ico {
+  color: var(--cs-primary);
+}
+
+.cs-toast-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* ============================================================
+   css/chat-shared.css — الجزء 3/4
+   يحتوي: 14) حاوية الغرفة والترويسة، 15) الشريط المثبَّت والتحميل،
+   16) منطقة الرسائل، 17) الفواصل، 18) الفقاعات والحالات،
+   19) محتوى الفقاعة، 20) التفاعلات والإرسال الفاشل،
+   21) أدوات الرسالة والسحب للرد، 22) الرد والتعديل،
+   23) شريط الحظر والطلبات، 24) المحرّر، 25) زر النزول.
+   الجزء 1/4 والجزء 2/4 يحتويان الأساس والهيكل والصفوف.
+   ============================================================ */
+
+/* ---------- 14) حاوية الغرفة والترويسة ---------- */
+/* الغرفة تملأ .cs-room-host بالكامل. padding-bottom يرفع المحرّر فوق لوحة المفاتيح. */
+.cs-room {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: var(--cs-kb, 0px);
+  background: var(--cs-bg);
+}
+
+.cs-room-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: var(--cs-header-h);
+  padding-inline: 8px 10px;
+  background: var(--cs-surface);
+  border-bottom: 1px solid var(--cs-border);
+}
+
+@media (min-width: 820px) {
+  .cs-room-head {
+    gap: 10px;
+    padding-inline: 16px 12px;
+  }
+}
+
+/* زر الرجوع للهاتف فقط، والكمبيوتر يعرض القائمة بجانب المحادثة */
+.cs-back {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-text-2);
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-back:hover {
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+}
+
+.cs-back:active {
+  transform: scale(0.92);
+}
+
+.cs-back:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 820px) {
+  .cs-back {
+    display: none;
+  }
+}
+
+/* منطقة الهوية (الصورة والاسم والحالة) تفتح لوحة الإعدادات عند النقر */
+.cs-room-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--cs-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease);
+}
+
+@media (hover: hover) {
+  .cs-room-who:hover {
+    background: var(--cs-surface-2);
+  }
+}
+
+.cs-room-who:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 1px;
+}
+
+.cs-room-avatar {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.cs-room-avatar > * {
+  width: 100%;
+  height: 100%;
+}
+
+.cs-room-names {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cs-room-title {
+  overflow: hidden;
+  color: var(--cs-text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-room-sub {
+  overflow: hidden;
+  color: var(--cs-text-3);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-room-sub.is-typing {
+  color: var(--cs-primary);
+  font-weight: 600;
+}
+
+.cs-room-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+}
+
+/* ---------- 15) الشريط المثبَّت وحالة التحميل ---------- */
+.cs-pinned {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding-block: 6px;
+  padding-inline: 14px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  animation: cs-in var(--cs-dur) var(--cs-ease) both;
+  transition: background var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-pinned::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
+  background: var(--cs-primary);
+}
+
+@media (hover: hover) {
+  .cs-pinned:hover {
+    background: var(--cs-surface-2);
+  }
+}
+
+.cs-pinned:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: -2px;
+}
+
+.cs-pinned-ico {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+}
+
+.cs-pinned-ico > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cs-pinned-body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cs-pinned-label {
+  color: var(--cs-primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cs-pinned-text {
+  overflow: hidden;
+  color: var(--cs-text-2);
+  font-size: 13.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-pinned-count {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--cs-surface-3);
+  color: var(--cs-text-2);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* جسم الغرفة يملأ المساحة، وقائمة الرسائل تملأه بالتمرير */
+.cs-room-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cs-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--cs-wallpaper-color);
+  background-image: var(--cs-wallpaper-image);
+  background-size: cover;
+  background-position: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cs-border) transparent;
+}
+
+.cs-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cs-scroll::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: var(--cs-border);
+}
+
+.cs-loader {
+  display: flex;
+  justify-content: center;
+  padding-block: 6px;
+}
+
+.cs-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cs-border);
+  border-top-color: var(--cs-primary);
+  border-radius: 50%;
+  animation: cs-spin 0.8s linear infinite;
+}
+
+/* ---------- 16) منطقة الرسائل ---------- */
+/* العناصر تبدأ من الأعلى، لكن المحادثات القصيرة تُدفع إلى الأسفل بهامش تلقائي آمن للتمرير */
+.cs-thread {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding: 8px 10px 14px;
+}
+
+.cs-thread > :first-child {
+  margin-block-start: auto;
+}
+
+/* حاوية الرسائل الفارغة فوق الخلفية */
+.cs-room-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 24px;
+  color: var(--cs-text-2);
+  text-align: center;
+  pointer-events: none;
+  animation: cs-in var(--cs-dur-slow) var(--cs-ease) both;
+}
+
+.cs-room-empty p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- 17) الفواصل ---------- */
+.cs-day {
+  position: sticky;
+  top: 6px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin-block: 10px 6px;
+  pointer-events: none;
+}
+
+.cs-sep-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--cs-day-bg);
+  color: var(--cs-day-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* فاصل الرسائل غير المقروءة: خطان يحيطان بالعنوان */
+.cs-unread {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 14px 8px;
+  color: var(--cs-primary);
+}
+
+.cs-unread::before,
+.cs-unread::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--cs-primary) 35%, transparent);
+}
+
+.cs-unread .cs-sep-label {
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+  font-weight: 700;
+}
+
+/* ---------- 18) الرسائل والفقاعات ---------- */
+/*
+  البنية: .cs-msg-row يحتوي .cs-bubble، ويحتوي أيضاً أبناء تلتف إلى سطر مستقل
+  (.cs-reactions و.cs-fail) عبر flex-wrap، وأدوات الرسالة وأيقونة السحب مطلقتان.
+  .cs-meta داخل .cs-bubble.
+*/
+.cs-msg-row {
+  --cs-swipe-sign: 1;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  row-gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  margin-block-start: 10px;
+  padding-inline: 4px;
+  touch-action: pan-y;
+}
+
+.cs-msg-row.is-join-prev {
+  margin-block-start: 2px;
+}
+
+/* اتجاه السحب للرد: الفقاعة تتحرك نحو الفراغ المتاح، وتظهر الأيقونة في الجهة المكشوفة */
+.cs-msg-row.is-mine {
+  justify-content: flex-end;
+  --cs-swipe-sign: -1;
+}
+
+.cs-msg-row.is-theirs {
+  justify-content: flex-start;
+}
+
+.cs-msg-row:dir(rtl) {
+  --cs-swipe-sign: -1;
+}
+
+.cs-msg-row.is-mine:dir(rtl) {
+  --cs-swipe-sign: 1;
+}
+
+.cs-msg-row.is-enter {
+  animation: cs-msg-in var(--cs-dur) var(--cs-ease) both;
+}
+
+.cs-msg-row.is-pop {
+  animation: cs-pop var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-msg-row.is-leaving {
+  pointer-events: none;
+  animation: cs-msg-out 220ms var(--cs-ease) both;
+}
+
+.cs-msg-row.is-flash .cs-bubble {
+  animation: cs-flash 1300ms var(--cs-ease) both;
+}
+
+.cs-msg-row.is-heart .cs-bubble {
+  animation: cs-heartbeat 520ms var(--cs-spring) both;
+}
+
+.cs-msg-row.is-sending .cs-bubble {
+  opacity: 0.72;
+}
+
+.cs-msg-row.is-failed .cs-bubble {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cs-danger) 60%, transparent),
+    var(--cs-shadow-1);
+}
+
+.cs-bubble {
+  position: relative;
+  min-width: 0;
+  max-width: min(78%, 540px);
+  padding: 7px 12px 6px;
+  border-radius: 18px;
+  background: var(--cs-bubble-theirs);
+  color: var(--cs-bubble-theirs-text);
+  box-shadow: var(--cs-shadow-1);
+  overflow-wrap: anywhere;
+  transform: translate3d(calc(var(--p, 0) * 84px * var(--cs-swipe-sign, 1)), 0, 0);
+  transition: opacity var(--cs-dur-fast) var(--cs-ease);
+}
+
+/* مسح الفقاعة (clearfix) حتى يحتوي الارتفاع على .cs-meta العائم */
+.cs-bubble::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* عند الإفلات تعود الفقاعة بنابض، ولا يوجد انتقال أثناء السحب نفسه */
+.cs-bubble.is-snap {
+  transition:
+    transform 260ms var(--cs-spring),
+    opacity var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-msg-row.is-mine .cs-bubble {
+  background: var(--cs-bubble-mine);
+  color: var(--cs-bubble-mine-text);
+  border-end-end-radius: 6px;
+}
+
+.cs-msg-row.is-theirs .cs-bubble {
+  border-end-start-radius: 6px;
+}
+
+/* رسائل متتابعة من المرسل نفسه: الزاوية العلوية على جانب المرسل تُضغط */
+.cs-msg-row.is-mine.is-join-prev .cs-bubble {
+  border-start-end-radius: 6px;
+}
+
+.cs-msg-row.is-theirs.is-join-prev .cs-bubble {
+  border-start-start-radius: 6px;
+}
+
+/* الوقت والحالة داخل الفقاعة في الزاوية السفلية، والنص يلتف حولهما */
+.cs-meta {
+  float: inline-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline-start: 10px;
+  margin-block-start: 5px;
+  color: var(--cs-meta);
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cs-msg-row.is-mine .cs-meta {
+  color: color-mix(in srgb, var(--cs-bubble-mine-text) 72%, transparent);
+}
+
+.cs-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-edited {
+  margin-inline-end: 2px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.cs-pin-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+}
+
+.cs-pin-mark > svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* حالة الرسالة: ساعة للإرسال، ✓ للمرسلة، ✓✓ للمقروءة، تنبيه للفاشلة */
+.cs-status {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 14px;
+  color: var(--cs-tick);
+  transition: color var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-status > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cs-status.is-sending {
+  opacity: 0.8;
+}
+
+.cs-status.is-read {
+  color: var(--cs-tick-read);
+}
+
+.cs-status.is-failed {
+  color: var(--cs-danger);
+}
+
+/* ---------- 19) محتوى الفقاعة ---------- */
+.cs-text {
+  display: block;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.cs-text:empty {
+  display: none;
+}
+
+.cs-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.cs-msg-row.is-theirs .cs-link {
+  color: var(--cs-primary);
+}
+
+/* اقتباس الرسالة المردود عليها */
+.cs-quote {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-inline-start: 3px solid currentColor;
+  border-radius: var(--cs-radius-sm);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cs-msg-row.is-theirs .cs-quote {
+  border-inline-start-color: var(--cs-primary);
+}
+
+.cs-quote:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.cs-quote-name {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-quote-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+/* شارة "مُعاد توجيهها من" */
+.cs-fwd-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-end: 4px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.cs-fwd-label > svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* الصور داخل الفقاعة: حافة كاملة مع نسبة العرض للارتفاع المحجوزة مسبقاً */
+.cs-img-link {
+  display: block;
+  margin: -3px -6px 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.cs-img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  min-height: 80px;
+  object-fit: contain;
+  background: var(--cs-surface-3);
+}
+
+/* الصورة وحدها دون نص تأخذ حافة أقل */
+.cs-bubble:has(> .cs-img-link:only-child) {
+  padding: 3px;
+}
+
+.cs-bubble:has(> .cs-img-link:only-child) .cs-img-link {
+  margin: 0;
+}
+
+.cs-bubble:has(> .cs-img-link:only-child) .cs-meta {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-end: 8px;
+  float: none;
+  margin: 0;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+
+/* بطاقة الملف العامة (الاحتياط عندما لا تُعرض عبر ChatMedia) */
+.cs-file {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 200px;
+  margin-block-end: 4px;
+  padding: 2px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cs-file-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.cs-file-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cs-file-body strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cs-file-body small {
+  opacity: 0.75;
+  font-size: 12px;
+}
+
+/* مرفق لا يمكن عرضه */
+.cs-attach-fallback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 4px;
+  padding: 8px 10px;
+  border: 1px dashed color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 12px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* ---------- 20) التفاعلات والإرسال الفاشل ---------- */
+/* تلتف إلى سطر مستقل تحت الفقاعة، ومحاذاتها تتبع جهة المرسل */
+.cs-reactions {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 4px;
+  box-sizing: border-box;
+  margin-block-start: -1px;
+  padding-inline: 8px;
+}
+
+.cs-msg-row.is-mine .cs-reactions {
+  justify-content: flex-end;
+}
+
+.cs-msg-row.is-theirs .cs-reactions {
+  justify-content: flex-start;
+}
+
+.cs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin: 0;
+  padding-inline: 7px;
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  background: var(--cs-chip);
+  color: var(--cs-text-2);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background var(--cs-dur-fast) var(--cs-ease),
+    border-color var(--cs-dur-fast) var(--cs-ease),
+    transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-chip:active {
+  transform: scale(0.94);
+}
+
+.cs-chip:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.cs-chip.is-mine {
+  background: var(--cs-primary-soft);
+  border-color: color-mix(in srgb, var(--cs-primary) 45%, transparent);
+  color: var(--cs-primary);
+}
+
+.cs-chip-emoji {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.cs-chip-n {
+  font-weight: 700;
+}
+
+/* شريط فشل الإرسال: نص وأزرار إعادة المحاولة والحذف */
+.cs-fail {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  box-sizing: border-box;
+  margin-block-start: 2px;
+  padding-inline: 8px;
+  color: var(--cs-danger);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cs-fail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  margin: 0;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-fail-btn:active {
+  transform: scale(0.95);
+}
+
+.cs-fail-btn.is-danger {
+  background: var(--cs-danger-soft);
+  color: var(--cs-danger);
+}
+
+.cs-fail-btn:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 21) أدوات الرسالة والسحب للرد ---------- */
+/* على الكمبيوتر: شريط أدوات يظهر عند التمرير فوق الرسالة */
+.cs-msg-tools {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.96);
+  transition:
+    opacity var(--cs-dur-fast) var(--cs-ease),
+    transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-msg-row.is-mine .cs-msg-tools {
+  inset-inline-start: 6px;
+}
+
+.cs-msg-row.is-theirs .cs-msg-tools {
+  inset-inline-end: 6px;
+}
+
+@media (hover: hover) {
+  .cs-msg-row:hover .cs-msg-tools,
+  .cs-msg-row:focus-within .cs-msg-tools {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.cs-msg-tool {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-text-2);
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), color var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-msg-tool > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cs-msg-tool:hover {
+  background: var(--cs-surface-2);
+  color: var(--cs-primary);
+}
+
+.cs-msg-tool:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 1px;
+}
+
+/* أيقونة الرد الظاهرة أثناء السحب على الهاتف، في الجهة المكشوفة من الفقاعة */
+.cs-swipe-ico {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.6);
+  inset-inline-start: 14px;
+}
+
+.cs-msg-row.is-mine .cs-swipe-ico {
+  inset-inline-start: auto;
+  inset-inline-end: 14px;
+}
+
+.cs-swipe-ico > svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --p نسبة من 0 إلى 1 من أقصى مسافة سحب (84px). تظهر الأيقونة مع السحب، وتكبر */
+.cs-msg-row.is-swiping {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cs-msg-row.is-swiping .cs-swipe-ico {
+  opacity: min(1, calc(var(--p, 0) * 1.6));
+  transform: translateY(-50%) scale(calc(0.6 + min(var(--p, 0), 1) * 0.4));
+}
+
+@media (pointer: coarse) {
+  .cs-bubble {
+    -webkit-touch-callout: none;
+  }
+}
+
+/* ---------- 22) الرد والتعديل ---------- */
+.cs-ctx {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-height: 52px;
+  padding-block: 6px;
+  padding-inline: 14px 8px;
+  border-top: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  animation: cs-in var(--cs-dur) var(--cs-ease) both;
+}
+
+.cs-ctx::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
+  background: var(--cs-primary);
+}
+
+.cs-ctx.is-edit::before {
+  background: var(--cs-warning);
+}
+
+.cs-ctx-ico {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+}
+
+.cs-ctx-ico > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cs-ctx.is-edit .cs-ctx-ico {
+  background: color-mix(in srgb, var(--cs-warning) 18%, transparent);
+  color: var(--cs-warning);
+}
+
+.cs-ctx.is-edit .cs-ctx-title {
+  color: var(--cs-warning);
+}
+
+.cs-ctx-body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cs-ctx-title {
+  color: var(--cs-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cs-ctx-text {
+  overflow: hidden;
+  color: var(--cs-text-2);
+  font-size: 13.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 23) شريط الحظر والطلبات ---------- */
+/* يحل محل المحرّر عندما لا يمكن الكتابة */
+.cs-gate {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+  text-align: center;
+  animation: cs-in var(--cs-dur) var(--cs-ease) both;
+}
+
+.cs-gate-text {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--cs-text-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cs-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---------- 24) المحرّر ---------- */
+.cs-composer {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--cs-border);
+  background: var(--cs-surface);
+}
+
+.cs-composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.cs-attach {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-text-2);
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), color var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-attach > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cs-attach:hover {
+  background: var(--cs-surface-2);
+  color: var(--cs-primary);
+}
+
+.cs-attach:active {
+  transform: scale(0.92);
+}
+
+.cs-attach:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.cs-input-wrap {
+  display: flex;
+  align-items: flex-end;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  padding-inline: 4px;
+  border-radius: 22px;
+  background: var(--cs-surface-2);
+  transition: box-shadow var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-input-wrap:focus-within {
+  box-shadow: 0 0 0 2px var(--cs-primary-soft);
+}
+
+/* 16px يمنع التكبير التلقائي على iOS. الارتفاع ينمو حتى ROOM.INPUT_MAX_PX */
+.cs-input {
+  display: block;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 160px;
+  margin: 0;
+  padding: 10px 12px 10px 14px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cs-input::placeholder {
+  color: var(--cs-text-3);
+}
+
+/* زر الإرسال يعمل كمايكروفون عند الفراغ، وكإرسال عند وجود نص */
+.cs-send {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+  box-shadow: var(--cs-shadow-1);
+  cursor: pointer;
+  transition:
+    transform var(--cs-dur-fast) var(--cs-ease),
+    background var(--cs-dur-fast) var(--cs-ease),
+    color var(--cs-dur-fast) var(--cs-ease),
+    opacity var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-send > svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .cs-send:hover:not(:disabled) {
+    background: var(--cs-primary-hover);
+  }
+}
+
+.cs-send:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.cs-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cs-send:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.cs-send.is-mic {
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+  box-shadow: none;
+}
+
+/* ---------- 25) زر النزول لآخر الرسائل ---------- */
+.cs-jump {
+  position: absolute;
+  inset-inline-end: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cs-surface);
+  color: var(--cs-primary);
+  box-shadow: var(--cs-shadow-2);
+  cursor: pointer;
+  animation: cs-jump-in var(--cs-dur) var(--cs-spring) both;
+  transition: transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-jump > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cs-jump:active {
+  transform: scale(0.92);
+}
+
+.cs-jump:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.cs-jump-badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-start: -4px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: cs-badge-pop var(--cs-dur) var(--cs-spring) both;
+}
+
+/* ---------- الحركات الجديدة لهذا الجزء ---------- */
+@keyframes cs-msg-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, -4px, 0);
+  }
+}
+/* ============================================================
+   css/chat-shared.css — الجزء 4/4 (نهاية الملف) — النسخة المعدّلة
+   القوائم، الحوارات، شريط التفاعل، بحث المحادثة، إعادة التوجيه،
+   الوسائط، الإعدادات، التركيز، التجاوب، تقليل الحركة.
+
+   التعديل: منع انكماش بنرات لوحة الإعدادات (.cs-set-body > *)
+   ============================================================ */
+
+/* ---------- 26) متغيرات احتياطية (غير معرّفة في الأجزاء السابقة) ---------- */
+:root {
+  --cs-swatch-bg: var(--cs-surface-3);
+  --cs-swipe-progress: 0;
+  --cs-progress: 0%;
+  --h: 200;
+  --d: 0ms;
+}
+
+/* ---------- 27) القوائم ---------- */
+.cs-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 200px;
+  max-width: min(92vw, 300px);
+  max-height: min(70dvh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  box-shadow: var(--cs-shadow-3);
+  font-family: var(--cs-font);
+  transform-origin: top center;
+  animation: cs-menu-in var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-menu.is-leaving {
+  animation: cs-out 160ms var(--cs-ease) both;
+  pointer-events: none;
+}
+
+/* وضع الورقة السفلية (الهاتف): يتجاوز الموضع الذي تضعه الواجهة */
+.cs-menu.is-sheet {
+  top: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  max-height: 80dvh;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--cs-radius-xl) var(--cs-radius-xl) 0 0;
+  border-inline: 0;
+  border-bottom: 0;
+  animation: cs-sheet-in var(--cs-dur-slow) var(--cs-spring) both;
+}
+
+.cs-menu.is-sheet::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 4px auto 8px;
+  border-radius: 4px;
+  background: var(--cs-surface-3);
+}
+
+.cs-menu.is-sheet.is-leaving {
+  animation: cs-out 200ms var(--cs-ease) both;
+}
+
+.cs-menu-title {
+  padding: 8px 12px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cs-text-3);
+  user-select: none;
+}
+
+.cs-menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  border: 0;
+  background: var(--cs-border);
+}
+
+.cs-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--cs-radius-sm);
+  background: transparent;
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-menu-item:active:not(:disabled) { transform: scale(0.98); }
+
+.cs-menu-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cs-menu-item > .cs-ico {
+  flex-shrink: 0;
+  color: var(--cs-text-2);
+}
+
+.cs-menu-item.is-danger { color: var(--cs-danger); }
+.cs-menu-item.is-danger > .cs-ico { color: var(--cs-danger); }
+
+.cs-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .cs-menu-item:hover:not(:disabled) { background: var(--cs-surface-2); }
+  .cs-menu-item.is-danger:hover:not(:disabled) { background: var(--cs-danger-soft); }
+}
+
+/* ---------- 28) الحوارات ---------- */
+.cs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--cs-overlay);
+  color: var(--cs-text);
+  font-family: var(--cs-font);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--cs-dur) var(--cs-ease), visibility 0s linear var(--cs-dur);
+}
+
+.cs-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.cs-overlay.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cs-overlay.is-open .cs-dialog {
+  animation: cs-menu-in var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-dialog {
+  width: min(92vw, 380px);
+  max-height: min(88dvh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-xl);
+  box-shadow: var(--cs-shadow-3);
+}
+
+.cs-dialog-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--cs-text);
+}
+
+.cs-dialog.is-danger .cs-dialog-title { color: var(--cs-danger); }
+
+.cs-dialog-body {
+  display: grid;
+  gap: 10px;
+}
+
+.cs-dialog-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--cs-text-2);
+  overflow-wrap: anywhere;
+}
+
+.cs-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.cs-dialog-actions > .cs-btn {
+  flex: 0 1 auto;
+  min-width: 96px;
+}
+
+.cs-dialog.is-primary .cs-btn-primary {
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+}
+
+.cs-dialog.is-danger .cs-btn-primary {
+  background: var(--cs-danger);
+  color: #fff;
+}
+
+.cs-dialog.is-danger .cs-btn-primary:hover {
+  filter: brightness(0.94);
+}
+
+/* ---------- 29) شريط التفاعل السريع ---------- */
+.cs-reactbar {
+  position: fixed;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  box-shadow: var(--cs-shadow-2);
+  font-family: var(--cs-font);
+  transform-origin: bottom center;
+  animation: cs-menu-in var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-reactbar::-webkit-scrollbar { display: none; }
+
+.cs-react-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-text-2);
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform var(--cs-dur-fast) var(--cs-spring), background var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+  animation: cs-pop var(--cs-dur) var(--cs-spring) backwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+.cs-react-btn:active { transform: scale(0.88); }
+
+.cs-react-btn.is-on { background: var(--cs-primary-soft); }
+
+.cs-react-btn.is-remove {
+  font-family: var(--cs-font);
+  color: var(--cs-text-2);
+  background: var(--cs-surface-2);
+}
+
+@media (hover: hover) {
+  .cs-react-btn:hover {
+    transform: scale(1.2);
+    background: var(--cs-surface-2);
+  }
+  .cs-react-btn.is-on:hover { background: var(--cs-primary-soft); }
+}
+
+/* ---------- 30) بحث المحادثة ---------- */
+.cs-findbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: var(--cs-surface-2);
+  border-bottom: 0 solid var(--cs-border);
+  transition:
+    max-height var(--cs-dur) var(--cs-ease),
+    padding var(--cs-dur) var(--cs-ease),
+    opacity var(--cs-dur) var(--cs-ease),
+    border-width var(--cs-dur) var(--cs-ease);
+}
+
+.cs-findbar.is-open {
+  max-height: 64px;
+  padding-inline: 12px;
+  padding-block: 8px;
+  opacity: 1;
+  border-bottom-width: 1px;
+}
+
+.cs-findbar-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color var(--cs-dur-fast) var(--cs-ease), box-shadow var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-findbar-input::placeholder { color: var(--cs-text-3); }
+
+.cs-findbar-input:focus {
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-primary-soft);
+}
+
+.cs-findbar-count {
+  min-width: 52px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cs-text-3);
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-findbar-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cs-radius-sm);
+  background: transparent;
+  color: var(--cs-text-2);
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-findbar-btn:active:not(:disabled) { transform: scale(0.92); }
+
+.cs-findbar-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .cs-findbar-btn:hover:not(:disabled) {
+    background: var(--cs-surface-3);
+    color: var(--cs-text);
+  }
+}
+
+/* ---------- 31) إعادة التوجيه ---------- */
+.cs-dialog:has(.cs-fwd-wrap) {
+  width: min(94vw, 420px);
+  max-height: min(88dvh, 640px);
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-fwd-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cs-fwd-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cs-text-3);
+}
+
+.cs-fwd-search {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color var(--cs-dur-fast) var(--cs-ease), box-shadow var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-fwd-search::placeholder { color: var(--cs-text-3); }
+
+.cs-fwd-search:focus {
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-primary-soft);
+}
+
+.cs-fwd-list {
+  flex: 1 1 auto;
+  min-height: 120px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+
+.cs-fwd-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--cs-radius-md);
+  background: transparent;
+  color: var(--cs-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-fwd-row > [class*="cs-avatar"] {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+.cs-fwd-row.is-selected { background: var(--cs-primary-soft); }
+
+.cs-fwd-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cs-fwd-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--cs-text-3);
+  border-radius: 50%;
+  color: var(--cs-primary-contrast);
+  transition: background var(--cs-dur-fast) var(--cs-ease), border-color var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-fwd-check > * {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-spring);
+}
+
+.cs-fwd-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cs-fwd-row.is-selected .cs-fwd-check {
+  background: var(--cs-primary);
+  border-color: var(--cs-primary);
+}
+
+.cs-fwd-row.is-selected .cs-fwd-check > * {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cs-fwd-empty {
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cs-text-3);
+}
+
+@media (hover: hover) {
+  .cs-fwd-row:hover { background: var(--cs-surface-2); }
+  .cs-fwd-row.is-selected:hover { background: var(--cs-primary-soft); }
+}
+
+/* ---------- 32) الوسائط ---------- */
+
+/* تنبيهات خفيفة تُضاف إلى body */
+.cs-media-flash-host {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 1300;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(92vw, 420px);
+  pointer-events: none;
+  font-family: var(--cs-font);
+  color: var(--cs-text);
+}
+
+.cs-media-flash-host:empty { display: none; }
+
+.cs-media-flash {
+  max-width: 100%;
+  padding: 10px 16px;
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  box-shadow: var(--cs-shadow-2);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity var(--cs-dur) var(--cs-ease),
+    transform var(--cs-dur) var(--cs-spring);
+}
+
+.cs-media-flash.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.cs-media-flash.is-leaving {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+}
+
+.cs-media-flash.is-info {
+  border-color: color-mix(in srgb, var(--cs-primary) 40%, var(--cs-border));
+}
+
+.cs-media-flash.is-success {
+  color: var(--cs-success);
+  border-color: color-mix(in srgb, var(--cs-success) 45%, var(--cs-border));
+}
+
+.cs-media-flash.is-danger {
+  color: var(--cs-danger);
+  border-color: color-mix(in srgb, var(--cs-danger) 45%, var(--cs-border));
+}
+
+/* غلاف نوافذ الوسائط */
+.cs-media-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--cs-overlay);
+  color: var(--cs-text);
+  font-family: var(--cs-font);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--cs-dur) var(--cs-ease), visibility 0s linear var(--cs-dur);
+}
+
+.cs-media-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cs-media-overlay.is-open .cs-media-dialog,
+.cs-media-overlay.is-open .cs-voice-dialog {
+  animation: cs-menu-in var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-media-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 520px);
+  max-height: min(90dvh, 780px);
+  min-height: 0;
+  overflow: hidden;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-xl);
+  box-shadow: var(--cs-shadow-3);
+}
+
+.cs-media-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 12px 12px 10px 16px;
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-media-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-media-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-text-2);
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-media-close:active { transform: scale(0.92); }
+
+.cs-media-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.cs-media-preview {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  max-height: 46dvh;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+}
+
+.cs-media-preview-img {
+  display: block;
+  max-width: 100%;
+  max-height: 46dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.cs-media-preview-video {
+  display: block;
+  width: 100%;
+  max-height: 46dvh;
+  background: #000;
+  object-fit: contain;
+}
+
+.cs-media-preview-audio {
+  display: block;
+  width: 100%;
+}
+
+.cs-media-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+}
+
+.cs-media-file > :not(.cs-media-file-ext) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cs-media-file-ext {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 56px;
+  padding: 0 4px;
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-media-file-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--cs-text-3);
+}
+
+.cs-media-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-media-field > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cs-text-3);
+}
+
+.cs-media-name,
+.cs-media-caption,
+.cs-media-field > input,
+.cs-media-field > textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color var(--cs-dur-fast) var(--cs-ease), box-shadow var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-media-caption,
+.cs-media-field > textarea {
+  min-height: 76px;
+  max-height: 180px;
+  resize: vertical;
+}
+
+.cs-media-name:focus,
+.cs-media-caption:focus,
+.cs-media-field > input:focus,
+.cs-media-field > textarea:focus {
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-primary-soft);
+}
+
+.cs-media-progress {
+  display: grid;
+  gap: 8px;
+}
+
+.cs-media-bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--cs-surface-3);
+}
+
+.cs-media-bar-fill {
+  height: 100%;
+  max-width: 100%;
+  width: var(--cs-progress);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cs-primary), var(--cs-primary-hover));
+  transition: width var(--cs-dur) linear;
+}
+
+.cs-media-status {
+  font-size: 12px;
+  color: var(--cs-text-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-media-error {
+  padding: 10px 12px;
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-danger-soft);
+  color: var(--cs-danger);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.cs-media-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--cs-border);
+}
+
+.cs-media-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease), opacity var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-media-btn:active:not(:disabled) { transform: scale(0.97); }
+
+.cs-media-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cs-media-btn.primary {
+  background: var(--cs-primary);
+  border-color: transparent;
+  color: var(--cs-primary-contrast);
+}
+
+.cs-media-btn.ghost { background: transparent; }
+
+@media (hover: hover) {
+  .cs-media-btn.primary:hover:not(:disabled) { background: var(--cs-primary-hover); }
+  .cs-media-btn.ghost:hover:not(:disabled) { background: var(--cs-surface-2); }
+}
+
+/* التسجيل الصوتي */
+.cs-voice-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(94vw, 380px);
+  padding: 22px 20px 18px;
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-xl);
+  box-shadow: var(--cs-shadow-3);
+  font-family: var(--cs-font);
+}
+
+.cs-voice-dialog .cs-media-foot {
+  justify-content: center;
+  padding: 0;
+  border-top: 0;
+}
+
+.cs-voice-record {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cs-voice-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cs-text-2);
+}
+
+.cs-voice-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cs-danger);
+  animation: cs-rec-pulse 1.2s ease-in-out infinite;
+}
+
+.cs-voice-time {
+  direction: ltr;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cs-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-voice-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 64px;
+  direction: ltr;
+}
+
+.cs-voice-bar {
+  flex: 0 0 4px;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--cs-primary);
+  transform: scaleY(0.15);
+  transform-origin: center;
+  transition: transform 90ms linear;
+}
+
+/* مشغّل الصوت داخل الفقاعة */
+.cs-audio {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-width: min(240px, 70vw);
+  max-width: 100%;
+  direction: ltr;
+}
+
+.cs-audio-play {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+  font-size: 13px;
+  line-height: 1;
+  text-indent: 2px;
+  cursor: pointer;
+  transition: transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-audio-play:active { transform: scale(0.92); }
+
+.cs-audio-seek {
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cs-primary);
+  cursor: pointer;
+}
+
+.cs-audio-time {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-audio-rate {
+  height: 24px;
+  min-width: 38px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.cs-msg-row.is-mine .cs-audio-play {
+  background: var(--cs-bubble-mine-text);
+  color: var(--cs-bubble-mine);
+}
+
+.cs-msg-row.is-mine .cs-audio-seek {
+  accent-color: var(--cs-bubble-mine-text);
+}
+
+/* الصور والفيديو داخل الفقاعة */
+.cs-media-img-btn {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cs-radius-md);
+  overflow: hidden;
+  background: var(--cs-surface-3);
+  line-height: 0;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-media-img-btn:active { transform: scale(0.99); }
+
+.cs-media-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(60dvh, 420px);
+  object-fit: cover;
+  animation: cs-media-fade 0.3s var(--cs-ease) both;
+}
+
+.cs-media-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(60dvh, 420px);
+  border-radius: var(--cs-radius-md);
+  background: #000;
+}
+
+/* بطاقة الملف (المعتمدة في chat-media.js) */
+.cs-file-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: min(220px, 70vw);
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--cs-radius-md);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-file-card-ext {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 48px;
+  padding: 0 4px;
+  border-radius: var(--cs-radius-sm);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-file-card-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+}
+
+.cs-file-card-meta > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-file-card-meta > :first-child {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cs-file-card-meta > :not(:first-child) {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.cs-file-card-dl {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.cs-file-card.is-broken {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .cs-file-card:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+}
+
+/* المكبّرة */
+.cs-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.92);
+  color: #fff;
+  font-family: var(--cs-font);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--cs-dur) var(--cs-ease), visibility 0s linear var(--cs-dur);
+}
+
+.cs-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.cs-lightbox-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.cs-lightbox-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0 12px 16px;
+}
+
+.cs-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: zoom-in;
+  animation: cs-media-fade 0.25s var(--cs-ease) both;
+}
+
+.cs-lightbox.is-zoomed .cs-lightbox-stage {
+  display: block;
+  overflow: auto;
+  padding: 0;
+}
+
+.cs-lightbox.is-zoomed .cs-lightbox-img {
+  max-width: none;
+  max-height: none;
+  width: 180%;
+  cursor: zoom-out;
+}
+
+.cs-lightbox-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-lightbox-btn:active { transform: scale(0.92); }
+
+@media (hover: hover) {
+  .cs-lightbox-btn:hover { background: rgba(255, 255, 255, 0.22); }
+}
+
+/* أيقونات الطبقات التي تعمل خارج .cs-root */
+.cs-media-overlay svg,
+.cs-lightbox svg,
+.cs-media-flash-host svg,
+.cs-set-overlay svg,
+.cs-set-toast svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ---------- 33) الإعدادات ---------- */
+.cs-set-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  display: flex;
+  justify-content: start;
+  align-items: stretch;
+  background: var(--cs-overlay);
+  color: var(--cs-text);
+  font-family: var(--cs-font);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--cs-dur) var(--cs-ease), visibility 0s linear var(--cs-dur);
+}
+
+.cs-set-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* حوار التأكيد/الإبلاغ فوق لوحة الإعدادات */
+.cs-set-overlay.is-top {
+  z-index: 1180;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.cs-set-overlay.is-open .cs-set-panel {
+  animation: cs-set-slide var(--cs-dur-slow) var(--cs-ease) both;
+}
+
+.cs-set-panel {
+  --cs-slide: -32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--cs-bg);
+  border-inline-end: 1px solid var(--cs-border);
+  box-shadow: var(--cs-shadow-3);
+}
+
+.cs-set-panel:dir(rtl) {
+  --cs-slide: 32px;
+}
+
+@keyframes cs-set-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--cs-slide, -32px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cs-set-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 10px 14px;
+  background: var(--cs-surface);
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-set-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-set-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 14px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* [مُعدَّل] كل بنر (قسم) يأخذ ارتفاع محتواه ولا ينكمش داخل لوحة ذات ارتفاع ثابت.
+   السبب: .cs-set-card فيه overflow: hidden، فيصبح حده الأدنى التلقائي صفراً،
+   فيتقلص داخل .cs-set-body ويُقصّ محتواه. */
+.cs-set-body > * {
+  flex: 0 0 auto;
+}
+
+.cs-set-sec-title {
+  margin: 6px 10px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cs-text-3);
+}
+
+.cs-set-card {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 4px;
+  overflow: hidden;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+}
+
+.cs-set-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cs-text-2);
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-set-icon.sm {
+  width: 30px;
+  height: 30px;
+}
+
+.cs-set-icon:active:not(:disabled) { transform: scale(0.92); }
+
+.cs-set-icon:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .cs-set-icon:hover:not(:disabled) {
+    background: var(--cs-surface-2);
+    color: var(--cs-text);
+  }
+}
+
+/* الأزرار */
+.cs-set-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease), opacity var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-set-btn:active:not(:disabled) { transform: scale(0.97); }
+
+.cs-set-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cs-set-btn.primary {
+  background: var(--cs-primary);
+  color: var(--cs-primary-contrast);
+}
+
+.cs-set-btn.danger {
+  background: var(--cs-danger);
+  color: #fff;
+}
+
+.cs-set-btn.ghost {
+  background: transparent;
+  border: 1px solid var(--cs-border);
+}
+
+/* زر حذف بنمط الشبح: نص أحمر بلا تعبئة */
+.cs-set-btn.danger.ghost {
+  background: transparent;
+  color: var(--cs-danger);
+  border-color: color-mix(in srgb, var(--cs-danger) 45%, transparent);
+}
+
+.cs-set-btn.sm {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.cs-set-btn.wide { width: 100%; }
+
+@media (hover: hover) {
+  .cs-set-btn:hover:not(:disabled) { background: var(--cs-surface-3); }
+  .cs-set-btn.primary:hover:not(:disabled) { background: var(--cs-primary-hover); }
+  .cs-set-btn.danger:hover:not(:disabled) {
+    background: var(--cs-danger);
+    filter: brightness(0.94);
+  }
+  .cs-set-btn.ghost:hover:not(:disabled) { background: var(--cs-surface-2); }
+  .cs-set-btn.danger.ghost:hover:not(:disabled) { background: var(--cs-danger-soft); }
+}
+
+/* الملف المختصر */
+.cs-set-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 16px 16px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--cs-primary-soft), var(--cs-surface) 78%);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+}
+
+.cs-set-avatar-host {
+  position: relative;
+  display: inline-grid;
+  margin-bottom: 4px;
+}
+
+.cs-set-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--cs-surface-3);
+  box-shadow: 0 0 0 4px var(--cs-surface);
+}
+
+.cs-set-avatar > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* الصورة الحرفية: تقرأ --cs-hue (من الإعدادات) أو --hue (من الواجهة) */
+.cs-set-avatar.is-initial {
+  --_h: calc(var(--cs-hue, var(--hue, 200)) * 1deg);
+  background: linear-gradient(135deg, hsl(var(--_h) 68% 58%), hsl(calc(var(--_h) + 40deg) 68% 42%));
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.cs-set-profile-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cs-set-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cs-set-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cs-set-verified {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--cs-primary);
+}
+
+.cs-set-verified svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cs-set-handle {
+  direction: ltr;
+  unicode-bidi: plaintext;
+  font-size: 13px;
+  color: var(--cs-text-3);
+  overflow-wrap: anywhere;
+}
+
+.cs-set-status {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cs-text-2);
+}
+
+/* طلب المحادثة */
+.cs-set-request {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: var(--cs-surface);
+  border: 1px solid color-mix(in srgb, var(--cs-primary) 35%, var(--cs-border));
+  border-radius: var(--cs-radius-lg);
+}
+
+.cs-set-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--cs-text-2);
+  overflow-wrap: anywhere;
+}
+
+.cs-set-row-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-set-row-btns > .cs-set-btn {
+  flex: 1 1 120px;
+}
+
+/* الإجراءات السريعة */
+.cs-set-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.cs-set-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 10px 6px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), border-color var(--cs-dur-fast) var(--cs-ease), color var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-set-action:active:not(:disabled) { transform: scale(0.96); }
+
+.cs-set-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cs-set-action-ic {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--cs-surface-2);
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  transition: background var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-set-action-txt {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.cs-set-action[aria-pressed="true"],
+.cs-set-action.is-on {
+  background: var(--cs-primary-soft);
+  border-color: transparent;
+  color: var(--cs-primary);
+}
+
+.cs-set-action[aria-pressed="true"] .cs-set-action-ic,
+.cs-set-action.is-on .cs-set-action-ic {
+  background: var(--cs-surface);
+}
+
+@media (hover: hover) {
+  .cs-set-action:hover:not(:disabled) { background: var(--cs-surface-2); }
+  .cs-set-action[aria-pressed="true"]:hover:not(:disabled),
+  .cs-set-action.is-on:hover:not(:disabled) { background: var(--cs-primary-soft); }
+}
+
+/* خيارات الراديو (المظهر، المؤثرات، ...) */
+.cs-set-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+
+.cs-set-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--cs-dur-fast) var(--cs-ease), border-color var(--cs-dur-fast) var(--cs-ease), color var(--cs-dur-fast) var(--cs-ease), transform var(--cs-dur-fast) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-set-option:active:not(:disabled) { transform: scale(0.97); }
+
+.cs-set-option.is-on {
+  border-color: var(--cs-primary);
+  background: var(--cs-primary-soft);
+  color: var(--cs-primary);
+  box-shadow: inset 0 0 0 1px var(--cs-primary);
+}
+
+@media (hover: hover) {
+  .cs-set-option:hover:not(:disabled) { border-color: var(--cs-text-3); }
+  .cs-set-option.is-on:hover { border-color: var(--cs-primary); }
+}
+
+/* الصفوف والمفاتيح */
+.cs-set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--cs-radius-md);
+  background: transparent;
+  color: var(--cs-text);
+  font: inherit;
+  text-align: start;
+}
+
+.cs-set-row + .cs-set-row {
+  border-top: 1px solid var(--cs-border);
+}
+
+.cs-set-row-col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.cs-set-row-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+}
+
+.cs-set-row-text > :first-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-text);
+  overflow-wrap: anywhere;
+}
+
+.cs-set-row-text > :not(:first-child) {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cs-text-3);
+  overflow-wrap: anywhere;
+}
+
+.cs-set-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cs-text-3) 45%, var(--cs-surface));
+  cursor: pointer;
+  transition: background var(--cs-dur) var(--cs-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-set-switch.is-on { background: var(--cs-primary); }
+
+.cs-set-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cs-set-knob {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: inset-inline-start var(--cs-dur) var(--cs-spring);
+}
+
+.cs-set-switch.is-on .cs-set-knob {
+  inset-inline-start: calc(100% - 23px);
+}
+
+@media (hover: hover) {
+  button.cs-set-row:hover:not(:disabled) { background: var(--cs-surface-2); }
+}
+
+/* النطاق (مستوى الصوت) */
+.cs-set-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.cs-set-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--cs-primary);
+  cursor: pointer;
+}
+
+.cs-set-range-out {
+  min-width: 46px;
+  direction: ltr;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cs-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* حالة الإذن */
+.cs-set-perm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-set-perm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cs-surface-3);
+  color: var(--cs-text-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* حالات اختيارية للإذن */
+.cs-set-perm.is-ok {
+  background: color-mix(in srgb, var(--cs-success) 16%, transparent);
+  color: var(--cs-success);
+}
+
+.cs-set-perm.is-no {
+  background: var(--cs-danger-soft);
+  color: var(--cs-danger);
+}
+
+/* ساعات الهدوء */
+.cs-set-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 4px 12px 12px;
+}
+
+.cs-set-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 130px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cs-set-field > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cs-text-3);
+}
+
+.cs-set-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  cursor: pointer;
+}
+
+.cs-set-select:focus {
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-primary-soft);
+}
+
+/* التأكيد والإبلاغ */
+.cs-set-confirm {
+  width: min(92vw, 380px);
+  max-height: min(88dvh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-xl);
+  box-shadow: var(--cs-shadow-3);
+}
+
+.cs-set-overlay.is-open .cs-set-confirm {
+  animation: cs-menu-in var(--cs-dur) var(--cs-spring) both;
+}
+
+.cs-set-confirm.cs-set-report {
+  width: min(94vw, 440px);
+}
+
+.cs-set-confirm-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cs-set-confirm-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--cs-text-2);
+  overflow-wrap: anywhere;
+}
+
+.cs-set-confirm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.cs-set-confirm-foot > .cs-set-btn {
+  flex: 0 1 auto;
+  min-width: 96px;
+}
+
+.cs-set-report .cs-set-confirm-body {
+  display: grid;
+  gap: 12px;
+}
+
+.cs-set-textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  max-height: 200px;
+  padding: 10px 12px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--cs-dur-fast) var(--cs-ease), box-shadow var(--cs-dur-fast) var(--cs-ease);
+}
+
+.cs-set-textarea::placeholder { color: var(--cs-text-3); }
+
+.cs-set-textarea:focus {
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-primary-soft);
+}
+
+.cs-set-report .cs-set-options {
+  grid-template-columns: 1fr;
+  padding: 0;
+}
+
+.cs-set-report .cs-set-option {
+  justify-content: flex-start;
+  min-height: 44px;
+  text-align: start;
+}
+
+/* تنبيه داخلي للإعدادات (عنصر ثابت منفصل عن .cs-toasts) */
+.cs-set-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 1400;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  box-shadow: var(--cs-shadow-2);
+  font-family: var(--cs-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity var(--cs-dur) var(--cs-ease), transform var(--cs-dur) var(--cs-spring);
+}
+
+.cs-set-toast.is-in {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.cs-set-toast.is-info {
+  border-color: color-mix(in srgb, var(--cs-primary) 40%, var(--cs-border));
+}
+
+.cs-set-toast.is-success {
+  color: var(--cs-success);
+  border-color: color-mix(in srgb, var(--cs-success) 45%, var(--cs-border));
+}
+
+.cs-set-toast.is-danger {
+  color: var(--cs-danger);
+  border-color: color-mix(in srgb, var(--cs-danger) 45%, var(--cs-border));
+}
+
+/* لوحة الإعدادات: جانبية على الكمبيوتر، ورقة سفلية على الهاتف */
+.cs-set-overlay:not(.is-top) .cs-set-panel {
+  height: 100%;
+}
+
+/* ---------- 34) حالات التركيز (لوحة المفاتيح) ---------- */
+:is(
+  .cs-menu-item,
+  .cs-react-btn,
+  .cs-findbar-btn,
+  .cs-findbar-input,
+  .cs-fwd-row,
+  .cs-fwd-search,
+  .cs-media-close,
+  .cs-media-btn,
+  .cs-media-name,
+  .cs-media-caption,
+  .cs-media-field > input,
+  .cs-media-field > textarea,
+  .cs-audio-play,
+  .cs-audio-rate,
+  .cs-file-card,
+  .cs-media-img-btn,
+  .cs-lightbox-btn,
+  .cs-set-btn,
+  .cs-set-icon,
+  .cs-set-action,
+  .cs-set-option,
+  button.cs-set-row,
+  .cs-set-switch,
+  .cs-set-range,
+  .cs-set-select,
+  .cs-set-textarea
+):focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 35) التجاوب ---------- */
+
+/* الهاتف: الوسائط بملء الشاشة، والإعدادات ورقة سفلية */
+@media (max-width: 640px) {
+  .cs-media-overlay {
+    padding: 0;
+  }
+
+  .cs-media-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cs-media-head {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+
+  .cs-media-foot {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cs-media-foot > .cs-media-btn {
+    flex: 1 1 0;
+  }
+
+  .cs-media-preview,
+  .cs-media-preview-img,
+  .cs-media-preview-video {
+    max-height: 52dvh;
+  }
+
+  .cs-dialog-actions > .cs-btn {
+    flex: 1 1 0;
+  }
+
+  .cs-set-overlay:not(.is-top) {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .cs-set-overlay:not(.is-top) .cs-set-panel {
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    border-inline-end: 0;
+    border-radius: var(--cs-radius-xl) var(--cs-radius-xl) 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .cs-set-overlay:not(.is-top).is-open .cs-set-panel {
+    animation: cs-sheet-in var(--cs-dur-slow) var(--cs-spring) both;
+  }
+
+  .cs-set-overlay:not(.is-top) .cs-set-body {
+    padding-bottom: 24px;
+  }
+
+  .cs-set-toast {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cs-media-flash-host {
+    width: calc(100vw - 24px);
+  }
+}
+
+/* أهداف لمس أكبر */
+@media (pointer: coarse) {
+  .cs-menu-item { min-height: 46px; }
+
+  .cs-react-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+
+  .cs-set-btn,
+  .cs-media-btn { min-height: 44px; }
+
+  .cs-set-icon,
+  .cs-findbar-btn,
+  .cs-media-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cs-audio-seek { height: 28px; }
+}
+
+/* ---------- 36) تقليل الحركة ---------- */
+
+@keyframes cs-rec-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.45;
+  }
+}
+
+@keyframes cs-media-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* مؤشر التحميل يبقى دورانه لأنه يدل على الانتظار */
+  .cs-spinner {
+    animation-iteration-count: infinite !important;
+    animation-duration: 1.6s !important;
+  }
+
+  /* نبض التسجيل يُوقف، والنقطة تبقى ثابتة */
+  .cs-voice-dot {
+    animation: none !important;
+  }
+}
