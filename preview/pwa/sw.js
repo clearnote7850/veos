@@ -9,7 +9,7 @@
    any non-GET request, and any request outside preview/pwa/. */
 'use strict';
 
-var VERSION = '2026-12-24.2';
+var VERSION = '2026-12-24.3';
 var CACHE = 'clearnote-pwa-' + VERSION;
 var SCOPE = new URL('./', self.location.href).pathname;
 
