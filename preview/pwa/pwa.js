@@ -3,7 +3,7 @@
    (scope = this folder) and reports installability for the preview check. */
 (function () {
   'use strict';
-  var BUILD = '2026-12-24.1';
+  var BUILD = '2026-12-24.2';
 
   var meta = document.querySelector('meta[name="clearnote-pwa-build"]');
   if (!meta) {
