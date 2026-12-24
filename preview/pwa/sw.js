@@ -9,7 +9,7 @@
    any non-GET request, and any request outside preview/pwa/. */
 'use strict';
 
-var VERSION = '2026-12-24.1';
+var VERSION = '2026-12-24.2';
 var CACHE = 'clearnote-pwa-' + VERSION;
 var SCOPE = new URL('./', self.location.href).pathname;
 
@@ -52,6 +52,12 @@ function inScope(url) {
   return url.origin === self.location.origin && url.pathname.indexOf(SCOPE) === 0;
 }
 
+function fresh(request) {
+  /* GitHub Pages serves files with max-age=600; a plain fetch could hand back
+     a stale copy from the HTTP cache and freeze updates. Always revalidate. */
+  try { return new Request(request, { cache: 'reload' }); } catch (e) { return request; }
+}
+
 function save(request, response) {
   if (!response || !response.ok) return response;
   var copy = response.clone();
@@ -69,7 +75,7 @@ self.addEventListener('fetch', function (event) {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).then(function (response) { return save(request, response); })
+      fetch(fresh(request)).then(function (response) { return save(request, response); })
         .catch(function () {
           return caches.match(request, { ignoreSearch: true }).then(function (hit) {
             return hit || caches.match('./offline.html');
@@ -82,7 +88,7 @@ self.addEventListener('fetch', function (event) {
   var isCode = /\.(?:js|css|webmanifest)$/.test(url.pathname);
   if (isCode) {
     event.respondWith(
-      fetch(request).then(function (response) { return save(request, response); })
+      fetch(fresh(request)).then(function (response) { return save(request, response); })
         .catch(function () {
           return caches.match(request).then(function (hit) {
             return hit || caches.match(request, { ignoreSearch: true }) || Response.error();
