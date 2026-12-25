@@ -3635,10 +3635,18 @@ function mrKpisHTML(k) {
   let dCls = "";
   if (delta !== null) {
     dCls = delta >= 0 ? "mr-up" : "mr-down";
-    dHtml = `${delta > 0 ? "+" : ""}${Math.round(delta)}%`;
+    // نفس أرقام اللوحة العربية بدل أرقام لاتينية وسط النص
+    dHtml = `${delta > 0 ? "+" : (delta < 0 ? "-" : "")}${mrNum(Math.abs(Math.round(delta)))}%`;
   }
+  // وضع مؤشر الدخول يأتي من المحرك: both = الزيارات كبيراً والفتحات صغيراً بجانبه
+  const mode = v("entryMode") || "both";
+  const entryBig = mode === "opens" ? mrNum(v("opens")) : mrNum(v("entries"));
+  const entryLabel = mode === "opens" ? "فتحات" : "زيارات";
+  const entrySub = mode === "both" && v("opens") !== null
+    ? `<span class="mr-kpi-sub">فتحات ${mrNum(v("opens"))}</span>`
+    : "";
   const items = [
-    ["fa-door-open", "الدخول", mrNum(v("entries")), `<small><span class="${dCls}">${dHtml}</span> ${escapeHtml(prevLabel)}</small>`],
+    ["fa-door-open", entryLabel, entryBig + entrySub, `<small><span class="${dCls}">${dHtml}</span> ${escapeHtml(prevLabel)}</small>`],
     ["fa-user-check", "طلاب نشطون", mrNum(v("activeStudents")), "<small>طالب دخل خلال الفترة</small>"],
     ["fa-hourglass-half", "دقائق المذاكرة", mrMin(v("studyMinutes")), "<small>وقت الحضور في المنصة</small>"],
     ["fa-stopwatch", "متوسط الجلسة", mrMin(v("avgSessionMinutes")), "<small>لكل جلسة</small>"],
@@ -4108,6 +4116,9 @@ function mrNormalize(s) {
   return {
     kpis: {
       entries: pick("entries"),
+      visits: pick("visits"),
+      opens: pick("opens"),
+      entryMode: pick("entryMode"),
       entriesDelta: pick("entriesDelta"),
       previousLabel: pick("previousLabel"),
       activeStudents: pick("activeStudents"),
@@ -4421,6 +4432,7 @@ function ensureMarsadStyles() {
     .mr-kpi::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:linear-gradient(var(--accent),var(--navy))}
     .mr-kpi i{color:var(--accent);font-size:14px}
     .mr-kpi b{font-size:22px;color:var(--navy);line-height:1.2}
+    .mr-kpi b .mr-kpi-sub{font-size:12px;font-weight:500;color:var(--text-muted);margin-inline-start:6px}
     .mr-kpi > span{font-size:12px;color:var(--text-muted)}
     .mr-kpi small{font-size:11px;color:var(--text-muted)}
     .mr-up{color:var(--green);font-weight:700}
