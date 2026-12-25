@@ -39,6 +39,13 @@
   const INACTIVE_LOOKBACK_DAYS = 90;           // مدى كافٍ لمعرفة آخر ظهور حقيقي
   const SOURCE_LABELS = { direct: 'مباشر', search: 'بحث', share: 'رابط مشارك', invite: 'دعوة', link: 'إحالة أخرى' };
 
+  // مؤشر الدخول في بطاقة المؤشرات. سطر واحد يتغيّر لو حب رقم واحد بس:
+  //   'both'   = الزيارات رقم كبير، والفتحات رقم صغير بجانبه (الوضع الحالي)
+  //   'visits' = رقم واحد: الزيارات
+  //   'opens'  = رقم واحد: الفتحات
+  // باقي اللوحة (الطلاب، المقارنة، دخول آخر ساعة/اليوم...) تفضل على الزيارات.
+  const ENTRY_MODE = 'both';
+
   let D = null;
   let usersCache = null, usersAt = 0;
   let treeCache = null, treeAt = 0;
@@ -124,8 +131,19 @@
   function minutes(sec) { return Math.round((sec || 0) / 60); }
   function avgMinutes(sec, count) { return count ? Math.round((sec / count / 60) * 10) / 10 : 0; }
   function pct(cur, prev) {
-    if (!prev) return cur > 0 ? 100 : 0;
+    // مفيش مقارنة ممكنة لو الفترة السابقة صفر: null تعني "مش متاح"،
+    // مش 0% ولا 100% اللي بتتقري كأنها نتيجة حقيقية
+    if (!prev) return null;
     return Math.round(((cur - prev) / prev) * 100);
+  }
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s2 = arr.slice().sort((a, b) => a - b);
+    const m = Math.floor(s2.length / 2);
+    return s2.length % 2 ? s2[m] : (s2[m - 1] + s2[m]) / 2;
+  }
+  function newDiag() {
+    return { fetched: 0, badStart: 0, noUid: 0, capped: 0, future: 0, over24h: 0, noEnd: 0 };
   }
   function uidSetOf(uids) {
     return (Array.isArray(uids) && uids.length) ? new Set(uids) : null;
@@ -148,8 +166,12 @@
       if (diag) diag.fetched++;
       if (!start) { if (diag) diag.badStart++; return; }
       if (!s.uid) { if (diag) diag.noUid++; return; }
-      const duration = secOf(s.duration);
+      // ساعة الجهاز غلط: بداية في المستقبل بتوقع الجلسة في يوم غلط، فنتجاهلها ونعدّها
+      if (start > Date.now() + 5 * 60 * 1000) { if (diag) diag.future++; return; }
+      let duration = secOf(s.duration);
+      if (duration > DAY / 1000) { if (diag) diag.over24h++; duration = DAY / 1000; }
       if (diag && duration >= MAX_SESSION_SEC) diag.capped++;
+      if (diag && !parseTime(s.end)) diag.noEnd++;
       out.push({
         uid: s.uid,
         kind: s.kind === 'platform' ? 'platform' : 'content',
@@ -239,15 +261,44 @@
     return hi > lo ? (hi - lo) / 1000 : 0;
   }
 
+  // نفس الفكرة لكن على اتحاد الفترات: لو الطالب فاتح تابين في نفس الوقت،
+  // الوقت المشترك مايتحسبش مرتين (ده كان بيضاعف الدقائق).
+  function unionSec(sessions, from, to) {
+    const iv = [];
+    sessions.forEach(s => {
+      if (!s.duration) return;
+      const a = Math.max(s.start, from);
+      const b = Math.min(s.start + s.duration * 1000, to);
+      if (b > a) iv.push([a, b]);
+    });
+    if (!iv.length) return 0;
+    iv.sort((x, y) => x[0] - y[0]);
+    let total = 0, a0 = iv[0][0], b0 = iv[0][1];
+    for (let i = 1; i < iv.length; i++) {
+      if (iv[i][0] <= b0) {
+        if (iv[i][1] > b0) b0 = iv[i][1];
+      } else {
+        total += b0 - a0;
+        a0 = iv[i][0];
+        b0 = iv[i][1];
+      }
+    }
+    total += b0 - a0;
+    return total / 1000;
+  }
+
   function compute(list, from, to) {
     const r = {
-      entries: 0, filesOpened: 0, platformSec: 0, contentSec: 0, visitsWithTime: 0,
+      entries: 0, opens: 0, filesOpened: 0, platformSec: 0, contentSec: 0, visitsWithTime: 0, visitSecs: [],
       hours: Array(24).fill(0), days: new Map(), users: new Map(),
       paths: new Map(), uids: new Set()
     };
     const plat = [];
     const cont = [];
     list.forEach(s => (s.kind === 'platform' ? plat : cont).push(s));
+
+    // الفتحات: كل وثيقة جلسة منصة بدأت داخل الفترة، زي الرقم القديم بالظبط
+    plat.forEach(s => { if (s.start >= from && s.start < to) r.opens++; });
 
     const userOf = (uid) => {
       let u = r.users.get(uid);
@@ -258,13 +309,13 @@
     sessionize(plat).forEach(v => {
       const u = userOf(v.uid);
       u.last = Math.max(u.last, v.last);
-      let sec = 0;
-      v.sessions.forEach(s => { sec += secIn(s, from, to); });
+      const sec = unionSec(v.sessions, from, to);
       if (sec > 0) {
         r.platformSec += sec;
         u.platformSec += sec;
         r.visitsWithTime++;
         u.visits++;
+        r.visitSecs.push(sec);
         r.uids.add(v.uid);
       }
       // الزيارة تُحسب دخولاً في اليوم الذي بدأت فيه، بشرط أن يكون فيها وقت فعلي
@@ -303,10 +354,14 @@
   function kpisOf(a, prev, label) {
     return {
       entries: a.entries,
+      visits: a.entries,
+      opens: a.opens,
+      entryMode: ENTRY_MODE,
       activeStudents: a.uids.size,
       studyMinutes: minutes(a.platformSec),
       contentMinutes: minutes(a.contentSec),
       avgSessionMinutes: avgMinutes(a.platformSec, a.visitsWithTime),
+      medianSessionMinutes: a.visitSecs.length ? Math.round((median(a.visitSecs) / 60) * 10) / 10 : 0,
       filesOpened: a.filesOpened,
       entriesDelta: pct(a.entries, prev ? prev.entries : 0),
       previousLabel: label || 'الفترة السابقة'
@@ -321,7 +376,7 @@
     const { from, to } = resolveRange(opts);
     const prev = previousWindow(from, to);
     const uidSet = uidSetOf(opts.uids);
-    const diag = { fetched: 0, badStart: 0, noUid: 0, capped: 0 };
+    const diag = newDiag();
 
     const fetchFrom = Math.min(from, prev.from);
     const all = (await fetchSessions(fetchFrom, to, diag)).filter(s => !uidSet || uidSet.has(s.uid));
@@ -385,7 +440,7 @@
     const now = Date.now();
     const uidSet = uidSetOf(opts && opts.uids);
     const users = await usersMap();
-    const diag = { fetched: 0, badStart: 0, noUid: 0, capped: 0 };
+    const diag = newDiag();
     const list = (await fetchSessions(now - 38 * DAY, now + HOUR, diag))
       .filter(s => s.kind === 'platform' && (!uidSet || uidSet.has(s.uid)));
 
@@ -408,7 +463,7 @@
       const c = cohort.size;
       let b = 0;
       cohort.forEach(uid => { if (back.has(uid)) b++; });
-      return { cohort: c, back: b, rate: c ? Math.round((b / c) * 100) : null };
+      return { cohort: c, back: b, rate: c ? Math.round((b / c) * 100) : null, small: c > 0 && c < 10 };
     };
 
     const weekCohort = cohortOf(now - 14 * DAY, now - 7 * DAY);
@@ -426,7 +481,7 @@
     const days = Math.min(Math.max(Number(opts.days) || 7, 1), 30);
     const uidSet = uidSetOf(opts.uids);
     const now = Date.now();
-    const diag = { fetched: 0, badStart: 0, noUid: 0, capped: 0 };
+    const diag = newDiag();
     const all = await fetchSessions(now - Math.max(INACTIVE_LOOKBACK_DAYS, days) * DAY, now + HOUR, diag);
     const recent = new Set();
     const lastBy = new Map();
@@ -453,7 +508,7 @@
   async function online(opts) {
     const now = Date.now();
     const uidSet = uidSetOf(opts && opts.uids);
-    const diag = { fetched: 0, badStart: 0, noUid: 0, capped: 0 };
+    const diag = newDiag();
     const list = await fetchSessions(now - DAY, now + HOUR, diag);
     const users = await usersMap();
     const seen = new Map();
@@ -474,7 +529,7 @@
     const out = [];
     for (const p of periods) {
       const { from, to } = resolveRange(p);
-      const diag = { fetched: 0, badStart: 0, noUid: 0, capped: 0 };
+      const diag = newDiag();
       const list = (await fetchSessions(from, to, diag)).filter(s => !uidSet || uidSet.has(s.uid));
       out.push({ label: p.label || '', from, to, kpis: kpisOf(compute(list, from, to)) });
     }
@@ -486,7 +541,7 @@
     opts = opts || {};
     const { from, to } = resolveRange(opts);
     const uidSet = uidSetOf(opts.uids);
-    const diag = { fetched: 0, badStart: 0, noUid: 0, capped: 0 };
+    const diag = newDiag();
     const list = (await fetchSessions(from, to, diag)).filter(s => !uidSet || uidSet.has(s.uid));
     const A = compute(list, from, to);
     const nodes = await contentNodes();
@@ -513,7 +568,7 @@
   async function sources(opts) {
     const { from, to } = resolveRange(opts || {});
     const uidSet = uidSetOf(opts && opts.uids);
-    const diag = { fetched: 0, badStart: 0, noUid: 0, capped: 0 };
+    const diag = newDiag();
     const list = (await fetchSessions(from, to, diag))
       .filter(s => s.kind === 'platform' && (!uidSet || uidSet.has(s.uid)));
     const count = {};
