@@ -220,4 +220,4 @@ function start() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
 else start();
 
-window.CNNotify = { open, close, markAll, get list() { return list; } };
+window.CNNotify = { open, close, markAll, toast, get list() { return list; } };

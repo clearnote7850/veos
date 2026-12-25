@@ -6,6 +6,7 @@
 <title>ClearNote — منصة المذاكرة</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/birthday.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- ✅ سكربت YouTube API للمشغل المخصص -->
 <script src="https://www.youtube.com/iframe_api"></script>
@@ -162,6 +163,7 @@
 <link rel="stylesheet" href="css/ui.css">
 <script src="js/ui.js" defer></script>
 <script type="module" src="js/notify.js?v=1"></script>
+<script type="module" src="js/birthday.js?v=1"></script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="modulepreload" href="shared.js">
 </head>
@@ -1726,7 +1728,6 @@ function hidePlayer() {
 let statsSyncing = false;
 let lastSyncFailAt = 0;
 let lastStartFailAt = 0;
-let birthdayChecked = false;
 let platformTrack = null;   // جلسة المنصة الحالية
 let contentTrack = null;    // جلسة الدرس الحالي
 let lastActivityAt = Date.now();
@@ -1864,10 +1865,6 @@ async function startPlatformSession() {
   const t = await openTrackDoc('platform', 'app:' + arrivalSource());
   platformTrack = t;
   if (!t) lastStartFailAt = Date.now();
-  if (t && !birthdayChecked) {
-    birthdayChecked = true;
-    checkBirthday();
-  }
 }
 
 // جلسة الدرس: تبدأ عند فتح الدرس، وتحسب ثواني التشغيل فقط
@@ -1967,32 +1964,8 @@ function syncStatsToFirebase() {
 }
 
 // ---------- نافذة عيد الميلاد ----------
-// الرقم القومي: الخانة 1 القرن، ثم YYMMDD (الشهر في الخانات 4-5، واليوم في 6-7)
-async function checkBirthday() {
-  try {
-    const uid = getTrackUid();
-    if (!uid) return;
-    const snap = await getDoc(doc(db, 'users', uid, 'private', 'data'));
-    if (!snap.exists()) return;
-    const nid = String(snap.data().nationalId || '').replace(/\D/g, '');
-    if (nid.length !== 14) return;
-    if (nid[0] !== '2' && nid[0] !== '3') return;
-
-    const month = Number(nid.slice(3, 5));
-    const day = Number(nid.slice(5, 7));
-    const [year, tMonth, tDay] = cairoDateKey().split('-').map(Number);
-    if (month !== tMonth || day !== tDay) return;
-
-    // تظهر مرة واحدة في السنة
-    const key = `cn-bday-shown-${year}`;
-    if (localStorage.getItem(key)) return;
-    localStorage.setItem(key, '1');
-    showBirthday(currentUserData && currentUserData.name);
-  } catch (e) {
-    console.warn('فحص العيد', e);
-  }
-}
-
+// الفحص نفسه انتقل لـ js/birthday.js (تهنئة أول دخول في اليوم + مظاهر
+// احتفال طول اليوم + إشعار). هنا بقيت النافذة اللي بيتكلم معاها الملف ده.
 function showBirthday(fullName) {
   const overlay = document.getElementById('bdayOverlay');
   if (!overlay) return;
@@ -2003,6 +1976,9 @@ function showBirthday(fullName) {
   if (text) text.textContent = 'ClearNote تتمنى لك عاماً مليئاً بالنجاح والتوفيق، وأن تحقق في مذاكرتك كل ما تطمح إليه.';
   overlay.style.display = 'flex';
 }
+
+// js/birthday.js بينده على النافذة دي من بره الموديول
+window.showBirthday = showBirthday;
 
 // زر الإغلاق في الجزء 2 يستدعي هذه الدالة
 window.closeBirthday = function () {
