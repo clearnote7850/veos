@@ -11,7 +11,7 @@
    تاني في المنصة، والملف ده مش بيضيف حقل جديد.
 
    الكتابة الوحيدة في قاعدة البيانات هي إشعار واحد بالـ
-   createNotification، ومرة واحدة في اليوم لكل حساب.
+   createNotification، مرة واحدة في اليوم لكل حساب.
    ========================================================= */
 
 import { db, onAuth, getUserData, getPrivateData, createNotification } from '../shared.js';
@@ -58,11 +58,14 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
 };
 
-/* هل دي أول مرة النهاردة لهذا الحساب على الجهاز ده؟ */
-function onceToday(uid, day, kind) {
-  const key = 'cn-bday:' + kind + ':' + uid + ':' + day;
-  if (store.get(key) === '1') return false;
-  store.set(key, '1');
+const keyOf = (uid, day, kind) => 'cn-bday:' + kind + ':' + uid + ':' + day;
+const done = (uid, day, kind) => store.get(keyOf(uid, day, kind)) === '1';
+const mark = (uid, day, kind) => store.set(keyOf(uid, day, kind), '1');
+
+/* true أول مرة بس في اليوم ده على الجهاز ده */
+function once(uid, day, kind) {
+  if (done(uid, day, kind)) return false;
+  mark(uid, day, kind);
   return true;
 }
 
@@ -106,31 +109,40 @@ function greetingText(fullName) {
   };
 }
 
-async function sendGreeting(uid, fullName, day) {
-  if (await greetingSentToday(uid, day)) return false;
-
+async function writeGreeting(uid, fullName, day) {
   const { title, message } = greetingText(fullName);
   try {
     await createNotification(uid, 'birthday', title, message, 'app.html', { kind: 'birthday', day });
     return true;
   } catch (e) {
-    /* القواعد الحالية بتسمح بأنواع محددة بس (chat_added, message_request,
-       message_request_accepted, mention)؛ نوع birthday محتاج سطر في
-       userNotifTypes. لحد ما ده يتعتمد، التهنئة بتظهر كتوست
-       ومظاهر الاحتفال شغالة عادي. */
-    const code = (e && (e.code || e.message)) || '';
-    if (String(code).indexOf('permission') !== -1) {
-      console.info('cn-bday: إشعار العيد محتاج إذن نوع birthday في firestore.rules — الاحتفال شغال بدون إشعار.');
+    const code = String((e && (e.code || e.message)) || '');
+    if (code.indexOf('permission') !== -1) {
+      /* القواعد الحالية بتسمح بأنواع محددة بس؛ نوع birthday محتاج سطر في
+         userNotifTypes (شوف docs/birthday-notification-rules.md).
+         لحد ما ده يتعتمد بنحاول تاني في الفتحة الجاية، والتهنئة بتظهر كتوست. */
+      console.info('cn-bday: إشعار العيد محتاج نوع birthday في firestore.rules — الاحتفال شغال بدون إشعار.');
     } else {
       console.warn('cn-bday: تعذر إنشاء الإشعار', e);
     }
-    try {
-      if (window.CNNotify && typeof window.CNNotify.toast === 'function') {
-        window.CNNotify.toast({ title, message });
-      }
-    } catch (err) { /* ignore */ }
     return false;
   }
+}
+
+function fallbackToast(fullName) {
+  try {
+    if (!window.CNNotify || typeof window.CNNotify.toast !== 'function') return;
+    const { title, message } = greetingText(fullName);
+    window.CNNotify.toast({ title, message });
+  } catch (e) { /* ignore */ }
+}
+
+async function maybeGreet(uid, fullName, day) {
+  if (done(uid, day, 'notif')) return;
+  if (await greetingSentToday(uid, day)) { mark(uid, day, 'notif'); return; }
+  if (await writeGreeting(uid, fullName, day)) { mark(uid, day, 'notif'); return; }
+  /* الكتابة اترفضت: تهنئة على الشاشة مرة واحدة في اليوم، والمحاولة
+     تتكرر في الفتحة الجاية عشان لو القواعد اتظبطت الإشعار يوصل. */
+  if (once(uid, day, 'toast')) fallbackToast(fullName);
 }
 
 let running = false;
@@ -145,7 +157,7 @@ async function run(user, profileData) {
     if (!bday) return;
 
     const today = dayKey();
-    const [ty, tm, td] = today.split('-').map(Number);
+    const [, tm, td] = today.split('-').map(Number);
     if (bday.m !== tm || bday.d !== td) return;
 
     let name = (profileData && profileData.name) || user.displayName || '';
@@ -160,11 +172,11 @@ async function run(user, profileData) {
     celebrate(name);
 
     /* أول دخول في اليوم: رشّة + نافذة التهنئة + الإشعار */
-    if (onceToday(uid, today, 'fx')) sprinkle();
-    if (typeof window.showBirthday === 'function' && onceToday(uid, today, 'modal')) {
+    if (once(uid, today, 'fx')) sprinkle();
+    if (typeof window.showBirthday === 'function' && once(uid, today, 'modal')) {
       window.showBirthday(name);
     }
-    if (onceToday(uid, today, 'notif')) await sendGreeting(uid, name, today);
+    await maybeGreet(uid, name, today);
   } catch (e) {
     console.warn('cn-bday', e);
   } finally {
