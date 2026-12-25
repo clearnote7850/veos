@@ -3968,7 +3968,8 @@ function mrRetentionBody(v) {
       return `<div class="mr-bar-row"><span>${label}</span><div class="mr-bar"></div><b>لا توجد بيانات كافية</b></div>`;
     }
     const p = Math.round(x.rate);
-    const small = x.small ? ` · <span class="mr-down">عيّنة صغيرة (${mrNum(x.cohort)})</span>` : "";
+    // mrNote يهرّب النص، فالتنبيه نص عادي بدون HTML
+    const small = x.small ? ` · عيّنة صغيرة (${mrNum(x.cohort)})` : "";
     return `<div class="mr-bar-row"><span>${label}</span><div class="mr-bar"><i style="width:${p}%"></i></div><b>${p}%</b></div>
       ${mrNote(`عاد ${mrNum(x.back)} من ${mrNum(x.cohort)} طالباً أنشأوا حسابهم في تلك الفترة${small}`)}`;
   };
