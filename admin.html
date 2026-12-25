@@ -3645,11 +3645,16 @@ function mrKpisHTML(k) {
   const entrySub = mode === "both" && v("opens") !== null
     ? `<span class="mr-kpi-sub">فتحات ${mrNum(v("opens"))}</span>`
     : "";
+  // وسيط الجلسة هو الرقم الكبير لأنه مايتسحبش بجلسة واحدة طويلة، والمتوسط في السطر الصغير
+  const med = v("medianSessionMinutes");
+  const avg = v("avgSessionMinutes");
+  const medVal = med === null ? "—" : mrMin(med);
+  const medNote = avg === null ? "<small>لكل جلسة</small>" : `<small>الوسيط · المتوسط ${mrMin(avg)}</small>`;
   const items = [
-    ["fa-door-open", entryLabel, entryBig + entrySub, `<small><span class="${dCls}">${dHtml}</span> ${escapeHtml(prevLabel)}</small>`],
+    ["fa-door-open", entryLabel, entryBig + entrySub, `<small>${delta === null ? "لا توجد فترة سابقة للمقارنة" : `<span class="${dCls}">${dHtml}</span> ${escapeHtml(prevLabel)}`}</small>`],
     ["fa-user-check", "طلاب نشطون", mrNum(v("activeStudents")), "<small>طالب دخل خلال الفترة</small>"],
     ["fa-hourglass-half", "دقائق المذاكرة", mrMin(v("studyMinutes")), "<small>وقت الحضور في المنصة</small>"],
-    ["fa-stopwatch", "متوسط الجلسة", mrMin(v("avgSessionMinutes")), "<small>لكل جلسة</small>"],
+    ["fa-stopwatch", "متوسط الجلسة", medVal, medNote],
     ["fa-file-lines", "ملفات مفتوحة", mrNum(v("filesOpened")), "<small>فتحة ملف أو درس</small>"]
   ];
   return `<div class="mr-kpis">${items.map(([icon, label, val, note]) =>
@@ -3963,8 +3968,9 @@ function mrRetentionBody(v) {
       return `<div class="mr-bar-row"><span>${label}</span><div class="mr-bar"></div><b>لا توجد بيانات كافية</b></div>`;
     }
     const p = Math.round(x.rate);
+    const small = x.small ? ` · <span class="mr-down">عيّنة صغيرة (${mrNum(x.cohort)})</span>` : "";
     return `<div class="mr-bar-row"><span>${label}</span><div class="mr-bar"><i style="width:${p}%"></i></div><b>${p}%</b></div>
-      ${mrNote(`عاد ${mrNum(x.back)} من ${mrNum(x.cohort)} طالباً أنشأوا حسابهم في تلك الفترة`)}`;
+      ${mrNote(`عاد ${mrNum(x.back)} من ${mrNum(x.cohort)} طالباً أنشأوا حسابهم في تلك الفترة${small}`)}`;
   };
   const basis = v && v.basis === "createdAt"
     ? mrNote("العيّنة: طلاب جدد حسب تاريخ إنشاء الحساب، مش أي طالب كان نشط في الفترة.")
@@ -4019,6 +4025,9 @@ function mrDiagNotice(d) {
   if (g.capped) bits.push(`${mrNum(g.capped)} جلسة وصلت سقف الـ6 ساعات في وثيقة واحدة`);
   const bad = (Number(g.badStart) || 0) + (Number(g.noUid) || 0);
   if (bad) bits.push(`${mrNum(bad)} وثيقة جلسة غير صالحة تم تجاهلها`);
+  if (g.future) bits.push(`${mrNum(g.future)} جلسة ببداية في المستقبل (ساعة جهاز غلط) تم استبعادها`);
+  if (g.over24h) bits.push(`${mrNum(g.over24h)} جلسة أطول من 24 ساعة تم قصّها`);
+  if (g.noEnd) bits.push(`${mrNum(g.noEnd)} جلسة بدون وقت نهاية`);
   if (!bits.length) return "";
   return mrNotice("تنبيه على البيانات: " + bits.join(" · "), "warn");
 }
@@ -4124,6 +4133,7 @@ function mrNormalize(s) {
       activeStudents: pick("activeStudents"),
       studyMinutes: pick("studyMinutes"),
       avgSessionMinutes: pick("avgSessionMinutes"),
+      medianSessionMinutes: pick("medianSessionMinutes"),
       filesOpened: pick("filesOpened")
     },
     diagnostics: s.diagnostics || null,
