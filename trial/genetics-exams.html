@@ -694,33 +694,26 @@ html.locked .opt{cursor:default;pointer-events:none}
 </style>
 
 <style id="cnlockcss">
-.cnlock{position:relative;margin:30px 0 0;padding-bottom:8px}
-.cnlock-shot{position:relative;max-width:920px;max-height:2600px;margin:0 auto;overflow:hidden}
-.cnlock-shot img{display:block;width:100%;height:auto}
-.cnlock-shot .cn-dark{display:none}
-[data-theme="dark"] .cnlock-shot .cn-light{display:none}
-[data-theme="dark"] .cnlock-shot .cn-dark{display:block}
-.cnlock-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(242,239,232,0) 0%,rgba(242,239,232,0) 72%,rgba(242,239,232,.6) 86%,rgba(242,239,232,.96) 95%,var(--bg) 100%)}
-[data-theme="dark"] .cnlock-shot::after{
-  background:linear-gradient(to bottom,rgba(6,14,23,0) 0%,rgba(6,14,23,0) 72%,rgba(6,14,23,.6) 86%,rgba(6,14,23,.96) 95%,var(--bg) 100%)}
-.cnlock-card{position:relative;max-width:620px;margin:-40px auto 0;background:var(--card);
-  border:1px solid var(--line2);border-radius:var(--r-lg);box-shadow:var(--shadow);
-  padding:28px 24px 24px;text-align:center;z-index:2}
-.cnlock-ic{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;
-  justify-content:center;background:var(--accent-soft);border:1px solid var(--gold-line)}
-.cnlock-ic svg{width:23px;height:23px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.cnlock-count{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 18px;direction:ltr}
-.cnlock-count i{display:block;width:26px;height:36px;border-radius:7px;border:1.6px dashed var(--line);
-  background:var(--card2);position:relative}
-.cnlock-count i.on{border:1.6px solid var(--gold-line);background:var(--gold-2)}
-.cnlock-card .btn{text-decoration:none;min-width:0;width:100%;max-width:360px;margin:0 auto;font-size:16px;padding:14px 20px;display:flex}
-.cnlock-note{display:block;margin-top:13px;font-size:12.5px;color:var(--ink3);font-family:var(--font-ar)}
+.cnlock{position:relative;margin:44px auto 0;max-width:920px;padding:0 4px 8px;text-align:center}
+.cnlock-rule{height:1px;background:var(--line2);margin:0 auto 34px;max-width:180px;position:relative}
+.cnlock-rule::after{content:"";position:absolute;left:50%;top:-2px;transform:translateX(-50%);
+  width:44px;height:5px;border-radius:3px;background:var(--gold-2)}
+.cnlock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px;margin:0 auto 30px;max-width:720px}
+.cnpg{position:relative;margin:0;padding:0}
+.cnpg img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line2);
+  box-shadow:0 1px 2px rgba(10,25,40,.10),0 8px 20px rgba(10,25,40,.13);background:var(--card);
+  transition:transform .22s ease,box-shadow .22s ease}
+.cnpg:hover img{transform:translateY(-3px);box-shadow:0 2px 4px rgba(10,25,40,.12),0 14px 30px rgba(10,25,40,.18)}
+.cnpg figcaption{display:block;margin-top:9px;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+  color:var(--ink3);font-family:var(--font-en);direction:ltr}
+.cnlock-card{max-width:520px;margin:0 auto;text-align:center}
+.cnlock-card .btn{text-decoration:none;min-width:0;width:100%;max-width:360px;margin:0 auto;font-size:16.5px;
+  padding:15px 22px;display:flex;box-shadow:0 6px 18px rgba(10,25,40,.16)}
+.cnlock-note{display:block;margin-top:14px;font-size:12.5px;color:var(--ink3);font-family:var(--font-ar)}
 @media(max-width:640px){
-  .cnlock-shot{max-height:1900px}
-  .cnlock-card{margin:-20px 10px 0;padding:24px 16px 22px}
-  .cnlock-count{gap:6px}
-  .cnlock-count i{width:22px;height:31px}
+  .cnlock{margin-top:34px}
+  .cnlock-grid{gap:12px 9px}
+  .cnpg figcaption{font-size:10px;margin-top:6px}
 }
 </style>
 </head>
@@ -920,14 +913,10 @@ html.locked .opt{cursor:default;pointer-events:none}
 </section>
 
 <section class="cnlock" id="cn-lock">
-  <div class="cnlock-shot">
-    <img class="cn-light" src="assets/locked-exams.jpg" alt="">
-    <img class="cn-dark" src="assets/locked-exams-dark.jpg" alt="">
-  </div>
+  <div class="cnlock-rule"></div>
+  <div class="cnlock-grid"><figure class="cnpg"><img src="assets/ex-2.jpg" alt="" loading="lazy"><figcaption>02</figcaption></figure><figure class="cnpg"><img src="assets/ex-3.jpg" alt="" loading="lazy"><figcaption>03</figcaption></figure><figure class="cnpg"><img src="assets/ex-4.jpg" alt="" loading="lazy"><figcaption>04</figcaption></figure><figure class="cnpg"><img src="assets/ex-5.jpg" alt="" loading="lazy"><figcaption>05</figcaption></figure></div>
   <div class="cnlock-card">
-    <div class="cnlock-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="10.5" width="15.6" height="10.3" rx="2.6"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/></svg></div>
-    <div class="cnlock-count"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
-    <a class="btn p" href="https://kh0102442-bit.github.io/clearnote-app/subscription.html">اشترك في المنصة وافتح الامتحانات الخمسة</a>
+    <a class="btn p" href="https://kh0102442-bit.github.io/clearnote-app/app.html?node=oHUcGizqxgUBwKqxAalE">تصفح المحتوى كامل</a>
     <span class="cnlock-note">الاشتراك 10 جنيه للمادة، وأقل اشتراك 3 مواد.</span>
   </div>
 </section>
