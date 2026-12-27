@@ -579,13 +579,13 @@ export function canViewField(field, targetUser, viewerUid, isFollowing) {
 /* ============================================================
    Subscriptions — باقة المواد (صفحة الاشتراك)
    سعر المادة في القائمة 15 جنيه، وبعد خصم 33% بتصير 10 جنيه،
-   وأقل اشتراك 3 مواد = 30 جنيه. الرقم اللي الطالب بيحوّل عليه
+   وأقل اشتراك مادة واحدة = 10 جنيه. الرقم اللي الطالب بيحوّل عليه
    هو رقم المحفظة الوحيد اللي بيظهر في الصفحة.
    ============================================================ */
 export const SUBJECT_LIST_PRICE = 15;
 export const SUBJECT_PRICE = 10;
 export const SUBJECT_DISCOUNT_PERCENT = 33;
-export const MIN_SUBJECTS = 3;
+export const MIN_SUBJECTS = 1;
 export const SUBSCRIPTION_WALLET = '01127875903';
 
 /* المواد المعروضة للاشتراك، مرتبة أبجدي بالإنجليزي.

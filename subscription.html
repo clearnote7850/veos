@@ -377,7 +377,7 @@
   <section class="offer">
     <span class="offer-badge"><i class="fas fa-bolt"></i> خصم 33% على المادة</span>
     <h1>باقة المواد</h1>
-    <p class="offer-sub">اختار المواد اللي عايز تشترك فيها، والسعر بيتحدّث لوحده مع عدد المواد. أقل اشتراك 3 مواد.</p>
+    <p class="offer-sub">اختار المواد اللي عايز تشترك فيها، والسعر بيتحدّث لوحده مع عدد المواد. تقدر تشترك في مادة واحدة أو أكتر.</p>
     <div class="offer-grid">
       <div class="og"><b id="ogSubjects">9</b><span>مواد في الباقة</span></div>
       <div class="og"><b id="ogPrice">10</b><span>جنيه للمادة</span></div>
@@ -584,7 +584,9 @@ function renderSummary() {
   const missing = Math.max(0, MIN_SUBJECTS - n);
   if (missing > 0) {
     const more = missing === 1 ? 'مادة واحدة كمان' : missing === 2 ? 'مادتين كمان' : `${missing} مواد كمان`;
-    pickHint.textContent = `اختار ${more} على الأقل. أقل اشتراك ${MIN_SUBJECTS} مواد = ${subscriptionTotal(MIN_SUBJECTS)} جنيه.`;
+    pickHint.textContent = MIN_SUBJECTS > 1
+      ? `اختار ${more} على الأقل. أقل اشتراك ${MIN_SUBJECTS} مواد = ${subscriptionTotal(MIN_SUBJECTS)} جنيه.`
+      : 'اختار مادة واحدة على الأقل عشان تكمل الاشتراك.';
     pickHint.classList.remove('ok');
   } else {
     const saved = n * (SUBJECT_LIST_PRICE - SUBJECT_PRICE);
