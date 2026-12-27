@@ -556,7 +556,12 @@ function finishTest(){
   s.miss.forEach(m=>{ const t = m.q.topic; topics[t] = (topics[t]||0)+1; });
   const weak = Object.keys(s.miss.reduce((acc,m)=>{acc[m.q.ch]=(acc[m.q.ch]||0)+1;return acc;},{}))
     .map(Number).sort((a,b)=> a-b);
-  const topicChips = Object.keys(topics).map(t=>'<span class="chip">'+t+'</span>').join('');
+  const topicList = Object.keys(topics).sort((a,b)=>topics[b]-topics[a]);
+  const shown = topicList.slice(0,8);
+  let topicChips = shown.map(t=>'<span class="chip">'+t+'</span>').join('');
+  if(topicList.length > shown.length){
+    topicChips += '<span class="chip" style="color:#5b6675;background:#eef1f5;border-color:#dfe5ec">و ' + (topicList.length-shown.length) + ' نقطة تانية</span>';
+  }
   $('#chips').innerHTML = topicChips || '<span class="chip" style="color:#3f6b3a;background:#f2f7f1;border-color:#d5e5d2">مفيش حاجة غلط، تمام كده</span>';
 
   let advice;
