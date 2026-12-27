@@ -41,6 +41,10 @@ button{font-family:inherit}
 .hero-points li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:9px;height:1px;background:var(--gold)}
 .hero-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(176,138,62,.85),transparent);transform-origin:center}
 .hero-note{color:#8d99a8;font-size:.78rem;margin-top:16px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;color:#a9b4c2;font-size:.82rem}
+.hero-stats span{position:relative;padding-inline-start:13px}
+.hero-stats span::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+@media (min-width:900px){.hero-inner{min-height:74vh;display:flex;flex-direction:column;justify-content:center}}
 
 /* buttons */
 .btn{
@@ -219,6 +223,7 @@ button{font-family:inherit}
         <li>اختبار من أي شباتر ذاكرتها، واحد ورا التاني أو مخلوط، ومقسّم لو تحب</li>
       </ul>
       <button class="btn btn-gold" id="toPicker" type="button">اختار شباترك</button>
+      <div class="hero-stats"><span>٩ شباتر</span><span>١٣٥ سؤال</span><span>١٥ لكل شابتر</span><span>من غير ما تفتح كتاب</span></div>
       <div class="hero-note">المحتوى مبني على شرح المادة نفسه، وكل إجابة جواها نص الكتاب.</div>
     </div>
     <div class="hero-rule"></div>
