@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريبات شابتر 1 — دورة الخلية والكروموسوم</title>
+<style>
+  :root{
+    --navy:#0f1e33;
+    --navy-2:#172a45;
+    --gold:#b08a3e;
+    --ink:#1d2530;
+    --muted:#5b6675;
+    --line:#e2e6ec;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.9;
+    font-size:17px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:18px 14px 60px}
+  header.top{
+    background:var(--navy);
+    color:#f4f1e8;
+    border-radius:14px;
+    padding:22px 20px;
+    border:1px solid var(--navy-2);
+  }
+  header.top h1{
+    margin:0 0 6px;
+    font-size:1.35rem;
+    font-weight:700;
+    letter-spacing:0;
+  }
+  header.top .sub{
+    color:#c9d2df;
+    font-size:.95rem;
+    margin:0;
+  }
+  .approve{
+    display:inline-block;
+    margin-top:14px;
+    padding:7px 12px;
+    border:1px solid rgba(176,138,62,.65);
+    border-radius:8px;
+    color:#e8dcc2;
+    font-size:.86rem;
+    background:rgba(176,138,62,.12);
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    margin-top:16px;
+  }
+  .card h2{
+    margin:0 0 10px;
+    font-size:1.05rem;
+    color:var(--navy);
+  }
+  ul.contents{margin:0;padding-inline-start:20px}
+  ul.contents li{margin:3px 0}
+  .counts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+  }
+  .counts span{
+    font-size:.82rem;
+    color:var(--muted);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:3px 11px;
+    background:#fbfbfc;
+  }
+  .q{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    margin-top:16px;
+  }
+  .q-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .num{
+    flex:0 0 auto;
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--navy);
+    color:#f4f1e8;
+    font-weight:700;
+    font-size:.95rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tag{
+    font-size:.78rem;
+    color:var(--gold);
+    border:1px solid rgba(176,138,62,.45);
+    border-radius:999px;
+    padding:2px 10px;
+    background:#fdfaf4;
+  }
+  .stem{
+    font-weight:600;
+    color:var(--navy);
+    margin:0 0 4px;
+    direction:ltr;
+    text-align:left;
+  }
+  .stem-ar{
+    color:var(--muted);
+    margin:0 0 12px;
+    font-size:.96rem;
+  }
+  ol.opts{
+    list-style:none;
+    margin:0 0 14px;
+    padding:0;
+  }
+  ol.opts li{
+    direction:ltr;
+    text-align:left;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px 12px;
+    margin-bottom:7px;
+    font-size:.95rem;
+    background:#fbfcfd;
+  }
+  ol.opts li b{color:var(--navy)}
+  .block{
+    border-radius:10px;
+    padding:11px 13px;
+    margin-top:9px;
+    font-size:.95rem;
+  }
+  .block .lbl{
+    display:block;
+    font-size:.78rem;
+    font-weight:700;
+    margin-bottom:3px;
+    letter-spacing:0;
+  }
+  .hint{background:#f4f7fb;border:1px solid #dde5ef}
+  .hint .lbl{color:#3d5a80}
+  .ans{background:#f3f8f2;border:1px solid #d9e6d6}
+  .ans .lbl{color:#3f6b3a}
+  .ans .en{direction:ltr;display:inline-block;text-align:left;font-weight:600}
+  .expl{background:#fbfaf6;border:1px solid #eae3d2}
+  .expl .lbl{color:#8a6a2c}
+  .expl p{margin:4px 0}
+  .expl .book{
+    direction:ltr;
+    text-align:left;
+    font-size:.88rem;
+    color:#4a4a4a;
+    background:#f3efe4;
+    border-inline-start:3px solid var(--gold);
+    padding:6px 9px;
+    border-radius:6px;
+  }
+  .trap{background:#fdf5f4;border:1px solid #f0dcda}
+  .trap .lbl{color:#9b3d33}
+  .essay .model{
+    background:#f7f9fc;
+    border:1px solid #dfe6ef;
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .essay .model .lbl{color:#3d5a80;font-size:.78rem;font-weight:700;display:block;margin-bottom:5px}
+  .essay .model ol{margin:0;padding-inline-start:20px}
+  .essay .model li{margin:4px 0;font-size:.95rem}
+  footer{
+    margin-top:26px;
+    text-align:center;
+    color:var(--muted);
+    font-size:.82rem;
+  }
+  @media (max-width:420px){
+    body{font-size:16px}
+    .wrap{padding:12px 10px 40px}
+    .q,.card{padding:15px}
+    .stem{font-size:.98rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>تدريبات شابتر 1 — دورة الخلية والكروموسوم</h1>
+    <p class="sub">الوراثة · 15 سؤال: 13 اختياري + 2 مقالي</p>
+    <div class="approve">شابتر 1 من 9 — معروض للموافقة</div>
+  </header>
+
+  <section class="card">
+    <h2>محتويات الشابتر</h2>
+    <ul class="contents">
+      <li>مدخل: يعني إيه وراثة — التوريث والتنوع، وفروع العلم</li>
+      <li>الكروموسوم: تعريفه، وأجزاؤه التلاتة، والبروتينات الهيستونية وغير الهيستونية</li>
+      <li>النيوكليوسوم: الثماني الهيستوني، والهيستون H1، وأرقام القواعد</li>
+      <li>الكروماتين: المغاير والحقيقي</li>
+      <li>دورة الخلية: Interphase و M و G0</li>
+      <li>نقاط التفتيش التلاتة</li>
+      <li>تنظيم الدورة: cyclin و CDK، والسرطان</li>
+    </ul>
+    <div class="counts">
+      <span>13 اختيار من متعدد</span>
+      <span>2 مقالي</span>
+      <span>كل سؤال معاه تلميح وإجابة وشرح</span>
+    </div>
+  </section>
+
+  <!-- Q1 -->
+  <article class="q">
+    <div class="q-head"><div class="num">1</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Genetics is the study of:</p>
+    <p class="stem-ar">علم الوراثة بيدرس إيه؟</p>
+    <ol class="opts">
+      <li><b>A</b> Animal breeding only</li>
+      <li><b>B</b> DNA replication only</li>
+      <li><b>C</b> Cell division only</li>
+      <li><b>D</b> Heredity and variation</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>الكلمتين اللي الكتاب بيفتح بيهم أول صفحة.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">D. Heredity and variation</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>التعريف حرفيًا: علم الوراثة هو دراسة التوريث والتنوع، والكلمتين دول أول سطر في المادة.</p>
+      <p class="book">Genetics: The study of heredity and variation.</p>
+      <p>باقي الاختيارات كل واحد جزء صغير من الموضوع، مش تعريف العلم نفسه.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب يختار cell division لأن أغلب الشابتر عنه، والتعريف أوسع من كده بكتير.</div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="q">
+    <div class="q-head"><div class="num">2</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Which branch of genetics is concerned with the cell and the chromosomes?</p>
+    <p class="stem-ar">أنهي فرع بيدرس الخلية والكروموسومات؟</p>
+    <ol class="opts">
+      <li><b>A</b> Radiation genetics</li>
+      <li><b>B</b> Cytogenetics</li>
+      <li><b>C</b> Population genetics</li>
+      <li><b>D</b> Classical genetics</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>اسم الفرع نفسه جاي من الخلية.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">B. Cytogenetics</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>الوراثة الخلوية بتدرس الخلية والكروموسومات، ومنها تغيّر العدد والتركيب.</p>
+      <p class="book">Cytogenetics: the cell and the chromosomes — change in number and structure.</p>
+      <p>الكلاسيكية هي قوانين مندل، والمجموعة تكرارات الجينات، والإشعاع تأثيره على الكروموسومات والجينات.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الخلط بين Radiation genetics (تأثير الإشعاع) و Cytogenetics (الخلية والكروموسومات نفسها).</div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="q">
+    <div class="q-head"><div class="num">3</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">The word chromosome means:</p>
+    <p class="stem-ar">كلمة كروموسوم معناها إيه؟</p>
+    <ol class="opts">
+      <li><b>A</b> Protein body</li>
+      <li><b>B</b> Thread body</li>
+      <li><b>C</b> Stain body</li>
+      <li><b>D</b> Gene body</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>كروما + سوما.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">C. Stain body</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>كروما معناها لون وسوما معناها جسم، فالاسم معناه جسم مصبوغ، لأنه بياخد الصبغة وبيبان تحت الميكروسكوب الضوئي.</p>
+      <p class="book">Chromosome = stain body. Def: rod like structure in the nucleus carrier of genetic information.</p>
+      <p>Thread body و gene body قريبين من الشكل والوظيفة، لكنهم مش معنى الكلمة نفسها.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>اختيار Thread body لأن شكله خيوط، لكن الاسم جاي من الصبغة مش من الشكل.</div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="q">
+    <div class="q-head"><div class="num">4</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Histones are called basic proteins because they contain a large amount of:</p>
+    <p class="stem-ar">ليه الهيستونات بتتسمى بروتينات قاعدية؟</p>
+    <ol class="opts">
+      <li><b>A</b> Phosphate groups</li>
+      <li><b>B</b> Arginine and lysine</li>
+      <li><b>C</b> Deoxyribose</li>
+      <li><b>D</b> Glutamic acid</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>اتنين أحماض أمينية قاعديين.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">B. Arginine and lysine</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>الهيستونات فيها كميات كبيرة من الأحماض الأمينية القاعدية أرجنين وليسين، وده اللي بيديها الشحنة الموجبة.</p>
+      <p class="book">Histones are basic proteins as they contain large amount of basic amino acids arginine and lysine. They have positive charges, that allow them to associate with DNA (negative charge due to phosphate group in the DNA backbone).</p>
+      <p>الفوسفات والديوكسي رايبوز مكوّنات في الـ DNA نفسه، مش في الهيستون.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب يختار phosphate groups لأنه فاكر الشحنة السالبة، والسؤال عن سبب قاعدية الهيستون نفسه.</div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="q">
+    <div class="q-head"><div class="num">5</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Which non-histone protein brings other proteins together to interact and plays the role of a skeleton?</p>
+    <p class="stem-ar">أنهي بروتين غير هيستوني بيجمع بروتينات تانية عشان تتفاعل ويلعب دور الهيكل؟</p>
+    <ol class="opts">
+      <li><b>A</b> Scaffold protein</li>
+      <li><b>B</b> Enzyme</li>
+      <li><b>C</b> Histone H1</li>
+      <li><b>D</b> Motor protein</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>اسمه من وظيفته: سقالة.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">A. Scaffold protein</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>البروتينات الهيكلية شغلها إنها تجمع بروتينات تانية مع بعض عشان تتفاعل، وبتلعب دور الهيكل أو السقالة.</p>
+      <p class="book">Scaffold proteins: whose main function is to bring other proteins together to interact. They play the role of skeleton.</p>
+      <p>الإنزيمات شغالة في أنشطة الـ DNA زي البلمرة واللحم، والحركية زي الميوسين، وH1 هيستون مش بروتين غير هيستوني.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب يحسب H1 من البروتينات غير الهيستونية لأنه مختلف عن الأربعة الأساسية، لكنه الهيستون الخامس.</div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="q">
+    <div class="q-head"><div class="num">6</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">The chromosome is described as having how many parts?</p>
+    <p class="stem-ar">الكروموسوم بيتوصف بأنه كام جزء؟</p>
+    <ol class="opts">
+      <li><b>A</b> Two</li>
+      <li><b>B</b> Five</li>
+      <li><b>C</b> Four</li>
+      <li><b>D</b> Three</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>حاجة بتتشال، وحاجة بتمسك المغزل، وحاجة بتحمي الطرف.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">D. Three</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>الكروموسوم بيتوصف بإن له تلات أجزاء: الكروماتيدات، والسنترومير، والتيلومير.</p>
+      <p class="book">Parts of chromosome (3): chromatids, centromere, telomere.</p>
+      <p>أي رقم تاني غالبًا جايب عدد الأنواع أو عدد الهيستونات، مش عدد أجزاء الكروموسوم.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب يعدّ الأذرع (اتنين) أو أنواع الهيستونات (خمسة) ويحطها مكان الأجزاء التلاتة.</div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="q">
+    <div class="q-head"><div class="num">7</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Each core histone is present twice every 200 base pairs, so the core contains:</p>
+    <p class="stem-ar">قلب النيوكليوسوم فيه كام جزيء هيستون؟</p>
+    <ol class="opts">
+      <li><b>A</b> Two molecules</li>
+      <li><b>B</b> Four molecules</li>
+      <li><b>C</b> Eight molecules, the histone octamer</li>
+      <li><b>D</b> Sixteen molecules</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>أربع أنواع، وكل نوع مرتين.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">C. Eight molecules, the histone octamer</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>أربع أنواع أساسية H2A وH2B وH3 وH4، كل نوع موجود مرتين كل ٢٠٠ قاعدة، يعني ٨ جزيئات = الثماني الهيستوني.</p>
+      <p class="book">Four main types (core-histones) H2A, H2B, H3, and H4 … They are present 2 each of every 200 base pairs of DNA.</p>
+      <p>أربعة هو عدد الأنواع، وستاشر غلط حسابي شائع (٤ × ٤).</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>تلات أرقام بيتلخبطوا: أنواع الهيستون كلها ٥، والأنواع الأساسية ٤، والجزيئات في القلب ٨.</div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="q">
+    <div class="q-head"><div class="num">8</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">The remaining part of the 200 base pairs, after the 146 wrapped around the octamer, forms:</p>
+    <p class="stem-ar">الباقي من الـ ٢٠٠ قاعدة بعد الـ ١٤٦ اللي ملفوفة حوالين الأوكتامر بيكوّن إيه؟</p>
+    <ol class="opts">
+      <li><b>A</b> The telomere</li>
+      <li><b>B</b> Linker DNA connecting the nucleosomes</li>
+      <li><b>C</b> A second octamer</li>
+      <li><b>D</b> The centromere</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>٢٠٠ ناقص ١٤٦.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">B. Linker DNA connecting the nucleosomes</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>الباقي ٥٤ قاعدة بيكوّن الـ DNA الرابط، ووظيفته إنه يوصل النيوكليوسوم باللي بعده.</p>
+      <p class="book">The two turns contain about 146 base pairs. The remaining part of 200 base pair form linker DNA connecting the nucleosomes.</p>
+      <p>التيلومير والسنترومير أجزاء في الكروموسوم نفسه، ومش ليهم علاقة بحساب القواعد جوه النيوكليوسوم.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب ينسى الطرح ويحسب ١٤٦ هي الـ ٢٠٠ كلها، أو يقلب الرقم ويكتب ٤٦ بدل ٥٤.</div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="q">
+    <div class="q-head"><div class="num">9</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Which chromatin replicates late and is not transcribed?</p>
+    <p class="stem-ar">أنهي كروماتين بيتضاعف متأخر ومش بيتنسخ؟</p>
+    <ol class="opts">
+      <li><b>A</b> Heterochromatin</li>
+      <li><b>B</b> Euchromatin</li>
+      <li><b>C</b> Both equally</li>
+      <li><b>D</b> Neither of them</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>المتكثف المقفول اللي بيتصبغ غامق.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">A. Heterochromatin</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>التضاعف المتأخر وعدم النسخ علامتين على الكروماتين المغاير، لأن الـ DNA بتاعه متكثف ومقفول.</p>
+      <p class="book">Heterochromatin: contain inactive gene, dark staining regions (condensed), contain repetitive DNA sequences and it is late replicating and is not transcribed.</p>
+      <p>الحقيقي بيتضاعف مع باقي الـ DNA وبيتنسخ، لأن الـ DNA فيه متاح للإنزيمات.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب يدي للحقيقي صفات المغاير، وهي أشهر غلطة في جدول الكروماتين.</div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="q">
+    <div class="q-head"><div class="num">10</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">The cell synthesizes a complete copy of the DNA in its nucleus during:</p>
+    <p class="stem-ar">نسخة الـ DNA الكاملة بتتعمل في أنهي طور؟</p>
+    <ol class="opts">
+      <li><b>A</b> G1 phase</li>
+      <li><b>B</b> S phase</li>
+      <li><b>C</b> G2 phase</li>
+      <li><b>D</b> M phase</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>حرف الـ S جاي من إيه؟</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">B. S phase</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>حرف S من Synthesis، وهو الطور اللي بتتعمل فيه نسخة كاملة من الـ DNA اللي في النواة.</p>
+      <p class="book">S (synthetic activity): The cell synthesizes a complete copy of the DNA in its nucleus.</p>
+      <p>G1 نمو وتجهيز، وG2 نمو تاني وتحضير للميتوزي، وM انقسام النواة والسيتوبلازم.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>اختيار G2 لأن التضاعف قريب من الانقسام في الترتيب، لكن التضاعف في S وG2 بيفحص بس.</div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="q">
+    <div class="q-head"><div class="num">11</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Which cells enter the G0 phase permanently?</p>
+    <p class="stem-ar">أنهي خلايا بتدخل طور السكون بشكل دائم؟</p>
+    <ol class="opts">
+      <li><b>A</b> Liver cells</li>
+      <li><b>B</b> Skin cells</li>
+      <li><b>C</b> Bone marrow cells</li>
+      <li><b>D</b> Nerve and heart cells</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>الخلايا اللي تلفها دائم.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">D. Nerve and heart cells</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>خلايا العصب والقلب بتدخل G0 بشكل دائم، وعلشان كده التلف فيها دائم؛ وخلايا تانية بتدخلها مؤقتًا وترجع لـ G1 بإشارة خارجية.</p>
+      <p class="book">The G0 phase: is a period in the cell cycle in which cells exist in a quiescent state. Nerve and heart cells enter G0 phase permanently.</p>
+      <p>الكبد والجلد ونخاع العظم فيهم خلايا بتقسم، فمش ساكنة بشكل دائم.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب يفترض إن أي خلية متخصصة في G0 دائم، والكتاب حدد العصب والقلب بس.</div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="q">
+    <div class="q-head"><div class="num">12</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">Which checkpoint ensures the correct attachment of spindle fibres to the centromeres and delays anaphase until attachment occurs?</p>
+    <p class="stem-ar">أنهي نقطة تفتيش بتتأكد إن ألياف المغزل ارتبطت بالسنتروميرات صح وبتأخر الأنافيز لحد ما الارتباط يتم؟</p>
+    <ol class="opts">
+      <li><b>A</b> G1 checkpoint</li>
+      <li><b>B</b> G2 checkpoint</li>
+      <li><b>C</b> Metaphase checkpoint</li>
+      <li><b>D</b> There is no such checkpoint</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>اسمها من الطور اللي الكروموسومات فيه مصطفة.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">C. Metaphase checkpoint</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>نقطة تفتيش الميتافيز بتتأكد إن ألياف المغزل ارتبطت بالسنتروميرات صح، وبتأخر الأنافيز لحد ما الارتباط يتم.</p>
+      <p class="book">The checkpoint is aimed at ensuring the correct attachment of spindle fibers and the presence of molecules that inhibit anaphase until attachment has occurred.</p>
+      <p>G1 بتتأكد إن كل حاجة جاهزة لتضاعف الـ DNA، وG2 بتفحص الـ DNA قبل الميتوزي.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الخلط بين G2 (فحص الـ DNA) والميتافيز (فحص ارتباط المغزل)، والاتنين قبل الانقسام فبيتشابهوا.</div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="q">
+    <div class="q-head"><div class="num">13</div><div class="tag">اختيار من متعدد</div></div>
+    <p class="stem">CDK binds a regulatory protein to become functional, and that protein is called:</p>
+    <p class="stem-ar">الـ CDK بيرتبط ببروتين تنظيمي عشان يبقى فعّال، والبروتين ده اسمه إيه؟</p>
+    <ol class="opts">
+      <li><b>A</b> Cyclin</li>
+      <li><b>B</b> Cohesin</li>
+      <li><b>C</b> Ligase</li>
+      <li><b>D</b> Helicase</li>
+    </ol>
+    <div class="block hint"><span class="lbl">تلميح</span>الاسم جوه اسم الإنزيم نفسه.</div>
+    <div class="block ans"><span class="lbl">الإجابة الصحيحة</span><span class="en">A. Cyclin</span></div>
+    <div class="block expl"><span class="lbl">الشرح</span>
+      <p>الـ CDK بيرتبط بالسيكلين ويكوّن مركب cyclin-CDK، وبعدها بس بيبقى فعّال ويقدر يفسفر أهدافه.</p>
+      <p class="book">CDK binds a regulatory protein called cyclin to form cyclin-CDK complex making it functional.</p>
+      <p>الكوهيزين بيمسك الكروماتيدات الشقيقة، والليجيز بيلحم الـ DNA، والهيليكيز بيفك اللولب — كلهم مش منظمين للـ CDK.</p>
+    </div>
+    <div class="block trap"><span class="lbl">الغلطة المتكررة في الامتحان</span>الطالب يخلط بين الكوهيزين (بتتكسر عشان الأنافيز يبدأ) والسيكلين (بتتكسر عشان الـ CDK يتوقف).</div>
+  </article>
+
+  <!-- Q14 essay -->
+  <article class="q essay">
+    <div class="q-head"><div class="num">14</div><div class="tag">مقالي</div></div>
+    <p class="stem">Describe the nucleosome: what it is, how many histone molecules form its core, which histone seals it, and the base pair numbers involved.</p>
+    <p class="stem-ar">اوصف النيوكليوسوم: هو إيه، وكام جزيء هيستون بيكوّنوا قلبه، وأنهي هيستون بيسده، والأرقام اللي بتخص القواعد.</p>
+    <div class="model">
+      <span class="lbl">الإجابة النموذجية</span>
+      <ol>
+        <li>النيوكليوسوم هو الوحدة الوظيفية للكروماتين: قطعة DNA ملفوفة حوالين قلب من البروتينات جوه النواة، وشكله زي الخرز على الخيط.</li>
+        <li>القلب فيه أربع هيستونات أساسية H2A وH2B وH3 وH4، كل نوع مرتين كل ٢٠٠ قاعدة، يعني ٨ جزيئات = الثماني الهيستوني.</li>
+        <li>الهيستون الخامس H1 موجود مرة واحدة كل ٢٠٠ قاعدة، وهو اللي بيسد اللفتين.</li>
+        <li>اللفتين فيهم حوالي ١٤٦ قاعدة، والباقي ٥٤ بيكوّن الـ DNA الرابط بين النيوكليوسومات.</li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Q15 essay -->
+  <article class="q essay">
+    <div class="q-head"><div class="num">15</div><div class="tag">مقالي</div></div>
+    <p class="stem">Compare heterochromatin and euchromatin under four headings: the genes they contain, staining, replication and transcription, and their position in the chromosome.</p>
+    <p class="stem-ar">قارن بين الكروماتين المغاير والحقيقي بأربع نقاط: الجينات اللي فيهم، والصبغة، والتضاعف والنسخ، ومكانهم في الكروموسوم.</p>
+    <div class="model">
+      <span class="lbl">الإجابة النموذجية</span>
+      <ol>
+        <li>الجينات: المغاير فيه جينات غير نشطة وتسلسلات متكررة، والحقيقي فيه الجينات التركيبية النشطة.</li>
+        <li>الصبغة: المغاير غامق ومتكثف، والحقيقي فاتح وأقل تكثفًا وملفوف بشكل مرتخي.</li>
+        <li>التضاعف والنسخ: المغاير بيتضاعف متأخر ومش بيتنسخ، والحقيقي بيتضاعف مع باقي الـ DNA وبيتنسخ.</li>
+        <li>المكان: المغاير في السنتروميرات والتيلوميرات، والحقيقي في الأذرع البعيدة عن السنترومير؛ ووظيفة المغاير تنظيم الجينات وحماية سلامة الكروموسوم.</li>
+      </ol>
+    </div>
+  </article>
+
+  <footer>15 سؤال على شابتر 1 · 13 اختياري + 2 مقالي</footer>
+</div>
+</body>
+</html>
