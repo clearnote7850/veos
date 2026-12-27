@@ -131,6 +131,13 @@
   .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
   .module-item { background: #f8f9fa; border: 1.5px solid var(--line); border-radius: 10px; padding: 15px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; transition: 0.15s; }
   .module-item:hover { border-color: var(--navy); background: #eef2fa; }
+  /* قائمة ملفات التبويب: كل ملف في سطر، مع تعديل وحذف */
+  .mlist-item { display: flex; align-items: center; gap: 10px; background: #f8f9fa; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .mlist-num { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .mlist-body { flex: 1; min-width: 0; }
+  .mlist-title { font-size: 13.5px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mlist-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .mlist-actions { display: flex; gap: 6px; flex: 0 0 auto; }
   .module-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; }
   .module-title { font-size: 13px; font-weight: 800; color: var(--navy); }
   .icon-explain { background: #27ae60; } .icon-video { background: #e74c3c; } .icon-questions { background: #3498db; } .icon-summary { background: #9b59b6; } .icon-terms { background: #e67e22; }
@@ -398,11 +405,11 @@
   <div class="modal-box">
     <h3 id="manageTitle">إدارة</h3>
     <div class="modules-grid">
-      <div class="module-item" onclick="openCodeEditor('explain', 'الشرح')"><div class="module-icon icon-explain"><i class="fas fa-file-alt"></i></div><div class="module-title">الشرح</div></div>
+      <div class="module-item" onclick="openModuleList('explain', 'الشرح')"><div class="module-icon icon-explain"><i class="fas fa-file-alt"></i></div><div class="module-title">الشرح</div></div>
       <div class="module-item" onclick="openVideoManager()"><div class="module-icon icon-video"><i class="fas fa-video"></i></div><div class="module-title">فيديو</div></div>
-      <div class="module-item" onclick="openCodeEditor('questions', 'أسئلة')"><div class="module-icon icon-questions"><i class="fas fa-question-circle"></i></div><div class="module-title">أسئلة</div></div>
-      <div class="module-item" onclick="openCodeEditor('summary', 'ملخص')"><div class="module-icon icon-summary"><i class="fas fa-clipboard-list"></i></div><div class="module-title">ملخص</div></div>
-      <div class="module-item" onclick="openCodeEditor('terms', 'مصطلحات')"><div class="module-icon icon-terms"><i class="fas fa-book"></i></div><div class="module-title">مصطلحات</div></div>
+      <div class="module-item" onclick="openModuleList('questions', 'أسئلة')"><div class="module-icon icon-questions"><i class="fas fa-question-circle"></i></div><div class="module-title">أسئلة</div></div>
+      <div class="module-item" onclick="openModuleList('summary', 'ملخص')"><div class="module-icon icon-summary"><i class="fas fa-clipboard-list"></i></div><div class="module-title">ملخص</div></div>
+      <div class="module-item" onclick="openModuleList('terms', 'مصطلحات')"><div class="module-icon icon-terms"><i class="fas fa-book"></i></div><div class="module-title">مصطلحات</div></div>
     </div>
     <button class="btn-cancel" style="width:100%;" onclick="closeModal('manageModal')">إغلاق</button>
   </div>
@@ -413,6 +420,7 @@
     <h3 id="codeTitle">إضافة كود</h3>
     <input type="hidden" id="currentNodeId">
     <input type="hidden" id="currentModuleKey">
+    <input type="hidden" id="editingModuleId">
     <div class="form-group"><label for="moduleTitleInput">عنوان</label><input type="text" id="moduleTitleInput"></div>
     <div class="form-group"><label for="moduleAccessInput">الصلاحية</label>
       <select id="moduleAccessInput"><option value="public">عام</option><option value="paid">مدفوع</option></select>
@@ -433,6 +441,15 @@
       <button class="btn-cancel" onclick="closeModal('codeModal')">إلغاء</button>
       <button class="btn-save" onclick="saveModuleCode()">حفظ</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="moduleListModal">
+  <div class="modal-box">
+    <h3 id="moduleListTitle">الملفات</h3>
+    <div id="moduleListBody"></div>
+    <button class="btn-save" style="width:100%; margin-bottom:10px;" onclick="startNewModuleItem()"><i class="fas fa-plus"></i> إضافة ملف جديد</button>
+    <button class="btn-cancel" style="width:100%;" onclick="closeModal('moduleListModal')">إغلاق</button>
   </div>
 </div>
 
@@ -476,7 +493,7 @@ import {
 
 import {
   collection, getDocs, getDoc, addDoc, doc, updateDoc, deleteDoc, query, where,
-  serverTimestamp, writeBatch
+  serverTimestamp, writeBatch, orderBy, limit
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // تبويب الاستعادة محتاج deleteField لمسح اللينك بعد ما يتبعت
@@ -525,6 +542,7 @@ window.switchTab = function (tab) {
     window.renderAnalyticsTab();
   }
   if (tab === "requests") {
+    ensureDevicesLoaded();
     safeRender("requests", renderRequests);
   }
   if (tab === "recovery" && typeof window.renderRecoveryTab === "function") {
@@ -708,11 +726,8 @@ async function loadAllData() {
       failed.push("طلبات التوثيق");
     }
 
-    // الأجهزة تعتمد على قائمة المستخدمين
-    if (usersRes.status === "fulfilled") {
-      const dev = await loadAllDevicesInParallel();
-      if (dev.failed > 0) failed.push("الأجهزة");
-    }
+    /* الأجهزة مابقتش تتحمّل هنا: كانت بتعمل قراءة لكل مستخدم (217 قراءة)
+       مع كل فتح للوحة. بقت تتحمّل أول ما تفتح تبويب الطلبات. */
 
     const banner = document.getElementById("errorBanner");
     if (banner) {
@@ -738,6 +753,24 @@ async function loadAllData() {
 }
 
 // ---------- عدادات الطلبات المعلقة ----------
+let devicesLoaded = false;
+let devicesLoading = null;
+/* تحميل طلبات الأجهزة عند الطلب، مرة واحدة في الجلسة */
+function ensureDevicesLoaded() {
+  if (devicesLoaded) return Promise.resolve();
+  if (devicesLoading) return devicesLoading;
+  devicesLoading = loadAllDevicesInParallel()
+    .then((dev) => {
+      devicesLoaded = true;
+      if (dev && dev.failed > 0) showToast("تعذّر تحميل بعض طلبات الأجهزة");
+      safeRender("requests", renderRequests);
+      safeRender("badges", updateAllBadges);
+    })
+    .catch((e) => { console.error(e); })
+    .finally(() => { devicesLoading = null; });
+  return devicesLoading;
+}
+
 function updateAllBadges() {
   const pendingSubs = allSubRequests.filter(r => r.status === "pending").length;
   const pendingVer = allVerifications.filter(r => r.status === "pending").length;
@@ -989,17 +1022,117 @@ window.deleteNode = async function(id) {
 };
 
 /* ===== Editors ===== */
-window.openCodeEditor = function(moduleKey, moduleTitle) {
+/* ملفات التبويب: التبويب الواحد بقى بياخد أي عدد من الملفات.
+   كل ملف مستند مستقل تحت نفس التبويب، فمفيش سقف لعدد الملفات،
+   وكل ملف بيفضل جوه حد مستند فايربيز (1 ميجا) لوحده. */
+let moduleListContext = { nodeId: null, key: null, label: '' };
+
+function moduleItems(nodeId, moduleKey) {
+  return treeData
+    .filter(n => n.parentId === nodeId && n.type === 'module_' + moduleKey)
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+}
+
+function moduleLabelFor(key) {
+  return { explain: 'الشرح', questions: 'أسئلة', summary: 'ملخص', terms: 'مصطلحات', video: 'فيديو' }[key] || 'ملف';
+}
+
+window.openModuleList = function(moduleKey, moduleLabel) {
   const nodeId = document.getElementById("manageModal").dataset.currentNodeId;
-  document.getElementById("codeTitle").textContent = `إعداد ${moduleTitle}`;
+  if (!nodeId) { showToast('افتح التبويب الأول', 'error'); return; }
+  moduleListContext = { nodeId, key: moduleKey, label: moduleLabel };
+  document.getElementById("moduleListTitle").textContent = `${moduleLabel} — الملفات`;
+  renderModuleList();
+  closeModal('manageModal');
+  document.getElementById("moduleListModal").classList.add("active");
+};
+
+function renderModuleList() {
+  const box = document.getElementById("moduleListBody");
+  const { nodeId, key } = moduleListContext;
+  const items = moduleItems(nodeId, key);
+  if (items.length === 0) {
+    box.innerHTML = `<div class="empty-box" style="padding:26px 10px;"><i class="fas fa-folder-open"></i><h3>لا يوجد ملفات بعد</h3><p>اضغط «إضافة ملف جديد»</p></div>`;
+    return;
+  }
+  box.innerHTML = items.map((it, i) => {
+    const size = it.htmlUrl ? 'ملف كبير (لينك)' : `${Math.max(1, Math.round((it.htmlContent || '').length / 1024))} ك.ب`;
+    const access = it.access === 'paid' ? 'مدفوع' : 'عام';
+    return `<div class="mlist-item">
+      <div class="mlist-num">${i + 1}</div>
+      <div class="mlist-body">
+        <div class="mlist-title">${escapeHtml(it.title || 'بدون عنوان')}</div>
+        <div class="mlist-meta">${access} · ${size}</div>
+      </div>
+      <div class="mlist-actions">
+        <button class="action-btn" title="تعديل" onclick="editModuleItem('${it.id}')"><i class="fas fa-edit"></i></button>
+        <button class="action-btn danger" title="حذف" onclick="deleteModuleItem('${it.id}')"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.startNewModuleItem = function() {
+  if (!moduleListContext.key) return;
+  openCodeEditor(moduleListContext.key, moduleListContext.label, null);
+};
+
+window.editModuleItem = function(itemId) {
+  const item = treeData.find(n => n.id === itemId);
+  if (!item) { showToast('الملف غير موجود، حدّث الصفحة', 'error'); return; }
+  const key = String(item.type || '').replace('module_', '');
+  openCodeEditor(key, moduleLabelFor(key), item.id);
+};
+
+window.deleteModuleItem = async function(itemId) {
+  const item = treeData.find(n => n.id === itemId);
+  if (!item) return;
+  if (!confirm(`حذف «${item.title || 'الملف'}»؟`)) return;
+  try {
+    await deleteDoc(doc(db, "content_tree", itemId));
+    treeData = treeData.filter(n => n.id !== itemId);
+    renderModuleList();
+    showToast('تم الحذف ✓');
+    loadAllData();
+  } catch (e) {
+    console.error('deleteModuleItem failed:', e);
+    showToast('فشل الحذف: ' + (e.message || 'خطأ غير معروف'), 'error');
+  }
+};
+
+// editId فاضي = ملف جديد. editId موجود = تعديل الملف ده بالتحديد
+window.openCodeEditor = function(moduleKey, moduleTitle, editId) {
+  const editing = editId ? treeData.find(n => n.id === editId) : null;
+  if (editId && !editing) { showToast('الملف غير موجود، حدّث الصفحة', 'error'); return; }
+  const nodeId = document.getElementById("manageModal").dataset.currentNodeId || (editing ? editing.parentId : null);
+  if (!nodeId) { showToast('افتح التبويب الأول', 'error'); return; }
+  const items = moduleItems(nodeId, moduleKey);
+
+  document.getElementById("codeTitle").textContent = editing ? `تعديل ${moduleTitle}` : `إضافة ${moduleTitle}`;
   document.getElementById("currentNodeId").value = nodeId;
   document.getElementById("currentModuleKey").value = moduleKey;
-  const existing = treeData.find(n => n.parentId === nodeId && n.type === 'module_' + moduleKey);
-  document.getElementById("moduleTitleInput").value = existing ? existing.title : moduleTitle;
-  document.getElementById("moduleAccessInput").value = existing ? (existing.access || 'public') : 'public';
-  document.getElementById("moduleCode").value = existing ? (existing.htmlContent || '') : '';
+  document.getElementById("editingModuleId").value = editing ? editing.id : '';
+  document.getElementById("moduleTitleInput").value = editing
+    ? (editing.title || moduleTitle)
+    : (items.length ? `${moduleTitle} ${items.length + 1}` : moduleTitle);
+  document.getElementById("moduleAccessInput").value = editing
+    ? (editing.access || 'public')
+    : (items.length ? (items[items.length - 1].access || 'public') : 'public');
+  document.getElementById("moduleCode").value = editing ? (editing.htmlContent || '') : '';
+
   resetHtmlUploadZone();
+  // ملف متخزن كلينك: نوضّح إن المحتوى موجود، بدل ما الخانة تبان فاضية
+  if (editing && editing.htmlUrl) {
+    window.editingHtmlUrl = editing.htmlUrl;
+    const zone = document.getElementById('htmlUploadZone');
+    zone.classList.add('success');
+    zone.querySelector('.up-text').textContent = 'الملف الحالي محفوظ (لينك)';
+    zone.querySelector('.up-sub').textContent = 'ارفع ملف جديد لو عايز تستبدله';
+    zone.querySelector('i').className = 'fas fa-check-circle';
+  }
+
   closeModal('manageModal');
+  closeModal('moduleListModal');
   document.getElementById("codeModal").classList.add("active");
 };
 
@@ -1011,6 +1144,9 @@ function resetHtmlUploadZone() {
   zone.querySelector('i').className = 'fas fa-cloud-upload-alt';
   document.getElementById('htmlFileInput').value = '';
   document.getElementById('htmlFileInfo').classList.remove('show');
+  // مهم: نفضّي لينك الرفع المؤقت، عشان ملف مرفوع في تبويب ما يتسجلش على تبويب تاني
+  window.pendingHtmlUrl = null;
+  window.editingHtmlUrl = null;
 }
 
 // الحد الأقصى لملف HTML: 10 ميجا.
@@ -1027,11 +1163,13 @@ window.handleHtmlFileUpload = function(event) {
   const zone = document.getElementById('htmlUploadZone');
   if (file.size > HTML_INLINE_LIMIT) {
     window.pendingHtmlUrl = null;
+    window.htmlUploading = true;
     zone.classList.remove('success');
     zone.querySelector('.up-text').textContent = 'بترفع…';
     zone.querySelector('.up-sub').textContent = '0%';
     uploadHtmlFile(file, (pct) => { zone.querySelector('.up-sub').textContent = pct + '%'; })
       .then((url) => {
+        window.htmlUploading = false;
         window.pendingHtmlUrl = url;
         document.getElementById('moduleCode').value = '';
         zone.classList.add('success');
@@ -1040,6 +1178,7 @@ window.handleHtmlFileUpload = function(event) {
         zone.querySelector('i').className = 'fas fa-check-circle';
       })
       .catch(() => {
+        window.htmlUploading = false;
         zone.querySelector('.up-text').textContent = 'فشل الرفع';
         zone.querySelector('.up-sub').textContent = 'جرّب تاني';
         showToast('فشل رفع الملف', 'error');
@@ -1063,29 +1202,60 @@ window.handleHtmlFileUpload = function(event) {
   reader.readAsText(file);
 };
 
+let moduleSaveLock = false;
 window.saveModuleCode = async function() {
+  if (moduleSaveLock) return;
   const nodeId = document.getElementById("currentNodeId").value;
   const moduleKey = document.getElementById("currentModuleKey").value;
+  const editingId = document.getElementById("editingModuleId").value;
   const title = document.getElementById("moduleTitleInput").value.trim();
   const access = document.getElementById("moduleAccessInput").value;
   const code = document.getElementById("moduleCode").value;
   const bigUrl = window.pendingHtmlUrl || null;
-  if (!bigUrl && (!code || !code.trim())) { showToast('أدخل الكود أو ارفع ملف', 'error'); return; }
-  const existing = treeData.find(n => n.parentId === nodeId && n.type === 'module_' + moduleKey);
-  const siblings = treeData.filter(n => n.parentId === nodeId);
-  const newOrder = siblings.length > 0 ? Math.max(...siblings.map(n => n.order || 0)) + 1 : 1;
+  const editing = editingId ? treeData.find(n => n.id === editingId) : null;
+
+  if (!nodeId) { showToast('افتح التبويب الأول', 'error'); return; }
+  if (editingId && !editing) { showToast('الملف مش موجود، حدّث الصفحة', 'error'); return; }
+  if (!title) { showToast('اكتب عنوان للملف', 'error'); return; }
+  if (window.htmlUploading) { showToast('استنى رفع الملف يخلص', 'error'); return; }
+
+  const hasNewContent = !!bigUrl || !!(code && code.trim());
+  const keepOldContent = !!(editing && editing.htmlUrl);
+  if (!hasNewContent && !keepOldContent) { showToast('أدخل الكود أو ارفع ملف', 'error'); return; }
+
+  const dup = moduleItems(nodeId, moduleKey).find(n => n.id !== editingId && (n.title || '').trim() === title);
+  if (dup) { showToast('فيه ملف بنفس العنوان — غيّر العنوان', 'error'); return; }
+
+  moduleSaveLock = true;
   try {
-    const payload = bigUrl ? { htmlUrl: bigUrl, htmlContent: '' } : { htmlContent: code, htmlUrl: '' };
-    if (existing) await updateDoc(doc(db, "content_tree", existing.id), Object.assign({ title, access }, payload));
-    else await addDoc(collection(db, "content_tree"), Object.assign({ parentId: nodeId, type: 'module_' + moduleKey, title, access, order: newOrder, createdAt: serverTimestamp() }, payload));
+    // المحتوى بيتغيّر بس لو فيه ملف جديد أو كود جديد. تعديل العنوان لوحده مايمسحش الملف القديم.
+    const payload = {};
+    if (bigUrl) { payload.htmlUrl = bigUrl; payload.htmlContent = ''; }
+    else if (code && code.trim()) { payload.htmlContent = code; payload.htmlUrl = ''; }
+
+    if (editing) {
+      await updateDoc(doc(db, "content_tree", editing.id), Object.assign({ title, access }, payload));
+    } else {
+      const siblings = treeData.filter(n => n.parentId === nodeId);
+      const newOrder = siblings.length > 0 ? Math.max(...siblings.map(n => n.order || 0)) + 1 : 1;
+      await addDoc(collection(db, "content_tree"), Object.assign({ parentId: nodeId, type: 'module_' + moduleKey, title, access, order: newOrder, createdAt: serverTimestamp() }, payload));
+    }
     window.pendingHtmlUrl = null;
+    window.editingHtmlUrl = null;
     openNodes.add(nodeId);
     closeModal('codeModal');
-    loadAllData();
-    showToast('تم الحفظ ✓');
+    await loadAllData();
+    // نرجّع قائمة الملفات عشان يشوف الجديد جنب القديم ويتأكد إن الاتنين موجودين
+    if (moduleListContext.key && moduleListContext.nodeId === nodeId) {
+      renderModuleList();
+      document.getElementById("moduleListModal").classList.add("active");
+    }
+    showToast(editing ? 'تم التحديث ✓' : 'تم الحفظ ✓');
   } catch (e) {
     console.error('saveModuleCode failed:', e);
     showToast('فشل الحفظ: ' + (e.message || 'خطأ غير معروف'), 'error');
+  } finally {
+    moduleSaveLock = false;
   }
 };
 
@@ -1105,13 +1275,10 @@ window.editModule = async function(nodeId) {
     else addVideoItem();
     document.getElementById('videoModal').classList.add('active');
   } else {
-    document.getElementById("currentNodeId").value = node.parentId;
-    document.getElementById("currentModuleKey").value = node.type.replace('module_', '');
-    document.getElementById("moduleTitleInput").value = node.title;
-    document.getElementById("moduleAccessInput").value = node.access || 'public';
-    document.getElementById("moduleCode").value = node.htmlContent || '';
-    resetHtmlUploadZone();
-    document.getElementById("codeModal").classList.add("active");
+    const key = String(node.type || '').replace('module_', '');
+    document.getElementById("manageModal").dataset.currentNodeId = node.parentId;
+    moduleListContext = { nodeId: node.parentId, key, label: moduleLabelFor(key) };
+    openCodeEditor(key, moduleLabelFor(key), node.id);
   }
 };
 
@@ -1813,16 +1980,9 @@ function stuFieldVal(k, v) {
   return escapeHtml(String(v));
 }
 
-function stuDataRowsHTML(u) {
-  const keys = Object.keys(u).filter(k => !STU_SKIP.has(k));
-  const rows = keys
-    .map(k => stuKvRow(escapeHtml(STU_FIELD_LABELS[k] || k), stuFieldVal(k, u[k]), k === "bio"))
-    .join("");
-  return rows
-    + stuKvRow("البريد الإلكتروني", `<span id="stuEmail">جارٍ التحميل...</span>`)
-    + stuKvRow("الهاتف", `<span id="stuPhone">جارٍ التحميل...</span>`)
-    + stuKvRow("البريد الجامعي", `<span id="stuUniEmail">جارٍ التحميل...</span>`);
-}
+/* اتشال: stuDataRowsHTML كانت بتبني نفس الحقول بمعرّفات stuEmail/stuPhone/stuUniEmail
+   اللي ملف الطالب بيستخدمها، فلو اتركّبت في أي مكان getElementById كان هيرجع
+   العنصر الغلط. مفيش حاجة كانت بتناديها. */
 
 /* ===== تفاصيل الطالب: عرض كامل + تحليل العمر + عرض الصورة ===== */
 
@@ -2454,10 +2614,7 @@ function buildUnifiedRequests() {
       ms: reqToMillis(r.createdAt),
       subjectId: r.subjectId || "",
       subjectName: r.subjectName || r.subjectId || "",
-      subjectCount: Number(r.subjectCount) || (Array.isArray(r.subjectIds) ? r.subjectIds.length : (r.subjectId ? 1 : 0)),
-      totalAmount: Number(r.totalAmount) || 0,
       phone: r.phone || "",
-      transferFrom: r.transferFrom || "",
       note: r.notes || r.note || "",
       ...info
     });
@@ -2646,12 +2803,9 @@ function reqCardHTML(it) {
 
   let details = "";
   if (it.kind === "subscription") {
-    const count = it.subjectCount > 1 ? ` (${it.subjectCount} مواد)` : "";
-    const total = it.totalAmount ? ` — الإجمالي: <b>${it.totalAmount} جنيه</b>` : "";
-    details = `<div class="rq-details">المواد: <b>${escapeHtml(it.subjectName || "غير محددة")}</b>${count}${total}</div>`
-      + (it.transferFrom ? `<div class="rq-details">حوّل من محفظة: <b dir="ltr">${escapeHtml(it.transferFrom)}</b></div>` : "")
+    details = `<div class="rq-details">المادة: <b>${escapeHtml(it.subjectName || "غير محددة")}</b></div>`
       + (it.phone ? `<div class="rq-details">تليفون: <b dir="ltr">${escapeHtml(it.phone)}</b></div>` : "")
-      + (it.note && it.note !== it.transferFrom ? `<div class="rq-details">ملاحظة: ${escapeHtml(it.note)}</div>` : "");
+      + (it.note ? `<div class="rq-details">ملاحظة: ${escapeHtml(it.note)}</div>` : "");
   } else if (it.kind === "verification") {
     details = `<div class="rq-details">طلب توثيق الحساب.</div>`
       + (it.note ? `<div class="rq-details">ملاحظة: ${escapeHtml(it.note)}</div>` : "");
@@ -2813,13 +2967,21 @@ async function approveSub(id, uid) {
 
   await guarded(`sub:${id}`, async () => {
     try {
-      for (const subjectId of subjectIds) {
-        await activateSubscription(uid, subjectId, 30);
-      }
-      await updateDoc(doc(db, "subscription_requests", id), {
+      /* كل مواد الطلب + حالة الطلب في كوميت واحد: يا كلهم يا ولا حاجة،
+         فمايبقاش فيه طالب اتفعّل له جزء من المواد والطلب لسه معلّق. */
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + 30);
+      const batch = writeBatch(db);
+      subjectIds.forEach((subjectId) => {
+        batch.set(doc(db, "subscriptions", `${uid}_${subjectId}`), {
+          uid, subjectId, status: "active", createdAt: serverTimestamp(), expiresAt
+        });
+      });
+      batch.update(doc(db, "subscription_requests", id), {
         status: "approved",
         reviewedAt: serverTimestamp()
       });
+      await batch.commit();
       patchLocal(reqSubs(), id, { status: "approved" });
       await notifyUser(uid, "subscription_approved", "تم تفعيل اشتراكك",
         `تم تفعيل اشتراك ${req.subjectName || "المادة"} لمدة 30 يوماً`);
@@ -3643,19 +3805,21 @@ function mrKpisHTML(k) {
   const entryBig = mode === "opens" ? mrNum(v("opens")) : mrNum(v("entries"));
   const entryLabel = mode === "opens" ? "فتحات" : "زيارات";
   const entrySub = mode === "both" && v("opens") !== null
-    ? `<span class="mr-kpi-sub">فتحات ${mrNum(v("opens"))}</span>`
+    ? `<span class="mr-kpi-sub">فتحات الصفحة ${mrNum(v("opens"))}</span>`
     : "";
   // وسيط الجلسة هو الرقم الكبير لأنه مايتسحبش بجلسة واحدة طويلة، والمتوسط في السطر الصغير
   const med = v("medianSessionMinutes");
   const avg = v("avgSessionMinutes");
   const medVal = med === null ? "—" : mrMin(med);
-  const medNote = avg === null ? "<small>لكل جلسة</small>" : `<small>الوسيط · المتوسط ${mrMin(avg)}</small>`;
+  const medNote = avg === null
+    ? "<small>لكل زيارة فيها وقت مسجّل</small>"
+    : `<small>المتوسط ${mrMin(avg)}</small>`;
   const items = [
     ["fa-door-open", entryLabel, entryBig + entrySub, `<small>${delta === null ? "لا توجد فترة سابقة للمقارنة" : `<span class="${dCls}">${dHtml}</span> ${escapeHtml(prevLabel)}`}</small>`],
-    ["fa-user-check", "طلاب نشطون", mrNum(v("activeStudents")), "<small>طالب دخل خلال الفترة</small>"],
+    ["fa-user-check", "طلاب نشطون", mrNum(v("activeStudents")), "<small>طالب · بدون الإدارة والأطباء</small>"],
     ["fa-hourglass-half", "دقائق المذاكرة", mrMin(v("studyMinutes")), "<small>وقت الحضور في المنصة</small>"],
-    ["fa-stopwatch", "متوسط الجلسة", medVal, medNote],
-    ["fa-file-lines", "ملفات مفتوحة", mrNum(v("filesOpened")), "<small>فتحة ملف أو درس</small>"]
+    ["fa-stopwatch", "وسيط الجلسة", medVal, medNote],
+    ["fa-file-lines", "دروس مفتوحة", mrNum(v("filesOpened")), "<small>فتحة درس</small>"]
   ];
   return `<div class="mr-kpis">${items.map(([icon, label, val, note]) =>
     `<div class="mr-kpi"><i class="fa-solid ${icon}"></i><b>${val}</b><span>${label}</span>${note}</div>`
@@ -3825,6 +3989,26 @@ async function mrLoadWindows(uids, seq) {
     month: [mrMidnight(mrAddDays(today, -29)), now]
   };
   const keys = Object.keys(ranges);
+  // محرك 1.3: قراءة واحدة تُحسب منها الأربعة (أرقام من نفس اللحظة، وقراءات أقل).
+  // لو نسخة قديمة من المحرك لسه متخزنة في المتصفح، نرجع للطريقة القديمة.
+  if (typeof window.MarsadSource.windows === "function") {
+    try {
+      const res = await window.MarsadSource.windows({
+        ranges: keys.map(k => ({ key: k, from: ranges[k][0], to: ranges[k][1] })),
+        uids
+      });
+      if (seq !== mr.seq) return;
+      const out = {};
+      keys.forEach(k => {
+        const r = res && res[k];
+        out[k] = r && Number.isFinite(Number(r.entries)) ? Number(r.entries) : null;
+      });
+      mr.windows = out;
+      return;
+    } catch (e) {
+      console.error("المرصد - نوافذ الدخول", e);
+    }
+  }
   const results = await Promise.allSettled(keys.map(k =>
     window.MarsadSource.summary({ from: ranges[k][0], to: ranges[k][1], uids })
   ));
@@ -3968,33 +4152,35 @@ function mrRetentionBody(v) {
       return `<div class="mr-bar-row"><span>${label}</span><div class="mr-bar"></div><b>لا توجد بيانات كافية</b></div>`;
     }
     const p = Math.round(x.rate);
-    // mrNote يهرّب النص، فالتنبيه نص عادي بدون HTML
-    const small = x.small ? ` · عيّنة صغيرة (${mrNum(x.cohort)})` : "";
+    const small = x.small ? ` · <span class="mr-down">عيّنة صغيرة (${mrNum(x.cohort)})</span>` : "";
     return `<div class="mr-bar-row"><span>${label}</span><div class="mr-bar"><i style="width:${p}%"></i></div><b>${p}%</b></div>
       ${mrNote(`عاد ${mrNum(x.back)} من ${mrNum(x.cohort)} طالباً أنشأوا حسابهم في تلك الفترة${small}`)}`;
   };
   const basis = v && v.basis === "createdAt"
     ? mrNote("العيّنة: طلاب جدد حسب تاريخ إنشاء الحساب، مش أي طالب كان نشط في الفترة.")
     : "";
-  return basis + row("بعد أسبوع", v.week) + row("بعد شهر", v.month);
+  const skip = v && v.skippedNoDate
+    ? mrNote(`${mrNum(v.skippedNoDate)} حساب من غير تاريخ إنشاء خارج العينة.`)
+    : "";
+  return basis + skip + row("بعد أسبوع", v.week) + row("بعد شهر", v.month);
 }
 function mrLeastBody(list) {
   if (!list.length) return mrEmpty("لا توجد دروس لعرضها");
   const body = list.map(x => `<tr><td><strong>${escapeHtml(x.title)}</strong></td><td>${mrNum(x.opens)}</td></tr>`).join("");
   return `<div class="mr-table-wrap"><table class="mr-table">
     <thead><tr><th>الدرس</th><th>الفتحات</th></tr></thead><tbody>${body}</tbody>
-  </table></div>` + mrNote("تشمل الدروس والفيديوهات فقط. ملفات PDF والصور لم تُربط بالتتبع بعد.");
+  </table></div>` + mrNote("تشمل الدروس والفيديوهات فقط. الدقائق تتسجّل أثناء تشغيل فيديو مدمج في الصفحة، فالفيديوهات اللي بتتفتح على يوتيوب تظهر من غير دقائق.");
 }
 function mrOnlineBody(v) {
   const names = (v.list || []).slice(0, 30)
     .map(x => `<span class="mr-chip-s">${escapeHtml(x.name || "—")}</span>`).join("");
   return `<div class="mr-big"><b>${mrNum(v.count)}</b><span>طالب في المنصة الآن</span></div>
     ${names ? `<div class="mr-chip-list">${names}</div>` : mrEmpty("لا أحد متصل الآن")}
-    ${mrNote("تقريبي بدقة 5 دقائق.")}`;
+    ${mrNote(`تقريبي بدقة ${mrNum(v.windowMinutes || 6)} دقائق.`)}`;
 }
 function mrInactiveBody(v) {
   const list = v.list || [];
-  const away = `قبل أكثر من ${mrNum(v.lookbackDays || 30)} يوماً`;
+  const away = `من غير جلسات في آخر ${mrNum(v.lookbackDays || 30)} يوماً`;
   if (!list.length) return mrEmpty("لا يوجد طلاب غير نشطين في هذه المدة");
   const rows = list.slice(0, MR_LIST_LIMIT).map(x => `<tr>
       <td><strong>${escapeHtml(x.name || "طالب")}</strong></td>
@@ -4004,8 +4190,8 @@ function mrInactiveBody(v) {
   const more = list.length > MR_LIST_LIMIT
     ? mrNote(`يعرض أول ${MR_LIST_LIMIT} من ${mrNum(list.length)} طالب`)
     : "";
-  const never = v.neverSeen ? ` · منهم ${mrNum(v.neverSeen)} لم يدخلوا أبداً` : "";
-  return `${mrNote(`عدد غير النشطين: ${mrNum(v.count)}${never}`)}
+  const none = v.noSessions ? ` · منهم ${mrNum(v.noSessions)} من غير أي جلسة مسجّلة في المدة المتاحة` : "";
+  return `${mrNote(`عدد غير النشطين: ${mrNum(v.count)}${none}`)}
     <div class="mr-table-wrap"><table class="mr-table">
       <thead><tr><th>الطالب</th><th>آخر ظهور</th><th></th></tr></thead>
       <tbody>${rows}</tbody>
@@ -4023,6 +4209,9 @@ function mrDiagNotice(d) {
   const g = d && d.diagnostics;
   if (!g) return "";
   const bits = [];
+  if (g.zeroVisits) bits.push(`${mrNum(g.zeroVisits)} زيارة من غير وقت مسجّل، محسوبة في الدخول ومش داخلة في الوسيط`);
+  if (g.nonStudent) bits.push(`${mrNum(g.nonStudent)} حساب نشط مش طالب (إدارة أو حساب محذوف) مش محسوب في عدد الطلاب`);
+  if (g.noDuration) bits.push(`${mrNum(g.noDuration)} وثيقة جلسة من غير ثواني مسجّلة`);
   if (g.capped) bits.push(`${mrNum(g.capped)} جلسة وصلت سقف الـ6 ساعات في وثيقة واحدة`);
   const bad = (Number(g.badStart) || 0) + (Number(g.noUid) || 0);
   if (bad) bits.push(`${mrNum(bad)} وثيقة جلسة غير صالحة تم تجاهلها`);
@@ -4051,6 +4240,14 @@ function mrRenderResults() {
       : mrNotice("جارٍ تهيئة مصدر بيانات المرصد...");
   } else if (d && !d.kpis.entries) {
     notice = mrNotice("لا توجد جلسات مسجلة في هذه الفترة");
+  }
+  // مدى البيانات: اللوحة ما تعرضش "آخر 30 يوماً" كأن عندها 30 يوم سجلات
+  let horizon = "";
+  if (d && d.dataFrom && d.range && Number(d.range.from) < Number(d.dataFrom) - MR_HOUR) {
+    const dt = new Date(Number(d.dataFrom)).toLocaleDateString("ar-EG", {
+      timeZone: MR_TZ, day: "2-digit", month: "2-digit", year: "numeric"
+    });
+    horizon = mrNotice(`السجلات المسجلة تبدأ من ${dt}. الفترة المختارة أطول من كده، فالأرقام على الأيام المتاحة بس.`);
   }
 
   const hoursLabels = Array.from({ length: 24 }, (_, i) => String(i));
@@ -4094,6 +4291,7 @@ function mrRenderResults() {
   box.innerHTML = `
     <div class="mr-results">
       ${notice}
+      ${horizon}
       ${mrKpisHTML(d ? d.kpis : null)}
       ${mrDiagNotice(d)}
       <div class="mr-grid2">
@@ -4132,11 +4330,14 @@ function mrNormalize(s) {
       entriesDelta: pick("entriesDelta"),
       previousLabel: pick("previousLabel"),
       activeStudents: pick("activeStudents"),
+      activeAccounts: pick("activeAccounts"),
       studyMinutes: pick("studyMinutes"),
       avgSessionMinutes: pick("avgSessionMinutes"),
       medianSessionMinutes: pick("medianSessionMinutes"),
       filesOpened: pick("filesOpened")
     },
+    dataFrom: s.dataFrom || null,
+    range: s.range || null,
     diagnostics: s.diagnostics || null,
     hours: Array.from({ length: 24 }, (_, i) => Number(hoursIn[i]) || 0),
     daily: Array.isArray(s.daily) ? s.daily : [],
@@ -4220,7 +4421,10 @@ function mrInstallSource() {
     return;
   }
   try {
-    window.MarsadData.install({ db, collection, query, where, getDocs });
+    const deps = { db, collection, query, where, getDocs };
+    if (typeof orderBy === "function") deps.orderBy = orderBy;
+    if (typeof limit === "function") deps.limit = limit;
+    window.MarsadData.install(deps);
     mr.sourceFailed = false;
   } catch (e) {
     mr.sourceFailed = true;
@@ -4238,7 +4442,7 @@ function mrEnsureSource() {
   if (document.getElementById("mr-data-script")) return;
   const s = document.createElement("script");
   s.id = "mr-data-script";
-  s.src = "js/marsad-data.js";
+  s.src = "js/marsad-data.js?v=1.3";
   s.onload = mrInstallSource;
   s.onerror = () => {
     mr.sourceFailed = true;
@@ -4265,7 +4469,7 @@ function mrCsv(kind) {
   } else if (kind === "inactive") {
     const list = (mrExtraValue("inactive") || {}).list || [];
     rows = [["الاسم", "آخر ظهور"]].concat(
-      list.map(x => [x.name || "", x.lastSeen ? mrTime(mrToMs(x.lastSeen)) : "قبل أكثر من 30 يوماً"])
+      list.map(x => [x.name || "", x.lastSeen ? mrTime(mrToMs(x.lastSeen)) : "من غير جلسات مسجّلة"])
     );
   } else {
     const files = (mr.data && mr.data.topFiles) || [];
@@ -4678,7 +4882,7 @@ async function markAllRead() {
     showToast("تم تعليم الكل كمقروء");
   } catch (e) {
     console.error(e);
-    showToast("تعذّر تحديث الإشعارات", "error");
+    showToast("تعذّر تحديث الإشعارات");
   }
 }
 
