@@ -779,7 +779,7 @@ function finishTest(){
       const his = m.a.choice ? (q.opts.find(o=>o[0]===m.a.choice)||[])[1] : 'ما اختارتش';
       const right = (q.opts.find(o=>o[0]===q.answer)||[])[1];
       html += '<div class="line"><b>إجابتك:</b> ' + his + '</div>'
-           +  '<div class="line"><b>الصح:</b> ' + q.answerText + ' — ' + right + '</div>';
+           +  '<div class="line"><b>الصح:</b> ' + q.answer + ' — ' + right + '</div>';
       html += '<div class="expl"><span class="lbl">الشرح</span>';
       q.expl.forEach(p=>{ html += srcLine(p); });
       html += '</div><div class="trapbox"><span class="lbl">الغلطة المتكررة</span>' + q.trap + '</div>';
