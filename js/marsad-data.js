@@ -1,5 +1,5 @@
 /* ============================================================
-   js/marsad-data.js: محرك بيانات المرصد (النسخة 1.2)
+   js/marsad-data.js: محرك بيانات المرصد (النسخة 1.3)
    يقرأ study_sessions و users و content_tree ويحسب الأرقام.
 
    ما تغيّر عن 1.1 (كل بند سببه خطأ في رقم ظاهر في اللوحة):
@@ -23,6 +23,22 @@
    8) تشخيصات: عدد الوثائق المقروءة، والجلسات المرفوضة، والجلسات
       التي وصلت سقف 6 ساعات.
    9) وقت المنصة ووقت الدروس لا يُجمعان معاً (الدرس داخل جلسة المنصة).
+
+   ما تغيّر في 1.3 (كل بند سببه رقم غلط أو مضلِّل في اللوحة):
+   1) "طلاب نشطون" كان يعدّ كل حساب له جلسة: الإدارة والأطباء والمعيدين
+      والحسابات المحذوفة. صار يعدّ الطلاب فقط، وباقي الحسابات تظهر في
+      سطر التشخيص بدل ما تتخبى جوّه الرقم.
+   2) الزيارة اللي ما تسجّلش وقت (وثيقة جلسة مدة صفر) كانت تختفي من
+      "الدخول" ومن رسم اليوم والساعة، وتفضل محسوبة في "مصادر الوصول"،
+      فمجموع المصادر ما كانش يطابق رقم الدخول. صارت تُحسب زيارة.
+   3) اللوحة كانت بتعرض "آخر 30 يوماً" وأول جلسة مسجلة عمرها أيام. صار
+      المحرك يرجّع أول جلسة مسجلة، واللوحة تقول البيانات من امتى.
+   4) "لم يدخلوا أبداً" حكم مش مبني على دليل: صار "من غير جلسات مسجلة
+      خلال المدة المتاحة".
+   5) أرقام آخر ساعة/اليوم/الأسبوع/الشهر كانت بتتقري بأربع قراءات منفصلة
+      في لحظات مختلفة. صارت قراءة واحدة تُحسب منها الأربعة.
+   6) تسميات: "متوسط الجلسة" كان بيعرض الوسيط، و"فتحات" كانت معناها
+      تحميل صفحة في كارت الدخول ومعناها فتحة درس في كارت الملفات.
    ============================================================ */
 (function () {
   'use strict';
@@ -143,10 +159,39 @@
     return s2.length % 2 ? s2[m] : (s2[m - 1] + s2[m]) / 2;
   }
   function newDiag() {
-    return { fetched: 0, badStart: 0, noUid: 0, capped: 0, future: 0, over24h: 0, noEnd: 0 };
+    return { fetched: 0, badStart: 0, noUid: 0, capped: 0, future: 0, over24h: 0, noEnd: 0,
+             noDuration: 0, zeroVisits: 0, noUser: 0 };
   }
   function uidSetOf(uids) {
     return (Array.isArray(uids) && uids.length) ? new Set(uids) : null;
+  }
+
+  // الطلاب فقط: الإدارة والأطباء والمعيدون وأي دور تاني مش "طالب"
+  function studentSetOf(users) {
+    const s = new Set();
+    if (users && typeof users.forEach === 'function') {
+      users.forEach((u, uid) => { if (u && u.role === 'student' && !u.founder) s.add(uid); });
+    }
+    return s;
+  }
+
+  // أول جلسة مسجلة: من غيرها اللوحة بتدّعي فترة أطول من اللي عندها بيانات له
+  let firstCache = null, firstAt = 0, firstDone = false;
+  async function firstStart() {
+    if (firstDone && Date.now() - firstAt < 10 * 60 * 1000) return firstCache;
+    firstDone = true;
+    firstAt = Date.now();
+    if (!D || typeof D.orderBy !== 'function' || typeof D.limit !== 'function') { firstCache = null; return null; }
+    try {
+      const snap = await D.getDocs(D.query(
+        D.collection(D.db, 'study_sessions'), D.orderBy('start', 'asc'), D.limit(1)
+      ));
+      const d = snap && snap.docs && snap.docs[0];
+      firstCache = d ? (parseTime((d.data() || {}).start) || null) : null;
+    } catch (e) {
+      firstCache = null;
+    }
+    return firstCache;
   }
 
   // ---------- قراءة البيانات ----------
@@ -184,22 +229,30 @@
     return out;
   }
 
+  // قراءة واحدة مشتركة: أكتر من قسم بيطلب المستخدمين في نفس اللحظة،
+  // والطلب المتكرر كان بيقرا المجموعة كلها أكتر من مرة في التحميل الواحد
+  let usersPromise = null;
   async function usersMap() {
     if (usersCache && Date.now() - usersAt < 120000) return usersCache;
-    const snap = await D.getDocs(D.collection(D.db, 'users'));
-    const m = new Map();
-    snap.forEach(d => {
-      const u = d.data() || {};
-      m.set(d.id, {
-        uid: d.id,
-        name: u.name || 'بدون اسم',
-        role: u.role || 'student',
-        created: parseTime(u.createdAt)
+    if (usersPromise) return usersPromise;
+    usersPromise = (async () => {
+      const snap = await D.getDocs(D.collection(D.db, 'users'));
+      const m = new Map();
+      snap.forEach(d => {
+        const u = d.data() || {};
+        m.set(d.id, {
+          uid: d.id,
+          name: u.name || 'بدون اسم',
+          role: u.role || 'student',
+          founder: u.badgeType === 'founder',
+          created: parseTime(u.createdAt)
+        });
       });
-    });
-    usersCache = m;
-    usersAt = Date.now();
-    return m;
+      usersCache = m;
+      usersAt = Date.now();
+      return m;
+    })();
+    try { return await usersPromise; } finally { usersPromise = null; }
   }
 
   // الدروس والفيديوهات فقط (ما له فيديو أو محتوى HTML)
@@ -287,11 +340,16 @@
     return total / 1000;
   }
 
-  function compute(list, from, to) {
+  function compute(list, from, to, studentSet) {
     const r = {
       entries: 0, opens: 0, filesOpened: 0, platformSec: 0, contentSec: 0, visitsWithTime: 0, visitSecs: [],
       hours: Array(24).fill(0), days: new Map(), users: new Map(),
-      paths: new Map(), uids: new Set()
+      paths: new Map(), uids: new Set(), studentUids: new Set(), zeroVisits: 0
+    };
+    // studentSet فاضية معناها "كل الحسابات" (زي ما كانت)
+    const addUid = (uid) => {
+      r.uids.add(uid);
+      if (!studentSet || studentSet.has(uid)) r.studentUids.add(uid);
     };
     const plat = [];
     const cont = [];
@@ -316,16 +374,18 @@
         r.visitsWithTime++;
         u.visits++;
         r.visitSecs.push(sec);
-        r.uids.add(v.uid);
       }
-      // الزيارة تُحسب دخولاً في اليوم الذي بدأت فيه، بشرط أن يكون فيها وقت فعلي
-      if (sec > 0 && v.start >= from && v.start < to) {
+      // الزيارة تُحسب دخولاً في اليوم الذي بدأت فيه. الزيارة اللي ما تسجّلش
+      // وقت (وثيقة مدة صفر) برضه دخول: الطالب فتح المنصة فعلاً. تفضل برّه
+      // المتوسط والوسيط، وتتعدّ في التشخيص.
+      if (v.start >= from && v.start < to) {
         r.entries++;
         u.entries++;
         r.hours[cairoHour(v.start)]++;
         const dk = cairoKey(v.start);
         r.days.set(dk, (r.days.get(dk) || 0) + 1);
-        r.uids.add(v.uid);
+        addUid(v.uid);
+        if (sec <= 0) r.zeroVisits++;
       }
     });
 
@@ -336,11 +396,11 @@
       if (sec > 0) {
         r.contentSec += sec;
         u.contentSec += sec;
-        r.uids.add(s.uid);
+        addUid(s.uid);
       }
       if (s.start >= from && s.start < to) {
         r.filesOpened++;
-        r.uids.add(s.uid);
+        addUid(s.uid);
       }
       const p = r.paths.get(s.path) || { opens: 0, sec: 0 };
       if (s.start >= from && s.start < to) p.opens++;
@@ -357,7 +417,8 @@
       visits: a.entries,
       opens: a.opens,
       entryMode: ENTRY_MODE,
-      activeStudents: a.uids.size,
+      activeStudents: a.studentUids.size,
+      activeAccounts: a.uids.size,
       studyMinutes: minutes(a.platformSec),
       contentMinutes: minutes(a.contentSec),
       avgSessionMinutes: avgMinutes(a.platformSec, a.visitsWithTime),
@@ -380,9 +441,21 @@
 
     const fetchFrom = Math.min(from, prev.from);
     const all = (await fetchSessions(fetchFrom, to, diag)).filter(s => !uidSet || uidSet.has(s.uid));
-    const A = compute(all, from, to);
-    const P = compute(all, prev.from, prev.to);
     const users = await usersMap();
+    const studentSet = studentSetOf(users);
+    const A = compute(all, from, to, studentSet);
+    const P = compute(all, prev.from, prev.to, studentSet);
+    // تشخيص: وثائق بلا وقت، وحسابات لها جلسات ومش موجودة في users (اتحذفت)
+    const uidsSeen = new Set();
+    all.forEach(s => {
+      if (!s.duration) diag.noDuration++;
+      if (uidsSeen.has(s.uid)) return;
+      uidsSeen.add(s.uid);
+      if (!users.has(s.uid)) diag.noUser++;
+    });
+    diag.zeroVisits = A.zeroVisits;
+    diag.nonStudent = A.uids.size - A.studentUids.size;
+    const dataFrom = await firstStart();
 
     const kpis = kpisOf(A, P, prev.label);
 
@@ -416,7 +489,7 @@
     }).sort((a, b) => b.studyMinutes - a.studyMinutes);
 
     let returning = 0;
-    A.uids.forEach(uid => { if (P.uids.has(uid)) returning++; });
+    A.studentUids.forEach(uid => { if (P.studentUids.has(uid)) returning++; });
 
     return {
       range: { from, to },
@@ -427,8 +500,10 @@
       topFiles,
       students,
       returningStudents: returning,
-      newStudents: A.uids.size - returning,
-      previousActive: P.uids.size,
+      newStudents: A.studentUids.size - returning,
+      previousActive: P.studentUids.size,
+      activeAccounts: A.uids.size,
+      dataFrom,
       diagnostics: diag
     };
   }
@@ -468,10 +543,18 @@
 
     const weekCohort = cohortOf(now - 14 * DAY, now - 7 * DAY);
     const monthCohort = cohortOf(now - 37 * DAY, now - 30 * DAY);
+    // حسابات من غير تاريخ إنشاء ما تدخلش العينة، فعددها لازم يبان مع النسبة
+    let skippedNoDate = 0;
+    users.forEach((u, uid) => {
+      if (u.role !== 'student' || u.founder) return;
+      if (uidSet && !uidSet.has(uid)) return;
+      if (!u.created) skippedNoDate++;
+    });
     return {
       basis: 'createdAt',
       week: rate(weekCohort, active(now - 7 * DAY, now + HOUR)),
-      month: rate(monthCohort, active(now - 30 * DAY, now + HOUR))
+      month: rate(monthCohort, active(now - 30 * DAY, now + HOUR)),
+      skippedNoDate
     };
   }
 
@@ -482,7 +565,12 @@
     const uidSet = uidSetOf(opts.uids);
     const now = Date.now();
     const diag = newDiag();
-    const all = await fetchSessions(now - Math.max(INACTIVE_LOOKBACK_DAYS, days) * DAY, now + HOUR, diag);
+    // المدة اللي عندنا سجلات لها فعلاً: ما نعدش طالب "غايب 90 يوم"
+    // والبيانات نفسها أيام قليلة
+    const dataFrom = await firstStart();
+    const available = dataFrom ? Math.max(1, Math.ceil((now - dataFrom) / DAY)) : INACTIVE_LOOKBACK_DAYS;
+    const lookback = Math.min(INACTIVE_LOOKBACK_DAYS, available);
+    const all = await fetchSessions(now - Math.max(lookback, days) * DAY, now + HOUR, diag);
     const recent = new Set();
     const lastBy = new Map();
     all.forEach(s => {
@@ -491,17 +579,17 @@
     });
     const users = await usersMap();
     const list = [];
-    let neverSeen = 0;
+    let noSessions = 0;
     users.forEach((u, uid) => {
-      if (u.role !== 'student') return;
+      if (u.role !== 'student' || u.founder) return;
       if (uidSet && !uidSet.has(uid)) return;
       if (recent.has(uid)) return;
       const last = lastBy.get(uid) || null;
-      if (!last) neverSeen++;
+      if (!last) noSessions++;
       list.push({ uid, name: u.name, lastSeen: last });
     });
     list.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
-    return { days, count: list.length, neverSeen, lookbackDays: INACTIVE_LOOKBACK_DAYS, list };
+    return { days, count: list.length, noSessions, lookbackDays: lookback, dataFrom, list };
   }
 
   // المتصلون الآن (تقريبي: دقة حتى 5 دقائق)
@@ -515,10 +603,13 @@
     list.forEach(s => {
       if (s.kind !== 'platform' || now - s.last > ONLINE_WINDOW) return;
       if (uidSet && !uidSet.has(s.uid)) return;
+      // "متصل الآن" تحت كارت الطلاب: الإدارة والأطباء مش طلاب
+      const info = users.get(s.uid);
+      if (!info || info.role !== 'student' || info.founder) return;
       seen.set(s.uid, true);
     });
     const arr = [...seen.keys()].map(uid => ({ uid, name: (users.get(uid) || {}).name || '—' }));
-    return { count: arr.length, list: arr };
+    return { count: arr.length, list: arr, windowMinutes: Math.round(ONLINE_WINDOW / 60000) };
   }
 
   // مقارنة عدة فترات (حتى 5)
@@ -526,12 +617,14 @@
     opts = opts || {};
     const periods = (Array.isArray(opts.periods) ? opts.periods : []).slice(0, MAX_COMPARE);
     const uidSet = uidSetOf(opts.uids);
+    const users = await usersMap();
+    const studentSet = studentSetOf(users);
     const out = [];
     for (const p of periods) {
       const { from, to } = resolveRange(p);
       const diag = newDiag();
       const list = (await fetchSessions(from, to, diag)).filter(s => !uidSet || uidSet.has(s.uid));
-      out.push({ label: p.label || '', from, to, kpis: kpisOf(compute(list, from, to)) });
+      out.push({ label: p.label || '', from, to, kpis: kpisOf(compute(list, from, to, studentSet)) });
     }
     return out;
   }
@@ -583,10 +676,38 @@
     return Object.keys(SOURCE_LABELS).map(k => ({ key: k, label: SOURCE_LABELS[k], count: count[k] }));
   }
 
+  // أرقام آخر ساعة/اليوم/الأسبوع/الشهر: قراءة واحدة تُحسب منها الأربعة.
+  // قبلها كانت أربع قراءات في أربع لحظات، فالأرقام مش من نفس الصورة.
+  async function windows(opts) {
+    opts = opts || {};
+    const ranges = (Array.isArray(opts.ranges) ? opts.ranges : [])
+      .filter(r => r && Number.isFinite(Number(r.from)) && Number.isFinite(Number(r.to)));
+    if (!ranges.length) return {};
+    const uidSet = uidSetOf(opts.uids);
+    const from = Math.min(...ranges.map(r => Number(r.from)));
+    const to = Math.max(...ranges.map(r => Number(r.to)));
+    const users = await usersMap();
+    const studentSet = studentSetOf(users);
+    const diag = newDiag();
+    const all = (await fetchSessions(from, to, diag)).filter(s => !uidSet || uidSet.has(s.uid));
+    const out = {};
+    ranges.forEach(r => {
+      const A = compute(all, Number(r.from), Number(r.to), studentSet);
+      out[r.key || String(r.from)] = {
+        entries: A.entries,
+        opens: A.opens,
+        activeStudents: A.studentUids.size,
+        activeAccounts: A.uids.size
+      };
+    });
+    return out;
+  }
+
   const api = Object.freeze({
-    version: '1.2',
+    version: '1.3',
     labels: SOURCE_LABELS,
     summary,
+    windows,
     retention,
     inactive,
     online,
