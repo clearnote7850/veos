@@ -558,7 +558,9 @@ function renderCover(view, opts = {}) {
 
   if (view.isMember) {
     actions.append(h('span', { class: 'sp-chip sp-chip--gold' }, roleLabelOf(view.role)));
-    const leaveBtn = h('button', { class: 'sp-btn sp-btn--sm sp-btn--danger', type: 'button' }, icon('door'), 'مغادرة');
+    const leaveBtn = view.isOwner
+      ? null
+      : h('button', { class: 'sp-btn sp-btn--sm sp-btn--danger', type: 'button' }, icon('door'), 'مغادرة');
     leaveBtn.addEventListener('click', async () => {
       const ok = await confirmDialog({
         title: 'مغادرة الحلقة',
@@ -574,7 +576,7 @@ function renderCover(view, opts = {}) {
         toast('danger', errText(err));
       }
     });
-    actions.append(leaveBtn);
+    if (leaveBtn) actions.append(leaveBtn);
   } else if (view.archived) {
     actions.append(h('span', { class: 'sp-chip' }, 'مؤرشفة'));
   } else if (view.visibility === HALQA_VIS.PUBLIC) {
@@ -1098,6 +1100,10 @@ export async function mount(root, opts = {}) {
     }
     renderHalqa();
   }));
+
+  // الحالة التي وصلت قبل التركيب (المستمعات تبدأ مع تسجيل الدخول)
+  U.mine = SpaceCore.getMine();
+  U.invitations = SpaceCore.getInvitations();
 
   if (U.page === 'directory') {
     renderDirectory();
