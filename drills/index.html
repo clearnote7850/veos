@@ -549,7 +549,8 @@ function renderRunner(){
 
   $('#topTitle').innerHTML = state.tests.length>1
     ? ('اختبار <b>' + (state.ti+1) + '</b> من <b>' + state.tests.length + '</b>')
-    : (state.selected.size===1 ? ('شابتر <b>' + q.ch + '</b>: ' + q.chTitle) : 'اختبار مخلوط');
+    : (state.selected.size===1 ? ('شابتر <b>' + q.ch + '</b>: ' + q.chTitle)
+       : (state.mode==='shuffle' ? 'اختبار مخلوط' : 'اختبار واحد ورا التاني'));
   $('#topCount').innerHTML = 'سؤال <b>' + (state.qi+1) + '</b> من <b>' + total + '</b>';
   $('.pbar i').style.width = ((state.qi)/total*100) + '%';
 
