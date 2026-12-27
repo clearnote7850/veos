@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Genetics Question Bank for Emy</title>
+<style>
+:root{
+  --paper:#FBF7F4;
+  --paper-2:#F6EFEA;
+  --ink:#221A20;
+  --ink-2:#4E4149;
+  --ink-3:#7C6B74;
+  --line:rgba(90,56,114,.13);
+  --accent:#5A3872;
+  --accent-2:#3C2650;
+  --sans-en:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --green:rgba(33,116,78,.085);
+  --green-2:rgba(33,116,78,.16);
+  --green-line:rgba(33,116,78,.28);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --ar:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(120% 70% at 100% 0%, #F3E7E6 0%, rgba(243,231,230,0) 55%),
+    radial-gradient(90% 60% at 0% 12%, #F1E9EC 0%, rgba(241,233,236,0) 60%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--ar);
+  font-size:17px;
+  line-height:1.75;
+  text-rendering:optimizeLegibility;
+}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px 90px}
+@media(min-width:820px){ .wrap{padding:64px 34px 120px} }
+
+/* header */
+header{position:relative;padding-bottom:26px;margin-bottom:34px}
+.mk{width:26px;height:26px;border:1px solid var(--accent);transform:rotate(45deg);opacity:.55;margin:0 0 22px 0}
+.mk:after{content:"";position:absolute;inset:5px;border:1px solid var(--accent);opacity:.5}
+h1{
+  font-family:var(--ar);
+  font-weight:600;
+  font-size:clamp(27px,7.4vw,40px);
+  line-height:1.25;
+  margin:0 0 12px;
+  letter-spacing:-.2px;
+  color:var(--accent-2);
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+  font-size:13.5px;color:var(--ink-3);letter-spacing:.2px;
+}
+.meta .sep{width:1px;height:11px;background:var(--line)}
+.rule{height:1px;background:var(--line);transform-origin:right center;margin-top:26px}
+.rule.accent{background:linear-gradient(90deg,var(--accent),rgba(90,56,114,.05));height:1px}
+
+/* note */
+.note{
+  position:relative;
+  padding:22px 22px 20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.34));
+  border:1px solid var(--line);
+  border-radius:2px;
+  margin:0 0 46px;
+  font-size:16px;
+  color:var(--ink-2);
+}
+.note:before{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;background:linear-gradient(180deg,var(--accent),rgba(90,56,114,.06))}
+.note .hi{display:block;font-size:18px;color:var(--accent-2);margin-bottom:10px;font-weight:600}
+.note p{margin:0 0 11px}
+.note p:last-child{margin-bottom:0}
+.note .sign{color:var(--ink-3);font-size:14.5px;margin-top:14px;letter-spacing:.3px}
+
+/* english top block, left to right */
+header[dir="ltr"],.note[dir="ltr"]{direction:ltr;text-align:left}
+header[dir="ltr"] h1{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.14}
+header[dir="ltr"] .meta{font-family:var(--sans-en);letter-spacing:.05em}
+@media(max-width:600px){
+  header[dir="ltr"] .meta{font-size:12.5px;letter-spacing:0;column-gap:0;row-gap:2px}
+  header[dir="ltr"] .meta .sep{display:none}
+  header[dir="ltr"] .meta .sep+span:before{content:"·";margin:0 9px 0 4px;color:var(--ink-3);opacity:.6}
+}
+header[dir="ltr"] .rule{transform-origin:left center}
+header[dir="ltr"] .rule.accent{background:linear-gradient(270deg,var(--accent),rgba(90,56,114,.05))}
+.note[dir="ltr"]{font-family:var(--sans-en);font-size:16.5px;line-height:1.62}
+.note[dir="ltr"]:before{right:auto;left:0}
+.note[dir="ltr"] .hi{font-size:18.5px;letter-spacing:.01em;margin-bottom:12px}
+.note[dir="ltr"] p{margin:0 0 12px}
+.note[dir="ltr"] .sign{margin-top:16px;letter-spacing:0}
+.note[dir="ltr"] .sign-name{display:block;margin-top:3px;color:var(--ink-2);font-weight:600}
+
+/* questions */
+.stack{display:block}
+.q{
+  position:relative;
+  padding:26px 0 30px;
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+}
+.q.in{opacity:1;transform:none}
+.q + .q:before{
+  content:"";position:absolute;top:0;right:0;left:0;height:1px;
+  background:linear-gradient(90deg,rgba(90,56,114,.16),rgba(90,56,114,.03));
+}
+.qn{
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:.14em;
+  color:var(--accent);
+  margin-bottom:8px;
+  opacity:.8;
+}
+.stem{
+  font-family:var(--serif);
+  font-size:18.5px;
+  line-height:1.6;
+  margin:0 0 8px;
+  color:var(--ink);
+  direction:ltr;
+  text-align:right;
+}
+.ar{margin:0 0 16px;color:var(--ink-3);font-size:15px;line-height:1.7}
+@media(min-width:820px){
+  .stem{font-size:19.5px}
+  .ar{font-size:15.5px}
+}
+.opts{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.opt{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;color:var(--ink-2);line-height:1.6}
+.ot{direction:ltr;text-align:right;flex:1 1 auto}
+.ol{
+  flex:0 0 auto;width:21px;height:21px;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:50%;
+  font-family:var(--serif);font-size:11.5px;color:var(--ink-3);
+}
+.ans{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
+  background:var(--green);
+  border:1px solid var(--green-line);
+  border-radius:3px;
+  padding:11px 13px;
+  margin:0 0 6px;
+  font-size:15.5px;
+  color:#1E5540;
+}
+.ans .al{font-size:12px;letter-spacing:.06em;color:#2C6B4F;opacity:.85;flex:0 0 auto}
+.ans .at{direction:ltr;text-align:right;font-family:var(--serif);font-size:15.5px;color:#1B4E3A}
+.ans .chk{width:7px;height:7px;background:#2C6B4F;border-radius:50%;flex:0 0 auto;opacity:.75;align-self:center}
+.mod{display:block;color:#1E5540}
+.mod p{margin:8px 0 0;font-size:15.5px;line-height:1.85;color:#204F3D}
+.mod .al{display:block;margin-bottom:2px}
+
+/* toggle + explanation */
+.tog{
+  direction:rtl;
+  appearance:none;background:none;border:0;padding:6px 0;
+  font-family:var(--ar);font-size:13.5px;color:var(--accent);
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  letter-spacing:.02em;
+  -webkit-tap-highlight-color:transparent;
+}
+.tog .tg{position:relative;width:11px;height:11px;flex:0 0 auto}
+.tog .tg:before,.tog .tg:after{content:"";position:absolute;background:var(--accent);opacity:.8;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s}
+.tog .tg:before{top:5px;left:0;width:11px;height:1px}
+.tog .tg:after{left:5px;top:0;width:1px;height:11px}
+.tog[aria-expanded="true"] .tg:after{transform:scaleY(0)}
+.tog .tt{position:relative}
+.tog .tt:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--accent);opacity:.28;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.tog:hover .tt:after,.tog:focus-visible .tt:after{transform:scaleX(1)}
+.exp{overflow:hidden;padding:2px 0 0}
+.exp p{margin:10px 0 0;font-size:15px;line-height:1.85;color:var(--ink-2)}
+.exp .xb{
+  direction:ltr;text-align:right;
+  font-family:var(--serif);font-size:15px;font-style:italic;
+  color:var(--ink-3);
+  padding-right:13px;border-right:1px solid var(--line);
+  margin-right:1px;
+}
+.exp .trap{
+  margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:14.5px;color:var(--ink-2);
+}
+.exp .tl{display:inline-block;font-size:11.5px;letter-spacing:.05em;color:var(--accent);margin-left:8px;opacity:.85}
+
+/* essay divider */
+.mid{margin:64px 0 8px;display:flex;align-items:center;gap:14px}
+.mid .ln{flex:1;height:1px;background:var(--line);transform-origin:right center}
+.mid .lb{font-size:12.5px;letter-spacing:.12em;color:var(--accent);opacity:.8}
+.es .stem{font-size:18px}
+
+footer{margin-top:70px;display:flex;align-items:center;gap:14px;color:var(--ink-3);font-size:12.5px;letter-spacing:.04em}
+footer .ln{flex:1;height:1px;background:var(--line)}
+footer .mk2{width:8px;height:8px;border:1px solid var(--accent);transform:rotate(45deg);opacity:.5}
+
+@media(prefers-reduced-motion:reduce){
+  .q{opacity:1;transform:none;transition:none}
+  .rule,.mid .ln{transform:none!important}
+  .tog .tt:after{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header dir="ltr" lang="en">
+  <div class="mk" aria-hidden="true"></div>
+  <h1>Genetics Question Bank</h1>
+  <div class="meta"><span>Nine chapters</span><span class="sep"></span><span>135 questions</span><span class="sep"></span><span>All answered</span></div>
+  <div class="rule accent"></div>
+</header>
+
+<div class="note" dir="ltr" lang="en">
+  <span class="hi">Emy,</span>
+  <p>Every genetics question you need is in one place: all nine chapters, 135 questions, mixed together with no chapter divisions, and every one of them answered.</p>
+  <p>It isn't an exam, and nothing here gets graded. Try answering first, then look at the answer and the explanation. Each question also flags the mistake people keep making on it.</p>
+  <p>I made it so you'd have a reference before the exam, something you can come back to at any time without digging through the book.</p>
+  <p class="sign">Good luck with it, Emy.<span class="sign-name">Mohamed</span></p>
+</div>
+
+<main class="stack">
+<article class="q" data-i="1">
+  <div class="qn">1</div>
+  <p class="stem">A nucleotide consists of:</p>
+  <p class="ar">النيوكليوتيد بيتكوّن من إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Pentose sugar and nitrogenous base only</span></li><li class="opt"><span class="ol">B</span><span class="ot">Pentose sugar, nitrogenous base and phosphate</span></li><li class="opt"><span class="ol">C</span><span class="ot">Two sugars and one base</span></li><li class="opt"><span class="ol">D</span><span class="ot">Amino acid and phosphate</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Pentose sugar, nitrogenous base and phosphate</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x1"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x1" hidden><p>النيوكليوتيد هو وحدة الحمض النووي المتكررة، وبيتكوّن من سكر خماسي وقاعدة آزوتية وحمض فوسفوريك.</p><p class="xb">Nucleotide = pentose sugar + base + phosphate or more. Nucleic acid is a polymer, the monomer units of it are nucleotides.</p><p>سكر وقاعدة بس هو النيوكليوسيد مش النيوكليوتيد، والفرق مجموعة فوسفات.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين النيوكليوتيد والنيوكليوسيد، والفرق بينهم الفوسفات.</p></div>
+</article>
+<article class="q" data-i="2">
+  <div class="qn">2</div>
+  <p class="stem">Which non-histone protein brings other proteins together to interact and plays the role of a skeleton?</p>
+  <p class="ar">أنهي بروتين غير هيستوني بيجمع بروتينات تانية عشان تتفاعل ويلعب دور الهيكل؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Histone H1</span></li><li class="opt"><span class="ol">B</span><span class="ot">Motor protein</span></li><li class="opt"><span class="ol">C</span><span class="ot">Scaffold protein</span></li><li class="opt"><span class="ol">D</span><span class="ot">Enzyme</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Scaffold protein</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x2"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x2" hidden><p>البروتينات الهيكلية شغلها إنها تجمع بروتينات تانية مع بعض عشان تتفاعل، وبتلعب دور الهيكل أو السقالة.</p><p class="xb">Scaffold proteins: whose main function is to bring other proteins together to interact. They play the role of skeleton.</p><p>الإنزيمات شغالة في أنشطة الـ DNA زي البلمرة واللحام، والحركية زي الميوسين، وH1 هيستون مش بروتين غير هيستوني.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب H1 من البروتينات غير الهيستونية لأنه مختلف عن الأربعة الأساسية، لكنه الهيستون الخامس.</p></div>
+</article>
+<article class="q" data-i="3">
+  <div class="qn">3</div>
+  <p class="stem">Which aneuploidies can result in viable pregnancies?</p>
+  <p class="ar">أنهي شذوذات عددية ممكن توصل لحمل حي؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Trisomy 21, 13 and 18 and monosomy X</span></li><li class="opt"><span class="ol">B</span><span class="ot">Triploidy and tetraploidy</span></li><li class="opt"><span class="ol">C</span><span class="ot">Nullisomy and tetrasomy</span></li><li class="opt"><span class="ol">D</span><span class="ot">Trisomy 1, 2 and 3</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Trisomy 21, 13 and 18 and monosomy X</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x3"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x3" hidden><p>معظم الشذوذات العددية مش متوافقة مع الحياة وبتعمل إجهاض، ما عدا تريسومي 21 و13 و18 ومونوسومي X.</p><p class="xb">Most aneuplodies are incompatible with life resulting in spontaneous abortions except for trisomy 21, 13 and 18 and monosomy X which can result in viable pregnancies.</p><p>الثلاثي والتترابلويدي والتريبلويدي بيموتوا مبكرًا، والنوليسومي والتتراسومي مش من الشذوذات اللي بتعيش.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يضيف تريسومي أي رقم تاني، والقاعدة إن الأرقام الصغيرة 13 و18 و21 هي اللي بتعيش.</p></div>
+</article>
+<article class="q" data-i="4">
+  <div class="qn">4</div>
+  <p class="stem">Dosage compensation means that:</p>
+  <p class="ar">تعويض الجرعة معناه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Both X chromosomes in the female stay active</span></li><li class="opt"><span class="ol">B</span><span class="ot">The female produces twice the protein of the male</span></li><li class="opt"><span class="ol">C</span><span class="ot">The male inactivates his only X</span></li><li class="opt"><span class="ol">D</span><span class="ot">The output of X-linked genes is the same in the female with two X's and the male with one X</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. The output of X-linked genes is the same in the female with two X's and the male with one X</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x4"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x4" hidden><p>لو الجينات على الكروموسومات المتماثلة شغالة بنفس الوقت، المفروض إنتاج الأنثى يبقى ضعف الذكر، لكن الإنتاج بيطلع واحد، والحل إن X واحدة بتتعطل في كل خلية.</p><p class="xb">It is expected that the output product of the female twice that of male. However, the output product is the same.</p><p>الذكر مش بيعطّل X الوحيدة اللي عنده، والتعطيل بيحصل في الأنثى على واحدة من الاتنين.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفسّر التساوي بأن الذكر بيعمل حاجة زيادة، والصح إن الأنثى بتعطّل X واحدة.</p></div>
+</article>
+<article class="q" data-i="5">
+  <div class="qn">5</div>
+  <p class="stem">A Robertsonian translocation means that:</p>
+  <p class="ar">الانتقال الروبرتسوني معناه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A segment is inserted into another chromosome</span></li><li class="opt"><span class="ol">B</span><span class="ot">Two non-homologous chromosomes exchange equal segments</span></li><li class="opt"><span class="ol">C</span><span class="ot">Two acrocentric chromosomes fuse at the centromere and the chromosome number decreases</span></li><li class="opt"><span class="ol">D</span><span class="ot">One arm is repeated in place of the other</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Two acrocentric chromosomes fuse at the centromere and the chromosome number decreases</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x5"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x5" hidden><p>الروبرتسوني التحام كروموسومين أكروسنتريك عند السنترومير، فبيطلع كروموسوم واحد كبير والعدد بيقل.</p><p>Robertsonian: two acrocentric chromosomes fused at the centromere, the number decreases.</p><p>تبادل القطع بين كروموسومين غير متماثلين ده المتبادل، والعدد فيه ثابت.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الاتنين انتقال واحد، والمتبادل بيحافظ على العدد والروبرتسوني بيقلله.</p></div>
+</article>
+<article class="q" data-i="6">
+  <div class="qn">6</div>
+  <p class="stem">In the XX-XY system the male is XY. This rule does not hold in:</p>
+  <p class="ar">في نظام XX-XY الذكر XY، والقاعدة دي مش ماشية في:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Mice</span></li><li class="opt"><span class="ol">B</span><span class="ot">Poultry (birds)</span></li><li class="opt"><span class="ol">C</span><span class="ot">Humans</span></li><li class="opt"><span class="ol">D</span><span class="ot">Cattle</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Poultry (birds)</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x6"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x6" hidden><p>في كل الأنواع ما عدا الطيور، وجود Y هو اللي بيعمل ذكر.</p><p class="xb">In all species except poultry the male sex is determined by the presence of Y chromosome.</p><p>الطيور نظامها ZZ-ZW، فمفيش Y من الأساس، والذكر ZZ.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن القاعدة عامة، والطيور مستثناة لأن نظامها مختلف تمامًا.</p></div>
+</article>
+<article class="q" data-i="7">
+  <div class="qn">7</div>
+  <p class="stem">Each core histone is present twice every 200 base pairs, so the core contains:</p>
+  <p class="ar">قلب النيوكليوسوم فيه كام جزيء هيستون؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Sixteen molecules</span></li><li class="opt"><span class="ol">B</span><span class="ot">Eight molecules, the histone octamer</span></li><li class="opt"><span class="ol">C</span><span class="ot">Four molecules</span></li><li class="opt"><span class="ol">D</span><span class="ot">Two molecules</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Eight molecules, the histone octamer</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x7"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x7" hidden><p>أربع أنواع أساسية H2A وH2B وH3 وH4، كل نوع موجود مرتين كل ٢٠٠ قاعدة، يعني ٨ جزيئات = الثماني الهيستوني.</p><p class="xb">Four main types (core-histones) H2A, H2B, H3, and H4 … They are present 2 each of every 200 base pairs of DNA.</p><p>أربعة هو عدد الأنواع مش عدد الجزيئات، وستاشر رقم غلط بيتكرر كتير.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>تلات أرقام بيتلخبطوا: أنواع الهيستون كلها ٥، والأنواع الأساسية ٤، والجزيئات في القلب ٨.</p></div>
+</article>
+<article class="q" data-i="8">
+  <div class="qn">8</div>
+  <p class="stem">The stabilizing factors of the DNA molecule are:</p>
+  <p class="ar">عوامل ثبات جزيء الـ DNA هي إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The ribose sugar only</span></li><li class="opt"><span class="ol">B</span><span class="ot">The phosphate groups only</span></li><li class="opt"><span class="ol">C</span><span class="ot">The major groove only</span></li><li class="opt"><span class="ol">D</span><span class="ot">Hydrogen bonds and the arrangement of sugar and bases</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Hydrogen bonds and the arrangement of sugar and bases</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x8"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x8" hidden><p>الـ DNA متماسك بالروابط الهيدروجينية بين القواعد، وبترتيب السكر والقواعد: القواعد جوه hydrophobic والسكر بره hydrophilic.</p><p class="xb">What are stabilizing factor for DNA? 1- hydrogen bonds. 2- Arrangement of sugar and basics.</p><p>الفوسفات جزء من العمود الفقري، لكنه مش العامل اللي بيثبت اللولب لوحده.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يكتفي بالروابط الهيدروجينية، والكتاب بيضيف ترتيب السكر والقواعد كعامل تاني.</p></div>
+</article>
+<article class="q" data-i="9">
+  <div class="qn">9</div>
+  <p class="stem">An isochromosome means:</p>
+  <p class="ar">الأيزوكروموسوم معناه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A segment is repeated next to itself</span></li><li class="opt"><span class="ol">B</span><span class="ot">Two acrocentric chromosomes fuse</span></li><li class="opt"><span class="ol">C</span><span class="ot">The two ends fuse into a ring</span></li><li class="opt"><span class="ol">D</span><span class="ot">One arm is repeated in place of the other (p-p or q-q), as in i(Xq)</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. One arm is repeated in place of the other (p-p or q-q), as in i(Xq)</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x9"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x9" hidden><p>الأيزو معناه إن الذراع اتكرر مكان التاني، فالكروموسوم بيبقى p-p أو q-q، ومثاله i(Xq).</p><p>Isochromosome: the arm is repeated in place of the other (p-p or q-q). Example i(Xq).</p><p>التحام الأطراف في حلقة ده ring، وتكرار قطعة جنب نفسها ده duplication، والتحام كروموسومين أكروسنتريك ده روبرتسوني.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الأيزو تضاعف عادي، والتضاعف بيضيف قطعة والأيزو بيستبدل ذراع بذراع.</p></div>
+</article>
+<article class="q" data-i="10">
+  <div class="qn">10</div>
+  <p class="stem">A frameshift mutation happens when:</p>
+  <p class="ar">طفرة انزياح الإطار بتحصل إمتى؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Bases are inserted or deleted in a number that is not a multiple of three</span></li><li class="opt"><span class="ol">B</span><span class="ot">Three bases are inserted</span></li><li class="opt"><span class="ol">C</span><span class="ot">A codon is changed to a stop codon</span></li><li class="opt"><span class="ol">D</span><span class="ot">One base is substituted with another</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Bases are inserted or deleted in a number that is not a multiple of three</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x10"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x10" hidden><p>الانزياح بيحصل لما الإضافة أو الحذف مش من مضاعفات التلاتة، فالإطار بيتغير وكل الكودونات اللي بعده بتتقرا غلط.</p><p class="xb">Frameshift: insertion or deletion not in multiples of three — changes the frame and usually abolishes the protein.</p><p>الاستبدال مش بيغيّر الإطار، وإدخال تلات قواعد بيضيف كودون من غير ما يزحزح القراءة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب أي إضافة أو حذف انزياح، وإضافة تلاتة أو مضاعفاتها بتحافظ على الإطار.</p></div>
+</article>
+<article class="q" data-i="11">
+  <div class="qn">11</div>
+  <p class="stem">Which base is found in RNA in place of thymine?</p>
+  <p class="ar">أنهي قاعدة موجودة في RNA بدل الثايمين؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Guanine</span></li><li class="opt"><span class="ol">B</span><span class="ot">Adenine</span></li><li class="opt"><span class="ol">C</span><span class="ot">Uracil</span></li><li class="opt"><span class="ol">D</span><span class="ot">Cytosine</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Uracil</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x11"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x11" hidden><p>البيريميدينات C وT وU، واليوراسيل U بيحل محل الثايمين في الـ RNA.</p><p class="xb">Pyrimidine bases: C, T, U (single ring). U replaces T in RNA.</p><p>A وG وC موجودين في الاتنين، والفرق في T وU.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الثايمين موجود في الاتنين، والثايمين في DNA بس واليوراسيل في RNA.</p></div>
+</article>
+<article class="q" data-i="12">
+  <div class="qn">12</div>
+  <p class="stem">Okazaki fragments are:</p>
+  <p class="ar">قطع أوكازاكي هي إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The gaps between two RNA primers, sealed later by DNA ligase</span></li><li class="opt"><span class="ol">B</span><span class="ot">The origin of replication</span></li><li class="opt"><span class="ol">C</span><span class="ot">The RNA primers themselves</span></li><li class="opt"><span class="ol">D</span><span class="ot">The double helix turns</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. The gaps between two RNA primers, sealed later by DNA ligase</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x12"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x12" hidden><p>الفراغ بين كل برايمر والتاني على السلسلة المتأخرة اسمه قطعة أوكازاكي، وبتتلحم بإنزيم ligase.</p><p class="xb">The gap between two RNA primers is called Okazaki fragments. Okazaki fragments are sealed by DNA ligase.</p><p>البرايمر نفسه قطعة RNA، وأوكازاكي هي الفراغات اللي بتتبني DNA وبتتلحم بعد كده.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب أوكازاكي هي الـ primers، والبرايمر بداية والأوكازاكي قطع البناء بين البرايمرات.</p></div>
+</article>
+<article class="q" data-i="13">
+  <div class="qn">13</div>
+  <p class="stem">The camel has 2n =</p>
+  <p class="ar">الجمل 2n = كام؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">74</span></li><li class="opt"><span class="ol">B</span><span class="ot">78</span></li><li class="opt"><span class="ol">C</span><span class="ot">64</span></li><li class="opt"><span class="ol">D</span><span class="ot">60</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. 74</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x13"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x13" hidden><p>الجمل 2n=74، أكبر من الحصان (64) بعشرة كروموسومات.</p><p>Camel 74.</p><p>64 الحصان، و60 البقر، و78 الكلب والدجاج.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين 74 و78، والاتنين قريبين في الشكل.</p></div>
+</article>
+<article class="q" data-i="14">
+  <div class="qn">14</div>
+  <p class="stem">An isochromosome consists of:</p>
+  <p class="ar">الأيزوكروموسوم بيتكوّن من إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Two chromosomes fused at their centromeres</span></li><li class="opt"><span class="ol">B</span><span class="ot">A ring of two chromosomes</span></li><li class="opt"><span class="ol">C</span><span class="ot">Two different arms joined end to end</span></li><li class="opt"><span class="ol">D</span><span class="ot">Two copies of the same arm, mirror image around the centromere</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Two copies of the same arm, mirror image around the centromere</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x14"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x14" hidden><p>الأيزو فيه نسختين من نفس الذراع، صورة مرايا حوالين السنترومير، وده بيحصل بانقسام عرضي للسنترومير بدل الطولي.</p><p class="xb">The chromosome consists of two copies of the same arm (mirror image around centromere). It is due to transverse centromere division instead of normal longitudinal division. The isochromosomes seen mostly involving X chromosome.</p><p>الحلقي ناتج عن كسرين والتحام الأطراف، والانتقال الروبرتسوني التحام كروموسومين، والاتنين مش نسختين من ذراع واحدة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الأيزو كروموسوم عادي بذراعين مختلفين، والفرق الأساسي إن الذراعين في الأيزو نسختين متطابقتين.</p></div>
+</article>
+<article class="q" data-i="15">
+  <div class="qn">15</div>
+  <p class="stem">Crick's frameshift experiment showed that the code is made of triplets because:</p>
+  <p class="ar">تجربة كريك للانزياح أثبتت إن الشفرة ثلاثية ليه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Two bases make one codon</span></li><li class="opt"><span class="ol">B</span><span class="ot">Deletion never changes the phenotype</span></li><li class="opt"><span class="ol">C</span><span class="ot">+1 with +1 always restores a normal phenotype</span></li><li class="opt"><span class="ol">D</span><span class="ot">+1 with -1 sometimes restores a normal phenotype, while +1 with +1 never does</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. +1 with -1 sometimes restores a normal phenotype, while +1 with +1 never does</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x15"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x15" hidden><p>إضافة قاعدة وحذف قاعدة بيرجعوا الإطار الطبيعي ساعات، لكن إضافة مع إضافة أو حذف مع حذف مش بيرجعوه، وتلات إضافات بترجّعه، فالوحدة ثلاثية.</p><p class="xb">+1 combined with -1 sometimes restores a normal phenotype. +1 combined with +1 never restores a normal phenotype. Combinations of three +1 mutations sometimes restores a normal phenotype. They concluded that the code must be made of triplets.</p><p>لو الكود كان ثنائي أو رباعي، كانت تلات إضافات مكانتش رجّعت الإطار.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحفظ النتيجة وينسى المنطق: الرجوع بيحصل لما عدد القواعد المضاف والمحذوف يتعادل، والتلاتة هي اللي بترجع الإطار.</p></div>
+</article>
+<article class="q" data-i="16">
+  <div class="qn">16</div>
+  <p class="stem">The counterpart of DNA polymerase III in eukaryotes is:</p>
+  <p class="ar">مقابل إنزيم البلمرة 3 في حقيقيات النوى هو إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">DNA polymerase I</span></li><li class="opt"><span class="ol">B</span><span class="ot">DNA polymerase alpha</span></li><li class="opt"><span class="ol">C</span><span class="ot">RNA polymerase</span></li><li class="opt"><span class="ol">D</span><span class="ot">DNA ligase</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. DNA polymerase alpha</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x16"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x16" hidden><p>في البكتيريا الإنزيمات I وII وIII، وفي حقيقيات النوى الـ alpha هو اللي بيقابل Pol III.</p><p>In eukaryotes, DNA polymerase alpha is the counterpart of Pol III of prokaryotes.</p><p>الليجيز إنزيم لحم، وRNA polymerase بيعمل برايمر أو RNA، والاتنين مش بوليميرات DNA.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن أرقام الإنزيمات هي هي في كل الكائنات، وفي حقيقيات النوى في alpha بدل III.</p></div>
+</article>
+<article class="q" data-i="17">
+  <div class="qn">17</div>
+  <p class="stem">mRNA is characterised by:</p>
+  <p class="ar">الـ mRNA بيتميز بإيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">It is the largest and most abundant RNA</span></li><li class="opt"><span class="ol">B</span><span class="ot">It transfers amino acids to the ribosome</span></li><li class="opt"><span class="ol">C</span><span class="ot">It carries genetic information from the nucleus to the cytoplasm and its size varies with the gene</span></li><li class="opt"><span class="ol">D</span><span class="ot">Its size is always exactly the same</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. It carries genetic information from the nucleus to the cytoplasm and its size varies with the gene</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x17"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x17" hidden><p>الـ mRNA بينقل المعلومات من الجين في النواة للريبوسوم في السيتوبلازم، وحجمه مش ثابت: على حسب حجم الجين أو البروتين.</p><p>mRNA = carrying genetic information nucleus to cytoplasm. Size = according to genes or protein. S value = 6 to 25 S.</p><p>الأكبر والأكثر هو rRNA، ونقل الأحماض الأمينية وظيفة tRNA.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفترض إن كل الـ RNA ليه حجم ثابت، والـ mRNA حجمه بيتغير مع الجين.</p></div>
+</article>
+<article class="q" data-i="18">
+  <div class="qn">18</div>
+  <p class="stem">Telomeres are caps at the ends of the chromosome, and their function is to:</p>
+  <p class="ar">التيلومير غطا في آخر الكروموسوم، ووظيفته إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Provide stability to the chromosome ends and prevent stickiness</span></li><li class="opt"><span class="ol">B</span><span class="ot">Bind the spindle fibres</span></li><li class="opt"><span class="ol">C</span><span class="ot">Hold the two chromatids together</span></li><li class="opt"><span class="ol">D</span><span class="ot">Carry the genes for rRNA</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Provide stability to the chromosome ends and prevent stickiness</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x18"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x18" hidden><p>التيلومير بيدي أطراف الكروموسوم ثبات، وبيمنعها إنها تلزق في بعضها أو في كروموسوم تاني.</p><p class="xb">Telomeres: are caps found at the end of chromosomes. Function: provide stability to the chromosome ends and prevent stickiness of chromosome, contains heterochromatin.</p><p>وهو كروماتين مغاير أصيل غير نشط، والـ DNA بتاعه تسلسلات قصيرة متكررة غير نشطة، فمش جينات شغالة؛ وألياف المغزل بتتمسك في السنترومير، وجينات الـ rRNA في منطقة تنظيم النوية.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار جينات rRNA لأن طرف الكروموسوم فيه DNA متكرر كتير، والمتكرر ده غير نشط ومش بيشفّر حاجة.</p></div>
+</article>
+<article class="q" data-i="19">
+  <div class="qn">19</div>
+  <p class="stem">Non-disjunction means:</p>
+  <p class="ar">عدم الانفصال معناه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A segment is repeated next to itself</span></li><li class="opt"><span class="ol">B</span><span class="ot">Homologous chromosomes or chromatids fail to separate, so one gamete gets two and the other gets none</span></li><li class="opt"><span class="ol">C</span><span class="ot">The centromere divides transversely</span></li><li class="opt"><span class="ol">D</span><span class="ot">A chromosome loses part of its material</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Homologous chromosomes or chromatids fail to separate, so one gamete gets two and the other gets none</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x19"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x19" hidden><p>عدم الانفصال هو إن الكروموسومات المتماثلة أو الكروماتيدات مبتفصلش صح، فجاميت بياخد اتنين وجاميت بياخد صفر.</p><p>Cause: nondysjunction of chromosomes.</p><p>وأسبابه: السن، والإشعاع، وتأخير التلقيح بعد التبويض.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين عدم الانفصال والحذف، والاتنين مشكلة في التوزيع، لكن الأول بيغيّر العدد والتاني بيفقد مادة.</p></div>
+</article>
+<article class="q" data-i="20">
+  <div class="qn">20</div>
+  <p class="stem">A nucleotide, in one line, is:</p>
+  <p class="ar">النيوكليوتيد في سطر واحد هو إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Two bases and a phosphate</span></li><li class="opt"><span class="ol">B</span><span class="ot">Sugar + phosphate + nitrogenous base</span></li><li class="opt"><span class="ol">C</span><span class="ot">An amino acid and a phosphate</span></li><li class="opt"><span class="ol">D</span><span class="ot">Sugar + base only</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Sugar + phosphate + nitrogenous base</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x20"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x20" hidden><p>النيوكليوتيد سكر وفوسفات وقاعدة نيتروجينية، وده اللي بيكوّن الحمض النووي.</p><p>Nucleotide: sugar + phosphate + nitrogenous base.</p><p>سكر وقاعدة من غير فوسفات ده نيوكليوسيد.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب ينسى الفوسفات، وده الفرق بين النيوكليوتيد والنيوكليوسيد.</p></div>
+</article>
+<article class="q" data-i="21">
+  <div class="qn">21</div>
+  <p class="stem">The genetic code is a triplet code, which means:</p>
+  <p class="ar">الشفرة الوراثية ثلاثية، ومعنى ده إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Each codon codes for three amino acids</span></li><li class="opt"><span class="ol">B</span><span class="ot">Each amino acid is coded by three different codons</span></li><li class="opt"><span class="ol">C</span><span class="ot">Each gene has three codons</span></li><li class="opt"><span class="ol">D</span><span class="ot">Each codon consists of three ribonucleotides and codes for one amino acid</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Each codon consists of three ribonucleotides and codes for one amino acid</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x21"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x21" hidden><p>كل كودون بيتكوّن من تلات قواعد، والكودون بيدّي حمض أميني واحد.</p><p class="xb">Each code consist of three ribonucleotide triplet.</p><p>الحمض ممكن يبقى له أكتر من كودون (degeneracy)، لكن الكودون نفسه ثلاثي وبيدّي حمض واحد.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين ثلاثية الشفرة وتعدد الكودونات للحمض الواحد، والاتنين حاجتين مختلفين.</p></div>
+</article>
+<article class="q" data-i="22">
+  <div class="qn">22</div>
+  <p class="stem">The main cause of freemartinism is:</p>
+  <p class="ar">السبب الأساسي للفريماتينية إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Choriovascular anastomosis between the twins, mixing XX and XY cells</span></li><li class="opt"><span class="ol">B</span><span class="ot">A ring chromosome in the heifer</span></li><li class="opt"><span class="ol">C</span><span class="ot">Non-disjunction in the heifer's meiosis</span></li><li class="opt"><span class="ol">D</span><span class="ot">A Robertsonian translocation in the bull</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Choriovascular anastomosis between the twins, mixing XX and XY cells</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x22"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x22" hidden><p>السبب الأساسي اتصال أوعية المشيمة (choriovascular anastomosis)، فبيحصل خلط بين خلايا XX وخلايا XY.</p><p class="xb">Main cause: choriovascular anastomosis, so there is mixing of XX and XY cells.</p><p>عدم الانفصال والانتقال والحلقة شذوذات كروموسومية، ومش سبب الفريماتينية.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يدور على سبب كروموسومي جوه العجلة نفسها، والسبب في الاتصال المشيمي بين التوأمين.</p></div>
+</article>
+<article class="q" data-i="23">
+  <div class="qn">23</div>
+  <p class="stem">The four characteristics of the genetic material are storage, expression, replication and:</p>
+  <p class="ar">خصائص المادة الوراثية الأربعة هي التخزين والتعبير والتضاعف وإيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Variation for evolution</span></li><li class="opt"><span class="ol">B</span><span class="ot">Transcription</span></li><li class="opt"><span class="ol">C</span><span class="ot">Mutation</span></li><li class="opt"><span class="ol">D</span><span class="ot">Translation</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Variation for evolution</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x23"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x23" hidden><p>الخصائص الأربعة بتتجمع في كلمة SERV: تخزين، تعبير، تضاعف، وتنوع بيسمح بالتطور.</p><p>Genetic material has 4 characteristics (SERV): Storage, Expression, Replication, Variation for evolution.</p><p>الترجمة والنسخ خطوتين جوه التعبير نفسه، مش خاصية رابعة مستقلة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب transcription وtranslation خصائص مستقلة، وهما خطوتين جوه التعبير عن المعلومة.</p></div>
+</article>
+<article class="q" data-i="24">
+  <div class="qn">24</div>
+  <p class="stem">In the first five weeks of human pregnancy:</p>
+  <p class="ar">في أول خمس أسابيع من الحمل عند الإنسان:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The ovaries are already formed</span></li><li class="opt"><span class="ol">B</span><span class="ot">The primordial gonads remain undifferentiated</span></li><li class="opt"><span class="ol">C</span><span class="ot">The testes are already formed</span></li><li class="opt"><span class="ol">D</span><span class="ot">The Wolffian duct has become the male duct system</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. The primordial gonads remain undifferentiated</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x24"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x24" hidden><p>في أول خمس أسابيع الغدة الأولية لسه مش متحددة، ولو فيه Y بتتحول لخصية.</p><p class="xb">During early embryonic development (the first 5 weeks of pregnancy in human), the primordial gonads remain undifferentiated. In Y bearing embryo the gonad differentiate into testes.</p><p>المبيض بيتكوّن في الأسبوع اللي بعد تكون الخصية، والقنوات دي مرحلة تانية بعد تحديد الغدة نفسها.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفكر إن الخصية والمبيض بيتكونوا في نفس الوقت، والخصية بتتكون الأول والمبيض بعدها بأسبوع.</p></div>
+</article>
+<article class="q" data-i="25">
+  <div class="qn">25</div>
+  <p class="stem">Ring chromosome 14 syndrome includes:</p>
+  <p class="ar">متلازمة الحلقة 14 فيها إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Facial abnormalities, immune deficiencies, retinal abnormalities, slow growth and short stature</span></li><li class="opt"><span class="ol">B</span><span class="ot">Polydactyly and a cleft palate</span></li><li class="opt"><span class="ol">C</span><span class="ot">A high-pitched cry and a small head</span></li><li class="opt"><span class="ol">D</span><span class="ot">Muscle weakness only</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Facial abnormalities, immune deficiencies, retinal abnormalities, slow growth and short stature</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x25"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x25" hidden><p>الحلقة 14 حالة نادرة جدًا، وأعراضها تشوهات وجه ونقص مناعة وتشوهات شبكية ونمو بطيء وقصر قامة.</p><p>Ring chromosome 14 syndrome is a very rare human. Symptoms: facial abnormalities, immune deficiencies, abnormalities of retina, slow growth, short stature.</p><p>الصرخة العالية دي كري دو شا، والبوليداكتيلي وشق الحلق لباتاو، وضعف العضلات لشاركو-ماري-توث.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الحلقة 14 عرض واحد، والمتلازمة مجموعة أعراض مع بعض.</p></div>
+</article>
+<article class="q" data-i="26">
+  <div class="qn">26</div>
+  <p class="stem">Haploidy (n instead of 2n) is normal in:</p>
+  <p class="ar">أحادي المجموعة (n بدل 2n) طبيعي في إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Cattle and horses</span></li><li class="opt"><span class="ol">B</span><span class="ot">Fish and amphibians</span></li><li class="opt"><span class="ol">C</span><span class="ot">Bees and wasps</span></li><li class="opt"><span class="ol">D</span><span class="ot">Humans only</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Bees and wasps</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x26"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x26" hidden><p>الهابلويد مش مرض: ده الطبيعي في النحل والدبابير، والذكر بيطلع من بويضة غير ملقحة.</p><p>Haploid: decrease the number of chromosomes by one set. Normal in bees, wasps.</p><p>الأسماك والبرمائيات هي مثال polyploid، والبقر والحصان والإنسان كلهم 2n.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفكر إن أي عدد غير 2n مرض، والهابلويد طبيعي في النحل والدبابير.</p></div>
+</article>
+<article class="q" data-i="27">
+  <div class="qn">27</div>
+  <p class="stem">In Drosophila, XO individuals are:</p>
+  <p class="ar">في الدروسوفيلا، الأفراد XO بيكونوا إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Sterile males, so Y is needed for fertility not for maleness</span></li><li class="opt"><span class="ol">B</span><span class="ot">Fertile females</span></li><li class="opt"><span class="ol">C</span><span class="ot">Dead before hatching</span></li><li class="opt"><span class="ol">D</span><span class="ot">Fertile males</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Sterile males, so Y is needed for fertility not for maleness</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x27"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x27" hidden><p>الذبابة XO ذكر عقيم، وده بيثبت إن Y مش شرط للذكورة، لكنه شرط للخصوبة.</p><p class="xb">In Drosophila, XO are sterile male indicating that Y chromosome is not necessary for maleness but is necessary for fertility.</p><p>في الإنسان XO أنثى (تيرنر)، لكن في الدروسوفيلا XO ذكر، والفكرة هنا إن Y بيأثر على الخصوبة مش على نوع الجنس.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب ينقل حكم الإنسان (XO أنثى) على الدروسوفيلا، وفي الذبابة XO ذكر عقيم.</p></div>
+</article>
+<article class="q" data-i="28">
+  <div class="qn">28</div>
+  <p class="stem">Chromosomal aberrations can affect fertility by a direct effect such as:</p>
+  <p class="ar">الشذوذات الكروموسومية بتأثر على الخصوبة بتأثير مباشر زي إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Turner syndrome and triple X</span></li><li class="opt"><span class="ol">B</span><span class="ot">Any autosomal deletion</span></li><li class="opt"><span class="ol">C</span><span class="ot">Testicular feminization only</span></li><li class="opt"><span class="ol">D</span><span class="ot">Freemartinism only</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Turner syndrome and triple X</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x28"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x28" hidden><p>التأثير المباشر زي تيرنر وtriple X، وغير المباشر لما الشذوذ يقلل قدرة الحيوان على الرد على عوامل البيئة.</p><p class="xb">Chromosomal aberrations can affect by: a- Direct effect ex: Turner syndrome, Triple X condition. b- Indirect effect by modifying the capability of the animal to react to environmental factors.</p><p>الفريماتينية وتأنيث الخصية بيتحطوا تحت أنواع الخنثى، مش تحت التأثير المباشر.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين المباشر وغير المباشر، والمباشر معناه الشذوذ نفسه على الكروموسوم الجنسي، وغير المباشر عن طريق البيئة.</p></div>
+</article>
+<article class="q" data-i="29">
+  <div class="qn">29</div>
+  <p class="stem">Testicular feminization syndrome is an individual who is:</p>
+  <p class="ar">متلازمة تأنيث الخصية هي فرد:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">XY with testes but no development of the duct system</span></li><li class="opt"><span class="ol">B</span><span class="ot">XO with normal ovaries</span></li><li class="opt"><span class="ol">C</span><span class="ot">XX with a testis and a male tract</span></li><li class="opt"><span class="ol">D</span><span class="ot">XY with a testis but a female reproductive tract, due to an X-linked recessive gene</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. XY with a testis but a female reproductive tract, due to an X-linked recessive gene</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x29"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x29" hidden><p>الفرد XY وعنده خصية، لكن القناة التناسلية اتبنت بشكل أنثوي، والسبب جين متنحي محمول على X بيمنع الجسم يستجيب للتستوستيرون.</p><p class="xb">Testicular feminization syndrome: male -&gt; XY, testis, abnormal reproductive tract. Cause -&gt; X-linked recessive gene.</p><p>الكروموسومات والغدة سليمة، فالخلل في الاستجابة للهرمون، وده الفرق بين الجنس الجيني والجنس الظاهري.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يستغرب إزاي XY يطلع شكله أنثى، والجواب إن الخصية موجودة لكن المستقبلات مش بتستجيب.</p></div>
+</article>
+<article class="q" data-i="30">
+  <div class="qn">30</div>
+  <p class="stem">The difference between the DNA and RNA sugars is at carbon 2', where DNA has:</p>
+  <p class="ar">الفرق بين سكر الـ DNA والـ RNA في الكربون 2، والـ DNA عنده إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Hydrogen, while RNA has hydroxyl</span></li><li class="opt"><span class="ol">B</span><span class="ot">An extra base</span></li><li class="opt"><span class="ol">C</span><span class="ot">A phosphate group</span></li><li class="opt"><span class="ol">D</span><span class="ot">Hydroxyl, while RNA has hydrogen</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Hydrogen, while RNA has hydroxyl</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x30"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x30" hidden><p>سكر الـ DNA هو deoxyribose والكربون 2 عليه هيدروجين، وفي RNA السكر ribose وعليه هيدروكسيل.</p><p class="xb">DNA sugar = deoxyribose; 2' carbon = H. RNA sugar = ribose; 2' carbon = OH.</p><p>الفوسفات والقواعد حاجات تانية خالص، والفرق بين السكرين ذرة أكسجين واحدة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يقلب الاتنين، والـ DNA منقوص أكسجين عند 2 (deoxy) والـ RNA عنده هيدروكسيل.</p></div>
+</article>
+<article class="q" data-i="31">
+  <div class="qn">31</div>
+  <p class="stem">A chromosome loses a part of its genetic material. This is called:</p>
+  <p class="ar">كروموسوم فقد جزء من مادته الوراثية، ده اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Inversion</span></li><li class="opt"><span class="ol">B</span><span class="ot">Duplication</span></li><li class="opt"><span class="ol">C</span><span class="ot">Deletion</span></li><li class="opt"><span class="ol">D</span><span class="ot">Translocation</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Deletion</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x31"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x31" hidden><p>الحذف هو فقد جزء من مادة الكروموسوم الوراثية، والجينات اللي في الجزء ده بتضيع معاه.</p><p>def: when chromosome lose part of it's genetic material.</p><p>التضاعف زيادة، والانقلاب تغيير في الترتيب، والانتقال نقل لكروموسوم تاني، فالتلاتة مش فقد.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين الحذف والانتقال، لأن الاتنين فيهم جزء بيتشال من مكانه، لكن في الانتقال الجزء بيروح لكروموسوم تاني مش بيضيع.</p></div>
+</article>
+<article class="q" data-i="32">
+  <div class="qn">32</div>
+  <p class="stem">Wobble refers to:</p>
+  <p class="ar">الـ wobble معناه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The removal of the start codon</span></li><li class="opt"><span class="ol">B</span><span class="ot">Non Watson-Crick base pairing that can take place at the third position of the codon, so one tRNA reads more than one codon</span></li><li class="opt"><span class="ol">C</span><span class="ot">A mutation that shifts the reading frame</span></li><li class="opt"><span class="ol">D</span><span class="ot">A codon that codes for two amino acids</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Non Watson-Crick base pairing that can take place at the third position of the codon, so one tRNA reads more than one codon</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x32"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x32" hidden><p>الـ wobble ارتباط غير واتسون-كريك في الموضع التالت، فـ tRNA واحدة بتقرا أكتر من كودون، وعدد الـ tRNA اللي الخلية محتاجاه بيقل.</p><p class="xb">Wobble refers to non Watson-Crick base pairing that can take place at the third position of the codon.</p><p>الانزياح في الإطار ده frameshift، وحذف كودون البداية مش wobble.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفسّر الـ wobble كطفرة، وهو آلية ارتباط عادية في الموضع التالت.</p></div>
+</article>
+<article class="q" data-i="33">
+  <div class="qn">33</div>
+  <p class="stem">Which chromatin replicates late and is not transcribed?</p>
+  <p class="ar">أنهي كروماتين بيتضاعف متأخر ومش بيتنسخ؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Both equally</span></li><li class="opt"><span class="ol">B</span><span class="ot">Heterochromatin</span></li><li class="opt"><span class="ol">C</span><span class="ot">Euchromatin</span></li><li class="opt"><span class="ol">D</span><span class="ot">Neither of them</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Heterochromatin</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x33"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x33" hidden><p>التضاعف المتأخر وعدم النسخ علامتين على الكروماتين المغاير، لأن الـ DNA بتاعه متكثف ومقفول.</p><p class="xb">Heterochromatin: contain inactive gene, dark staining regions (condensed), contain repetitive DNA sequences and it is late replicating and is not transcribed.</p><p>الحقيقي بيتضاعف مع باقي الـ DNA وبيتنسخ، لأن الـ DNA فيه متاح للإنزيمات.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يدي للحقيقي صفات المغاير، وهي أشهر غلطة في جدول الكروماتين.</p></div>
+</article>
+<article class="q" data-i="34">
+  <div class="qn">34</div>
+  <p class="stem">When the lost segment is in the interior of the chromosome, not at its end, the deletion is called:</p>
+  <p class="ar">لما الجزء المفقود يكون في داخل الكروموسوم مش في طرفه، الحذف اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Interstitial (intercalary) deletion</span></li><li class="opt"><span class="ol">B</span><span class="ot">Ring deletion</span></li><li class="opt"><span class="ol">C</span><span class="ot">Microdeletion</span></li><li class="opt"><span class="ol">D</span><span class="ot">Terminal deletion</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Interstitial (intercalary) deletion</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x34"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x34" hidden><p>الحذف الداخلي هو اللي القطعة المفقودة فيه من نص الكروموسوم، ومش من الطرف، وبيسمى كمان intercalary.</p><p class="xb">Interstitial (Intercalary): when lost segment in the interior of chromosome.</p><p>الطرفي بيبقى الجزء المفقود في نهاية الكروموسوم، والميكروي وصف لحجم الحذف مش لمكانه.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار microdeletion لأنه فاكرها نوع تالت من الحذف، والميكروي بيتكلم عن الحجم مش عن المكان.</p></div>
+</article>
+<article class="q" data-i="35">
+  <div class="qn">35</div>
+  <p class="stem">A single cell inside a 2n organism doubles its chromosomes without dividing, so the cell becomes 4n. This is called:</p>
+  <p class="ar">خلية واحدة جوه كائن 2n بتضاعف كروموسوماتها من غير ما تنقسم، فبتصبح 4n. ده اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Triploidy</span></li><li class="opt"><span class="ol">B</span><span class="ot">Endopolyploidy</span></li><li class="opt"><span class="ol">C</span><span class="ot">Monosomy</span></li><li class="opt"><span class="ol">D</span><span class="ot">Mosaicism</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Endopolyploidy</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x35"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x35" hidden><p>التضاعف الداخلي بيوصف خلية متعددة المجموعات جوه كائن 2n، ومثال الكتاب خلية الكبد لأنها شغالة بجهد عالي.</p><p class="xb">Endopolyploidy: describes a polyploid cell inside an organism (2n). Example: liver cell, very active.</p><p>الموزاييكية خلايا بتركيبين مختلفين، والمونوسومي كروموسوم ناقص، والتريبلويدي 69 في الفرد كله.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسبها تريبلويدي، والتريبلويدي في الفرد كله، أما التضاعف الداخلي فخلية واحدة جوه فرد عادي.</p></div>
+</article>
+<article class="q" data-i="36">
+  <div class="qn">36</div>
+  <p class="stem">The gonads of a freemartin are usually:</p>
+  <p class="ar">غدد الفريماتين بتكون إيه عادةً؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Always large testes</span></li><li class="opt"><span class="ol">B</span><span class="ot">Always absent</span></li><li class="opt"><span class="ol">C</span><span class="ot">Ovotestes, sometimes miniature testes or normal ovaries</span></li><li class="opt"><span class="ol">D</span><span class="ot">Always normal ovaries with follicles</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Ovotestes, sometimes miniature testes or normal ovaries</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x36"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x36" hidden><p>الغدد في الفريماتين بتكون ovotestes، وأحيانًا خصية صغيرة جدًا أو مبيض طبيعي، يعني الصورة مش ثابتة.</p><p class="xb">Gonads: ovotestes, sometimes miniature testes or normal ovaries.</p><p>الغدة مش دايمًا غايبة ولا دايمًا مبيض طبيعي، والوصف الأدق ovotestes.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن الغدة لازم تكون غايبة في كل الحالات، والكتاب بيقول ovotestes وأحيانًا صورة تانية.</p></div>
+</article>
+<article class="q" data-i="37">
+  <div class="qn">37</div>
+  <p class="stem">The remaining part of the 200 base pairs, after the 146 wrapped around the octamer, forms:</p>
+  <p class="ar">الباقي من الـ ٢٠٠ قاعدة بعد الـ ١٤٦ اللي ملفوفة حوالين الأوكتامر بيكوّن إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A second octamer</span></li><li class="opt"><span class="ol">B</span><span class="ot">The centromere</span></li><li class="opt"><span class="ol">C</span><span class="ot">The telomere</span></li><li class="opt"><span class="ol">D</span><span class="ot">Linker DNA connecting the nucleosomes</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Linker DNA connecting the nucleosomes</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x37"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x37" hidden><p>الباقي ٥٤ قاعدة بيكوّن الـ DNA الرابط، ووظيفته إنه يوصل النيوكليوسوم باللي بعده.</p><p class="xb">The two turns contain about 146 base pairs. The remaining part of 200 base pair form linker DNA connecting the nucleosomes.</p><p>التيلومير والسنترومير أجزاء في الكروموسوم نفسه، ومش ليهم علاقة بحساب القواعد جوه النيوكليوسوم.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب ينسى الطرح ويحسب ١٤٦ هي الـ ٢٠٠ كلها، أو يقلب الرقم ويكتب ٤٦ بدل ٥٤.</p></div>
+</article>
+<article class="q" data-i="38">
+  <div class="qn">38</div>
+  <p class="stem">Freemartinism is:</p>
+  <p class="ar">الفريماتينية هي إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Infertility of a bull born twin to a heifer</span></li><li class="opt"><span class="ol">B</span><span class="ot">A trisomy that causes a dwarf calf</span></li><li class="opt"><span class="ol">C</span><span class="ot">A ring chromosome in cattle</span></li><li class="opt"><span class="ol">D</span><span class="ot">Infertility with anatomical defects of the female tract in a heifer born twin to a bull</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Infertility with anatomical defects of the female tract in a heifer born twin to a bull</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x38"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x38" hidden><p>الفريماتينية نوع من العقم مرتبط بعيوب تشريحية في الجهاز التناسلي الأنثوي، في عجلة اتولدت توأم مع عجل.</p><p class="xb">Def: type of infertility associated with anatomical defects of the female reproductive tract in a heifer born twin to a bull.</p><p>الذكر شبه مش متأثر، والأنثى هي اللي بتتأثر، فمش عقم في العجل.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن الاتنين بيتأثروا بالتساوي، والذكر شبه مش متأثر والأنثى هي المتأثرة.</p></div>
+</article>
+<article class="q" data-i="39">
+  <div class="qn">39</div>
+  <p class="stem">The code is non-overlapping, which means:</p>
+  <p class="ar">الشفرة غير متداخلة، ومعنى ده إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Each base belongs to two codons</span></li><li class="opt"><span class="ol">B</span><span class="ot">Each base belongs to one word only</span></li><li class="opt"><span class="ol">C</span><span class="ot">Codons can be read in any frame</span></li><li class="opt"><span class="ol">D</span><span class="ot">There are spaces between codons</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Each base belongs to one word only</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x39"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x39" hidden><p>غير متداخلة معناه إن كل قاعدة بتدخل في كلمة واحدة بس، والقراءة بتبقى في إطار واحد.</p><p class="xb">Non-overlapping: each code is translated independently.</p><p>المسافات بين الكودونات دي عكس الخاصية التانية: comma-less، يعني مفيش فواصل.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين non-overlapping وcomma-less، والأولى عن عدم التداخل والتانية عن عدم وجود فواصل.</p></div>
+</article>
+<article class="q" data-i="40">
+  <div class="qn">40</div>
+  <p class="stem">In the XX-XO system, as in the grasshopper, the male is:</p>
+  <p class="ar">في نظام XX-XO، زي الجندب، الذكر بيكون إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">XY</span></li><li class="opt"><span class="ol">B</span><span class="ot">XX</span></li><li class="opt"><span class="ol">C</span><span class="ot">XO</span></li><li class="opt"><span class="ol">D</span><span class="ot">ZZ</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. XO</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x40"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x40" hidden><p>في نظام XX-XO الأنثى XX والذكر XO، ومفيش كروموسوم Y في الحكاية.</p><p>System XX-XO: insects (grasshopper). Male XO, female XX.</p><p>XY بتاع الإنسان والدروسوفيلا، وZZ بتاع الطيور.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن أي ذكر لازم يكون XY، وفي الحشرات الذكر XO ومفيش Y أصلًا.</p></div>
+</article>
+<article class="q" data-i="41">
+  <div class="qn">41</div>
+  <p class="stem">Triploidy means the cell has:</p>
+  <p class="ar">التريبلويدي معناه إن الخلية فيها كام كروموسوم؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">45 chromosomes instead of 46</span></li><li class="opt"><span class="ol">B</span><span class="ot">92 chromosomes instead of 46</span></li><li class="opt"><span class="ol">C</span><span class="ot">47 chromosomes instead of 46</span></li><li class="opt"><span class="ol">D</span><span class="ot">69 chromosomes instead of 46</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. 69 chromosomes instead of 46</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x41"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x41" hidden><p>التريبلويدي مجموعة كاملة زيادة، فالمجموع 69 بدل 46، والمجموعة الزيادة بتيجي من الأب أو الأم وقت التلقيح.</p><p class="xb">Triploidy is the presence of an additional set of chromosomes in the cell for a total of 69 chromosomes rather than the normal 46 chromosomes per cell.</p><p>وبيحصل في 1-2% من الحمل، وأغلبه إجهاض، ومش وراثي، ومش مرتبط بسن الأم.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار 47 لأنه فاكر أي زيادة معناها كروموسوم واحد، والتريبلويدي مجموعة كاملة يعني 69.</p></div>
+</article>
+<article class="q" data-i="42">
+  <div class="qn">42</div>
+  <p class="stem">tRNA is characterised by:</p>
+  <p class="ar">الـ tRNA بيتميز بإيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">It is the largest RNA and forms the ribosome</span></li><li class="opt"><span class="ol">B</span><span class="ot">It carries the message from the nucleus</span></li><li class="opt"><span class="ol">C</span><span class="ot">It is the smallest RNA (4S) and transfers amino acids</span></li><li class="opt"><span class="ol">D</span><span class="ot">It has no bases</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. It is the smallest RNA (4S) and transfers amino acids</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x42"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x42" hidden><p>الـ tRNA أصغر جزيء RNA (4S)، وشكله ورقة برسيم، ووظيفته ينقل الأحماض الأمينية للريبوسوم.</p><p>tRNA = transfer amino acids, smallest, S value = 4S.</p><p>الأكبر هو rRNA، ونقل الرسالة من النواة للسيتوبلازم وظيفة mRNA.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين وظيفة mRNA (نقل الرسالة) ووظيفة tRNA (نقل الحمض الأميني).</p></div>
+</article>
+<article class="q" data-i="43">
+  <div class="qn">43</div>
+  <p class="stem">Brenner was the first to determine a stop codon, which is:</p>
+  <p class="ar">Brenner كان أول واحد يحدد كودون توقف، وهو أنهي كودون؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">UUU</span></li><li class="opt"><span class="ol">B</span><span class="ot">UAG, often called the amber codon</span></li><li class="opt"><span class="ol">C</span><span class="ot">AUG</span></li><li class="opt"><span class="ol">D</span><span class="ot">UGG</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. UAG, often called the amber codon</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x43"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x43" hidden><p>Brenner حدد أول كودون توقف وهو UAG المشهور بـ amber، وكودونات التوقف التانية UGA وUAA.</p><p class="xb">Brenner was the first to determine a stop codon (UAG, often called amber codon), UGA and UAA are also stop codons.</p><p>AUG بداية، وUUU فينيل ألانين، وUGG تريبتوفان.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب كودون التوقف واحد بس، وفي تلاتة: UAG وUGA وUAA.</p></div>
+</article>
+<article class="q" data-i="44">
+  <div class="qn">44</div>
+  <p class="stem">In cattle, trisomy 17 causes:</p>
+  <p class="ar">في البقر، تريسومي 17 بيعمل إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A dwarf calf</span></li><li class="opt"><span class="ol">B</span><span class="ot">Cri du chat</span></li><li class="opt"><span class="ol">C</span><span class="ot">A ring chromosome 14 syndrome</span></li><li class="opt"><span class="ol">D</span><span class="ot">Brachygnathia, a very short lower jaw</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Brachygnathia, a very short lower jaw</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x44"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x44" hidden><p>تريسومي 17 في البقر بيعمل brachygnathia، يعني الفك السفلي قصير جدًا، وده مثال تريسومي أوتوزومي في حيوان.</p><p class="xb">Trisomy in cattle: trisomy in chromosome 17 cause Bachygnathia (very short lower jaw).</p><p>العجل القزم ليه تريسومي تاني في البقر (23)، وكري دو شا وحلقة 14 حاجات بشرية.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب كل تريسومي في البقر بيعمل عجل قزم، والبقر ليه تريسوميين مختلفين بأعراض مختلفة.</p></div>
+</article>
+<article class="q" data-i="45">
+  <div class="qn">45</div>
+  <p class="stem">A chromosome with diffuse centromeres along its whole length is called:</p>
+  <p class="ar">الكروموسوم اللي سنتروميره منتشر على طوله اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Monocentric</span></li><li class="opt"><span class="ol">B</span><span class="ot">Dicentric</span></li><li class="opt"><span class="ol">C</span><span class="ot">Acentric</span></li><li class="opt"><span class="ol">D</span><span class="ot">Holocentric</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Holocentric</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x45"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x45" hidden><p>السنترومير هنا مش في نقطة واحدة، لكن منتشر على طول الكروموسوم كله، وده اللي اسمه holocentric.</p><p class="xb">Holocentric: diffuse centromeres along the length of chromosome.</p><p>أحادي السنترومير هو النوع الطبيعي، وثنائي السنترومير بيتكسر لأنه بيتشد في اتجاهين، وبلا سنترومير بيضيع كقطعة؛ وشكل الكروموسوم نفسه بيتحدد بمكان السنترومير.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الخلط بين holocentric (منتشر) و acentric (بلا سنترومير)، والاتنين مش في نقطة واحدة فبيتشابهوا.</p></div>
+</article>
+<article class="q" data-i="46">
+  <div class="qn">46</div>
+  <p class="stem">The purine bases are:</p>
+  <p class="ar">القواعد البيورينية هي إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Cytosine and thymine</span></li><li class="opt"><span class="ol">B</span><span class="ot">Adenine and guanine</span></li><li class="opt"><span class="ol">C</span><span class="ot">Guanine and cytosine</span></li><li class="opt"><span class="ol">D</span><span class="ot">Thymine and uracil</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Adenine and guanine</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x46"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x46" hidden><p>البيورينات قواعد بحلقتين: أدينين A وجوانين G.</p><p class="xb">Purine bases: A, G (double ring). Pyrimidine bases: C, T, U (single ring).</p><p>سيتوسين وثايمين ويوراسيل بيريميدينات بحلقة واحدة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يعدّ الجوانين بيريميدين لأنه بيتزاوج مع السيتوسين، والتصنيف بالتركيب (حلقتين) مش بالتزاوج.</p></div>
+</article>
+<article class="q" data-i="47">
+  <div class="qn">47</div>
+  <p class="stem">Helicase unwinds the double helix by:</p>
+  <p class="ar">الهيليكيز بيفك اللولب بإيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Sealing the fragments</span></li><li class="opt"><span class="ol">B</span><span class="ot">Breaking the hydrogen bonds between the bases, using ATP</span></li><li class="opt"><span class="ol">C</span><span class="ot">Adding nucleotides</span></li><li class="opt"><span class="ol">D</span><span class="ot">Breaking the phosphodiester bonds</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Breaking the hydrogen bonds between the bases, using ATP</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x47"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x47" hidden><p>الهيليكيز بيفك اللولب بكسر الروابط الهيدروجينية بين القواعد، والشغل ده محتاج ATP.</p><p class="xb">Step 1: Helicase — unwinds the double helix by breaking the hydrogen bonds (needs ATP).</p><p>كسر الروابط الفوسفودايستر بيكسر السلسلة نفسها، والإضافة واللحم شغل إنزيمات تانية.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين الروابط الهيدروجينية والفوسفودايستر، والهيليكيز بيفك الهيدروجينية بس.</p></div>
+</article>
+<article class="q" data-i="48">
+  <div class="qn">48</div>
+  <p class="stem">A nucleoside consists of:</p>
+  <p class="ar">النيوكليوسيد بيتكوّن من إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Two bases and a sugar</span></li><li class="opt"><span class="ol">B</span><span class="ot">Pentose sugar, base and phosphate</span></li><li class="opt"><span class="ol">C</span><span class="ot">Phosphate and base only</span></li><li class="opt"><span class="ol">D</span><span class="ot">Pentose sugar and nitrogenous base</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Pentose sugar and nitrogenous base</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x48"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x48" hidden><p>النيوكليوسيد سكر خماسي وقاعدة آزوتية بس، من غير مجموعة فوسفات.</p><p class="xb">Nucleoside = pentose sugar + nitrogenous base.</p><p>لما تضيف فوسفات يبقى نيوكليوتيد، ولو الفوسفات اتنين أو تلاتة يبقى di أو triphosphate.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسبهم نفس الحاجة، والفرق كلمة واحدة: الفوسفات.</p></div>
+</article>
+<article class="q" data-i="49">
+  <div class="qn">49</div>
+  <p class="stem">Degeneracy of the genetic code means that:</p>
+  <p class="ar">انحلال الشفرة معناه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Most amino acids are encoded by more than one codon, except methionine and tryptophan</span></li><li class="opt"><span class="ol">B</span><span class="ot">Each codon codes for two amino acids</span></li><li class="opt"><span class="ol">C</span><span class="ot">The code differs from one species to another</span></li><li class="opt"><span class="ol">D</span><span class="ot">Each amino acid has exactly one codon</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Most amino acids are encoded by more than one codon, except methionine and tryptophan</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x49"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x49" hidden><p>في 64 كودون و20 حمض أميني بس، فمعظم الأحماض ليها أكتر من كودون، ما عدا الميثيونين (AUG) والتريبتوفان (UGG).</p><p class="xb">There are 64 codons, but only 20 amino acids — most amino acids are encoded by more than one different codon. This is referred to as degeneracy.</p><p>الاستثناءات الاتنين هما اللي ليهم كودون واحد، وده اللي بيتسأل عليه بالاسم.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر الانحلال معناه الشفرة مش دقيقة، والانحلال هو اللي بيحمي من أخطاء الطفرات الصامتة.</p></div>
+</article>
+<article class="q" data-i="50">
+  <div class="qn">50</div>
+  <p class="stem">Which of the following is a balanced chromosomal aberration?</p>
+  <p class="ar">أنهي واحد من دول شذوذ كروموسومي متوازن؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Ring chromosome</span></li><li class="opt"><span class="ol">B</span><span class="ot">Inversion</span></li><li class="opt"><span class="ol">C</span><span class="ot">Deletion</span></li><li class="opt"><span class="ol">D</span><span class="ot">Duplication</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Inversion</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x50"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x50" hidden><p>الانقلاب مادة وراثية مكانها اتغير، بس مفيش زيادة ولا نقص، فده اللي بيخليه متوازن.</p><p class="xb">Balanced: no gain, no loss in the genetic material. / Unbalanced: gain or loss in the genetic material.</p><p>الحذف والتضاعف والكروموسوم الحلقي كلهم بيتحطوا تحت غير المتوازن في جدول الدكتور، لأن فيهم مادة ناقصة أو زايدة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الحلقي متوازن لأنه كروموسوم كامل بيلف على نفسه، والحلقي بيفقد تيلوميرات ومادة، فمكانه غير المتوازن.</p></div>
+</article>
+<article class="q" data-i="51">
+  <div class="qn">51</div>
+  <p class="stem">Monosomy X in the horse gives which karyotype?</p>
+  <p class="ar">مونوسومي إكس في الحصان بيدي أنهي كاريوتايب؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">65,XXX</span></li><li class="opt"><span class="ol">B</span><span class="ot">64,XX</span></li><li class="opt"><span class="ol">C</span><span class="ot">63,XO</span></li><li class="opt"><span class="ol">D</span><span class="ot">63,XX</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. 63,XO</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x51"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x51" hidden><p>الحصان 2n=64، فلما ينقص كروموسوم جنسي واحد يبقى 63,XO، وده مونوسومي إكس (تيرنر) في الحصان.</p><p class="xb">Monosomy X in the horse: horse 64 -&gt; 63,XO. This case was discovered in infertile mare.</p><p>65,XXX زيادة X (تريبل إكس)، و64,XX الحصان الطبيعي، و63,XX مش رقم متوازن أصلًا.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب ينسى إن الحصان 64 ويحسب على 46 بتاعة الإنسان، فيطلع رقم غلط.</p></div>
+</article>
+<article class="q" data-i="52">
+  <div class="qn">52</div>
+  <p class="stem">According to Chargaff's rules:</p>
+  <p class="ar">حسب قواعد شارجاف:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Adenine equals guanine and thymine equals cytosine</span></li><li class="opt"><span class="ol">B</span><span class="ot">The amount of adenine equals thymine and guanine equals cytosine, so A+G = C+T</span></li><li class="opt"><span class="ol">C</span><span class="ot">Each species has a different ratio of A to T</span></li><li class="opt"><span class="ol">D</span><span class="ot">The amount of purines is double the pyrimidines</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. The amount of adenine equals thymine and guanine equals cytosine, so A+G = C+T</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x52"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x52" hidden><p>شارجاف سنة 1949 قاس كميات القواعد، وطلع إن A=T وG=C، ومجموع البيورين A+G يساوي مجموع البيريميدين C+T.</p><p class="xb">i) The amount of adenine equals the amount of thiamin. ii) The amount of guanine equal to the amount of cytosine. iii) A+G = C+T.</p><p>التساوي بين A وT وبين G وC، مش بين A وG، والنسبة (A+G)/(C+T) تقريبًا 1.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط الأزواج، والزوج هو A مع T وG مع C.</p></div>
+</article>
+<article class="q" data-i="53">
+  <div class="qn">53</div>
+  <p class="stem">Cells within the same person having different genetic make-up, such as 46,XX / 47,XX+21, is called:</p>
+  <p class="ar">خلايا في نفس الشخص بتركيب وراثي مختلف، زي 46,XX / 47,XX+21، ده اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Triploidy</span></li><li class="opt"><span class="ol">B</span><span class="ot">Mosaicism</span></li><li class="opt"><span class="ol">C</span><span class="ot">Endopolyploidy</span></li><li class="opt"><span class="ol">D</span><span class="ot">Tetrasomy</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Mosaicism</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x53"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x53" hidden><p>الموزاييكية إن بعض خلايا الجسم طبيعية وبعضها trisomic أو monosomic، وسببها خطأ في انقسام مبكر جدًا من نمو الجنين.</p><p class="xb">Mosaicism is a condition in which cells within the same person have a different genetic makeup. Results when some of the cells in the body are normal and other cells have a trisomic or monosomic complement.</p><p>التضاعف الداخلي كل خلاياه متعددة المجموعات، والتتراسومي والتريبلويدي بيدخلوا على الفرد كله.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفسّر النسبة 45%/55% إنها تريسومي عادي، والفرق إن في موزاييك فيه خلايا طبيعية وخلايا تريسوميك مع بعض.</p></div>
+</article>
+<article class="q" data-i="54">
+  <div class="qn">54</div>
+  <p class="stem">The start codon AUG:</p>
+  <p class="ar">كودون البداية AUG:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Encodes methionine, so translation begins with met</span></li><li class="opt"><span class="ol">B</span><span class="ot">Is a stop codon</span></li><li class="opt"><span class="ol">C</span><span class="ot">Encodes tryptophan</span></li><li class="opt"><span class="ol">D</span><span class="ot">Has no amino acid</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Encodes methionine, so translation begins with met</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x54"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x54" hidden><p>AUG هو كودون البداية وبيكوّد الميثيونين، فالترجمة كلها بتبدأ بـ met، وغالبًا بيتشال بعد التخليق.</p><p class="xb">AUG is the start codon. It encodes methionine, so all translation begins with met (which is often removed from the polypeptide after synthesis).</p><p>التريبتوفان UGG، وكودونات التوقف UAA وUAG وUGA.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب ينسى إن AUG ممكن يظهر جوه التسلسل فيبقى met في النص، مش بس في البداية.</p></div>
+</article>
+<article class="q" data-i="55">
+  <div class="qn">55</div>
+  <p class="stem">In the freemartin, the ducts develop as follows:</p>
+  <p class="ar">في الفريماتين القنوات بتتطور إزاي؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Both ducts develop equally</span></li><li class="opt"><span class="ol">B</span><span class="ot">The Mullerian duct regresses and the Wolffian duct develops</span></li><li class="opt"><span class="ol">C</span><span class="ot">The Wolffian duct regresses and the Mullerian duct develops</span></li><li class="opt"><span class="ol">D</span><span class="ot">Both ducts regress</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. The Mullerian duct regresses and the Wolffian duct develops</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x55"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x55" hidden><p>في الفريماتين Mullerian بتضمر وWolffian بتتطور، وده اتجاه ذكري بسبب الهرمونات اللي وصلت من الذكر.</p><p>Ducts: Mullerian regresses, Wolffian develops.</p><p>الاتجاه الأنثوي هو العكس: Mullerian بتتطور وWolffian بتضمر.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفترض إن الأنثى XX لازم قنواتها تبقى أنثوية، والفريماتين بياخد الاتجاه الذكري هرمونيًا.</p></div>
+</article>
+<article class="q" data-i="56">
+  <div class="qn">56</div>
+  <p class="stem">After the testes differentiate, the Wolffian duct:</p>
+  <p class="ar">بعد ما الخصية تتمايز، قناة Wolffian بتعمل إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Forms the ovary</span></li><li class="opt"><span class="ol">B</span><span class="ot">Stays undifferentiated</span></li><li class="opt"><span class="ol">C</span><span class="ot">Differentiates into the male duct system while the Mullerian duct degenerates</span></li><li class="opt"><span class="ol">D</span><span class="ot">Degenerates while the Mullerian duct becomes the female duct system</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Differentiates into the male duct system while the Mullerian duct degenerates</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x56"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x56" hidden><p>الجنين بيكوّن القناتين، وبعد تمايز الخصية Wolffian بتكبر وتتحول للنظام الذكري وMullerian بتضمر، وفي الأنثى العكس.</p><p class="xb">After the primary differentiation of the male testes, the Wolffian duct is differentiated into male duct system, while the Mullerian duct degenerate. The presence of testes is essential for male sex duct.</p><p>ضمر Wolffian ونمو Mullerian هو اللي بيحصل في الأنثى.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يقلب الاتنين، والخصية هي اللي بتخلّي Wolffian ينمو وMullerian يضمر.</p></div>
+</article>
+<article class="q" data-i="57">
+  <div class="qn">57</div>
+  <p class="stem">A gonadal intersex is one in which:</p>
+  <p class="ar">الخنثى الغدي هو اللي فيه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The gonads and karyotype are normal but the duct is abnormal</span></li><li class="opt"><span class="ol">B</span><span class="ot">The karyotype is normal but the gonads do not match it</span></li><li class="opt"><span class="ol">C</span><span class="ot">The sex chromosomes are abnormal</span></li><li class="opt"><span class="ol">D</span><span class="ot">There are no gonads at all</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. The karyotype is normal but the gonads do not match it</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x57"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x57" hidden><p>الخنثى الغدي كاريوتايبه طبيعي لكن الغدة مش متوافقة مع الكروموسومات، وأمثلته الفريماتينية وgonadal dysgenesis.</p><p class="xb">Gonadal intersex: normal karyotype but gonads do not match. Examples: Freemartinism, gonadal dysgenesis.</p><p>الكروموسومات غير طبيعية في النوع الكروموسومي، والقناة غير طبيعية في الظاهري.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الفريماتينية كروموسومي لأن فيه خلط خلايا، والتصنيف بيحطها غدي لأن الكاريوتايب نفسه طبيعي.</p></div>
+</article>
+<article class="q" data-i="58">
+  <div class="qn">58</div>
+  <p class="stem">The SRY gene is:</p>
+  <p class="ar">جين SRY هو إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A region on the Y chromosome responsible for the testis determining factor</span></li><li class="opt"><span class="ol">B</span><span class="ot">A gene that inactivates one X in females</span></li><li class="opt"><span class="ol">C</span><span class="ot">A gene on chromosome 21</span></li><li class="opt"><span class="ol">D</span><span class="ot">A gene on the X chromosome responsible for ovary formation</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. A region on the Y chromosome responsible for the testis determining factor</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x58"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x58" hidden><p>SRY منطقة على Y فيها المعلومة الوراثية اللي بتعمل عامل تحديد الخصية، وفي غيابها الجنين بيمشي في اتجاه أنثى.</p><p class="xb">Some regions of Y chromosome contains some genetic information (SRY gene) (sex determining region Y) that is responsible for testes determining factor causing maleness. In its absence, female development occurs.</p><p>تعطيل X واحدة ده وظيفة فرضية Lyon، ومكانه على X مش على Y.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين SRY وتكوين المبيض، وSRY بيعمل خصية، وغيابه هو اللي بيسيب التطور يمشي في اتجاه أنثى.</p></div>
+</article>
+<article class="q" data-i="59">
+  <div class="qn">59</div>
+  <p class="stem">Robertsonian translocations are confined to which chromosomes?</p>
+  <p class="ar">الانتقال الروبرتسوني محصور في أنهي كروموسومات؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">13, 14, 15 and 21</span></li><li class="opt"><span class="ol">B</span><span class="ot">16, 17, 18 and 19</span></li><li class="opt"><span class="ol">C</span><span class="ot">X and Y</span></li><li class="opt"><span class="ol">D</span><span class="ot">1, 2, 3 and 4</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. 13, 14, 15 and 21</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x59"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x59" hidden><p>الروبرتسوني بيحصل بين كروموسومين أكروسنتريك بيفقدوا الذراعين القصيرين وبعدين الذراعين الطويلين بيلتحموا، ومحصور في 13 و14 و15 و21.</p><p class="xb">Robertsonian translocations are confined to chromosomes 13, 14, 15, 21.</p><p>ونتيجته تريسومي، زي داون العائلي اللي فيه 21 ملتحق بـ14.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يضيف كروموسومات أكروسنتريك تانية زي 22، والكتاب حدد الأربعة دول بس.</p></div>
+</article>
+<article class="q" data-i="60">
+  <div class="qn">60</div>
+  <p class="stem">Charcot-Marie-Tooth disease type I is an example of:</p>
+  <p class="ar">مرض شاركو-ماري-توث نوع 1 مثال على إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">An isochromosome of the X long arm</span></li><li class="opt"><span class="ol">B</span><span class="ot">Deletion of part of chromosome 5</span></li><li class="opt"><span class="ol">C</span><span class="ot">A ring in chromosome 14</span></li><li class="opt"><span class="ol">D</span><span class="ot">Duplication of part of chromosome 17, causing muscle weakness</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Duplication of part of chromosome 17, causing muscle weakness</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x60"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x60" hidden><p>المرض ده مثال التضاعف: تكرار جزء من كروموسوم 17، وبيسبب ضعف في العضلات.</p><p>Duplication: a piece is duplicated twice. Example: Charcot-Marie-Tooth I — 17.</p><p>الحذف مثال كري دو شا، والحلقة 14 متلازمة تانية، والأيزو i(Xq) شذوذ في X.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين الحذف والتضاعف، والمرض ده زيادة مش نقص.</p></div>
+</article>
+<article class="q" data-i="61">
+  <div class="qn">61</div>
+  <p class="stem">Testicular feminization syndrome has been recorded in:</p>
+  <p class="ar">متلازمة تأنيث الخصية اتسجلت في إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Birds only</span></li><li class="opt"><span class="ol">B</span><span class="ot">Humans, rats, cattle and mice</span></li><li class="opt"><span class="ol">C</span><span class="ot">Fish only</span></li><li class="opt"><span class="ol">D</span><span class="ot">Horses only</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Humans, rats, cattle and mice</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x61"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x61" hidden><p>المتلازمة مسجلة في الإنسان والجرذان والبقر والفئران، والفرد XY وعنده خصية بس القناة مش بتتكون.</p><p class="xb">Testicular feminization syndrome: XY with testis, abnormal reproductive tract, cause is a sex-linked recessive gene. Recorded in human, mouse and cattle.</p><p>الطيور نظامها ZZ-ZW، والأمثلة في الكتاب على الثدييات.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحصرها في الإنسان، والكتاب ذكر الإنسان والجرذان والبقر والفئران.</p></div>
+</article>
+<article class="q" data-i="62">
+  <div class="qn">62</div>
+  <p class="stem">The code is unambiguous, which means:</p>
+  <p class="ar">الشفرة غير ملتبسة، ومعنى ده إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Each codon can code for two amino acids</span></li><li class="opt"><span class="ol">B</span><span class="ot">Each amino acid has only one codon</span></li><li class="opt"><span class="ol">C</span><span class="ot">Codons differ between species</span></li><li class="opt"><span class="ol">D</span><span class="ot">Each codon is specific for only one amino acid</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Each codon is specific for only one amino acid</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x62"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x62" hidden><p>غير ملتبسة معناه إن كل كودون بيدّي حمض أميني واحد بس، مفيش كودون بيدّي حمضين.</p><p class="xb">Unambiguous: each code is specific for only one A.A.</p><p>إن الحمض له أكتر من كودون دي degeneracy، وهي عكس الاتجاه من غير ما تناقض الوضوح.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب degeneracy تناقض مع unambiguous، والاتنين متوافقين: كودون واحد لحمض واحد، وحمض واحد ممكن له كذا كودون.</p></div>
+</article>
+<article class="q" data-i="63">
+  <div class="qn">63</div>
+  <p class="stem">An intersex individual is defined as:</p>
+  <p class="ar">الخنثى بيتعرف بأنه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A female with a ring chromosome</span></li><li class="opt"><span class="ol">B</span><span class="ot">An individual with no gonads</span></li><li class="opt"><span class="ol">C</span><span class="ot">A male with an extra autosome</span></li><li class="opt"><span class="ol">D</span><span class="ot">An individual having a graded mixture of maleness and femaleness</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. An individual having a graded mixture of maleness and femaleness</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x63"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x63" hidden><p>الخنثى فرد فيه خليط متدرج من الذكورة والأنوثة، وبيتقسم حسب مكان الخلل.</p><p class="xb">Def: individuals having graded mixture of maleness and femaleness.</p><p>غياب الغدد أو شذوذ كروموسومي معين مش تعريف الخنثى، والتعريف هو الخليط المتدرج.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يظن إن أي شذوذ جنسي خنثى، والخنثى تعريفه الخليط المتدرج بين الذكورة والأنوثة.</p></div>
+</article>
+<article class="q" data-i="64">
+  <div class="qn">64</div>
+  <p class="stem">Which banding techniques stain the whole length of the chromosome?</p>
+  <p class="ar">أنهي تقنيات باندينج بتصبغ طول الكروموسوم كله؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">T only</span></li><li class="opt"><span class="ol">B</span><span class="ot">C and NOR only</span></li><li class="opt"><span class="ol">C</span><span class="ot">Q, G and R</span></li><li class="opt"><span class="ol">D</span><span class="ot">C, T and NOR</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Q, G and R</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x64"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x64" hidden><p>الباندينج بيتقسم لمجموعتين: Q وG وR بيصبغوا طول الكروموسوم كله، أما C وT وNOR فبيصبغوا جزء معين بس.</p><p class="xb">Banding: Q, G and R stain the whole length of the chromosome, while C, T and NOR stain a specific part of the chromosome.</p><p>R هو عكس G: المناطق الغنية بـ G-C بتطلع غامقة والغنية بـ A-T فاتحة؛ والباندينج بيسهّل مطابقة الكروموسومات المتماثلة، وفي الطور التمهيدي المطوّل بتطلع باندات أكتر.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار C وNOR لأنه سامعهم أكتر في الكلام عن السنتروميرات، ودول للجزء المحدد مش للطول كله.</p></div>
+</article>
+<article class="q" data-i="65">
+  <div class="qn">65</div>
+  <p class="stem">The requirements of DNA polymerase I include:</p>
+  <p class="ar">احتياجات إنزيم البلمرة 1 فيها إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Only a DNA template</span></li><li class="opt"><span class="ol">B</span><span class="ot">Amino acids and ribosomes</span></li><li class="opt"><span class="ol">C</span><span class="ot">RNA primers and ATP only</span></li><li class="opt"><span class="ol">D</span><span class="ot">Four deoxynucleotides in triphosphate form, Mg++ ions and a DNA template</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Four deoxynucleotides in triphosphate form, Mg++ ions and a DNA template</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x65"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x65" hidden><p>الإنزيم محتاج أربع نيوكليوتيدات في صورة triphosphate، وأيونات Mg، وقالب DNA.</p><p class="xb">The requirement of this enzyme are: i) Four types of deoxynucleotides in triphosphate form. ii) Mg++ ions. iii) DNA template.</p><p>الـ ATP و3-OH الحرة دول احتياجات إضافية لـ Pol III، والأحماض الأمينية والريبوسومات للترجمة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين احتياجات Pol I وPol III، والـ Pol III بيحتاج كمان 3'-OH حرة وATP.</p></div>
+</article>
+<article class="q" data-i="66">
+  <div class="qn">66</div>
+  <p class="stem">In the Watson and Crick model, each complete turn of the helix is:</p>
+  <p class="ar">في موديل واتسون وكريك، اللفة الكاملة للولب بتكون كام؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">34 nm long and contains 100 bases</span></li><li class="opt"><span class="ol">B</span><span class="ot">0.34 nm long and contains 3.4 bases</span></li><li class="opt"><span class="ol">C</span><span class="ot">2 nm long and contains 10 bases</span></li><li class="opt"><span class="ol">D</span><span class="ot">3.4 nm long and contains 10 bases in each chain</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. 3.4 nm long and contains 10 bases in each chain</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x66"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x66" hidden><p>اللفة الكاملة 3.4 نانومتر وفيها 10 قواعد في كل سلسلة، والقواعد متباعدة 0.34 نانومتر، والقطر 2 نانومتر.</p><p class="xb">Each complete turn of the helix is 3.4 nm long, 10 bases exist in each chain per turn. The double helix measure 2 nm in diameter. The bases of both chains are staked on one another 0.34 apart.</p><p>الـ 2 نانومتر قطر مش طول لفة، والـ 0.34 مسافة بين قاعدة واللي بعدها.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الأرقام التلاتة بتتلخبط: 2 قطر، 3.4 لفة، 0.34 مسافة بين القواعد.</p></div>
+</article>
+<article class="q" data-i="67">
+  <div class="qn">67</div>
+  <p class="stem">A monosomic cell has a total chromosome number of:</p>
+  <p class="ar">الخلية المونوسومية مجموع كروموسوماتها كام؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">44</span></li><li class="opt"><span class="ol">B</span><span class="ot">48</span></li><li class="opt"><span class="ol">C</span><span class="ot">47</span></li><li class="opt"><span class="ol">D</span><span class="ot">45</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. 45</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x67"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x67" hidden><p>المونوسومي كروموسوم واحد ناقص، فالمجموع 45، والنوليسومي 44، والتريسومي 47، والتتراسومي 48.</p><p>Monosomy (45): decrease. Nullisomy (44): decrease by two. Trisomy (47): increase by one. Tetrasomy (48): increase by two.</p><p>44 ناقص اتنين (نوليسومي)، و47 زايد واحد، و48 زايد اتنين.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الأربع أرقام بيتلخبطوا في الامتحان، والحل إنك تحسبها من 46 بالزيادة أو النقص.</p></div>
+</article>
+<article class="q" data-i="68">
+  <div class="qn">68</div>
+  <p class="stem">The incidence of freemartinism is:</p>
+  <p class="ar">نسبة حدوث الفريماتينية كام؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">About 90% of females born co-twin with a bull calf</span></li><li class="opt"><span class="ol">B</span><span class="ot">About 50% of all heifers</span></li><li class="opt"><span class="ol">C</span><span class="ot">About 90% of bulls born co-twin with a heifer</span></li><li class="opt"><span class="ol">D</span><span class="ot">About 10% of females born co-twin with a bull calf</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. About 90% of females born co-twin with a bull calf</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x68"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x68" hidden><p>الجدول بيقول إن حوالي 90% من الإناث اللي بتتولد توأم مع عجل بتتأثر، والذكر شبه مش متأثر.</p><p class="xb">Incidence: 90% of females born co-twin with a bull calf. Male: little affected.</p><p>الرقم 10% غلط، والنسبة الكبيرة على الأنثى مش على الذكر.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يقلب النسبة أو يحطها على الذكر، والرقم 90% للأنثى.</p></div>
+</article>
+<article class="q" data-i="69">
+  <div class="qn">69</div>
+  <p class="stem">The RNA primers are removed by:</p>
+  <p class="ar">الـ RNA primers بيتشالوا بواسطة إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">DNA polymerase I, which synthesizes short DNA in their place</span></li><li class="opt"><span class="ol">B</span><span class="ot">Helicase</span></li><li class="opt"><span class="ol">C</span><span class="ot">DNA ligase</span></li><li class="opt"><span class="ol">D</span><span class="ot">DNA gyrase</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. DNA polymerase I, which synthesizes short DNA in their place</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x69"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x69" hidden><p>Pol I هو اللي بيشيل الـ RNA primers ويحط DNA مكانهم، وبعدها كل سلسلة بتلتوي مع قالبها.</p><p class="xb">RNA primers are removed by DNA polymerase I which synthesize short DNA instead of primers.</p><p>الليجيز بيلحم قطع أوكازاكي، والهيليكيز بيفك، والجيريز بيقلل الشد.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب الليجيز هو اللي بيشيل البرايمر، والليجيز بيلحم بس.</p></div>
+</article>
+<article class="q" data-i="70">
+  <div class="qn">70</div>
+  <p class="stem">Nirenberg synthesized polyU and got poly-phenylalanine, which showed that:</p>
+  <p class="ar">Nirenberg عمل polyU وطلع poly-phenylalanine، وده أثبت إن إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The code is degenerate</span></li><li class="opt"><span class="ol">B</span><span class="ot">UAG is a stop codon</span></li><li class="opt"><span class="ol">C</span><span class="ot">AUG is the start codon</span></li><li class="opt"><span class="ol">D</span><span class="ot">UUU is the codon for phenylalanine</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. UUU is the codon for phenylalanine</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x70"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x70" hidden><p>polyU طلّع poly-phenylalanine، فاستنتج إن UUU هو كودون الفينيل ألانين، وبعدها بخلطات من القواعد اتحددت الشفرة كلها.</p><p class="xb">Nirenberg synthesized polyU and mixed it with E. coli extract; poly-phenylalanine was produced, so he concluded UUU is the codon for phenylalanine.</p><p>كودون التوقف UAG اكتشفه Brenner، وAUG كودون البداية، والانحلال خاصية مش نتيجة التجربة دي.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين Nirenberg (فك الكودونات) وBrenner (كودون التوقف)، والاتنين أسئلة منفصلة.</p></div>
+</article>
+<article class="q" data-i="71">
+  <div class="qn">71</div>
+  <p class="stem">An insertion is best described as:</p>
+  <p class="ar">الإدخال بيتوصف إزاي؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Two chromosomes exchanging segments</span></li><li class="opt"><span class="ol">B</span><span class="ot">A portion deleted from its normal place and inserted into another chromosome</span></li><li class="opt"><span class="ol">C</span><span class="ot">A segment repeated twice on the same chromosome</span></li><li class="opt"><span class="ol">D</span><span class="ot">A segment turned 180 degrees</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. A portion deleted from its normal place and inserted into another chromosome</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x71"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x71" hidden><p>الإدخال معناه إن جزء من كروموسوم بيتشال من مكانه الطبيعي ويتحط في كروموسوم تاني.</p><p class="xb">Insertions: a portion of one chromosome has been deleted from its normal place and inserted into another chromosome.</p><p>التكرار بيكرر الجزء في مكانه أو جنبه، والانقلاب بيقلبه 180°، والانتقال المتبادل تبادل قطع بين كروموسومين.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين الإدخال والانتقال المتبادل، والانتقال فيه تبادل قطع بين الاتنين، أما الإدخال قطعة من واحد بس بتتحط في التاني.</p></div>
+</article>
+<article class="q" data-i="72">
+  <div class="qn">72</div>
+  <p class="stem">Mosaicism is illustrated by:</p>
+  <p class="ar">الموزاييكية بتتمثل بإيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">69,XXY in every cell</span></li><li class="opt"><span class="ol">B</span><span class="ot">45,XO in every cell</span></li><li class="opt"><span class="ol">C</span><span class="ot">46,XX / 47,XX+21 in the same person</span></li><li class="opt"><span class="ol">D</span><span class="ot">46,5p- in every cell</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. 46,XX / 47,XX+21 in the same person</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x72"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x72" hidden><p>الموزاييكية خلية طبيعية وخلية شاذة في نفس الفرد، زي 46,XX / 47,XX+21.</p><p>Mosaicism: a normal cell and an abnormal cell in the same individual — 46,XX / 47,XX+21.</p><p>باقي الاختيارات كاريوتايب واحد في كل الخلايا، وده مش موزاييك.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب أي تريسومي موزاييك، والموزاييك لازم فيه خطين مختلفين في نفس الشخص.</p></div>
+</article>
+<article class="q" data-i="73">
+  <div class="qn">73</div>
+  <p class="stem">In vivo, DNA polymerase I has:</p>
+  <p class="ar">جوه الخلية، إنزيم البلمرة 1 وظيفته إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Unwinding the double helix</span></li><li class="opt"><span class="ol">B</span><span class="ot">Only a repair function, because it synthesizes only short pieces and works slowly</span></li><li class="opt"><span class="ol">C</span><span class="ot">Removing the RNA primers only</span></li><li class="opt"><span class="ol">D</span><span class="ot">The main building function of DNA</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Only a repair function, because it synthesizes only short pieces and works slowly</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x73"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x73" hidden><p>Pol I بيقدر يبني قطع قصيرة بس، وسرعته 650 نيوكليوتيد في الدقيقة، فشغله في الخلية إصلاح مش بناء.</p><p class="xb">Function in vivo: only repair function due to (a) it can synthesize only short pieces of DNA. (b) it has slow rate of building, 650 nucleotide per minute.</p><p>البناء الرئيسي لـ Pol III، وفك اللولب شغل الهيليكيز.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب Pol I هو الأساسي لأنه أول إنزيم اتكتشف، والأساسي في البناء هو Pol III.</p></div>
+</article>
+<article class="q" data-i="74">
+  <div class="qn">74</div>
+  <p class="stem">Because of random X inactivation, the female is:</p>
+  <p class="ar">بسبب التعطيل العشوائي لـ X، الأنثى بتكون إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Haploid for the X chromosome</span></li><li class="opt"><span class="ol">B</span><span class="ot">A functional mosaic and heterozygous for X-linked genes</span></li><li class="opt"><span class="ol">C</span><span class="ot">Without any active X chromosome</span></li><li class="opt"><span class="ol">D</span><span class="ot">Homozygous for all X-linked genes</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. A functional mosaic and heterozygous for X-linked genes</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x74"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x74" hidden><p>لأن التعطيل عشوائي، الأنثى بتطلع خليط: خلايا فيها X الأب شغالة وخلايا فيها X الأم، فهي فسيفساء وظيفية وheterozygous في جينات X.</p><p class="xb">The female becomes functionally mosaic and heterozygous for X linked genes.</p><p>ودي نفس فكرة القطة الكاليكو (tortoiseshell): اللون ده بيبان في الأنثى لأنها محتاجة نسختين X.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفكر إن الأنثى homozygous لأن عندها X اتنين، والتعطيل العشوائي بيخليها heterozygous وظيفيًا.</p></div>
+</article>
+<article class="q" data-i="75">
+  <div class="qn">75</div>
+  <p class="stem">Cri du chat syndrome is written as:</p>
+  <p class="ar">متلازمة كري دو شا بتتكتب إزاي؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">45, XO</span></li><li class="opt"><span class="ol">B</span><span class="ot">46, 17+</span></li><li class="opt"><span class="ol">C</span><span class="ot">46, 5p-</span></li><li class="opt"><span class="ol">D</span><span class="ot">47, 21+</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. 46, 5p-</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x75"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x75" hidden><p>الرمز 46,5p- معناه حذف في الذراع القصير من الكروموسوم 5، وده مثال الحذف في جدول الشذوذات.</p><p>Deletion: a piece is removed from the chromosome. Example: Cri du chat — 46, 5p-.</p><p>47,21+ داون، و46,17+ تكرار في شاركو-ماري-توث، و45,XO تيرنر.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يكتب 5q بدل 5p، والـ p هو الذراع القصير.</p></div>
+</article>
+<article class="q" data-i="76">
+  <div class="qn">76</div>
+  <p class="stem">Patau syndrome is trisomy of chromosome:</p>
+  <p class="ar">متلازمة باتاو تريسومي كروموسوم كام؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">13</span></li><li class="opt"><span class="ol">B</span><span class="ot">21</span></li><li class="opt"><span class="ol">C</span><span class="ot">18</span></li><li class="opt"><span class="ol">D</span><span class="ot">17</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. 13</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x76"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x76" hidden><p>باتاو تريسومي 13، وكاريوتايبه 47,13+، ومن صفاته شفة أرنبية وشق حلق وتخلف عقلي.</p><p class="xb">Karyotype: (47,13+) trisomy in autosomal chromosome number 13. The affected child has several malformations such as harelip, cleft palate and polydactyl.</p><p>18 إدوارد، و21 داون، و17 في البقر بتعمل قصر الفك السفلي مش متلازمة بشرية.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الأرقام 13 و18 و21 كلهم صغيرين وبيتلخبطوا، وباتاو دايمًا 13.</p></div>
+</article>
+<article class="q" data-i="77">
+  <div class="qn">77</div>
+  <p class="stem">tRNA, in one line, is the RNA that:</p>
+  <p class="ar">الـ tRNA في سطر واحد هو الـ RNA اللي:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Unwinds the double helix</span></li><li class="opt"><span class="ol">B</span><span class="ot">Carries the code from the nucleus to the ribosome</span></li><li class="opt"><span class="ol">C</span><span class="ot">Builds the ribosome</span></li><li class="opt"><span class="ol">D</span><span class="ot">Brings the amino acids and has an anticodon</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Brings the amino acids and has an anticodon</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x77"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x77" hidden><p>الـ tRNA بيجيب الأحماض الأمينية، وعنده anticodon بيقابل الكودون على الـ mRNA.</p><p>tRNA: brings the amino acids, and it has an anticodon.</p><p>نقل الشفرة من النواة للريبوسوم وظيفة mRNA، وبناء الريبوسوم rRNA، وفك اللولب helicase.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين mRNA وtRNA، والاتنين بينقلوا لكن حاجات مختلفة: رسالة مقابل حمض أميني.</p></div>
+</article>
+<article class="q" data-i="78">
+  <div class="qn">78</div>
+  <p class="stem">Which checkpoint ensures the correct attachment of spindle fibres to the centromeres and delays anaphase until attachment occurs?</p>
+  <p class="ar">أنهي نقطة تفتيش بتتأكد إن ألياف المغزل ارتبطت بالسنتروميرات صح وبتأخر الأنافيز لحد ما الارتباط يتم؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">G1 checkpoint</span></li><li class="opt"><span class="ol">B</span><span class="ot">Metaphase checkpoint</span></li><li class="opt"><span class="ol">C</span><span class="ot">G2 checkpoint</span></li><li class="opt"><span class="ol">D</span><span class="ot">There is no such checkpoint</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Metaphase checkpoint</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x78"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x78" hidden><p>نقطة تفتيش الميتافيز بتتأكد إن ألياف المغزل ارتبطت بالسنتروميرات صح، وبتأخر الأنافيز لحد ما الارتباط يتم.</p><p class="xb">The checkpoint is aimed at ensuring the correct attachment of spindle fibers and the presence of molecules that inhibit anaphase until attachment has occurred.</p><p>G1 بتتأكد إن كل حاجة جاهزة لتضاعف الـ DNA، وG2 بتفحص الـ DNA قبل الميتوزي.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الخلط بين G2 (فحص الـ DNA) والميتافيز (فحص ارتباط المغزل)، والاتنين قبل الانقسام فبيتشابهوا.</p></div>
+</article>
+<article class="q" data-i="79">
+  <div class="qn">79</div>
+  <p class="stem">A change in the number of complete chromosome sets is called:</p>
+  <p class="ar">التغيير في عدد المجموعات الكاملة للكروموسومات اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Heteroploidy</span></li><li class="opt"><span class="ol">B</span><span class="ot">Aneuploidy</span></li><li class="opt"><span class="ol">C</span><span class="ot">Euploidy</span></li><li class="opt"><span class="ol">D</span><span class="ot">Mosaicism</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Euploidy</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x79"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x79" hidden><p>التغيير في عدد المجموعات الكاملة (n) اسمه euploidy، وتحتيه haploid وpolyploid.</p><p>Euploidy: change in the number of whole sets (n), not in a single chromosome.</p><p>الأنيوبلوبدي تغيير في كروموسوم واحد أو اتنين، والموزاييكية خلايا بتركيبين في نفس الفرد.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين euploidy وaneuploidy: الأول المجموعة كلها، والتاني كروموسوم فردي.</p></div>
+</article>
+<article class="q" data-i="80">
+  <div class="qn">80</div>
+  <p class="stem">A phenotypic intersex is one in which:</p>
+  <p class="ar">الخنثى الظاهري هو اللي فيه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The gonads do not match a normal karyotype</span></li><li class="opt"><span class="ol">B</span><span class="ot">There is an extra autosome</span></li><li class="opt"><span class="ol">C</span><span class="ot">The karyotype is abnormal, as in Turner</span></li><li class="opt"><span class="ol">D</span><span class="ot">Karyotype and gonads are normal and the defect is in the reproductive tract, as in testicular feminization</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Karyotype and gonads are normal and the defect is in the reproductive tract, as in testicular feminization</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x80"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x80" hidden><p>الخنثى الظاهري كاريوتايب وغدد طبيعية، والخلل في القناة التناسلية، ومثاله متلازمة تأنيث الخصية.</p><p class="xb">Phenotypic intersex: normal karyotype and normal gonads, defect in the reproductive tract. Example: testicular feminization syndrome.</p><p>تيرنر كروموسومي، والفريماتينية غدي، والاتنين مش من النوع الظاهري.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب تأنيث الخصية خلل غدي، والغدة فيه خصية سليمة والخلل في القناة.</p></div>
+</article>
+<article class="q" data-i="81">
+  <div class="qn">81</div>
+  <p class="stem">The main enzyme in DNA building inside the cell is DNA polymerase III, with a rate of:</p>
+  <p class="ar">الإنزيم الرئيسي في بناء الـ DNA جوه الخلية هو Pol III، وسرعته كام؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">650 nucleotides per minute</span></li><li class="opt"><span class="ol">B</span><span class="ot">10 nucleotides per second</span></li><li class="opt"><span class="ol">C</span><span class="ot">700 nucleotides per second</span></li><li class="opt"><span class="ol">D</span><span class="ot">70 nucleotides per second</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. 700 nucleotides per second</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x81"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x81" hidden><p>Pol III سرعته عالية: 700 نيوكليوتيد في الثانية، وعلشان كده هو الإنزيم الرئيسي في بناء الـ DNA جوه الخلية.</p><p class="xb">Has high rate of building 700 nucleotide in second so it is the main enzyme in DNA building inside the cell.</p><p>الـ 650 في الدقيقة دي سرعة Pol I، يعني أبطأ بكتير من Pol III.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين 650 في الدقيقة (Pol I) و700 في الثانية (Pol III)، والفرق في الرقم والوحدة مع بعض.</p></div>
+</article>
+<article class="q" data-i="82">
+  <div class="qn">82</div>
+  <p class="stem">In freemartinism the female is the one affected because:</p>
+  <p class="ar">في الفريماتينية الأنثى هي اللي بتتأثر ليه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The female has fewer chromosomes</span></li><li class="opt"><span class="ol">B</span><span class="ot">The female receives two Y chromosomes</span></li><li class="opt"><span class="ol">C</span><span class="ot">The male reproductive organs developed earlier and their hormones alter the development of the female ducts</span></li><li class="opt"><span class="ol">D</span><span class="ot">The female's ovaries are always absent</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. The male reproductive organs developed earlier and their hormones alter the development of the female ducts</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x82"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x82" hidden><p>الذكر شبه مش متأثر، والأنثى هي اللي بتتأثر لأن أعضاء الذكر اتطورت قبله، وهرموناتها بتغيّر تطور قنوات الأنثى.</p><p class="xb">Hormonal cause: alteration of the development of the female by hormonal effect of earlier development of male reproductive organs.</p><p>الأنثى عندها XX زي الطبيعي، والمشكلة في الهرمونات اللي وصلتها مش في عدد كروموسوماتها.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفسرها بعدد الكروموسومات، والتفسير هرموني بحت.</p></div>
+</article>
+<article class="q" data-i="83">
+  <div class="qn">83</div>
+  <p class="stem">Deletion of the centromere results in:</p>
+  <p class="ar">حذف السنترومير بيوصل لإيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">An acentric chromosome that is lost</span></li><li class="opt"><span class="ol">B</span><span class="ot">A dicentric chromosome that breaks</span></li><li class="opt"><span class="ol">C</span><span class="ot">An isochromosome</span></li><li class="opt"><span class="ol">D</span><span class="ot">A ring chromosome</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. An acentric chromosome that is lost</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x83"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x83" hidden><p>لما السنترومير نفسه يتشال، الكروموسوم بيبقى بلا سنترومير، ومش بيرتبط بألياف المغزل فبيضيع أثناء الانقسام.</p><p class="xb">Deletion of the centromere results in an acentric chromosome that is lost.</p><p>الثنائي السنترومير والحلقي والأيزو كلهم ناتجين عن آليات تانية، مش عن حذف السنترومير.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن حذف السنترومير بيعمل كروموسوم حلقي، والحلقي سببه فقد التيلوميرات والتحام الأطراف.</p></div>
+</article>
+<article class="q" data-i="84">
+  <div class="qn">84</div>
+  <p class="stem">In birds (the ZZ-ZW system):</p>
+  <p class="ar">في الطيور (نظام ZZ-ZW):</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The male is ZW and the female is ZZ</span></li><li class="opt"><span class="ol">B</span><span class="ot">Both sexes are ZZ</span></li><li class="opt"><span class="ol">C</span><span class="ot">The male is XO and the female is XX</span></li><li class="opt"><span class="ol">D</span><span class="ot">The male is ZZ and the female is ZW</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. The male is ZZ and the female is ZW</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x84"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x84" hidden><p>في الطيور الذكر ZZ والأنثى ZW، والنظام ده موجود كمان في الفراشات والأسماك ودودة القز.</p><p>System ZZ-ZW: birds, butterflies, fish, silkworm. Male ZZ, female ZW.</p><p>النظام ده مقلوب عن الإنسان: في الإنسان الأنثى XX متشابهة والذكر XY مختلف، وفي الطيور الذكر ZZ متشابه والأنثى ZW مختلفة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يطبّق منطق الإنسان على الطيور، وفي الطيور الذكر هو المتشابه والأنثى هي المختلفة.</p></div>
+</article>
+<article class="q" data-i="85">
+  <div class="qn">85</div>
+  <p class="stem">Genetics is the study of:</p>
+  <p class="ar">علم الوراثة بيدرس إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Heredity and variation</span></li><li class="opt"><span class="ol">B</span><span class="ot">DNA replication only</span></li><li class="opt"><span class="ol">C</span><span class="ot">Animal breeding only</span></li><li class="opt"><span class="ol">D</span><span class="ot">Cell division only</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Heredity and variation</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x85"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x85" hidden><p>التعريف حرفيًا: علم الوراثة هو دراسة التوريث والتنوع، والكلمتين دول أول سطر في المادة.</p><p class="xb">Genetics: The study of heredity and variation.</p><p>باقي الاختيارات كل واحد جزء صغير من الموضوع، مش تعريف العلم نفسه.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار cell division لأن أغلب الشابتر عنه، والتعريف أوسع من كده بكتير.</p></div>
+</article>
+<article class="q" data-i="86">
+  <div class="qn">86</div>
+  <p class="stem">A sterile male tortoise-shell cat has the karyotype 39,XXY. This is:</p>
+  <p class="ar">قط ذكر عقيم بلون tortoise-shell كاريوتايبه 39,XXY. ده إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Triple X, because there are three X chromosomes</span></li><li class="opt"><span class="ol">B</span><span class="ot">Down syndrome in the cat</span></li><li class="opt"><span class="ol">C</span><span class="ot">Klinefelter syndrome, because the cat is 2n=38 plus one X</span></li><li class="opt"><span class="ol">D</span><span class="ot">Turner syndrome, because an X is missing</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Klinefelter syndrome, because the cat is 2n=38 plus one X</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x86"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x86" hidden><p>القط 2n=38، فـ XXY بيخليه 39، وده كلاينفلتر: ذكر عقيم بخصية صغيرة وصفات أنثوية.</p><p class="xb">It is common in cats: sterile male cat which has unusual color (tortoise-shell). Karyotype (39,XXY). It has small undeveloped tests, sterile due to no production of sperms.</p><p>اللون tortoise-shell طبيعي في الأنثى heterozygous لأن الجين O وo على X، فظهوره في ذكر معناه X زيادة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب 39 غلط، والقط أساسًا 38 مش 46، فلازم يقيس على 2n بتاع النوع.</p></div>
+</article>
+<article class="q" data-i="87">
+  <div class="qn">87</div>
+  <p class="stem">DNA polymerase I was discovered by Kornberg in 1956 in:</p>
+  <p class="ar">إنزيم البلمرة 1 اكتشفه Kornberg سنة 1956 في إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">E. coli</span></li><li class="opt"><span class="ol">B</span><span class="ot">Yeast</span></li><li class="opt"><span class="ol">C</span><span class="ot">Drosophila</span></li><li class="opt"><span class="ol">D</span><span class="ot">Human cells</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. E. coli</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x87"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x87" hidden><p>Kornberg اكتشف Pol I سنة 1956، وكان أول إنزيم بلمرة معروف، واتشخص في E. coli.</p><p class="xb">Discovered by Kornberg in 1956, it was the first known DNA polymerase. It was initially characterized in E. coli.</p><p>خلايا الإنسان والخميرة والدروسوفيلا ليهم إنزيمات بلمرة، لكن Pol I بتاع البكتيريا.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحفظ الرقم 1956 وينسى المكان، والإنزيم ده اتشخص في E. coli.</p></div>
+</article>
+<article class="q" data-i="88">
+  <div class="qn">88</div>
+  <p class="stem">The two chains of DNA are antiparallel, which means:</p>
+  <p class="ar">سلسلتي الـ DNA متعاكستان، ومعنى ده إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">One runs C3 to C5 and the other C5 to C3</span></li><li class="opt"><span class="ol">B</span><span class="ot">One chain carries bases and the other does not</span></li><li class="opt"><span class="ol">C</span><span class="ot">Both run in the same direction</span></li><li class="opt"><span class="ol">D</span><span class="ot">One is DNA and the other is RNA</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. One runs C3 to C5 and the other C5 to C3</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x88"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x88" hidden><p>السلسلتين متعاكستين، واحدة في اتجاه C3→C5 والتانية C5→C3، والروابط الهيدروجينية بين A=T وC=G هي اللي بتمسك اللولب.</p><p class="xb">The two chains are antiparallel, one is in C-3 to C-5 and the other in direction C-5 to C-3.</p><p>الاتنين DNA، والاتنين فيهم قواعد، والفرق في اتجاه السلسلة بس.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن الاتجاه واحد لأن الشكل لولب متساوي، والتعاكس في اتجاه 3 و5.</p></div>
+</article>
+<article class="q" data-i="89">
+  <div class="qn">89</div>
+  <p class="stem">In the XX-XY system, found in humans and Drosophila, the male is:</p>
+  <p class="ar">في نظام XX-XY، اللي موجود في الإنسان والدروسوفيلا، الذكر بيكون إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">XY</span></li><li class="opt"><span class="ol">B</span><span class="ot">ZW</span></li><li class="opt"><span class="ol">C</span><span class="ot">XX</span></li><li class="opt"><span class="ol">D</span><span class="ot">XO</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. XY</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x89"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x89" hidden><p>في نظام XX-XY الأنثى XX والذكر XY، وهو نظام الإنسان والدروسوفيلا.</p><p>System XX-XY: Human, Drosophila. Male XY, female XX.</p><p>XO نظام الحشرات زي الجندب، وZW نظام الطيور، والاتنين مش بتوع الإنسان.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين نظام الإنسان ونظام الطيور، وفي الطيور الذكر ZZ والأنثى ZW.</p></div>
+</article>
+<article class="q" data-i="90">
+  <div class="qn">90</div>
+  <p class="stem">A nonsense mutation is one in which:</p>
+  <p class="ar">الطفرة العبثية هي اللي فيها إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A substitution changes no amino acid at all</span></li><li class="opt"><span class="ol">B</span><span class="ot">A base is inserted, shifting the frame</span></li><li class="opt"><span class="ol">C</span><span class="ot">A codon for an amino acid is changed into a stop codon</span></li><li class="opt"><span class="ol">D</span><span class="ot">A nucleotide substitution changes one amino acid</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. A codon for an amino acid is changed into a stop codon</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x90"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x90" hidden><p>الطفرة العبثية بتحول كودون حمض أميني لكودون توقف، فالتخليق بيقف بدري ووظيفة البروتين غالبًا بتضيع.</p><p class="xb">Nonsense: a codon for an amino acid is changed into a stop codon — it usually abolishes protein function.</p><p>تغيير حمض أميني واحد ده missense، وعدم التغيير silent، والانزياح frameshift.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين missense وnonsense، والفرق إن nonsense بيحوّل الكودون لتوقف.</p></div>
+</article>
+<article class="q" data-i="91">
+  <div class="qn">91</div>
+  <p class="stem">Histones are called basic proteins because they contain a large amount of:</p>
+  <p class="ar">ليه الهيستونات بتتسمى بروتينات قاعدية؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Glutamic acid</span></li><li class="opt"><span class="ol">B</span><span class="ot">Deoxyribose</span></li><li class="opt"><span class="ol">C</span><span class="ot">Arginine and lysine</span></li><li class="opt"><span class="ol">D</span><span class="ot">Phosphate groups</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Arginine and lysine</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x91"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x91" hidden><p>الهيستونات فيها كميات كبيرة من الأحماض الأمينية القاعدية أرجنين وليسين، وده اللي بيديها الشحنة الموجبة.</p><p class="xb">Histones are basic proteins as they contain large amount of basic amino acids arginine and lysine. They have positive charges, that allow them to associate with DNA (negative charge due to phosphate group in the DNA backbone).</p><p>الفوسفات والديوكسي رايبوز مكوّنات في الـ DNA نفسه، مش في الهيستون.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار phosphate groups لأن الفوسفات هو اللي بيدي الـ DNA شحنته السالبة، والسؤال هنا عن سبب قاعدية الهيستون نفسه.</p></div>
+</article>
+<article class="q" data-i="92">
+  <div class="qn">92</div>
+  <p class="stem">DNA polymerase adds the new nucleotides to:</p>
+  <p class="ar">إنزيم البلمرة بيضيف النيوكليوتيدات الجديدة على إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The base directly</span></li><li class="opt"><span class="ol">B</span><span class="ot">The phosphate group only</span></li><li class="opt"><span class="ol">C</span><span class="ot">The C-5 end of the growing chain</span></li><li class="opt"><span class="ol">D</span><span class="ot">The C-3 end of the growing chain</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. The C-3 end of the growing chain</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x92"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x92" hidden><p>الإضافة بتحصل على نهاية C-3 للسلسلة اللي بتطول، والرابطة اللي بتتكوّن phosphodiester.</p><p class="xb">Direction of building: it adds C-5 deoxynucleotides to the C-3 end of the growing chain by phosphodiester bond.</p><p>النيوكليوتيد الجديد بيدخل بـ C-5 بتاعه على C-3 بتاع السلسلة، فالنمو في اتجاه C-3.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يقلب الاتجاه، والنمو على نهاية C-3 والنيوكليوتيد الجديد بيدخل بـ C-5.</p></div>
+</article>
+<article class="q" data-i="93">
+  <div class="qn">93</div>
+  <p class="stem">The horse has 2n =</p>
+  <p class="ar">الحصان 2n = كام؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">64</span></li><li class="opt"><span class="ol">B</span><span class="ot">60</span></li><li class="opt"><span class="ol">C</span><span class="ot">46</span></li><li class="opt"><span class="ol">D</span><span class="ot">74</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. 64</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x93"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x93" hidden><p>الحصان 2n=64، وهو الرقم اللي بيتقاس عليه كل أمثلة الشذوذ في الحصان (63,XO و65,XXX).</p><p>Horse 64.</p><p>46 الإنسان، و60 البقر، و74 الجمل.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب على 46 بتاعة الإنسان، ولازم يفتكر إن الحصان 64.</p></div>
+</article>
+<article class="q" data-i="94">
+  <div class="qn">94</div>
+  <p class="stem">In a pericentric inversion:</p>
+  <p class="ar">في الانقلاب اللي بيشمل السنترومير:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The segment is lost completely</span></li><li class="opt"><span class="ol">B</span><span class="ot">Both breaks occur in one arm and the centromere is not included</span></li><li class="opt"><span class="ol">C</span><span class="ot">The segment is repeated twice</span></li><li class="opt"><span class="ol">D</span><span class="ot">The centromere is included and there is a break point in each arm</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. The centromere is included and there is a break point in each arm</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x94"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x94" hidden><p>الانقلاب اللي بيشمل السنترومير نقط الكسر فيه في كل ذراع، فبيشمل السنترومير نفسه.</p><p class="xb">Pericentric inversions include the centromere and there is a break point in each arm. Paracentric inversions do not include the centromere and both breaks occur in one arm.</p><p>الانقلاب مش بيفقد مادة ولا بيكررها، القطعة بتتقص وترجع مقلوبة 180°.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يعكس النوعين: paracentric هو اللي مش بيشمل السنترومير، وpericentric هو اللي بيشمله.</p></div>
+</article>
+<article class="q" data-i="95">
+  <div class="qn">95</div>
+  <p class="stem">The genetic code is universal, which means:</p>
+  <p class="ar">الشفرة الوراثية عالمية، ومعنى ده إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Every species has its own code</span></li><li class="opt"><span class="ol">B</span><span class="ot">All amino acids have the same codon</span></li><li class="opt"><span class="ol">C</span><span class="ot">The same code is used in viruses, bacteria and humans</span></li><li class="opt"><span class="ol">D</span><span class="ot">The code changes with age</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. The same code is used in viruses, bacteria and humans</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x95"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x95" hidden><p>العالمية معناه إن نفس الشفرة موجودة في الفيروسات والبكتيريا والإنسان.</p><p>Universal: the same code is used in viruses, bacteria and humans.</p><p>لو كل نوع كان ليه شفرة، مكانش ينفع ناخد جين من كائن ونعبّر عنه في كائن تاني.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين العالمية والانحلال، والعالمية عن نفس الشفرة في كل الأنواع.</p></div>
+</article>
+<article class="q" data-i="96">
+  <div class="qn">96</div>
+  <p class="stem">Which DNA polymerase can proof-read its own product, remove mistakes and correct them?</p>
+  <p class="ar">أنهي إنزيم بلمرة يقدر يراجع منتجه ويشيل الغلط ويصححه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">DNA ligase</span></li><li class="opt"><span class="ol">B</span><span class="ot">DNA polymerase I</span></li><li class="opt"><span class="ol">C</span><span class="ot">Helicase</span></li><li class="opt"><span class="ol">D</span><span class="ot">DNA polymerase III</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. DNA polymerase III</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x96"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x96" hidden><p>Pol III بيراجع منتجه بنفسه، بيشيل الغلط ويصححه، وده اللي بيدي دقة عالية للبناء.</p><p class="xb">It can proof-read its own product, remove mistakes and then correct the error.</p><p>الليجيز بيلحم، والهيليكيز بيفك، والاتنين مش بيراجعوا القواعد.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب المراجعة شغل إنزيم تاني، والمراجعة وظيفة Pol III نفسه.</p></div>
+</article>
+<article class="q" data-i="97">
+  <div class="qn">97</div>
+  <p class="stem">In a paracentric inversion:</p>
+  <p class="ar">في الانقلاب اللي مش بيشمل السنترومير:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The centromere is inside the inverted segment</span></li><li class="opt"><span class="ol">B</span><span class="ot">The centromere is outside the inverted segment</span></li><li class="opt"><span class="ol">C</span><span class="ot">Two chromosomes exchange segments</span></li><li class="opt"><span class="ol">D</span><span class="ot">A segment is lost</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. The centromere is outside the inverted segment</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x97"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x97" hidden><p>الانقلاب الجانبي الكسرين في نفس الذراع والسنترومير بره الجزء المقلوب.</p><p>Paracentric inversion: the inversion is inside the arm, the centromere is outside.</p><p>السنترومير جوه الجزء المقلوب دي صفة الانقلاب الشامل (pericentric)، والانقلاب مش بيفقد مادة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يعكس النوعين، وparacentric السنترومير بره وpericentric جوه.</p></div>
+</article>
+<article class="q" data-i="98">
+  <div class="qn">98</div>
+  <p class="stem">The external genitalia of a freemartin are:</p>
+  <p class="ar">الأعضاء التناسلية الخارجية في الفريماتين بتكون إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Normal except for an enlarged clitoris</span></li><li class="opt"><span class="ol">B</span><span class="ot">Normal with no change at all</span></li><li class="opt"><span class="ol">C</span><span class="ot">Completely male</span></li><li class="opt"><span class="ol">D</span><span class="ot">Completely absent</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Normal except for an enlarged clitoris</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x98"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x98" hidden><p>الأعضاء الخارجية بتبقى طبيعية ما عدا تضخم في البظر (enlarged clitoris).</p><p class="xb">External genitalia: normal except enlarged clitoris.</p><p>التغير في القنوات والغدد هو اللي كبير، أما الظاهر فطبيعي إلا البظر.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يتوقع ذكر خارجي كامل، والظاهر طبيعي إلا البظر المتضخم.</p></div>
+</article>
+<article class="q" data-i="99">
+  <div class="qn">99</div>
+  <p class="stem">A ring chromosome forms because:</p>
+  <p class="ar">الكروموسوم الحلقي بيتكوّن ليه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">A segment is repeated next to itself</span></li><li class="opt"><span class="ol">B</span><span class="ot">Two acrocentric chromosomes fuse at their long arms</span></li><li class="opt"><span class="ol">C</span><span class="ot">The two ends lose their telomeres and the broken ends fuse in a ring</span></li><li class="opt"><span class="ol">D</span><span class="ot">The centromere divides transversely</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. The two ends lose their telomeres and the broken ends fuse in a ring</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x99"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x99" hidden><p>الكروموسوم بيمر بكسرين، والأطراف المكسورة بتفقد التيلومير وبتلتحم في حلقة، ومن غير تيلومير الكروموسوم مش مستقر.</p><p class="xb">Definition: chromosome undergoes 2 breaks and broken ends reunite in a ring. Causes: mutagens like radiation, but they may also arise spontaneously during development.</p><p>الانقسام العرضي للسنترومير بيعمل أيزوكروموسوم، والتكرار بيعمل تضاعف، والتحام الأكروسنتريك بيعمل انتقال روبرتسوني.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفكر إن الحلقي بيلف على نفسه من غير فقد، والحلقي بيفقد تيلوميرات، وده اللي بيخليه غير مستقر.</p></div>
+</article>
+<article class="q" data-i="100">
+  <div class="qn">100</div>
+  <p class="stem">DNA replication is:</p>
+  <p class="ar">تضاعف الـ DNA هو إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Producing one RNA copy from DNA</span></li><li class="opt"><span class="ol">B</span><span class="ot">Breaking DNA into nucleotides</span></li><li class="opt"><span class="ol">C</span><span class="ot">Producing two identical replicas from one original DNA molecule</span></li><li class="opt"><span class="ol">D</span><span class="ot">Joining two DNA molecules into one</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Producing two identical replicas from one original DNA molecule</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x100"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x100" hidden><p>التضاعف هو إنتاج نسختين متطابقتين من جزيء DNA واحد، وهو وظيفة أساسية للمادة الوراثية.</p><p class="xb">DNA replication is the process of producing two identical replicas from one original DNA molecule.</p><p>إنتاج RNA نسخة واحدة ده transcription، وتكسير الـ DNA مش تضاعف.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين التضاعف والنسخ (transcription)، والتضاعف بيطلع DNA من DNA.</p></div>
+</article>
+<article class="q" data-i="101">
+  <div class="qn">101</div>
+  <p class="stem">Dosage compensation in birds:</p>
+  <p class="ar">تعويض الجرعة في الطيور:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Occurs only in males</span></li><li class="opt"><span class="ol">B</span><span class="ot">Occurs only in females</span></li><li class="opt"><span class="ol">C</span><span class="ot">Does not occur</span></li><li class="opt"><span class="ol">D</span><span class="ot">Occurs exactly as in mammals</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Does not occur</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x101"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x101" hidden><p>الكتاب بينص إن تعويض الجرعة مش بيحصل في الطيور خالص.</p><p class="xb">Dosage compensation does not occur in birds.</p><p>القاعدة اللي بتتعلمها من الإنسان والدروسوفيلا مش بتتطبق على الطيور، ونظامهم ZZ-ZW أصلاً.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يطبق فرضية Lyon على كل الكائنات، والطيور مستثناة بنص الكتاب.</p></div>
+</article>
+<article class="q" data-i="102">
+  <div class="qn">102</div>
+  <p class="stem">The cell synthesizes a complete copy of the DNA in its nucleus during:</p>
+  <p class="ar">نسخة الـ DNA الكاملة بتتعمل في أنهي طور؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">G2 phase</span></li><li class="opt"><span class="ol">B</span><span class="ot">M phase</span></li><li class="opt"><span class="ol">C</span><span class="ot">G1 phase</span></li><li class="opt"><span class="ol">D</span><span class="ot">S phase</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. S phase</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x102"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x102" hidden><p>حرف S من Synthesis، وهو الطور اللي بتتعمل فيه نسخة كاملة من الـ DNA اللي في النواة.</p><p class="xb">S (synthetic activity): The cell synthesizes a complete copy of the DNA in its nucleus.</p><p>G1 نمو وتجهيز، وG2 نمو تاني وتحضير للميتوزي، وM انقسام النواة والسيتوبلازم.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>اختيار G2 لأن التضاعف قريب من الانقسام في الترتيب، لكن التضاعف في S وG2 بيفحص بس.</p></div>
+</article>
+<article class="q" data-i="103">
+  <div class="qn">103</div>
+  <p class="stem">In prokaryotes there is one point of origin, while in eukaryotes there are many. The region replicated around each origin is called:</p>
+  <p class="ar">في البكتيريا نقطة بداية واحدة، وفي حقيقيات النوى نقاط كتير. المنطقة اللي بتتضاعف حوالين كل نقطة اسمها إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Template</span></li><li class="opt"><span class="ol">B</span><span class="ot">Okazaki fragment</span></li><li class="opt"><span class="ol">C</span><span class="ot">Replicon</span></li><li class="opt"><span class="ol">D</span><span class="ot">Primer</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Replicon</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x103"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x103" hidden><p>المنطقة من الـ DNA اللي بتتضاعف حوالين نقطة البداية اسمها replicon.</p><p class="xb">In prokaryotes there is only one point of origin to whole DNA while in eukaryotes there are many point of origin and the region of DNA replicate around this point is called replicon.</p><p>قطعة أوكازاكي الفراغ بين برايمرين، والبرايمر قطعة RNA قصيرة، والقالب هو السلسلة القديمة.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين الـ replicon والـ Okazaki fragment، والأول منطقة تضاعف والتاني قطعة قصيرة على السلسلة المتأخرة.</p></div>
+</article>
+<article class="q" data-i="104">
+  <div class="qn">104</div>
+  <p class="stem">A gene moves to another site on the chromosome and its phenotype changes. This is called:</p>
+  <p class="ar">جين بيتنقل لمكان تاني على الكروموسوم وشكله الظاهري بيتغير، ده اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Ring effect</span></li><li class="opt"><span class="ol">B</span><span class="ot">Position effect</span></li><li class="opt"><span class="ol">C</span><span class="ot">Deletion effect</span></li><li class="opt"><span class="ol">D</span><span class="ot">Duplication effect</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. Position effect</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x104"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x104" hidden><p>تأثير الموضع معناه إن مكان الجين لما يتغير، وخصوصًا لو راح لمنطقة غير نشطة، شكله الظاهري بيتغير من غير ما تسلسله يتغير.</p><p class="xb">the position of the gene is altered due to its relocation and change in phenotype may occur.</p><p>مثال الكتاب في الدروسوفيلا: جين العين الحمراء W لما ينتقل لمنطقة غير نشطة بيطلع أبيض.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفكر إن الجين اتغير أو اتكسر، وتأثير الموضع بيشتغل بمكان الجين مش بتركيبه.</p></div>
+</article>
+<article class="q" data-i="105">
+  <div class="qn">105</div>
+  <p class="stem">Which model of DNA replication is the accepted one?</p>
+  <p class="ar">أنهي نموذج لتضاعف الـ DNA هو الصح؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Dispersive</span></li><li class="opt"><span class="ol">B</span><span class="ot">All three are correct</span></li><li class="opt"><span class="ol">C</span><span class="ot">Semiconservative</span></li><li class="opt"><span class="ol">D</span><span class="ot">Conservative</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Semiconservative</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x105"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x105" hidden><p>النمط الصح هو النص-محافظ: كل نسخة جديدة بتاخد سلسلة قديمة كقالب وسلسلة جديدة.</p><p class="xb">Semiconservative: each new copy takes one old strand and one new strand.</p><p>Conservative بيرجع السلسلتين القديمتين زي ما كانوا، وDispersive بيخلط قطع قديمة وجديدة في كل سلسلة، والاتنين مرفوضين.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار conservative لأن الاسم بيوحي بالحفاظ، والمحفوظ فعليًا نص سلسلة في كل نسخة.</p></div>
+</article>
+<article class="q" data-i="106">
+  <div class="qn">106</div>
+  <p class="stem">A chromosomal intersex is one in which:</p>
+  <p class="ar">الخنثى الكروموسومي هو اللي فيه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">There is a ring chromosome in an autosome</span></li><li class="opt"><span class="ol">B</span><span class="ot">The karyotype is normal but the gonads do not match</span></li><li class="opt"><span class="ol">C</span><span class="ot">Sex development is abnormal because of abnormal sex chromosomes, as in Turner</span></li><li class="opt"><span class="ol">D</span><span class="ot">The karyotype and gonads are normal but the duct is abnormal</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. Sex development is abnormal because of abnormal sex chromosomes, as in Turner</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x106"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x106" hidden><p>الخنثى الكروموسومي تطور جنسي غير طبيعي بسبب خلل في الكروموسومات الجنسية، ومثاله تيرنر.</p><p class="xb">Chromosomal intersex: abnormal sex development due to abnormal sex chromosomes. Example: Turner.</p><p>الكاريوتايب الطبيعي مع غدد مش متوافقة ده الخنثى الغدي، والكاريوتايب والغدد الطبيعيين مع خلل في القناة ده الظاهري.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الأنواع التلاتة بتتلخبط، والمعيار هو مكان الخلل: كروموسومات، غدد، ولا قناة.</p></div>
+</article>
+<article class="q" data-i="107">
+  <div class="qn">107</div>
+  <p class="stem">Which statement about reciprocal translocation is correct?</p>
+  <p class="ar">أنهي جملة عن الانتقال المتبادل صح؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">It is confined to chromosomes 13, 14, 15 and 21</span></li><li class="opt"><span class="ol">B</span><span class="ot">It always causes trisomy in the carrier</span></li><li class="opt"><span class="ol">C</span><span class="ot">The total amount of genetic material does not change, so it is called balanced</span></li><li class="opt"><span class="ol">D</span><span class="ot">It means a segment is repeated twice</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. The total amount of genetic material does not change, so it is called balanced</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x107"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x107" hidden><p>في المتبادل قطعة بتتبادل مع قطعة، فالكمية الكلية ثابتة، وعلشان كده بيتسمى متوازن، وحامله غالبًا سليم.</p><p class="xb">Reciprocal translocations lead to a rearrangement of the genetic material so not a change in the total amount. Thus, they are also called balanced translocations.</p><p>الحصر في 13 و14 و15 و21 ده للروبرتسوني، والتريسومي نتيجته، والتكرار شذوذ تاني خالص.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين المتبادل والروبرتسوني: المتبادل أي كروموسومين ومتوازن، والروبرتسوني أكروسنتريك بس وغير متوازن.</p></div>
+</article>
+<article class="q" data-i="108">
+  <div class="qn">108</div>
+  <p class="stem">Which type of RNA is the most abundant and the largest?</p>
+  <p class="ar">أنهي نوع RNA هو الأكثر كمية والأكبر حجمًا؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">mRNA</span></li><li class="opt"><span class="ol">B</span><span class="ot">rRNA</span></li><li class="opt"><span class="ol">C</span><span class="ot">tRNA</span></li><li class="opt"><span class="ol">D</span><span class="ot">All are equal</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. rRNA</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x108"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x108" hidden><p>الـ rRNA هو أكبر كمية RNA في الخلية (حوالي 80%) وأكبر جزيء، وهو مكوّن أساسي في الريبوسوم اللي بيعمل الترجمة.</p><p>rRNA: ~80% of RNA, largest (largest S), component of the ribosome — translation.</p><p>mRNA وtRNA كميتهم قليلة، وtRNA هو الأصغر مش الأكبر.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يختار mRNA لأنه الأشهر في الكلام عن الجينات، والـ rRNA هو الأكثر كمية والأكبر.</p></div>
+</article>
+<article class="q" data-i="109">
+  <div class="qn">109</div>
+  <p class="stem">Cri du chat syndrome results from deletion of part of:</p>
+  <p class="ar">متلازمة كري دو شا بتحصل بسبب حذف جزء من إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Chromosome 13</span></li><li class="opt"><span class="ol">B</span><span class="ot">The short arm of chromosome 5</span></li><li class="opt"><span class="ol">C</span><span class="ot">Chromosome 21</span></li><li class="opt"><span class="ol">D</span><span class="ot">The long arm of chromosome 5</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. The short arm of chromosome 5</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x109"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x109" hidden><p>الرمز 46,5p- معناه إن الذراع القصير p من الكروموسوم 5 ناقص، وده اللي بيعمل كري دو شا.</p><p class="xb">When part of a short arm in chromosome 5 is deleted, this causes Cri-du-chat syndrome ("cry of the cat"), common symptoms of which are reduced head size, high-pitched crying in infants and severe mental retardation.</p><p>الذراع الطويل q، وكروموسومات 21 و13 بتعمل متلازمات تانية خالص زي داون وتريسومي 13.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يشوف p وq ويتلخبط، وp هو القصير وq هو الطويل، والرمز 5p- معناه القصير ناقص.</p></div>
+</article>
+<article class="q" data-i="110">
+  <div class="qn">110</div>
+  <p class="stem">According to the Lyon hypothesis, in the early embryo of a female:</p>
+  <p class="ar">حسب فرضية Lyon، في جنين الأنثى المبكر:</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">All cells inactivate the maternal X</span></li><li class="opt"><span class="ol">B</span><span class="ot">All cells inactivate the paternal X</span></li><li class="opt"><span class="ol">C</span><span class="ot">No X is inactivated until birth</span></li><li class="opt"><span class="ol">D</span><span class="ot">Each cell independently and randomly inactivates one X, and all its progeny keep the same X inactivated</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Each cell independently and randomly inactivates one X, and all its progeny keep the same X inactivated</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x110"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x110" hidden><p>كل خلية بتعطّل X واحدة بشكل عشوائي ومستقل، إما الأم أو الأب، وكل الخلايا اللي بتطلع منها بتبقى بنفس التعطيل.</p><p class="xb">In early embryonic life of the female, each cell independently and randomly inactivates either maternally derived or parentally derived X chromosome and all progeny of that cell will have the same X chromosome inactivated.</p><p>لو التعطيل كان موحّد لكل الخلايا على نفس الـ X، الأنثى مكانتش بقت فسيفساء وظيفية.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفتكر إن كل الأنثى بتعطّل نفس الـ X، والتعطيل بيحصل خلية خلية، وده اللي بيعمل الفسيفساء.</p></div>
+</article>
+<article class="q" data-i="111">
+  <div class="qn">111</div>
+  <p class="stem">CDK binds a regulatory protein to become functional, and that protein is called:</p>
+  <p class="ar">الـ CDK بيرتبط ببروتين تنظيمي عشان يبقى فعّال، والبروتين ده اسمه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Cyclin</span></li><li class="opt"><span class="ol">B</span><span class="ot">Ligase</span></li><li class="opt"><span class="ol">C</span><span class="ot">Helicase</span></li><li class="opt"><span class="ol">D</span><span class="ot">Cohesin</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Cyclin</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x111"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x111" hidden><p>الـ CDK بيرتبط بالسيكلين ويكوّن مركب cyclin-CDK، وبعدها بس بيبقى فعّال ويقدر يفسفر أهدافه.</p><p class="xb">CDK binds a regulatory protein called cyclin to form cyclin-CDK complex making it functional.</p><p>الكوهيزين بيمسك الكروماتيدات الشقيقة، والليجيز بيلحم الـ DNA، والهيليكيز بيفك اللولب، وكلهم مش منظمين للـ CDK.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين الكوهيزين (بيتكسر عشان الأنافيز يبدأ) والسيكلين (بيتكسر عشان الـ CDK يتوقف).</p></div>
+</article>
+<article class="q" data-i="112">
+  <div class="qn">112</div>
+  <p class="stem">In tandem duplication, the repeated segment is:</p>
+  <p class="ar">في التضاعف المتتالي، الجزء المتكرر بيكون فين؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">As a separate chromosome with its own centromere</span></li><li class="opt"><span class="ol">B</span><span class="ot">Next to the original segment but in reverse order</span></li><li class="opt"><span class="ol">C</span><span class="ot">On a non-homologous chromosome</span></li><li class="opt"><span class="ol">D</span><span class="ot">Next to the original segment, in the same order</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">D. Next to the original segment, in the same order</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x112"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x112" hidden><p>التضاعف المتتالي معناه التكرار جنب الأصل مباشرة وبنفس الترتيب، زي abc → abc abc.</p><p class="xb">Tandem duplication: the duplicated segment is in the same arm and next to the original segment.</p><p>المعكوس هو اللي الترتيب بيتقلب (reverse tandem)، والاتنين التانيين تكرار بين الكروموسومات أو على كروموسوم منفصل.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الخلط بين tandem و reverse tandem: الاتنين جنب الأصل، والفرق في الترتيب مش في المكان.</p></div>
+</article>
+<article class="q" data-i="113">
+  <div class="qn">113</div>
+  <p class="stem">Aneuploidy is written as:</p>
+  <p class="ar">الأنيوبلوبدي بيتكتب إزاي؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">2n+1 or 2n-1</span></li><li class="opt"><span class="ol">B</span><span class="ot">n</span></li><li class="opt"><span class="ol">C</span><span class="ot">3n or 4n</span></li><li class="opt"><span class="ol">D</span><span class="ot">2n only</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. 2n+1 or 2n-1</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x113"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x113" hidden><p>الأنيوبلوبدي كروموسوم واحد زيادة أو ناقص، فبيتكتب 2n+1 أو 2n-1.</p><p>Aneuploidy: a single chromosome is increased or decreased — 2n+1 / 2n-1.</p><p>3n و4n دي euploidy، يعني مجموعة كاملة اتكررت.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يحسب 3n أنيوبلوبدي، والزيادة في مجموعة كاملة اسمها euploidy.</p></div>
+</article>
+<article class="q" data-i="114">
+  <div class="qn">114</div>
+  <p class="stem">There are 64 codons but only 20 amino acids, and degeneracy is usually at:</p>
+  <p class="ar">في 64 كودون و20 حمض أميني بس، والانحلال عادةً في أنهي موضع؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The first position</span></li><li class="opt"><span class="ol">B</span><span class="ot">The second position</span></li><li class="opt"><span class="ol">C</span><span class="ot">The third position</span></li><li class="opt"><span class="ol">D</span><span class="ot">All three positions equally</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">C. The third position</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x114"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x114" hidden><p>الانحلال عادةً في الموضع التالت من الكودون، وده اللي خلّى كريك يقترح إن الموضع ده أقل حساسية في الترجمة (فرضية الـ wobble).</p><p class="xb">Degeneracy is usually in the third position; Crick proposed that this position is less critical during translation, a proposal known as the wobble hypothesis.</p><p>الموضعين الأول والتاني هما اللي بيفرقوا بين الأحماض، والانحلال في التالت.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين degeneracy وwobble، والاتنين مرتبطين لكن degeneracy خاصية الشفرة وwobble تفسير للارتباط في الموضع التالت.</p></div>
+</article>
+<article class="q" data-i="115">
+  <div class="qn">115</div>
+  <p class="stem">A karyotype is defined as:</p>
+  <p class="ar">الكاريوتايب تعريفه إيه؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">The chromosomal complement of a cell or individual arranged in a descending manner by size</span></li><li class="opt"><span class="ol">B</span><span class="ot">A photograph of one chromosome only</span></li><li class="opt"><span class="ol">C</span><span class="ot">The number of nucleoli in a cell</span></li><li class="opt"><span class="ol">D</span><span class="ot">The banding pattern of a single gene</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. The chromosomal complement of a cell or individual arranged in a descending manner by size</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x115"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x115" hidden><p>الكاريوتايب هو المجموعة الكروموسومية للخلية أو للفرد، مرتبة ترتيب تنازلي بالحجم، يعني بالطول من الأطول للأقصر.</p><p class="xb">Systematic arrangement of metaphase chromosomes in descending manner. Determined by observing of chromosome number, size and morphology. Function: to detect number of chromosome, size and chromosomal abnormalities.</p><p>الترتيب ثابت: الباندينج بيتشاف الأول، وبعدها الترتيب بالطول؛ وفي الطيور ينفع ترتب ٦ لـ ١٠ أزواج بس (الـ macro)، والباقي micro، فبيتسمى كاريوتايب جزئي.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يفكر إن الكاريوتايب صورة لكرموسوم واحد، أو إن الترتيب نفسه بالباندينج، والباندينج مجرد خطوة قبل الترتيب بالطول.</p></div>
+</article>
+<article class="q" data-i="116">
+  <div class="qn">116</div>
+  <p class="stem">Edward syndrome is trisomy 18. Which statement about it is correct?</p>
+  <p class="ar">متلازمة إدوارد تريسومي 18. أنهي جملة عنها صح؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">Around 80% of those affected are female and the incidence increases with the mother's age</span></li><li class="opt"><span class="ol">B</span><span class="ot">It is the most common autosomal trisomy</span></li><li class="opt"><span class="ol">C</span><span class="ot">It is caused by a Robertsonian translocation only</span></li><li class="opt"><span class="ol">D</span><span class="ot">The child lives a normal life span</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">A. Around 80% of those affected are female and the incidence increases with the mother's age</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x116"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x116" hidden><p>إدوارد 47,18+، بيحصل في حوالي 1 من 6000، وحوالي 80% منهم إناث، وبيزيد مع سن الأم، وأغلب الأجنة بتموت قبل الولادة.</p><p class="xb">Karyotype (47,XX,18+). Occurs in around one in 6,000 live births, and around 80% of those affected are female. The incidence increases as the mother's age increases.</p><p>أشهر تريسومي أوتوزومي هو داون مش إدوارد، والسبب الأساسي عدم انفصال مش انتقال روبرتسوني.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين داون (الأشهر) وإدوارد (18، أغلبهم إناث، سن الأم)، وكل واحدة ليها رقمها.</p></div>
+</article>
+<article class="q" data-i="117">
+  <div class="qn">117</div>
+  <p class="stem">Triploidy karyotypes are written as:</p>
+  <p class="ar">كاريوتايب التريبلويدي بيتكتب إزاي؟</p>
+  <ul class="opts"><li class="opt"><span class="ol">A</span><span class="ot">45,XO / 47,XXX</span></li><li class="opt"><span class="ol">B</span><span class="ot">69,XXX / 69,XXY / 69,XYY</span></li><li class="opt"><span class="ol">C</span><span class="ot">47,21+ / 47,18+ / 47,13+</span></li><li class="opt"><span class="ol">D</span><span class="ot">46,XX / 47,XX+21</span></li></ul>
+  <div class="ans"><span class="chk" aria-hidden="true"></span><span class="al">الإجابة الصحيحة</span><span class="at">B. 69,XXX / 69,XXY / 69,XYY</span></div>
+  <button class="tog" type="button" aria-expanded="false" aria-controls="x117"><span class="tg" aria-hidden="true"></span><span class="tt">عرض الشرح</span></button>
+  <div class="exp" id="x117" hidden><p>التريبلويدي 69 كروموسوم بدل 46، وبيتكتب بـ XXX أو XXY أو XYY.</p><p>Triploidy: an extra whole set — 69,XXX / 69,XXY / 69,XYY.</p><p>47 مع رقم أوتوزوم دي تريسومي، و45,XO مونوسومي إكس.</p><p class="trap"><span class="tl">الغلطة المتكررة</span>الطالب يخلط بين 69 (مجموعة كاملة زيادة) و47 (كروموسوم واحد زيادة).</p></div>
+</article>
+</main>
+
+<div class="mid"><span class="ln"></span><span class="lb">المقالي</span><span class="ln"></span></div>
+
+<main class="stack">
+<article class="q es" data-i="118">
+  <div class="qn">118</div>
+  <p class="stem">Describe the nucleosome: what it is, how many histone molecules form its core, which histone seals it, and the base pair numbers involved.</p>
+  <p class="ar">اوصف النيوكليوسوم: هو إيه، وكام جزيء هيستون بيكوّنوا قلبه، وأنهي هيستون بيسده، والأرقام اللي بتخص القواعد.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>النيوكليوسوم هو الوحدة الوظيفية للكروماتين: قطعة DNA ملفوفة حوالين قلب من البروتينات جوه النواة، وشكله زي الخرز على الخيط.</p><p>القلب فيه أربع هيستونات أساسية H2A وH2B وH3 وH4، كل نوع مرتين كل ٢٠٠ قاعدة، يعني ٨ جزيئات = الثماني الهيستوني.</p><p>الهيستون الخامس H1 موجود مرة واحدة كل ٢٠٠ قاعدة، وهو اللي بيسد اللفتين.</p><p>اللفتين فيهم حوالي ١٤٦ قاعدة، والباقي ٥٤ بيكوّن الـ DNA الرابط بين النيوكليوسومات.</p></div>
+</article>
+<article class="q es" data-i="119">
+  <div class="qn">119</div>
+  <p class="stem">Explain dosage compensation and the Lyon hypothesis, and why the female is a functional mosaic.</p>
+  <p class="ar">اشرح تعويض الجرعة وفرضية Lyon، وليه الأنثى بتطلع فسيفساء وظيفية.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>المشكلة: الأنثى عندها X اتنين والذكر X واحدة، فالمفروض إنتاجها يبقى ضعف إنتاجه، لكن الإنتاج الفعلي واحد.</p><p>الحل: في أول حياة الجنين، كل خلية في الأنثى بتعطّل X واحدة بشكل عشوائي ومستقل، إما الأم أو الأب.</p><p>كل الخلايا اللي بتطلع من الخلية دي بتبقى بنفس التعطيل، فالأنثى خليط: خلايا شغالة فيها X الأب وخلايا فيها X الأم.</p><p>فالأنثى functionally mosaic وheterozygous في جينات X، ومثالها القطة الكاليكو، وتعويض الجرعة مش بيحصل في الطيور.</p></div>
+</article>
+<article class="q es" data-i="120">
+  <div class="qn">120</div>
+  <p class="stem">Write about Down syndrome: its karyotype, how common it is, its causes and its main symptoms.</p>
+  <p class="ar">اكتب عن متلازمة داون: كاريوتايبها، ونسبتها، وأسبابها، وأهم أعراضها.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الكاريوتايب 47,21+: تريسومي في الكروموسوم الأوتوزومي رقم 21، وهو أشهر تريسومي أوتوزومي.</p><p>بيحصل في حوالي 1 من 700 مولود حي.</p><p>الأسباب: 95% عدم انفصال في الميوزي (خطأ عشوائي في الانقسام)، و5% انتقال من الأب أو الأم.</p><p>الأعراض: شكل عين Mongol-like، قصر قامة، رأس صغير، أيدي عريضة، وتخلف عقلي.</p></div>
+</article>
+<article class="q es" data-i="121">
+  <div class="qn">121</div>
+  <p class="stem">Describe deletion: its definition, its three types, its causes and one example.</p>
+  <p class="ar">اوصف الحذف: تعريفه، وأنواعه التلاتة، وأسبابه، ومثال عليه.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الحذف هو فقد جزء من المادة الوراثية للكروموسوم، والجينات اللي في الجزء ده بتضيع معاه.</p><p>تلات أنواع: طرفي (terminal) لو الجزء المفقود ناحية نهاية الكروموسوم، وداخلي (interstitial) لو من داخل الكروموسوم، وميكرو ديليشن (microdeletion) وهو صغير جدًا مش بيتكشف بالكاريوتايب.</p><p>أسبابه: crossing over غير متساوي، وكسر من الحرارة أو الإشعاع أو فيروسات أو كيماويات من غير التحام، وفقد من translocation.</p><p>مثاله كري دو شا: حذف في الذراع القصير للكروموسوم 5 (46,5p-) برأس صغير وصرخة عالية وتخلف عقلي شديد.</p></div>
+</article>
+<article class="q es" data-i="122">
+  <div class="qn">122</div>
+  <p class="stem">Compare heterochromatin and euchromatin under four headings: the genes they contain, staining, replication and transcription, and their position in the chromosome.</p>
+  <p class="ar">قارن بين الكروماتين المغاير والحقيقي بأربع نقاط: الجينات اللي فيهم، والصبغة، والتضاعف والنسخ، ومكانهم في الكروموسوم.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الجينات: المغاير فيه جينات غير نشطة وتسلسلات متكررة، والحقيقي فيه الجينات التركيبية النشطة.</p><p>الصبغة: المغاير غامق ومتكثف، والحقيقي فاتح وأقل تكثفًا وملفوف بشكل مرتخي.</p><p>التضاعف والنسخ: المغاير بيتضاعف متأخر ومش بيتنسخ، والحقيقي بيتضاعف مع باقي الـ DNA وبيتنسخ.</p><p>المكان: المغاير في السنتروميرات والتيلوميرات، والحقيقي في الأذرع البعيدة عن السنترومير؛ ووظيفة المغاير تنظيم الجينات وحماية سلامة الكروموسوم.</p></div>
+</article>
+<article class="q es" data-i="123">
+  <div class="qn">123</div>
+  <p class="stem">Give the named examples in the syllabus with the chromosome involved in each.</p>
+  <p class="ar">اذكر الأمثلة المسماة في المنهج، والكروموسوم اللي بيتعلق بكل مثال.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>كري دو شا: حذف في الذراع القصير من 5 (46,5p-)، وشاركو-ماري-توث I: تكرار جزء من 17.</p><p>الحلقة 14: تشوهات وجه ومناعة وشبكية وقصر قامة، والأيزو i(Xq): نسختين من الذراع الطويل لـ X.</p><p>داون 47,21+، وباتاو 47,13+، وإدوارد 47,18+.</p><p>في الحيوانات: كلاينفلتر القط 39,XXY (القط 38)، وتيرنر الحصان 63,XO (الحصان 64)، وتريبل إكس الحصان 65,XXX.</p></div>
+</article>
+<article class="q es" data-i="124">
+  <div class="qn">124</div>
+  <p class="stem">Mention the properties of the genetic code.</p>
+  <p class="ar">اذكر خصائص الشفرة الوراثية.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>ثلاثية: كل كودون تلات قواعد، وكل كودون بيدّي حمض أميني واحد.</p><p>غير متداخلة وغير مفصولة بفواصل: كل قاعدة في كلمة واحدة، ومفيش فراغات بين الكودونات.</p><p>غير ملتبسة وانحلالية: الكودون بيدّي حمض واحد، والحمض ممكن يبقى له أكتر من كودون ما عدا الميثيونين والتريبتوفان.</p><p>عالمية: نفس الشفرة في الفيروسات والبكتيريا والإنسان، والانحلال عادةً في الموضع التالت (wobble).</p></div>
+</article>
+<article class="q es" data-i="125">
+  <div class="qn">125</div>
+  <p class="stem">Write about freemartinism: its definition, its cause, why the female is affected, and its findings.</p>
+  <p class="ar">اكتب عن الفريماتينية: تعريفها، وسببها، وليه الأنثى هي اللي بتتأثر، ومظاهرها.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الفريماتينية نوع من العقم مع عيوب تشريحية في الجهاز التناسلي الأنثوي، في عجلة اتولدت توأم مع عجل.</p><p>السبب اتصال أوعية المشيمة (choriovascular anastomosis) فبيحصل خلط بين خلايا XX وخلايا XY.</p><p>الأنثى هي اللي بتتأثر لأن أعضاء الذكر اتطورت قبلها، فهرموناتها غيّرت تطور قنوات الأنثى، والذكر شبه مش متأثر (90% من الإناث).</p><p>المظاهر: الغدد ovotestes، وMullerian بتضمر وWolffian بتتطور، والأعضاء الخارجية طبيعية ما عدا تضخم البظر.</p></div>
+</article>
+<article class="q es" data-i="126">
+  <div class="qn">126</div>
+  <p class="stem">Compare euploidy and aneuploidy, with one example and the chromosome number for each.</p>
+  <p class="ar">قارن بين euploidy وaneuploidy، ومع كل واحد مثال ورقم الكروموسومات.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>Euploidy تغيير في عدد المجموعات الكاملة (n): haploid مجموعة واحدة، وpolyploid زيادة مجموعة أو أكتر (3n و4n و5n).</p><p>Aneuploidy تغيير في كروموسوم واحد أو اتنين بس: trisomy 47، وmonosomy 45، وnullisomy 44، وtetrasomy 48.</p><p>مثال euploidy: التريبلويدي 69 كروموسوم بدل 46، ومثال aneuploidy: داون 47,21+.</p><p>الهابلويد طبيعي في النحل والدبابير، والبوليبلايدي طبيعي في الأسماك والبرمائيات، أما الأنيوبلوبدي فغالبًا مش متوافق مع الحياة.</p></div>
+</article>
+<article class="q es" data-i="127">
+  <div class="qn">127</div>
+  <p class="stem">Mention the types of mutations and the effect of each.</p>
+  <p class="ar">اذكر أنواع الطفرات وتأثير كل نوع.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>Missense: استبدال نيوكليوتيد واحد بيغيّر حمض أميني واحد، وممكن يأثر على البروتين وممكن لأ.</p><p>Silent: استبدال مش بيغيّر أي حمض أميني بسبب الانحلال، فمفيش تأثير.</p><p>Nonsense: كودون حمض أميني بيتحول لكودون توقف، فبيلغي وظيفة البروتين غالبًا.</p><p>Frameshift: إضافة أو حذف مش من مضاعفات التلاتة، فبيغيّر الإطار ويلغي البروتين.</p></div>
+</article>
+<article class="q es" data-i="128">
+  <div class="qn">128</div>
+  <p class="stem">Compare reciprocal and Robertsonian translocation in four points.</p>
+  <p class="ar">قارن بين الانتقال المتبادل والروبرتسوني في أربع نقاط.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الكروموسومات: المتبادل بين أي كروموسومين غير متماثلين، والروبرتسوني بين كروموسومات أكروسنتريك بس (13 و14 و15 و21).</p><p>التوازن: المتبادل متوازن لأن الكمية الكلية ثابتة، والروبرتسوني غير متوازن.</p><p>الخطر: المتبادل خطره في الجاميتات غير المتوازنة (عقم أو إجهاض أو أطفال مشوهين)، والروبرتسوني نتيجته تريسومي.</p><p>المثال: داون العائلي في الروبرتسوني، لما 21 يلتحق بـ14، والحامل نفسه غالبًا سليم في المتبادل.</p></div>
+</article>
+<article class="q es" data-i="129">
+  <div class="qn">129</div>
+  <p class="stem">Summarise the structural aberrations in four lines, with an example for each group.</p>
+  <p class="ar">لخّص الشذوذات التركيبية في أربع سطور، ومع كل مجموعة مثال.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>المتوازنة: الانقلاب (paracentric وpericentric) والانتقال المتبادل، والمادة الوراثية كلها موجودة والظاهر طبيعي عادةً.</p><p>غير المتوازنة: الحذف والتضاعف والإدخال، وفيهم مادة ناقصة أو زايدة، والظاهر غير طبيعي.</p><p>والحلقي والأيزو من غير المتوازنة كمان: الحلقي بيفقد التيلوميرات فالأطراف بتلتحم، والأيزو فيه نسختين من نفس الذراع (p-p أو q-q).</p><p>أمثلة: كري دو شا (46,5p-) للحذف، شاركو-ماري-توث I (17) للتضاعف، والحلقة 14، والأيزو i(Xq).</p></div>
+</article>
+<article class="q es" data-i="130">
+  <div class="qn">130</div>
+  <p class="stem">Mention the steps of DNA replication in order with the enzyme responsible for each step.</p>
+  <p class="ar">اذكر خطوات تضاعف الـ DNA بالترتيب، ومع كل خطوة الإنزيم المسؤول عنها.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الهيليكيز بيفك اللولب بكسر الروابط الهيدروجينية بمحتاج ATP، وsingle strand binding protein بيثبّت السلاسل المفتوحة.</p><p>الجيريز/التوبوإيزوميريز بيقلل الشد الناتج عن اللف الزايد، وبعدها RNA polymerase (primase) بيعمل برايمر RNA يدّي نهاية 3'-OH.</p><p>إنزيم البلمرة بيبني السلسلة الجديدة، والسلسلة المتأخرة بتتبني قطع أوكازاكي اللي بيلحمها DNA ligase.</p><p>وأخيرًا Pol I بيشيل الـ RNA primers ويحط DNA مكانها، وكل سلسلة بتلتوي مع قالبها فبيتحقق التضاعف النص-محافظ.</p></div>
+</article>
+<article class="q es" data-i="131">
+  <div class="qn">131</div>
+  <p class="stem">Compare the three types of RNA in amount, size and function.</p>
+  <p class="ar">قارن بين أنواع الـ RNA التلاتة في الكمية والحجم والوظيفة.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>rRNA: أكبر كمية (حوالي 80% من RNA) وأكبر جزيء، ووظيفته إنه مكوّن الريبوسوم اللي بيعمل الترجمة.</p><p>mRNA: كميته قليلة وحجمه مش ثابت (على حسب الجين أو البروتين، من 6 لـ 25 S)، وبينقل المعلومات من النواة للسيتوبلازم.</p><p>tRNA: كميته قليلة وأصغر جزيء (4S)، وشكله ورقة برسيم.</p><p>وظيفة tRNA إنه ينقل الأحماض الأمينية للريبوسوم عشان الترجمة.</p></div>
+</article>
+<article class="q es" data-i="132">
+  <div class="qn">132</div>
+  <p class="stem">Mention the three types of intersex with one example for each.</p>
+  <p class="ar">اذكر أنواع الخنثى التلاتة، ومع كل نوع مثال.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الخنثى الكروموسومي: تطور جنسي غير طبيعي بسبب خلل في الكروموسومات الجنسية، ومثاله تيرنر.</p><p>الخنثى الغدي: الكاريوتايب طبيعي لكن الغدة مش متوافقة، ومثالها الفريماتينية وgonadal dysgenesis.</p><p>الخنثى الظاهري: كاريوتايب وغدد طبيعية والخلل في القناة التناسلية، ومثاله تأنيث الخصية.</p><p>المعيار في التقسيم هو مكان الخلل: كروموسومات، ولا غدد، ولا قناة تناسلية.</p></div>
+</article>
+<article class="q es" data-i="133">
+  <div class="qn">133</div>
+  <p class="stem">Compare DNA polymerase I and DNA polymerase III in requirements, speed and function.</p>
+  <p class="ar">قارن بين إنزيم البلمرة 1 و3 في الاحتياجات والسرعة والوظيفة.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>الاحتياجات: الاتنين محتاجين أربع dNTPs وMg++ وقالب DNA، وPol III بيحتاج كمان نهاية 3'-OH حرة وهو ATP dependent.</p><p>السرعة: Pol I بتبني 650 نيوكليوتيد في الدقيقة، وPol III بتبني 700 نيوكليوتيد في الثانية.</p><p>الوظيفة: Pol I إصلاح في الخلية لأنه بيبني قطع قصيرة وببطء، وPol III هو الإنزيم الرئيسي في البناء.</p><p>وميزة Pol III إنه بيراجع منتجه بنفسه ويشيل الغلط ويصححه، ومقابله في حقيقيات النوى هو alpha.</p></div>
+</article>
+<article class="q es" data-i="134">
+  <div class="qn">134</div>
+  <p class="stem">Mention the four characteristics of the genetic material and what each one means.</p>
+  <p class="ar">اذكر خصائص المادة الوراثية الأربعة ومعنى كل واحدة.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>التخزين: كل خلية فيها نسخة كاملة من المادة الوراثية، والجزء اللي بيتعبّر جزء صغير والباقي مخزّن.</p><p>التعبير: الجين بيتحول لمنتج شغال على خطوتين، transcription وtranslation.</p><p>التضاعف: المادة الوراثية بتنتقل بالانقسام الميتوزي لخلية جديدة أو بالميوزي لجيل جديد.</p><p>التنوع: الاختلاف بين الأفراد هو اللي بيسمح بالتطور.</p></div>
+</article>
+<article class="q es" data-i="135">
+  <div class="qn">135</div>
+  <p class="stem">Compare the three sex determination systems with one example for each.</p>
+  <p class="ar">قارن بين أنظمة تحديد الجنس التلاتة، ومع كل نظام مثال.</p>
+  <div class="ans mod"><span class="al">الإجابة النموذجية</span><p>XX-XY: الأنثى XX والذكر XY، ومثاله الإنسان والدروسوفيلا.</p><p>XX-XO: الأنثى XX والذكر XO ومفيش Y، ومثاله الحشرات زي الجندب.</p><p>ZZ-ZW: الذكر ZZ والأنثى ZW، ومثاله الطيور والفراشات والأسماك ودودة القز.</p><p>القاعدة: في كل الأنواع ما عدا الطيور، وجود Y هو اللي بيعمل ذكر، وفي الدروسوفيلا XO ذكر عقيم يعني Y شرط للخصوبة مش للذكورة.</p></div>
+</article>
+</main>
+
+<footer><span class="mk2" aria-hidden="true"></span><span>الوراثة · ١٣٥ سؤالًا</span><span class="ln"></span></footer>
+</div>
+<script>
+(function(){
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var qs = Array.prototype.slice.call(document.querySelectorAll('.q'));
+
+  if (RM || !('IntersectionObserver' in window)) {
+    qs.forEach(function(q){ q.classList.add('in'); });
+  } else {
+    var seen = 0;
+    var io = new IntersectionObserver(function(entries){
+      var batch = 0;
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.style.transitionDelay = Math.min(batch * 55, 220) + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+        batch++; seen++;
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    qs.forEach(function(q){ io.observe(q); });
+  }
+
+  if (!RM) {
+    var rules = document.querySelectorAll('.rule, .mid .ln');
+    rules.forEach(function(r){
+      r.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}], {duration:900, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    });
+    var head = document.querySelectorAll('header .mk, header h1, header .meta, .note');
+    head.forEach(function(el,i){
+      el.animate([{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}],
+        {duration:750, delay:120 + i*110, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    });
+  }
+
+  function open(panel){
+    panel.hidden = false;
+    var h = panel.scrollHeight;
+    if (RM || !panel.animate) return;
+    panel.animate([{height:'0px', opacity:0},{height:h+'px', opacity:1}],
+      {duration:420, easing:'cubic-bezier(.22,1,.36,1)'});
+    var ps = panel.querySelectorAll('p');
+    ps.forEach(function(p,i){
+      p.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'none'}],
+        {duration:420, delay:60 + i*70, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+    });
+  }
+  function close(panel){
+    if (RM || !panel.animate) { panel.hidden = true; return; }
+    var a = panel.animate([{height:panel.scrollHeight+'px', opacity:1},{height:'0px', opacity:0}],
+      {duration:300, easing:'cubic-bezier(.4,0,1,1)'});
+    a.onfinish = function(){ panel.hidden = true; };
+  }
+
+  document.querySelectorAll('.tog').forEach(function(btn){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', function(){
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      btn.querySelector('.tt').textContent = isOpen ? 'عرض الشرح' : 'إخفاء الشرح';
+      if (isOpen) close(panel); else open(panel);
+    });
+  });
+})();
+</script>
+</body>
+</html>
