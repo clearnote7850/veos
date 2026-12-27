@@ -713,6 +713,19 @@
 .cnu-boot-slow p{margin:0;font-size:12.5px;color:#5b6472}
 .cnu-boot-slow button{pointer-events:auto;font-family:inherit;font-size:12.5px;font-weight:800;color:#152741;background:#fff;border:1px solid rgba(21,39,65,.2);border-radius:999px;padding:8px 18px;cursor:pointer}
 </style>
+<style id="cn-scatter">
+  /* ---------- playful scatter: the clock's blocks and the wordmark's letters ----------
+     Interaction layer only. Layout, palette, fonts, the intro and the clock's ticking
+     are untouched: every piece is moved by its own transform and always returns to 0. */
+  .paper-band .brand{
+    touch-action:none;
+    -webkit-user-select:none; user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .brand.is-scatter .ltr,
+  .clock.is-scatter .cell,
+  .clock.is-scatter .colon i{will-change:transform}
+</style>
 <div id="cnuBoot">
   <span class="cnu-loader cnu-loader--xl" role="status" aria-label="جارٍ التحميل"><svg viewBox="-24 -24 48 48" aria-hidden="true" focusable="false"><g class="lo-spin"><circle class="lo-dot" r="4.4" style="--x:0.0px;--y:-14.0px;--i:0"/><circle class="lo-dot" r="4.0" style="--x:12.12px;--y:-7.0px;--i:1"/><circle class="lo-dot" r="3.4" style="--x:12.12px;--y:7.0px;--i:2"/><circle class="lo-dot" r="2.9" style="--x:0.0px;--y:14.0px;--i:3"/><circle class="lo-dot" r="2.5" style="--x:-12.12px;--y:7.0px;--i:4"/><circle class="lo-dot" r="2.2" style="--x:-12.12px;--y:-7.0px;--i:5"/></g><circle class="lo-core" r="6.2"/><circle class="lo-halo" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
   <p class="cnu-boot-t">جارٍ التحميل…</p>
@@ -1436,5 +1449,224 @@ onAuth((user, userData) => {
 })();
 </script>
 
+<script>
+/* ---------- playful scatter ----------
+   Press and drag over the clock or the CLEARNOTE wordmark: the pieces spread around
+   the finger, follow it while it stays down, and spring back to their exact places
+   when it lifts or leaves. Transform-only, so nothing reflows and nothing else on
+   the page changes. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) return;                       /* reduced motion: do nothing */
+
+  var root = document.documentElement;
+  var brand = document.querySelector('.paper-band .brand');
+  var brandName = document.querySelector('.brand-name');
+  var clockEl = document.querySelector('.clock');
+  if (!brand || !clockEl) return;
+
+  var pieces = [];            /* {el, ox, oy, x, y, vx, vy, tx, ty, flex, seed} */
+  var needsMeasure = true;
+  var pointerId = null;
+  var mode = 'idle';          /* idle | drag | settle */
+  var px = 0, py = 0;
+  var rafId = 0, lastT = 0;
+  var radius = 100, push = 22, baseRadius = 100, basePush = 22;
+  var frameCount = 0, dtSum = 0, worstDt = 0, ema = 0, disabled = false;
+
+  function sizes() {
+    var vmin = Math.min(window.innerWidth || 390, window.innerHeight || 844);
+    baseRadius = Math.round(Math.max(78, Math.min(132, vmin * .26)));
+    basePush = Math.round(baseRadius * .21);
+  }
+
+  function collect() {
+    var out = [], els, i;
+    els = clockEl.querySelectorAll('.cell');
+    for (i = 0; i < els.length; i++) out.push(els[i]);
+    els = clockEl.querySelectorAll('.colon i');
+    for (i = 0; i < els.length; i++) out.push(els[i]);
+    els = brandName ? brandName.querySelectorAll('.ltr') : [];
+    for (i = 0; i < els.length; i++) out.push(els[i]);
+    return out;
+  }
+
+  /* measured only while everything sits at 0, so the boxes are the real resting ones */
+  function measure() {
+    var els = collect(), rects = [], i;
+    for (i = 0; i < els.length; i++) els[i].style.transform = '';
+    for (i = 0; i < els.length; i++) rects.push(els[i].getBoundingClientRect());
+    pieces = [];
+    for (i = 0; i < els.length; i++) {
+      var r = rects[i];
+      if (!r.width && !r.height) continue;
+      pieces.push({
+        el: els[i],
+        ox: r.left + r.width / 2,
+        oy: r.top + r.height / 2,
+        x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0,
+        /* the clock's blocks are the lightest; the wordmark's letters are bigger, so they
+           travel a little less but still break apart under the finger */
+        flex: els[i].classList && els[i].classList.contains('ltr') ? .7 : 1,
+        seed: Math.random()
+      });
+    }
+    needsMeasure = false;
+  }
+
+  function targets() {
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      var dx = p.ox - px, dy = p.oy - py;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d > radius) { p.tx = 0; p.ty = 0; continue; }
+      var k = 1 - d / radius;                          /* 1 at the finger, 0 at the rim */
+      var force = push * p.flex * k * (.3 + .7 * k);
+      var ang = d < .5 ? p.seed * Math.PI * 2 : Math.atan2(dy, dx) + (p.seed - .5) * .5;
+      p.tx = Math.cos(ang) * force;
+      p.ty = Math.sin(ang) * force;
+    }
+  }
+
+  function step(dt) {
+    var settling = mode !== 'drag';
+    var K = settling ? .17 : .34;                      /* spring stiffness */
+    var D = settling ? .71 : .72;                      /* damping: soft return, a short bounce, no jitter */
+    var n = Math.min(4, Math.max(1, Math.round(dt / 16.7)));
+    var moving = 0;
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i], s;
+      for (s = 0; s < n; s++) {
+        p.vx = (p.vx + (p.tx - p.x) * K) * D;
+        p.vy = (p.vy + (p.ty - p.y) * K) * D;
+        p.x += p.vx;
+        p.y += p.vy;
+      }
+      if (settling) {
+        if (Math.abs(p.x) < .06 && Math.abs(p.y) < .06 && Math.abs(p.vx) < .06 && Math.abs(p.vy) < .06) {
+          p.x = 0; p.y = 0; p.vx = 0; p.vy = 0;
+        } else { moving++; }
+      } else { moving++; }
+      if (p.x || p.y) p.el.style.transform = 'translate3d(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px,0)';
+      else if (p.el.style.transform) p.el.style.transform = '';
+    }
+    return moving;
+  }
+
+  function finish() {
+    mode = 'idle';
+    lastT = 0;
+    brand.classList.remove('is-scatter');
+    clockEl.classList.remove('is-scatter');
+  }
+
+  function frame(t) {
+    rafId = 0;
+    var dt = lastT ? Math.min(64, t - lastT) : 16.7;
+    lastT = t;
+    if (mode === 'drag') targets();
+    var moving = step(dt);
+
+    /* frame health: if the device cannot keep up, shrink the radius, then stand down */
+    frameCount++; dtSum += dt; if (dt > worstDt) worstDt = dt;
+    ema = ema ? ema * .9 + dt * .1 : dt;
+    if (frameCount % 24 === 0 && mode === 'drag') {
+      if (ema > 26 && radius > baseRadius * .55) {
+        radius = Math.round(radius * .88); push = Math.round(push * .88);
+      } else if (ema > 42) {
+        disabled = true;
+      }
+    }
+    if (disabled) {
+      for (var i = 0; i < pieces.length; i++) {
+        var p = pieces[i];
+        p.tx = 0; p.ty = 0; p.x = 0; p.y = 0; p.vx = 0; p.vy = 0;
+        if (p.el.style.transform) p.el.style.transform = '';
+      }
+      finish();
+      return;
+    }
+    if (moving || mode === 'drag') rafId = requestAnimationFrame(frame);
+    else finish();
+  }
+
+  function wake() {
+    if (!rafId) { lastT = 0; rafId = requestAnimationFrame(frame); }
+  }
+
+  /* the intro owns the page until it has played out: never fight it */
+  function allowed() {
+    return !disabled && root.classList.contains('cn-started') && !root.classList.contains('cn-boot');
+  }
+
+  function onDown(e) {
+    if (pointerId !== null || !allowed()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (needsMeasure || !pieces.length) { sizes(); measure(); }
+    pointerId = e.pointerId;
+    mode = 'drag';
+    px = e.clientX; py = e.clientY;
+    brand.classList.add('is-scatter');
+    clockEl.classList.add('is-scatter');
+    targets();
+    try { brand.setPointerCapture(e.pointerId); } catch (err) {}
+    wake();
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function onMove(e) {
+    if (e.pointerId !== pointerId) return;
+    px = e.clientX; py = e.clientY;
+    wake();
+  }
+
+  function release(e) {
+    if (pointerId === null) return;
+    if (e && e.pointerId !== pointerId) return;
+    pointerId = null;
+    mode = 'settle';
+    for (var i = 0; i < pieces.length; i++) { pieces[i].tx = 0; pieces[i].ty = 0; }
+    wake();
+  }
+
+  brand.addEventListener('pointerdown', onDown, { passive: false });
+  window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('pointerup', release, { passive: true });
+  window.addEventListener('pointercancel', release, { passive: true });
+  window.addEventListener('blur', function () { release(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) release(); });
+
+  var remeasure = function () {
+    sizes();
+    if (pointerId !== null) { needsMeasure = true; return; }   /* measured at the next press */
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      p.x = 0; p.y = 0; p.vx = 0; p.vy = 0; p.tx = 0; p.ty = 0;
+      if (p.el.style.transform) p.el.style.transform = '';
+    }
+    if (pieces.length) measure();
+  };
+  window.addEventListener('resize', remeasure);
+  window.addEventListener('orientationchange', remeasure);
+  var tabs = document.querySelectorAll('.auth-tab');
+  for (var t = 0; t < tabs.length; t++) tabs[t].addEventListener('click', function () { setTimeout(remeasure, 760); });
+
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function (ev) {
+      if (ev.matches) { disabled = true; release(); }
+    });
+  }
+
+  sizes();
+  window.__cnScatter = {
+    stats: function () {
+      return { pieces: pieces.length, frames: frameCount, avgFrameMs: frameCount ? dtSum / frameCount : 0,
+        worstFrameMs: worstDt, radius: radius, push: push, disabled: disabled, mode: mode };
+    },
+    reset: function () { frameCount = 0; dtSum = 0; worstDt = 0; ema = 0; }
+  };
+})();
+</script>
 </body>
 </html>
