@@ -138,7 +138,11 @@ function buildTab() {
   const label = document.createElement('span');
   label.className = 'cs-tab-label';
   label.textContent = 'الحلقات';
-  btn.append(label);
+  // نفس بنية تبويبات المحادثات بالضبط (العدّاد مخفي) حتى لا تنكسر مزامنة التبويبات
+  const count = document.createElement('span');
+  count.className = 'cs-tab-count';
+  count.hidden = true;
+  btn.append(label, count);
   btn.addEventListener('click', () => { openDirectory(); });
   return btn;
 }
