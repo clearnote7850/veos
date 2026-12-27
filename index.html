@@ -1230,7 +1230,22 @@ onAuth((user, userData) => {
     setTimeout(function () {
       for (var j = 0; j < clockCells.length; j++) clockCells[j].style.transitionDelay = '';
     }, 1400);
-    setInterval(function () { paint(true); }, 15000);
+    /* the clock shows the wall clock, so it repaints on the minute boundary itself:
+       a fixed 15s poll left the digits up to 15s stale, and a backgrounded phone
+       froze them until the next poll. The timer re-arms from the real time each
+       minute, so a late or throttled fire corrects itself, and the page repaints
+       the moment it is visible again. */
+    var minuteTimer = 0;
+    var scheduleMinute = function () {
+      clearTimeout(minuteTimer);
+      minuteTimer = setTimeout(function () { paint(true); scheduleMinute(); },
+        60000 - (Date.now() % 60000) + 24);
+    };
+    var resyncClock = function () { paint(true); scheduleMinute(); };
+    scheduleMinute();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) resyncClock(); });
+    window.addEventListener('focus', resyncClock);
+    window.addEventListener('pageshow', resyncClock);
   }
 
   /* ---------- the seam: one curve, drawn the same way ---------- */
@@ -1509,6 +1524,10 @@ onAuth((user, userData) => {
         /* the clock's blocks are the lightest; the wordmark's letters are bigger, so they
            travel a little less but still break apart under the finger */
         flex: els[i].classList && els[i].classList.contains('ltr') ? .7 : 1,
+        /* the wordmark's letters are whole units, so they come home on a smooth ease
+           instead of the blocks' spring (see step) */
+        smooth: !!(els[i].classList && els[i].classList.contains('ltr')),
+        sx: 0, sy: 0, st: 0,
         seed: Math.random()
       });
     }
@@ -1529,7 +1548,9 @@ onAuth((user, userData) => {
     }
   }
 
-  function step(dt) {
+  var RETURN_MS = 410;                                 /* same 410ms the blocks take to come home */
+
+  function step(dt, t) {
     var settling = mode !== 'drag';
     var K = settling ? .17 : .34;                      /* spring stiffness */
     var D = settling ? .71 : .72;                      /* damping: soft return, a short bounce, no jitter */
@@ -1537,17 +1558,33 @@ onAuth((user, userData) => {
     var moving = 0;
     for (var i = 0; i < pieces.length; i++) {
       var p = pieces[i], s;
-      for (s = 0; s < n; s++) {
-        p.vx = (p.vx + (p.tx - p.x) * K) * D;
-        p.vy = (p.vy + (p.ty - p.y) * K) * D;
-        p.x += p.vx;
-        p.y += p.vy;
-      }
-      if (settling) {
-        if (Math.abs(p.x) < .06 && Math.abs(p.y) < .06 && Math.abs(p.vx) < .06 && Math.abs(p.vy) < .06) {
+      if (settling && p.smooth && p.st) {
+        /* a whole letter is not a pixel: a spring's overshoot on a 40px letter reads as a
+           jolt, so the letters come home on a monotonic ease-out over the same 410ms —
+           no bounce, no snap, the motion just runs out */
+        var e = (t - p.st) / RETURN_MS;
+        if (e >= 1) {
           p.x = 0; p.y = 0; p.vx = 0; p.vy = 0;
+        } else {
+          var inv = 1 - e, ease = 1 - inv * inv * inv;
+          p.x = p.sx * (1 - ease);
+          p.y = p.sy * (1 - ease);
+          p.vx = 0; p.vy = 0;
+          moving++;
+        }
+      } else {
+        for (s = 0; s < n; s++) {
+          p.vx = (p.vx + (p.tx - p.x) * K) * D;
+          p.vy = (p.vy + (p.ty - p.y) * K) * D;
+          p.x += p.vx;
+          p.y += p.vy;
+        }
+        if (settling) {
+          if (Math.abs(p.x) < .06 && Math.abs(p.y) < .06 && Math.abs(p.vx) < .06 && Math.abs(p.vy) < .06) {
+            p.x = 0; p.y = 0; p.vx = 0; p.vy = 0;
+          } else { moving++; }
         } else { moving++; }
-      } else { moving++; }
+      }
       if (p.x || p.y) p.el.style.transform = 'translate3d(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px,0)';
       else if (p.el.style.transform) p.el.style.transform = '';
     }
@@ -1566,7 +1603,7 @@ onAuth((user, userData) => {
     var dt = lastT ? Math.min(64, t - lastT) : 16.7;
     lastT = t;
     if (mode === 'drag') targets();
-    var moving = step(dt);
+    var moving = step(dt, t);
 
     /* frame health: if the device cannot keep up, shrink the radius, then stand down */
     frameCount++; dtSum += dt; if (dt > worstDt) worstDt = dt;
@@ -1626,7 +1663,12 @@ onAuth((user, userData) => {
     if (e && e.pointerId !== pointerId) return;
     pointerId = null;
     mode = 'settle';
-    for (var i = 0; i < pieces.length; i++) { pieces[i].tx = 0; pieces[i].ty = 0; }
+    var t0 = performance.now();
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      p.tx = 0; p.ty = 0;
+      if (p.smooth) { p.sx = p.x; p.sy = p.y; p.st = t0; }
+    }
     wake();
   }
 
