@@ -179,7 +179,8 @@ service cloud.firestore {
       return halqaExists(id) && halqaData(id).status == 'active';
     }
     function halqaMemberKeys() {
-      return ['uid', 'name', 'photo', 'role', 'joinedAt', 'via', 'inviteCode'];
+      return ['uid', 'name', 'photo', 'role', 'joinedAt', 'via', 'inviteCode',
+              'mutedUntil', 'mutedBy', 'lastReadAt', 'notifMode'];
     }
     function halqaCreateKeys() {
       return ['name', 'searchName', 'desc', 'photo', 'visibility', 'ownerUid', 'ownerName',
@@ -257,6 +258,31 @@ service cloud.firestore {
         halqaData(id).visibility == 'public'
         || halqaInviteUsable(id, halqaJoinCode())
         || halqaPersonalInvitePending(id));
+    }
+    function halqaMsgKeys() {
+      return ['senderUid', 'senderName', 'senderPhoto', 'text', 'attachment', 'voice',
+              'replyToId', 'mentions', 'reactions', 'isEdited', 'editedAt',
+              'forwardedFrom', 'createdAt'];
+    }
+    function isValidHalqaAttachment(a) {
+      return a is map
+        && a.get('kind', '') in ['image', 'video', 'audio', 'pdf', 'file']
+        && a.get('url', '').matches('^https://res[.]cloudinary[.]com/nopxs3zt/')
+        && a.get('name', '').size() <= 200
+        && ((a.get('kind', '') == 'video' && a.get('size', 0) <= 104857600)
+            || (a.get('kind', '') != 'video' && a.get('size', 0) <= 52428800));
+    }
+    // الكتم: يقرأ ويتفاعل، ولا يكتب حتى ينتهي الوقت
+    function halqaMuted(id) {
+      return exists(halqaMemberRef(id, request.auth.uid))
+        && get(halqaMemberRef(id, request.auth.uid)).data.get('mutedUntil', null) != null
+        && request.time < get(halqaMemberRef(id, request.auth.uid)).data.mutedUntil;
+    }
+    // من يكتب: الكل، أو الوكلاء والمؤسِّس فقط
+    function canWriteHalqa(id) {
+      return isHalqaMember(id)
+        && !halqaMuted(id)
+        && (halqaData(id).get('whoCanWrite', 'all') == 'all' || isHalqaManager(id));
     }
     function halqaRequestRef(id, uid) {
       return /databases/$(database)/documents/halqat/$(id)/requests/$(uid);
@@ -831,7 +857,14 @@ service cloud.firestore {
         allow update: if isHalqaOwner(halqaId)
           && memberUid != request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
-          && request.resource.data.role in ['admin', 'member'];
+          && request.resource.data.role in ['admin', 'member']
+        // الكتم: المؤسِّس/الوكيل يضبط أو يرفع الكتم، ولنفسه لا يفعله
+        || (isHalqaManager(halqaId)
+          && memberUid != request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mutedUntil', 'mutedBy']))
+        // العضو يحدّث قراءته وإعداد إشعاره فقط
+        || (memberUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastReadAt', 'notifMode']));
         allow delete: if memberUid == request.auth.uid || isHalqaManager(halqaId);
       }
 
@@ -866,6 +899,44 @@ service cloud.firestore {
                 || (request.resource.data.cooldownUntil is timestamp
                     && request.resource.data.cooldownUntil >= request.time + duration.value(7, 'd'))));
         allow delete: if uid == request.auth.uid || isHalqaManager(halqaId);
+      }
+
+      /* ----- الرسائل (الخطوة 1ب) ----- */
+      match /messages/{msgId} {
+        allow read: if isHalqaMember(halqaId);
+        allow create: if isHalqaMember(halqaId)
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly(halqaMsgKeys())
+          && request.resource.data.get('text', '').size() <= 4000
+          && request.resource.data.get('mentions', []).size() <= 20
+          && (!('attachment' in request.resource.data)
+              || request.resource.data.attachment == null
+              || isValidHalqaAttachment(request.resource.data.attachment))
+          && canWriteHalqa(halqaId);
+        allow update: if isHalqaMember(halqaId) && (
+          // تعديل المرسل لنصه خلال ١٥ دقيقة
+          (resource.data.senderUid == request.auth.uid
+            && request.time < resource.data.createdAt + duration.value(15, 'm')
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'isEdited', 'editedAt'])
+            && request.resource.data.text.size() <= 4000)
+          // التفاعل: مفتاح العضو نفسه فقط
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+              && onlyMyKey('reactions'))
+        );
+        // الحذف نهائي: لا يبقى أثر للمحتوى (صاحب الرسالة أو وكيل)
+        allow delete: if isHalqaMember(halqaId)
+          && (resource.data.senderUid == request.auth.uid || isHalqaManager(halqaId));
+      }
+      /* ----- سجل القرارات: يُكتب مرة ولا يُعدَّل ولا يُحذف ----- */
+      match /log/{entryId} {
+        allow read: if isHalqaManager(halqaId);
+        allow create: if isHalqaMember(halqaId)
+          && request.resource.data.byUid == request.auth.uid
+          && request.resource.data.at == request.time
+          && request.resource.data.keys().hasOnly(['action', 'byUid', 'byName', 'targetUid', 'at', 'messageId'])
+          && request.resource.data.action in ['delete', 'mute', 'unmute', 'kick', 'ban', 'approve', 'reject'];
+        allow update, delete: if false;
       }
     }
 

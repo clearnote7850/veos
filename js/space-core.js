@@ -53,6 +53,18 @@ export const SPACE_LIMITS = Object.freeze({
   INVITE_UNLIMITED: 1000000,
 });
 
+/** حدود رسائل الحلقة (الخطوة 1ب) */
+export const HALQA_MSG_LIMITS = Object.freeze({
+  TEXT_MAX: 4000,
+  VIDEO_MAX: 104857600,      // 100 MB
+  OTHER_MAX: 52428800,       // 50 MB
+  VOICE_MAX_MS: 180000,      // 3 دقائق
+  EDIT_WINDOW_MS: 15 * 60 * 1000,
+  PAGE: 30,
+  MENTIONS_MAX: 20,
+  EMOJI_MAX_LEN: 16,
+});
+
 /** أنواع الحلقة: عامة، خاصة بالدعوة، بطلب انتساب */
 export const HALQA_VIS = Object.freeze({
   PUBLIC: 'public',
@@ -136,7 +148,7 @@ function emit(evt, payload) {
     try {
       fn(payload);
     } catch (e) {
-      console.error(`[SpaceCore] خطأ في مستمع الحدث "${evt}"`, e);
+      console.error(`[SpaceCore] خطأ في مستمع الحدث "${evt}"`, e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e);
     }
   }
 }
@@ -180,6 +192,9 @@ const halqaRef = (id) => doc(S.db, 'halqat', id);
 const membersCol = (id) => collection(S.db, 'halqat', id, 'members');
 const memberRef = (id, uid) => doc(S.db, 'halqat', id, 'members', uid);
 const requestRef = (id, uid) => doc(S.db, 'halqat', id, 'requests', uid);
+const msgsCol = (id) => collection(S.db, 'halqat', id, 'messages');
+const msgRef = (id, msgId) => doc(S.db, 'halqat', id, 'messages', msgId);
+const logCol = (id) => collection(S.db, 'halqat', id, 'log');
 const inviteRef = (code) => doc(S.db, 'halqa_invites', code);
 const myInvitesCol = (uid) => collection(S.db, 'users', uid, 'halqaInvites');
 const myInviteRef = (uid, halqaId) => doc(S.db, 'users', uid, 'halqaInvites', halqaId);
@@ -222,6 +237,8 @@ const S = {
   mine: [],
   invitations: [],
   light: false,           // تهيئة خفيفة (بحث فقط) بلا مستمعات قوائم
+  msgs: [],               // رسائل الحلقة المفتوحة (الأقدم أولاً)
+  msgsReady: false,
 };
 
 function stopAll(list) {
@@ -704,6 +721,7 @@ export function closeHalqa() {
   if (cur) {
     if (cur.unsubs) stopAll(cur.unsubs);
     if (cur.membersUnsub) { try { cur.membersUnsub(); } catch (e) { /* تجاهل */ } }
+    if (cur.msgsUnsub) { try { cur.msgsUnsub(); } catch (e) { /* تجاهل */ } }
   }
   S.current = null;
   S.halqa = null;
@@ -711,6 +729,8 @@ export function closeHalqa() {
   S.myRequest = null;
   S.members = [];
   S.requests = [];
+  S.msgs = [];
+  S.msgsReady = false;
 }
 
 export function getHalqaView() {
@@ -1157,7 +1177,309 @@ export async function declineInvitation(halqaId) {
 }
 
 /* ------------------------------------------------------------
-   17) الواجهة العامة
+   17) رسائل الحلقة (الخطوة 1ب)
+   ------------------------------------------------------------ */
+
+function requireHalqa(id) {
+  requireUid();
+  if (!S.current || S.current.id !== id) {
+    throw new SpaceError('invalid', 'افتح الحلقة أولاً');
+  }
+}
+
+/** يفتح مستمع رسائل الحلقة (الأحدث أولاً في الاستعلام، والأقدم أولاً في الذاكرة) */
+export function openMessages(id) {
+  requireHalqa(id);
+  if (S.current.msgsUnsub) return;
+  const token = S.current.token;
+  const q = query(msgsCol(id), orderBy('createdAt', 'desc'), limit(HALQA_MSG_LIMITS.PAGE));
+  S.current.msgsUnsub = onSnapshot(q, (snap) => {
+    if (!S.current || S.current.token !== token) return;
+    S.msgs = snap.docs
+      .map((d) => normalizeHalqaMessage(d.id, d.data(DATA_OPTS)))
+      .sort((a, b) => a.createdAt - b.createdAt);
+    S.msgsReady = true;
+    emit('messages', { halqaId: id, messages: S.msgs.slice() });
+  }, (err) => emit('error', toSpaceError(err, 'تعذّر تحميل الرسائل')));
+}
+
+function normalizeHalqaMessage(id, d = {}) {
+  const reactions = d.reactions && typeof d.reactions === 'object' ? d.reactions : {};
+  return {
+    id,
+    senderUid: d.senderUid || '',
+    senderName: d.senderName || 'عضو',
+    senderPhoto: d.senderPhoto || '',
+    text: d.text || '',
+    attachment: d.attachment || null,
+    voice: d.voice || null,
+    replyToId: d.replyToId || '',
+    mentions: Array.isArray(d.mentions) ? d.mentions : [],
+    reactions,
+    reactionList: Object.entries(reactions).map(([uid, emoji]) => ({ uid, emoji })),
+    isEdited: d.isEdited === true,
+    editedAt: toMs(d.editedAt) || 0,
+    forwardedFrom: d.forwardedFrom || null,
+    createdAt: toMs(d.createdAt) || 0,
+    mine: d.senderUid === S.uid,
+  };
+}
+
+/** يحوّل @اسم إلى معرّفات أعضاء (يطابق الاسم الأول أو الاسم الكامل) */
+export function resolveMentions(text, members = []) {
+  const found = new Set();
+  const tokens = String(text || '').match(/@[^\s@]{2,40}/g) || [];
+  for (const raw of tokens) {
+    // نشيل علامات الترقيم الملتصقة بنهاية الاسم (@منى، أو @منى.)
+    const handle = raw.slice(1).replace(/[\u060C.,!?؟؛:;\u061B]+$/g, '').toLowerCase();
+    if (!handle) continue;
+    for (const m of members) {
+      const name = String(m.name || '').toLowerCase();
+      if (!name) continue;
+      if (name.split(' ')[0] === handle || name.replace(/\s+/g, '') === handle) found.add(m.uid);
+    }
+  }
+  return [...found].slice(0, HALQA_MSG_LIMITS.MENTIONS_MAX);
+}
+
+/** يضمن تحميل قائمة الأعضاء (للإشارة) حتى لو لم يصل المستمع بعد */
+async function ensureMembers(id) {
+  if (S.members.length) return S.members;
+  try {
+    const snap = await getDocs(query(membersCol(id), limit(SPACE_LIMITS.MEMBERS_MAX)));
+    S.members = snap.docs.map((d) => {
+      const data = d.data(DATA_OPTS);
+      return { uid: d.id, name: data.name || 'عضو', photo: data.photo || '', role: data.role || 'member' };
+    });
+  } catch (err) {
+    console.warn('[SpaceCore] تعذّر تحميل الأعضاء للإشارة', err);
+  }
+  return S.members;
+}
+
+function notifyMentions(halqaId, halqaName, messageId, uids, text) {
+  if (!uids.length) return;
+  const batch = writeBatch(S.db);
+  for (const uid of uids) {
+    if (uid === S.uid) continue;
+    const ref = doc(collection(S.db, 'notifications', uid, 'items'));
+    batch.set(ref, {
+      id: ref.id,
+      type: 'mention',
+      title: `إشارة إليك في ${halqaName || 'حلقة'}`,
+      message: String(text || '').slice(0, 140),
+      link: `halqa.html?c=${encodeURIComponent(halqaId)}`,
+      meta: { halqaId, messageId, fromUid: S.uid },
+      read: false,
+      createdAt: serverTimestamp(),
+    });
+  }
+  batch.commit().catch((err) => console.warn('[SpaceCore] تعذّر إرسال تنبيه الإشارة', err));
+}
+
+async function commitMessage(id, payload, { mentions = [], text = '' } = {}) {
+  const halqaName = S.halqa?.name || '';
+  const msgDoc = doc(msgsCol(id));
+  const batch = writeBatch(S.db);
+  batch.set(msgDoc, {
+    senderUid: S.uid,
+    senderName: S.profile?.name || 'مستخدم',
+    senderPhoto: S.profile?.photo || '',
+    mentions,
+    reactions: {},
+    isEdited: false,
+    createdAt: serverTimestamp(),
+    ...payload,
+  });
+  batch.update(halqaRef(id), { updatedAt: serverTimestamp() });
+  await run(() => batch.commit(), 'تعذّر إرسال الرسالة');
+  if (mentions.length) notifyMentions(id, halqaName, msgDoc.id, mentions, text || payload.text || '');
+  return msgDoc.id;
+}
+
+/** هل أستطيع الكتابة الآن؟ يرجع رسالة سبب المنع أو '' */
+export function writeBlockReason(rawView) {
+  const view = rawView || (S.current ? viewOf(S.current.id) : null);
+  if (!view) return '';
+  const me = S.me || {};
+  if (me.mutedUntil) {
+    const until = toMs(me.mutedUntil) || 0;
+    if (until > Date.now()) {
+      const mins = Math.max(1, Math.round((until - Date.now()) / 60000));
+      const label = mins >= 60 ? `${Math.round(mins / 60)} ساعة` : `${mins} دقيقة`;
+      return `أنت مكتوم في هذه الحلقة، تقدر تقرأ وتتفاعل، والكتابة تُفتح بعد ${label}.`;
+    }
+  }
+  const who = view.whoCanWrite || 'all';
+  if (who === 'admins' && !view.isManager) {
+    return 'الكتابة في هذه الحلقة للوكلاء فقط حسب إعداد المؤسِّس.';
+  }
+  return '';
+}
+
+export async function sendHalqaText(id, rawText, { replyToId = '', mentions } = {}) {
+  requireHalqa(id);
+  const text = String(rawText || '').trim();
+  if (!text) return '';
+  if (text.length > HALQA_MSG_LIMITS.TEXT_MAX) {
+    throw new SpaceError('invalid', `الرسالة طويلة (${HALQA_MSG_LIMITS.TEXT_MAX} حرفاً كحد أقصى)`);
+  }
+  const reason = writeBlockReason();
+  if (reason) throw new SpaceError('permission-denied', reason);
+  const members = await ensureMembers(id);
+  const mentioned = mentions || resolveMentions(text, members);
+  return commitMessage(id, { text, replyToId: replyToId || '' }, { mentions: mentioned, text });
+}
+
+/** مرفق جاهز مرفوع مسبقاً: { kind, url, name, size, mime } */
+export async function sendHalqaAttachment(id, attachment, { text = '', replyToId = '', mentions } = {}) {
+  requireHalqa(id);
+  if (!attachment || !attachment.url) throw new SpaceError('invalid', 'الملف غير صالح');
+  const limit = attachment.kind === 'video' ? HALQA_MSG_LIMITS.VIDEO_MAX : HALQA_MSG_LIMITS.OTHER_MAX;
+  if (Number(attachment.size) > limit) {
+    throw new SpaceError('invalid', `حجم الملف أكبر من الحد (${Math.round(limit / 1048576)} ميجا)`);
+  }
+  const reason = writeBlockReason();
+  if (reason) throw new SpaceError('permission-denied', reason);
+  const caption = String(text || '').trim().slice(0, HALQA_MSG_LIMITS.TEXT_MAX);
+  const mentioned = mentions || resolveMentions(caption, S.members);
+  return commitMessage(id, { text: caption, attachment, replyToId: replyToId || '' }, { mentions: mentioned, text: caption });
+}
+
+/** تسجيل صوتي: { url, durationMs, size, mime } */
+export async function sendHalqaVoice(id, voice, { replyToId = '' } = {}) {
+  requireHalqa(id);
+  if (!voice || !voice.url) throw new SpaceError('invalid', 'التسجيل غير صالح');
+  if (Number(voice.durationMs) > HALQA_MSG_LIMITS.VOICE_MAX_MS + 2000) {
+    throw new SpaceError('invalid', 'التسجيل أطول من ٣ دقائق');
+  }
+  if (Number(voice.size) > HALQA_MSG_LIMITS.OTHER_MAX) {
+    throw new SpaceError('invalid', 'حجم التسجيل أكبر من الحد');
+  }
+  const reason = writeBlockReason();
+  if (reason) throw new SpaceError('permission-denied', reason);
+  return commitMessage(id, {
+    text: '',
+    voice: {
+      url: voice.url,
+      durationMs: Number(voice.durationMs) || 0,
+      size: Number(voice.size) || 0,
+      mime: voice.mime || 'audio/webm',
+    },
+    replyToId: replyToId || '',
+  });
+}
+
+export async function editHalqaMessage(id, msgId, rawText) {
+  requireHalqa(id);
+  const text = String(rawText || '').trim();
+  if (!text) throw new SpaceError('invalid', 'النص فارغ');
+  if (text.length > HALQA_MSG_LIMITS.TEXT_MAX) throw new SpaceError('invalid', 'الرسالة طويلة');
+  await run(() => updateDoc(msgRef(id, msgId), {
+    text,
+    isEdited: true,
+    editedAt: serverTimestamp(),
+  }), 'تعذّر تعديل الرسالة');
+}
+
+/** الحذف النهائي: تُحذف الرسالة نفسها، ويُسجَّل القرار بلا نص */
+export async function deleteHalqaMessage(id, msgId) {
+  requireHalqa(id);
+  const target = S.msgs.find((m) => m.id === msgId);
+  const batch = writeBatch(S.db);
+  batch.delete(msgRef(id, msgId));
+  const entry = doc(logCol(id));
+  batch.set(entry, {
+    action: 'delete',
+    byUid: S.uid,
+    byName: S.profile?.name || 'مستخدم',
+    targetUid: target?.senderUid || '',
+    at: serverTimestamp(),
+    messageId: msgId,
+  });
+  await run(() => batch.commit(), 'تعذّر حذف الرسالة');
+}
+
+export async function reactHalqaMessage(id, msgId, emoji) {
+  requireHalqa(id);
+  const clean = String(emoji || '').slice(0, HALQA_MSG_LIMITS.EMOJI_MAX_LEN);
+  const msg = S.msgs.find((m) => m.id === msgId);
+  const current = msg?.reactions?.[S.uid] || '';
+  const next = current === clean || !clean ? '' : clean;
+  await run(() => updateDoc(msgRef(id, msgId), { [`reactions.${S.uid}`]: next }), 'تعذّر تسجيل التفاعل');
+}
+
+/** إعادة التوجيه: نسخة جديدة عند الحلقة الهدف، بلا تعديل الأصل */
+export async function forwardHalqaMessage(id, msgId, targetIds = []) {
+  requireHalqa(id);
+  const msg = S.msgs.find((m) => m.id === msgId);
+  if (!msg) throw new SpaceError('not-found', 'الرسالة غير موجودة');
+  const targets = [...new Set(targetIds)].filter((t) => t && t !== '');
+  if (!targets.length) throw new SpaceError('invalid', 'اختر حلقة واحدة على الأقل');
+  for (const target of targets) {
+    const batch = writeBatch(S.db);
+    const ref = doc(msgsCol(target));
+    batch.set(ref, {
+      senderUid: S.uid,
+      senderName: S.profile?.name || 'مستخدم',
+      senderPhoto: S.profile?.photo || '',
+      text: msg.text || '',
+      attachment: msg.attachment || null,
+      voice: msg.voice || null,
+      replyToId: '',
+      mentions: [],
+      reactions: {},
+      isEdited: false,
+      forwardedFrom: { halqaName: S.halqa?.name || '', senderName: msg.senderName },
+      createdAt: serverTimestamp(),
+    });
+    batch.update(halqaRef(target), { updatedAt: serverTimestamp() });
+    await run(() => batch.commit(), 'تعذّرت إعادة التوجيه');
+  }
+  toast('success', 'تمت إعادة التوجيه');
+}
+
+/** الكتم: '1h' أو '24h' أو 'forever' أو null للرفع */
+export async function muteHalqaMember(id, memberUid, mode) {
+  requireHalqa(id);
+  let until = null;
+  if (mode === '1h') until = Timestamp.fromMillis(Date.now() + 3600000);
+  else if (mode === '24h') until = Timestamp.fromMillis(Date.now() + 86400000);
+  else if (mode === 'forever') until = Timestamp.fromMillis(Date.now() + 100 * 365 * 86400000);
+  const batch = writeBatch(S.db);
+  batch.update(memberRef(id, memberUid), { mutedUntil: until, mutedBy: S.uid });
+  const entry = doc(logCol(id));
+  batch.set(entry, {
+    action: until ? 'mute' : 'unmute',
+    byUid: S.uid,
+    byName: S.profile?.name || 'مستخدم',
+    targetUid: memberUid,
+    at: serverTimestamp(),
+    messageId: '',
+  });
+  await run(() => batch.commit(), 'تعذّر ضبط الكتم');
+  toast('info', until ? 'تم كتم العضو' : 'تم رفع الكتم');
+}
+
+/** من يكتب: 'all' أو 'admins' (المؤسِّس فقط) */
+export async function setWhoCanWrite(id, mode) {
+  requireHalqa(id);
+  const value = mode === 'admins' ? 'admins' : 'all';
+  await run(() => updateDoc(halqaRef(id), { whoCanWrite: value, updatedAt: serverTimestamp() }), 'تعذّر حفظ الإعداد');
+  toast('success', value === 'admins' ? 'الكتابة للوكلاء فقط' : 'الكتابة لكل الأعضاء');
+}
+
+export function getMessages() {
+  return S.msgs.slice();
+}
+
+/** معرّف المستخدم الحالي (للواجهة) */
+export function currentUid() {
+  return S.uid;
+}
+
+/* ------------------------------------------------------------
+   18) الواجهة العامة
    ------------------------------------------------------------ */
 
 export { on };
@@ -1198,6 +1520,22 @@ export const SpaceCore = Object.freeze({
   approveRequest,
   rejectRequest,
   leaveHalqa,
+
+  // رسائل (1ب)
+  openMessages,
+  getMessages,
+  currentUid,
+  resolveMentions,
+  writeBlockReason,
+  sendHalqaText,
+  sendHalqaAttachment,
+  sendHalqaVoice,
+  editHalqaMessage,
+  deleteHalqaMessage,
+  reactHalqaMessage,
+  forwardHalqaMessage,
+  muteHalqaMember,
+  setWhoCanWrite,
 
   // دعوات
   createInviteLink,

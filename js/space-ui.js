@@ -54,6 +54,9 @@ const ICONS = {
   camera: 'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
   door: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
   shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  send: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z',
+  reply: 'M9 17l-5-5 5-5M4 12h11a5 5 0 0 1 5 5v2',
+  edit: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z',
 };
 
 function icon(name, cls = '') {
@@ -238,6 +241,11 @@ const U = {
   invitations: [],
   links: [],
   offs: [],
+  messages: [],
+  replyTo: '',
+  editId: '',
+  draft: '',
+  uid: '',
 };
 
 function off(fn) {
@@ -574,7 +582,7 @@ function renderCover(view, opts = {}) {
     const leaveBtn = view.isOwner
       ? null
       : h('button', { class: 'sp-btn sp-btn--sm sp-btn--danger', type: 'button' }, icon('door'), 'مغادرة');
-    leaveBtn.addEventListener('click', async () => {
+    if (leaveBtn) leaveBtn.addEventListener('click', async () => {
       const ok = await confirmDialog({
         title: 'مغادرة الحلقة',
         body: 'ستخرج من الحلقة، ويمكنك العودة بدعوة جديدة. رسائلك تبقى باسمك.',
@@ -643,7 +651,9 @@ function roleLabelOf(role) {
 }
 
 function renderTabs(view) {
-  const tabs = [{ id: 'overview', label: 'نظرة عامة' }, { id: 'members', label: 'الأعضاء' }];
+  const tabs = [];
+  if (view.isMember) tabs.push({ id: 'messages', label: 'الرسائل' });
+  tabs.push({ id: 'overview', label: 'نظرة عامة' }, { id: 'members', label: 'الأعضاء' });
   if (view.isManager) {
     tabs.push({ id: 'invites', label: 'الدعوات' });
     tabs.push({ id: 'requests', label: 'الطلبات', badge: (U.requests || []).length });
@@ -667,6 +677,7 @@ function renderTabs(view) {
 
 function renderTabBody(view) {
   const body = h('div', { class: 'sp-section' });
+  if (U.tab === 'messages' && view.isMember) return renderMessagesTab(view);
   if (U.tab === 'members') return renderMembers(view);
   if (U.tab === 'invites' && view.isManager) return renderInvitesTab(view);
   if (U.tab === 'requests' && view.isManager) return renderRequestsTab(view);
@@ -833,6 +844,284 @@ function renderInvitesTab(view) {
       h('div', { style: 'display:flex;gap:8px;margin-top:10px' }, copyBtn, dead ? null : revokeBtn)));
   }
   return wrap;
+}
+
+/* ------------------------------------------------------------
+   6ب) رسائل الحلقة (1ب)
+   ------------------------------------------------------------ */
+
+const MSG_LIMITS = SpaceCore.constants?.HALQA_MSG_LIMITS || {
+  TEXT_MAX: 4000, EDIT_WINDOW_MS: 15 * 60 * 1000, VIDEO_MAX: 104857600, OTHER_MAX: 52428800,
+};
+
+const clockFmt = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit' });
+const fmtClock = (ms) => (ms ? clockFmt.format(new Date(ms)) : '');
+
+function msgById(id) {
+  return (U.messages || []).find((m) => m.id === id) || null;
+}
+
+function messageNode(view, m) {
+  const mine = m.senderUid === U.uid;
+  const wrap = h('div', { class: `sp-msg ${mine ? 'sp-msg--mine' : ''}`.trim(), dataset: { id: m.id } });
+
+  if (!mine) {
+    wrap.append(avatar(m.senderName, m.senderPhoto, 'sp-msg__avatar'));
+  }
+
+  const bubble = h('div', { class: 'sp-bubble' });
+  if (!mine) bubble.append(h('div', { class: 'sp-bubble__sender', text: m.senderName }));
+
+  if (m.forwardedFrom) {
+    bubble.append(h('div', { class: 'sp-bubble__quote', text: `مُعاد توجيهه من ${m.forwardedFrom.halqaName || 'حلقة'}` }));
+  }
+  if (m.replyToId) {
+    const orig = msgById(m.replyToId);
+    bubble.append(h('div', { class: 'sp-bubble__quote' },
+      orig ? (orig.text || (orig.attachment ? `📎 ${orig.attachment.name}` : 'تسجيل صوتي')).slice(0, 90) : 'رسالة محذوفة'));
+  }
+  if (m.attachment) {
+    const a = m.attachment;
+    if (a.kind === 'image' && /^https:\/\//.test(a.url || '')) {
+      const img = h('img', { class: 'sp-attach-img', src: a.url, alt: a.name || '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+      img.addEventListener('error', () => img.remove());
+      bubble.append(img);
+    } else {
+      bubble.append(h('a', { class: 'sp-attach-file', href: a.url, target: '_blank', rel: 'noopener', download: a.name || '' },
+        icon('link'), h('span', { text: a.name || 'ملف' }),
+        h('span', { class: 'sp-chip', text: `${Math.max(1, Math.round((a.size || 0) / 1024))} ك.ب` })));
+    }
+  }
+  if (m.voice?.url) {
+    bubble.append(h('div', { class: 'sp-attach-voice' },
+      h('audio', { controls: '', preload: 'none', src: m.voice.url }),
+      h('span', { class: 'sp-chip', text: `${Math.round((m.voice.durationMs || 0) / 1000)} ث` })));
+  }
+  if (m.text) bubble.append(h('div', { text: m.text }));
+
+  const meta = h('div', { class: 'sp-bubble__meta' },
+    h('span', { text: fmtClock(m.createdAt) }),
+    m.isEdited ? h('span', { class: 'sp-bubble__edited', text: 'عُدِّلت' }) : null);
+  bubble.append(meta);
+
+  // التفاعلات
+  const reacts = h('div', { class: 'sp-reacts' });
+  for (const r of m.reactionList || []) {
+    const mineR = r.uid === U.uid;
+    reacts.append(h('span', { class: `sp-react ${mineR ? 'is-on' : ''}`.trim(), title: mineR ? 'تفاعلك' : '' },
+      r.emoji, h('span', { text: '' })));
+  }
+  const addReact = h('button', { class: 'sp-react', type: 'button', title: 'تفاعل' }, '🙂+');
+  addReact.addEventListener('click', async () => {
+    const emoji = await pickEmoji();
+    if (!emoji) return;
+    try { await SpaceCore.reactHalqaMessage(view.id, m.id, emoji); } catch (err) { toast('danger', errText(err)); }
+  });
+  reacts.append(addReact);
+
+  const body = h('div', { class: 'sp-msg__body' }, bubble, reacts);
+
+  // أزرار الإجراءات
+  const actions = h('div', { class: 'sp-msg__actions' });
+  const replyBtn = h('button', { type: 'button', title: 'رد', 'aria-label': 'رد' }, icon('reply'));
+  replyBtn.addEventListener('click', () => startReply(m));
+  actions.append(replyBtn);
+  if (m.text) {
+    const copyBtn = h('button', { type: 'button', title: 'نسخ', 'aria-label': 'نسخ' }, icon('copy'));
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyText(m.text);
+      toast(ok ? 'success' : 'danger', ok ? 'تم نسخ النص' : 'تعذّر النسخ');
+    });
+    actions.append(copyBtn);
+  }
+  if (mine && Date.now() - m.createdAt < MSG_LIMITS.EDIT_WINDOW_MS && m.text) {
+    const editBtn = h('button', { type: 'button', title: 'تعديل', 'aria-label': 'تعديل' }, icon('edit'));
+    editBtn.addEventListener('click', () => startEdit(m));
+    actions.append(editBtn);
+  }
+  if (mine || view.isManager) {
+    const delBtn = h('button', { type: 'button', title: 'حذف', 'aria-label': 'حذف' }, icon('x'));
+    delBtn.addEventListener('click', async () => {
+      const ok = await confirmDialog({
+        title: 'حذف الرسالة',
+        body: 'الحذف نهائي: لا يبقى أثر للمحتوى. يُسجَّل في سجل القرارات من حذف ومتى، دون نص الرسالة.',
+        confirmText: 'حذف',
+        danger: true,
+      });
+      if (!ok) return;
+      try { await SpaceCore.deleteHalqaMessage(view.id, m.id); } catch (err) { toast('danger', errText(err)); }
+    });
+    actions.append(delBtn);
+  }
+
+  wrap.append(body, actions);
+  return wrap;
+}
+
+function pickEmoji() {
+  return new Promise((resolve) => {
+    const list = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+    const row = h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
+      ...list.map((e) => {
+        const b = h('button', { class: 'sp-react', type: 'button', style: 'font-size:20px;padding:6px 12px' }, e);
+        b.addEventListener('click', () => { sheet.close(); resolve(e); });
+        return b;
+      }));
+    const sheet = openSheet({ title: 'تفاعل', body: row });
+    sheet.panel.addEventListener('click', (e) => { if (e.target === sheet.panel) resolve(''); });
+  });
+}
+
+function startReply(m) {
+  U.replyTo = m.id;
+  renderHalqa(true);
+  setTimeout(() => {
+    const input = U.root?.querySelector('.sp-composer textarea');
+    if (input) input.focus();
+  }, 60);
+}
+
+function startEdit(m) {
+  U.editId = m.id;
+  U.replyTo = '';
+  renderHalqa(true);
+  setTimeout(() => {
+    const input = U.root?.querySelector('.sp-composer textarea');
+    if (input) { input.value = m.text; input.focus(); }
+  }, 60);
+}
+
+function renderMessagesTab(view) {
+  const wrap = h('div', { class: 'sp-section' });
+  const list = U.messages || [];
+
+  if (!list.length) {
+    wrap.append(h('div', { class: 'sp-empty sp-card' },
+      h('strong', { text: 'لا توجد رسائل بعد' }),
+      'اكتب أول رسالة في الحلقة.'));
+  } else {
+    const box = h('div', { class: 'sp-msgs' });
+    let lastSender = '';
+    for (const m of list) {
+      box.append(messageNode(view, m));
+      lastSender = m.senderUid;
+    }
+    wrap.append(box);
+  }
+
+  // شريط الرد/التعديل
+  if (U.replyTo) {
+    const orig = msgById(U.replyTo);
+    const bar = h('div', { class: 'sp-replybar' },
+      h('span', { text: `رد على: ${(orig?.text || 'رسالة').slice(0, 70)}` }),
+      h('button', { class: 'sp-sheet__close', type: 'button', 'aria-label': 'إلغاء', onclick: () => { U.replyTo = ''; renderHalqa(true); } }, icon('x')));
+    wrap.append(bar);
+  }
+  if (U.editId) {
+    const bar = h('div', { class: 'sp-replybar' },
+      h('span', { text: 'تعديل رسالة (متاح ١٥ دقيقة)' }),
+      h('button', { class: 'sp-sheet__close', type: 'button', 'aria-label': 'إلغاء', onclick: () => { U.editId = ''; renderHalqa(true); } }, icon('x')));
+    wrap.append(bar);
+  }
+
+  // المحرر
+  const blocked = SpaceCore.writeBlockReason(view);
+  if (blocked) {
+    wrap.append(h('div', { class: 'sp-locked', text: blocked }));
+    return wrap;
+  }
+
+  const input = h('textarea', {
+    class: 'sp-input',
+    rows: '1',
+    placeholder: 'اكتب رسالة…  استخدم @الاسم للإشارة',
+    maxlength: String(MSG_LIMITS.TEXT_MAX),
+    'aria-label': 'نص الرسالة',
+  });
+  input.value = U.draft || '';
+  input.addEventListener('input', () => { U.draft = input.value; });
+
+  const fileInput = h('input', { type: 'file', hidden: true });
+  const attachBtn = h('button', { class: 'sp-composer__icon', type: 'button', title: 'إرفاق ملف', 'aria-label': 'إرفاق ملف' }, icon('camera'));
+  attachBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files?.[0];
+    fileInput.value = '';
+    if (!file) return;
+    await uploadAndSend(view, file, input);
+  });
+
+  const sendBtn = h('button', { class: 'sp-composer__send', type: 'button', title: 'إرسال', 'aria-label': 'إرسال' }, icon('send'));
+  const doSend = async () => {
+    const text = input.value.trim();
+    if (U.editId) {
+      if (!text) { toast('danger', 'اكتب النص أولاً'); return; }
+      try {
+        await SpaceCore.editHalqaMessage(view.id, U.editId, text);
+        U.editId = '';
+        U.draft = '';
+        renderHalqa(true);
+      } catch (err) { toast('danger', errText(err)); }
+      return;
+    }
+    if (!text) return;
+    sendBtn.disabled = true;
+    try {
+      await SpaceCore.sendHalqaText(view.id, text, { replyToId: U.replyTo || '' });
+      U.draft = '';
+      U.replyTo = '';
+      renderHalqa(true);
+      setTimeout(() => {
+        const el = U.root?.querySelector('.sp-msgs');
+        if (el) el.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      }, 80);
+    } catch (err) {
+      toast('danger', errText(err));
+    } finally {
+      sendBtn.disabled = false;
+    }
+  };
+  sendBtn.addEventListener('click', doSend);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); }
+  });
+
+  wrap.append(h('div', { class: 'sp-composer' }, attachBtn, input, sendBtn, fileInput));
+  return wrap;
+}
+
+async function uploadAndSend(view, file, input) {
+  const isVideo = String(file.type || '').startsWith('video/');
+  const limit = isVideo ? MSG_LIMITS.VIDEO_MAX : MSG_LIMITS.OTHER_MAX;
+  if (file.size > limit) {
+    toast('danger', `حجم الملف أكبر من الحد (${Math.round(limit / 1048576)} ميجا)`);
+    return;
+  }
+  toast('info', 'جارٍ رفع الملف…');
+  try {
+    const mod = await import('./shared.js');
+    let url = '';
+    let kind = 'file';
+    if (String(file.type || '').startsWith('image/')) {
+      url = await mod.uploadChatImage(file);
+      kind = 'image';
+    } else if (isVideo) {
+      url = await mod.uploadVideo(file);
+      kind = 'video';
+    } else {
+      url = await mod.uploadChatFile(file);
+      kind = String(file.type || '') === 'application/pdf' ? 'pdf' : 'file';
+    }
+    await SpaceCore.sendHalqaAttachment(view.id, {
+      kind, url, name: file.name || 'ملف', size: file.size, mime: file.type || '',
+    }, { text: input?.value?.trim() || '', replyToId: U.replyTo || '' });
+    U.draft = '';
+    U.replyTo = '';
+    if (input) input.value = '';
+    renderHalqa(true);
+  } catch (err) {
+    toast('danger', errText(err));
+  }
 }
 
 /* ------------------------------------------------------------
@@ -1088,7 +1377,7 @@ export async function mount(root, opts = {}) {
   U.opts = opts || {};
   U.query = '';
   U.found = [];
-  U.tab = 'overview';
+  U.tab = opts.page === 'halqa' ? 'messages' : 'overview';
   U.sig = '';
 
   off(SpaceCore.on('toast', ({ type, text }) => toast(type, text)));
@@ -1104,6 +1393,11 @@ export async function mount(root, opts = {}) {
     U.requests = list;
     if (U.page === 'halqa') renderHalqa();
   }));
+  off(SpaceCore.on('messages', ({ messages }) => {
+    U.messages = messages;
+    if (U.page === 'halqa' && U.tab === 'messages') renderHalqa(true);
+  }));
+  off(SpaceCore.on('auth', (user) => { U.uid = user?.uid || ''; }));
   off(SpaceCore.on('halqa', async (view) => {
     if (U.page !== 'halqa') return;
     U.halqa = view;
@@ -1118,6 +1412,7 @@ export async function mount(root, opts = {}) {
   // الحالة التي وصلت قبل التركيب (المستمعات تبدأ مع تسجيل الدخول)
   U.mine = SpaceCore.getMine();
   U.invitations = SpaceCore.getInvitations();
+  U.uid = SpaceCore.currentUid ? SpaceCore.currentUid() : '';
 
   if (U.page === 'directory') {
     renderDirectory();
@@ -1128,8 +1423,13 @@ export async function mount(root, opts = {}) {
     return;
   }
   // halqa
+  U.uid = SpaceCore.currentUid ? SpaceCore.currentUid() : U.uid;
+  U.messages = SpaceCore.getMessages ? SpaceCore.getMessages() : [];
   renderHalqa(true);
-  if (opts.halqaId) SpaceCore.openHalqa(opts.halqaId);
+  if (opts.halqaId) {
+    SpaceCore.openHalqa(opts.halqaId);
+    try { SpaceCore.openMessages(opts.halqaId); } catch (e) { console.warn('[SpaceUI] messages', e); }
+  }
 }
 
 export function unmount() {
