@@ -1,0 +1,227 @@
+/* ========== المختبر — واجهة السجل ==========
+   نفس هوية المنصة: ورق مطفي، كحلي، وخط ذهبي رفيع واحد.
+   مفيش تدرجات، مفيش جلو، مفيش زجاج. */
+
+:root{
+  --paper:#FCFCFC;
+  --paper-2:#F5F5F3;
+  --ink:#111D2E;
+  --navy:#152741;
+  --navy-soft:rgba(21,39,65,.62);
+  --muted:#7E8B99;
+  --hair:#DDE0E6;
+  --gold:#916720;
+  --font:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html,body,a,button{-webkit-tap-highlight-color:transparent}
+
+.wrap{
+  max-width:1060px;
+  margin:0 auto;
+  padding:56px 32px 64px;
+}
+
+/* ---------- رأس الصفحة ---------- */
+.head{max-width:660px}
+.eyebrow{
+  display:flex; align-items:center; gap:10px;
+  margin:0 0 18px;
+  font-size:12px;
+  color:var(--muted);
+}
+.eyebrow .latin{font-size:12px; letter-spacing:.18em}
+.eyebrow .sep{
+  width:18px; height:1px; background:var(--gold); display:inline-block;
+}
+h1{
+  margin:0;
+  font-size:clamp(28px,4.4vw,38px);
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  color:var(--navy);
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+}
+.h1-en{
+  font-size:13px; font-weight:400; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--muted);
+}
+.lead{
+  margin:16px 0 0;
+  font-size:16px; line-height:1.85;
+  color:var(--navy-soft);
+  max-width:60ch;
+}
+
+/* الخط الذهبي: الحركة الوحيدة في الصفحة */
+.rule{
+  height:1px; width:100%; margin:32px 0 0;
+  background:var(--gold);
+  transform:scaleX(0); transform-origin:right center;
+  animation:rule-in 900ms var(--ease) 120ms forwards;
+}
+@keyframes rule-in{ to{ transform:scaleX(1) } }
+
+/* ---------- المجموعات ---------- */
+.groups{margin-top:44px}
+.group{margin:0 0 48px}
+.group:last-child{margin-bottom:0}
+.group-head{
+  display:flex; align-items:center; gap:12px;
+  margin:0 0 20px;
+  padding:0;
+}
+.group-title{
+  margin:0;
+  font-size:14px; font-weight:600;
+  color:var(--navy);
+}
+.group-count{
+  font-size:12px; color:var(--muted);
+  border:1px solid var(--hair); border-radius:999px;
+  padding:1px 8px; line-height:1.6;
+}
+.group-en{
+  font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); margin-inline-start:auto;
+}
+
+/* ---------- الكروت ---------- */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
+  gap:16px;
+}
+
+.card{
+  position:relative;
+  display:flex; flex-direction:column;
+  gap:0;
+  min-height:196px;
+  padding:20px 20px 16px;
+  background:#fff;
+  border:1px solid var(--hair);
+  border-radius:14px;
+  color:inherit;
+  text-decoration:none;
+  transition:border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+.card:hover{border-color:rgba(21,39,65,.34); transform:translateY(-1px)}
+.card:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+
+.card-top{
+  display:flex; align-items:flex-start; gap:12px;
+  justify-content:space-between;
+}
+.card-name{
+  margin:0;
+  font-size:17px; font-weight:600; line-height:1.5;
+  color:var(--navy);
+}
+.card-slug{
+  margin:4px 0 0;
+  font-size:11px; letter-spacing:.1em;
+  color:var(--muted);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.card-desc{
+  margin:14px 0 0;
+  font-size:14.5px; line-height:1.8;
+  color:var(--navy-soft);
+}
+.card-foot{
+  display:flex; align-items:center; gap:10px;
+  margin-top:auto; padding-top:18px;
+  font-size:12px; color:var(--muted);
+}
+.card-date{white-space:nowrap}
+.card-where{
+  margin-inline-start:auto;
+  display:flex; align-items:center; gap:6px;
+  min-width:0;
+}
+.card-where .lbl{color:var(--muted); font-size:11px}
+.card-where code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px; color:var(--navy-soft);
+  direction:ltr; unicode-bidi:isolate;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:150px;
+}
+
+/* ---------- شرائح الحالة ---------- */
+.chip{
+  flex:0 0 auto;
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:500; letter-spacing:.02em;
+  padding:3px 9px; border-radius:999px;
+  white-space:nowrap;
+}
+.chip::before{
+  content:""; width:5px; height:5px; border-radius:50%;
+  display:inline-block;
+}
+.chip--ready{ color:var(--navy); border:1px solid rgba(21,39,65,.22) }
+.chip--ready::before{ background:var(--gold) }
+.chip--wip{ color:var(--muted); border:1px dashed rgba(21,39,65,.24) }
+.chip--wip::before{ background:transparent; border:1px solid var(--muted) }
+
+/* ---------- سطر السهم ---------- */
+.card-go{
+  flex:0 0 auto;
+  font-size:13px; line-height:1; color:var(--hair);
+  transition:color 180ms var(--ease), transform 180ms var(--ease);
+}
+.card:hover .card-go{color:var(--gold); transform:translateX(-2px)}
+
+/* ---------- حالات فارغة وتذييل ---------- */
+.empty{
+  margin:0;
+  font-size:14px; color:var(--muted);
+}
+.foot{
+  margin-top:56px; padding-top:22px;
+  border-top:1px solid var(--hair);
+  font-size:12.5px; line-height:1.9; color:var(--muted);
+}
+.foot p{margin:0}
+.foot-file{margin-top:6px}
+.foot code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px; color:var(--navy-soft);
+}
+
+/* ---------- الموبايل ---------- */
+@media (max-width:520px){
+  .wrap{padding:34px 18px 44px}
+  .eyebrow{margin-bottom:14px}
+  .lead{font-size:15px}
+  .rule{margin-top:26px}
+  .groups{margin-top:32px}
+  .group{margin-bottom:38px}
+  .cards{grid-template-columns:1fr; gap:12px}
+  .card{min-height:0; padding:18px 16px 16px}
+  .card-foot{flex-wrap:wrap; gap:6px}
+  .card-where{margin-inline-start:0; width:100%}
+  .card-where code{max-width:none}
+  .card-go{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rule{animation:none; transform:scaleX(1)}
+  .card,.card-go{transition:none}
+  .card:hover{transform:none}
+}
