@@ -146,6 +146,122 @@ service cloud.firestore {
         && ((a.get('kind', '') == 'video' && a.get('size', 0) <= 104857600)
             || (a.get('kind', '') != 'video' && a.get('size', 0) <= 52428800));
     }
+    /* ----- دوال الحلقات (halqat) ----- */
+    // الحلقة: مجموعة بحد أقصى 200 عضو، لها مؤسِّس واحد، ووكلاء لاحقاً.
+    // العضوية في وثيقة الحلقة نفسها (memberUids + memberCount) لتكون
+    // الإضافة والمغادرة عملية واحدة متسقة، ووثيقة العضو للتفاصيل والدور.
+    function halqaRef(id) {
+      return /databases/$(database)/documents/halqat/$(id);
+    }
+    function halqaExists(id) {
+      return exists(halqaRef(id));
+    }
+    function halqaData(id) {
+      return get(halqaRef(id)).data;
+    }
+    function isHalqaOwner(id) {
+      return isSignedIn() && halqaExists(id) && halqaData(id).ownerUid == request.auth.uid;
+    }
+    function halqaMemberRef(id, uid) {
+      return /databases/$(database)/documents/halqat/$(id)/members/$(uid);
+    }
+    function halqaRoleOf(id) {
+      return halqaExists(id) && exists(halqaMemberRef(id, request.auth.uid))
+        ? get(halqaMemberRef(id, request.auth.uid)).data.role : '';
+    }
+    function isHalqaMember(id) {
+      return isSignedIn() && halqaRoleOf(id) in ['owner', 'admin', 'member'];
+    }
+    function isHalqaManager(id) {
+      return isSignedIn() && (isHalqaOwner(id) || halqaRoleOf(id) == 'admin');
+    }
+    function halqaActive(id) {
+      return halqaExists(id) && halqaData(id).status == 'active';
+    }
+    function halqaMemberKeys() {
+      return ['uid', 'name', 'photo', 'role', 'joinedAt', 'via', 'inviteCode'];
+    }
+    function halqaCreateKeys() {
+      return ['name', 'searchName', 'desc', 'photo', 'visibility', 'ownerUid', 'ownerName',
+              'memberUids', 'memberCount', 'pendingUids', 'admins', 'inviteCodes',
+              'whoCanWrite', 'status', 'createdAt', 'updatedAt'];
+    }
+    function halqaSettingKeys() {
+      return ['name', 'searchName', 'desc', 'photo', 'visibility', 'whoCanWrite',
+              'admins', 'inviteCodes', 'updatedAt'];
+    }
+    function halqaPhotoOk() {
+      return request.resource.data.get('photo', '') == ''
+        || request.resource.data.get('photo', '').matches('^https://res[.]cloudinary[.]com/nopxs3zt/');
+    }
+    function halqaNameOk() {
+      return request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.get('desc', '').size() <= 1000
+        && request.resource.data.searchName == request.resource.data.name.lower();
+    }
+    // شكل الانضمام: عضو واحد يُضاف، والعدد يزيد واحداً، ولا يتجاوز 200
+    function halqaJoinShape() {
+      let before = resource.data.memberUids;
+      let after = request.resource.data.memberUids;
+      return request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['memberUids', 'memberCount', 'lastJoin', 'updatedAt'])
+        && request.auth.uid in after
+        && !(request.auth.uid in before)
+        && after.size() == before.size() + 1
+        && request.resource.data.memberCount == resource.data.memberCount + 1
+        && request.resource.data.memberCount <= 200;
+    }
+    // شكل المغادرة: عضو واحد يخرج. الحلقة الفارغة تُؤرشف ولا تُحذف.
+    function halqaLeaveShape() {
+      let before = resource.data.memberUids;
+      let after = request.resource.data.memberUids;
+      return request.auth.uid in before
+        && !(request.auth.uid in after)
+        && after.size() == before.size() - 1
+        && request.resource.data.memberCount == resource.data.memberCount - 1
+        && (after.size() == 0
+            ? request.resource.data.diff(resource.data)
+                .affectedKeys().hasOnly(['memberUids', 'memberCount', 'status', 'archivedAt', 'updatedAt'])
+              && request.resource.data.status == 'archived'
+              && request.resource.data.archivedAt == request.time
+            : request.resource.data.diff(resource.data)
+                .affectedKeys().hasOnly(['memberUids', 'memberCount', 'updatedAt']));
+    }
+    // دعوة بالرابط: وثيقة واحدة لكل كود، تُقرأ بالكود، وتُستهلك بعدد الاستخدامات
+    function halqaInviteRef(code) {
+      return /databases/$(database)/documents/halqa_invites/$(code);
+    }
+    function halqaInviteUsable(id, code) {
+      return code is string && code.size() >= 8 && exists(halqaInviteRef(code))
+        && get(halqaInviteRef(code)).data.halqaId == id
+        && get(halqaInviteRef(code)).data.revoked != true
+        && get(halqaInviteRef(code)).data.uses < get(halqaInviteRef(code)).data.maxUses
+        && (get(halqaInviteRef(code)).data.get('expiresAt', null) == null
+            || request.time < get(halqaInviteRef(code)).data.expiresAt);
+    }
+    function halqaJoinCode() {
+      return request.resource.data.get('lastJoin', {}).get('code', '');
+    }
+    // دعوة بالاسم: تصل إلى صندوق دعوات العضو، وتُقبل بيده
+    function halqaPersonalInviteRef(id) {
+      return /databases/$(database)/documents/users/$(request.auth.uid)/halqaInvites/$(id);
+    }
+    function halqaPersonalInvitePending(id) {
+      return exists(halqaPersonalInviteRef(id))
+        && get(halqaPersonalInviteRef(id)).data.status == 'pending';
+    }
+    function halqaJoinAllowed(id) {
+      return halqaActive(id) && (
+        halqaData(id).visibility == 'public'
+        || halqaInviteUsable(id, halqaJoinCode())
+        || halqaPersonalInvitePending(id));
+    }
+    function halqaRequestRef(id, uid) {
+      return /databases/$(database)/documents/halqat/$(id)/requests/$(uid);
+    }
+
     /* ========================================================
        المستخدمون
        ======================================================== */
@@ -201,6 +317,26 @@ service cloud.firestore {
             && request.resource.data.value.size() <= 120)
           || isAdmin();
         allow delete: if isOwnerOf(uid) || isAdmin();
+      }
+      /* ----- دعوات الحلقات بالاسم: صندوق دعوات العضو ----- */
+      match /halqaInvites/{halqaId} {
+        allow read: if isOwnerOf(uid) || isHalqaManager(halqaId);
+        allow create: if isHalqaManager(halqaId)
+          && request.resource.data.keys().hasOnly(['halqaId', 'halqaName', 'fromUid', 'fromName', 'status', 'createdAt'])
+          && request.resource.data.halqaId == halqaId
+          && request.resource.data.fromUid == request.auth.uid
+          && request.resource.data.status == 'pending'
+          && request.resource.data.createdAt == request.time;
+        allow update: if
+          // المدعو يقبل أو يرفض
+          (isOwnerOf(uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'answeredAt'])
+            && request.resource.data.status in ['accepted', 'declined'])
+          // المؤسِّس/الوكيل يسحب دعوته
+          || (isHalqaManager(halqaId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+            && request.resource.data.status == 'revoked');
+        allow delete: if isOwnerOf(uid) || isHalqaManager(halqaId);
       }
     }
     /* ========================================================
@@ -596,6 +732,175 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow write: if false;
     }
+    /* ========================================================
+       الحلقات (halqat) — المرحلة الأولى، الخطوة 1أ
+       --------------------------------------------------------
+       - الحلقة مجموعة: عامة، أو خاصة بالدعوة، أو بطلب انتساب.
+       - العضوية في وثيقة الحلقة (memberUids + memberCount) لأن
+         الإضافة والمغادرة عملية واحدة، وحد الـ200 يُفحص هنا.
+       - وثيقة العضو تحمل الدور والاسم والصورة وطريقة الدخول.
+       - طلب الانتساب: وثيقة واحدة لكل طالب، والرفض بلا تفاصيل،
+         وإعادة الطلب بعد أسبوع على الأقل.
+       - الدعوة بالرابط: وثيقة مستقلة تُقرأ بالكود، لها حد استخدامات
+         وانتهاء صلاحية. الدعوة بالاسم: وثيقة في صندوق المدعو.
+       - الحذف غير مسموح هنا (الخطوة 1هـ)، والحلقة الفارغة تُؤرشف.
+       ======================================================== */
+    match /halqat/{halqaId} {
+      // أي مستخدم مسجل يقرأ الحلقة لمعاينتها قبل الانضمام
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(halqaCreateKeys())
+        && request.resource.data.keys().hasAll(
+             ['name', 'searchName', 'visibility', 'ownerUid', 'memberUids', 'memberCount', 'status', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && halqaNameOk()
+        && halqaPhotoOk()
+        && request.resource.data.visibility in ['public', 'invite', 'request']
+        && request.resource.data.memberUids == [request.auth.uid]
+        && request.resource.data.memberCount == 1
+        && request.resource.data.get('pendingUids', []) == []
+        && request.resource.data.get('admins', []) == []
+        && request.resource.data.get('inviteCodes', []) == []
+        && request.resource.data.get('whoCanWrite', 'all') == 'all'
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time;
+      allow update: if
+        // 1) المؤسِّس يعدّل الهوية والإعدادات
+        (isHalqaOwner(halqaId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(halqaSettingKeys())
+          && halqaNameOk()
+          && halqaPhotoOk()
+          && request.resource.data.visibility in ['public', 'invite', 'request']
+          && request.resource.data.get('whoCanWrite', 'all') in ['all', 'admins'])
+        // 2) انضمام ذاتي مسموح (عامة، أو بكود دعوة، أو بدعوة باسمه)
+        || (halqaJoinShape() && halqaJoinAllowed(halqaId))
+        // 3) مغادرة ذاتية (المؤسِّس لا يغادر قبل نقل الملكية)
+        || (halqaLeaveShape() && resource.data.ownerUid != request.auth.uid)
+        // 4) طلب انتساب: يضيف نفسه إلى المنتظرين، أو يسحب طلبه
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pendingUids', 'updatedAt'])
+          && ((request.auth.uid in request.resource.data.pendingUids
+               && !(request.auth.uid in resource.data.get('pendingUids', []))
+               && !isHalqaMember(halqaId))
+            || (request.auth.uid in resource.data.get('pendingUids', [])
+               && !(request.auth.uid in request.resource.data.pendingUids))))
+        // 5) المؤسِّس/الوكيل ينظّف قائمة المنتظرين بعد قراره
+        || (isHalqaManager(halqaId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pendingUids', 'updatedAt']))
+        // 6) المؤسِّس/الوكيل يضيف عضواً بعد قبول طلبه
+        || (isHalqaManager(halqaId)
+          && request.resource.data.diff(resource.data)
+               .affectedKeys().hasOnly(['memberUids', 'memberCount', 'pendingUids', 'updatedAt'])
+          && request.resource.data.memberCount == resource.data.memberCount + 1
+          && request.resource.data.memberCount <= 200
+          && request.resource.data.memberUids.size() == resource.data.memberUids.size() + 1
+          && request.resource.data.memberUids.hasAll(resource.data.memberUids))
+        // 7) المؤسِّس/الوكيل يزيل عضواً
+        || (isHalqaManager(halqaId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids', 'memberCount', 'updatedAt'])
+          && request.resource.data.memberCount == resource.data.memberCount - 1
+          && resource.data.memberUids.hasAll(request.resource.data.memberUids));
+      // الحذف في الخطوة 1هـ فقط
+      allow delete: if false;
+
+      /* ----- الأعضاء ----- */
+      match /members/{memberUid} {
+        allow read: if isHalqaMember(halqaId);
+        allow create: if request.resource.data.keys().hasOnly(halqaMemberKeys())
+          && request.resource.data.uid == memberUid
+          && (
+            // عضو مؤسِّس يُكتب مع إنشاء الحلقة نفسها
+            (memberUid == request.auth.uid
+              && request.resource.data.role == 'owner'
+              && !halqaExists(halqaId))
+            // انضمام ذاتي
+            || (memberUid == request.auth.uid
+              && request.resource.data.role == 'member'
+              && request.resource.data.joinedAt == request.time
+              && halqaActive(halqaId)
+              && (halqaData(halqaId).visibility == 'public'
+                  || halqaInviteUsable(halqaId, request.resource.data.get('inviteCode', ''))
+                  || halqaPersonalInvitePending(halqaId)))
+            // المؤسِّس/الوكيل يضيف من قَبِل طلبه
+            || (isHalqaManager(halqaId)
+              && request.resource.data.role == 'member'
+              && exists(halqaRequestRef(halqaId, memberUid))
+              && get(halqaRequestRef(halqaId, memberUid)).data.status in ['pending', 'approved'])
+          );
+        // تغيير الدور (تعيين وكيل) — المؤسِّس فقط، وليس لنفسه
+        allow update: if isHalqaOwner(halqaId)
+          && memberUid != request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
+          && request.resource.data.role in ['admin', 'member'];
+        allow delete: if memberUid == request.auth.uid || isHalqaManager(halqaId);
+      }
+
+      /* ----- طلبات الانتساب ----- */
+      match /requests/{uid} {
+        allow read: if isHalqaManager(halqaId) || uid == request.auth.uid;
+        allow create: if uid == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'reason', 'status', 'createdAt'])
+          && request.resource.data.status == 'pending'
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.get('reason', '').size() <= 500
+          && halqaActive(halqaId)
+          && halqaData(halqaId).visibility == 'request'
+          && !isHalqaMember(halqaId);
+        allow update: if
+          // إعادة الطلب بعد أسبوع من الرفض
+          (uid == request.auth.uid
+            && resource.data.status == 'rejected'
+            && request.time >= resource.data.cooldownUntil
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'createdAt', 'reason'])
+            && request.resource.data.status == 'pending'
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.get('reason', '').size() <= 500)
+          // قرار المؤسِّس أو الوكيل: قبول أو رفض (بلا تفاصيل للطالب)
+          || (isHalqaManager(halqaId)
+            && request.resource.data.diff(resource.data)
+                 .affectedKeys().hasOnly(['status', 'decidedAt', 'decidedBy', 'cooldownUntil'])
+            && request.resource.data.decidedBy == request.auth.uid
+            && request.resource.data.status in ['approved', 'rejected']
+            && (request.resource.data.status != 'rejected'
+                || (request.resource.data.cooldownUntil is timestamp
+                    && request.resource.data.cooldownUntil >= request.time + duration.value(7, 'd'))));
+        allow delete: if uid == request.auth.uid || isHalqaManager(halqaId);
+      }
+    }
+
+    /* ----- دعوات الحلقات بالرابط (halqa_invites) -----
+       تُقرأ بالكود فقط (get) لا بالقائمة، حتى لا يستطيع أحد سحب كل الأكواد. */
+    match /halqa_invites/{code} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isHalqaManager(request.resource.data.halqaId)
+        && request.resource.data.keys().hasOnly(
+             ['code', 'halqaId', 'createdBy', 'mode', 'maxUses', 'uses', 'expiresAt', 'revoked', 'createdAt'])
+        && request.resource.data.code == code
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.mode in ['once', 'limited', 'unlimited']
+        && request.resource.data.maxUses is int
+        && request.resource.data.maxUses >= 1
+        && request.resource.data.maxUses <= 1000000
+        && request.resource.data.uses == 0
+        && request.resource.data.revoked == false
+        && (request.resource.data.expiresAt == null || request.resource.data.expiresAt is timestamp)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isSignedIn() && (
+        // استهلاك استخدام واحد
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uses'])
+          && request.resource.data.uses == resource.data.uses + 1
+          && resource.data.revoked == false
+          && resource.data.uses < resource.data.maxUses)
+        // إلغاء الرابط من المؤسِّس/الوكيل
+        || (isHalqaManager(resource.data.halqaId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['revoked'])
+          && request.resource.data.revoked == true));
+      allow delete: if isSignedIn() && isHalqaManager(resource.data.halqaId);
+    }
+
     /* ========================================================
        الافتراضي: كل ما لم يُذكر مغلق
        ======================================================== */
