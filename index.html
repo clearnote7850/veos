@@ -1224,6 +1224,8 @@ onAuth((user, userData) => {
   var B = 92, TILT = 8, VW = 1000, VH = 160;
   var seamPath = document.querySelector('.seam path');
   var seamStroke = document.querySelector('.seam-line path');
+  /* القمة الكحلي: بتبدأ عند تاب الدخول وبتتحرك ناحية التاب النشط (نفس أول نسخة) */
+  var crest = { cx: .72, target: .72, running: false };
 
   var pathData = function (amp, cx) {
     var n = 48, pts = [], i, x, y;
@@ -1245,12 +1247,48 @@ onAuth((user, userData) => {
   var drawSeam = function () {
     if (!seamPath) return;
     var wf = Math.min(1.9, Math.max(1, (window.innerWidth || 390) / 700));
-    var open = pathData(16 * wf, .72);
+    var open = pathData(16 * wf, crest.cx);
     seamPath.setAttribute('d', open + ' L 1000 160 L 0 160 Z');
     if (seamStroke) {
       seamStroke.setAttribute('d', open);
       try { root.style.setProperty('--seam-len', seamStroke.getTotalLength() + 'px'); } catch (e) {}
     }
+  };
+
+  var tabCentre = function (kind) {
+    var el = document.querySelector('.auth-tab[data-tab="' + kind + '"]');
+    if (!el) return .72;
+    var r = el.getBoundingClientRect();
+    if (!r.width) return .72;
+    var cx = (r.left + r.width / 2) / (window.innerWidth || 390);
+    return Math.max(.12, Math.min(.88, cx));
+  };
+
+  var crestStep = function () {
+    var d = crest.target - crest.cx;
+    if (Math.abs(d) < .0006) {
+      crest.cx = crest.target;
+      crest.running = false;
+      drawSeam();
+      return;
+    }
+    crest.cx += d * .085;
+    drawSeam();
+    requestAnimationFrame(crestStep);
+  };
+
+  /* instant = أول تحميل أو حركة مخفّفة؛ غير كده بتزحف بنعومة لنفس مكان التاب */
+  var syncCrest = function (kind, instant) {
+    crest.target = tabCentre(kind || currentTab());
+    if (instant || reduce) {
+      crest.cx = crest.target;
+      crest.running = false;
+      drawSeam();
+      return;
+    }
+    if (crest.running) return;
+    crest.running = true;
+    requestAnimationFrame(crestStep);
   };
 
   var levelFor = function (kind) {
@@ -1272,11 +1310,11 @@ onAuth((user, userData) => {
     root.classList.toggle('is-signup', kind === 'signup');
   };
 
-  drawSeam();
+  syncCrest(currentTab(), true);
   applyLevel();
-  window.addEventListener('resize', function () { drawSeam(); applyLevel(); });  var tabs = document.querySelectorAll('.auth-tab');
+  window.addEventListener('resize', function () { drawSeam(); applyLevel(); syncCrest(); });  var tabs = document.querySelectorAll('.auth-tab');
   for (i = 0; i < tabs.length; i++) {
-    tabs[i].addEventListener('click', function () { setTimeout(applyLevel, 0); });
+    tabs[i].addEventListener('click', function () { setTimeout(function () { applyLevel(); syncCrest(); }, 0); });
   }
   requestAnimationFrame(function () {
     setTimeout(function () { root.classList.add('seam-ready'); }, 80);
