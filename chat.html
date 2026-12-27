@@ -24,6 +24,7 @@
     })();
   </script>
   <link rel="stylesheet" href="css/chat-shared.css">
+  <link rel="stylesheet" href="css/space.css">
   <style>
     /* حالة التحميل والخطأ فقط، قبل بناء الواجهة */
     html, body { margin: 0; height: 100%; }
@@ -136,6 +137,8 @@ html[data-theme="dark"] #csBoot .cnu-loader{color:#fff}
   <div class="cs-root" id="csRoot" dir="rtl"></div>
   <script type="module">
     import { ChatNav } from './js/chat-nav.js';
+    import { SpaceTab } from './js/space-tab.js';
+    import { SpaceCore } from './js/space-core.js';
     /* ==========================================================
        الإعدادات
        ========================================================== */
@@ -268,6 +271,13 @@ html[data-theme="dark"] #csBoot .cnu-loader{color:#fff}
         profile: { open: openProfile },
         startChat: openNewChat
       });
+      // 2ب) تبويب الحلقات: إضافي، ويظهر بجانب تبويبات المحادثات دون تغييرها
+      try {
+        await SpaceCore.init({ db, auth });
+        SpaceTab.start();
+      } catch (err) {
+        console.warn('[chat] الحلقات غير متاحة الآن', err);
+      }
       // 3) الأصوات والإشعارات
       await ChatSound.init({
         onOpen: (chatId) => ChatCore.openChat(chatId)

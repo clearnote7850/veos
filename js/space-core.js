@@ -221,6 +221,7 @@ const S = {
   requests: [],
   mine: [],
   invitations: [],
+  light: false,           // تهيئة خفيفة (بحث فقط) بلا مستمعات قوائم
 };
 
 function stopAll(list) {
@@ -233,11 +234,12 @@ function stopAll(list) {
    6) تهيئة
    ------------------------------------------------------------ */
 
-export function init({ db, auth }) {
+export function init({ db, auth, light = false } = {}) {
   if (S.started) return S.ready;
   if (!db || !auth) throw new SpaceError('invalid', 'تهيئة الحلقات ناقصة: db و auth مطلوبان');
   S.db = db;
   S.auth = auth;
+  S.light = light === true;
   S.started = true;
   S.ready = new Promise((resolve) => {
     let settled = false;
@@ -254,6 +256,7 @@ export function init({ db, auth }) {
         S.user = user;
         loadProfile(user.uid).then(() => {
           emit('auth', user);
+          if (S.light) return;
           subscribeMine();
           subscribeInvitations();
         });

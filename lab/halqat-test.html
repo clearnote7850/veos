@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Halqat 1A — emulator tests</title>
+  <style>
+    body { font-family: ui-monospace, monospace; background: #0f1e33; color: #e8ecf1; padding: 18px; }
+    h1 { font-size: 16px; color: #c9a44a; }
+    pre { white-space: pre-wrap; font-size: 13px; line-height: 1.6; }
+    .p { color: #7fe0a5; }
+    .f { color: #ff9a9a; }
+    .i { color: #9fc7ff; }
+  </style>
+</head>
+<body>
+<h1>Halqat 1A — emulator test run</h1>
+<pre id="out">starting…</pre>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, connectAuthEmulator, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {
+  getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc, deleteDoc,
+  collection, getDocs, query, where, limit,
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { SpaceCore } from '../js/space-core.js';
+
+const out = document.getElementById('out');
+const lines = [];
+const plain = [];
+function log(text, cls = '') {
+  lines.push(cls ? `<span class="${cls}">${text}</span>` : text);
+  plain.push(text);
+  out.innerHTML = lines.join('\n');
+}
+async function report(extra = {}) {
+  try {
+    await fetch('/__result', { method: 'POST', body: JSON.stringify({ pass, fail, text: plain.join('\n'), ...extra }) });
+  } catch (e) { /* لا شيء */ }
+}
+let pass = 0, fail = 0;
+async function step(name, fn) {
+  try {
+    const info = await fn();
+    pass += 1;
+    log(`PASS  ${name}${info ? ' — ' + info : ''}`, 'p');
+  } catch (err) {
+    fail += 1;
+    log(`FAIL  ${name} — ${err?.code || ''} ${err?.message || err}`, 'f');
+  }
+}
+async function expectDeny(name, fn) {
+  try {
+    await fn();
+    fail += 1;
+    log(`FAIL  ${name} — expected denial, but it was allowed`, 'f');
+  } catch (err) {
+    pass += 1;
+    log(`PASS  ${name} — denied (${err?.code || err?.message})`, 'p');
+  }
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(fn, ms = 4000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    const v = await fn();
+    if (v) return v;
+    await sleep(80);
+  }
+  return null;
+}
+
+const app = initializeApp({ apiKey: 'demo-key', authDomain: 'demo-clearnote.firebaseapp.com', projectId: 'demo-clearnote' });
+const auth = getAuth(app);
+const db = getFirestore(app);
+connectAuthEmulator(auth, 'http://127.0.0.1:9098', { disableWarnings: true });
+connectFirestoreEmulator(db, '127.0.0.1', 8088);
+
+const ACCOUNTS = {
+  a: { email: 'a@test.local', pass: 'test1234', name: 'أحمد', username: 'ahmed_test' },
+  b: { email: 'b@test.local', pass: 'test1234', name: 'منى', username: 'mona_test' },
+  c: { email: 'c@test.local', pass: 'test1234', name: 'سيف', username: 'saif_test' },
+};
+const uids = {};
+
+async function ensureAccount(key) {
+  const acc = ACCOUNTS[key];
+  let cred;
+  try {
+    cred = await createUserWithEmailAndPassword(auth, acc.email, acc.pass);
+  } catch (err) {
+    cred = await signInWithEmailAndPassword(auth, acc.email, acc.pass);
+  }
+  uids[key] = cred.user.uid;
+  await setDoc(doc(db, 'users', cred.user.uid), {
+    name: acc.name,
+    role: 'student',
+    isVerified: false,
+    username: acc.username,
+    usernameLower: acc.username,
+    followersCount: 0,
+    followingCount: 0,
+    postsCount: 0,
+  }, { merge: true });
+  return cred.user.uid;
+}
+
+async function as(key) {
+  await signOut(auth);
+  await signInWithEmailAndPassword(auth, ACCOUNTS[key].email, ACCOUNTS[key].pass);
+  await SpaceCore.init({ db, auth });
+  await waitFor(() => (SpaceCore.getMine() ? true : false), 1000);
+  await sleep(150);
+}
+
+async function main() {
+  log('signing in test accounts…', 'i');
+  for (const k of Object.keys(ACCOUNTS)) {
+    await ensureAccount(k);
+  }
+  await as('a');
+  log(`accounts: a=${uids.a} b=${uids.b} c=${uids.c}`, 'i');
+
+  // ---------- 1) إنشاء حلقة عامة ----------
+  let publicId = '';
+  await as('a');
+  await step('create public halqa', async () => {
+    const res = await SpaceCore.createHalqa({ name: 'حلقة التشريح — الفرقة الأولى', desc: 'مراجعة أسبوعية', visibility: 'public' });
+    publicId = res.id;
+    const snap = await getDoc(doc(db, 'halqat', publicId));
+    const d = snap.data();
+    if (!snap.exists()) throw new Error('doc missing');
+    if (d.memberCount !== 1) throw new Error('memberCount ' + d.memberCount);
+    if (!Array.isArray(d.memberUids) || d.memberUids[0] !== uids.a) throw new Error('memberUids wrong');
+    const mem = await getDoc(doc(db, 'halqat', publicId, 'members', uids.a));
+    if (!mem.exists() || mem.data().role !== 'owner') throw new Error('owner member doc wrong');
+    return publicId;
+  });
+
+  // ---------- 2) معاينة من غير عضو ----------
+  await as('b');
+  await step('preview by non-member (get halqa)', async () => {
+    const v = await SpaceCore.getHalqa(publicId);
+    if (v.name.indexOf('التشريح') === -1) throw new Error('name');
+    if (v.isMember) throw new Error('should not be member');
+    return v.name;
+  });
+  await expectDeny('non-member cannot read member list', async () => {
+    await getDocs(collection(db, 'halqat', publicId, 'members'));
+  });
+  await expectDeny('non-member cannot read member doc', async () => {
+    await getDoc(doc(db, 'halqat', publicId, 'members', uids.a));
+  });
+
+  // ---------- 3) انضمام عام ----------
+  await step('B joins public halqa', async () => {
+    await SpaceCore.joinPublic(publicId);
+    const snap = await getDoc(doc(db, 'halqat', publicId));
+    if (snap.data().memberCount !== 2) throw new Error('count ' + snap.data().memberCount);
+    return 'count=2';
+  });
+  await step('member can read member list', async () => {
+    const snap = await getDocs(collection(db, 'halqat', publicId, 'members'));
+    if (snap.size !== 2) throw new Error('size ' + snap.size);
+    return 'size=2';
+  });
+  await expectDeny('cannot join twice', async () => {
+    await SpaceCore.joinPublic(publicId);
+  });
+
+  // ---------- 4) المغادرة ----------
+  await step('B leaves public halqa', async () => {
+    await SpaceCore.leaveHalqa(publicId);
+    const snap = await getDoc(doc(db, 'halqat', publicId));
+    if (snap.data().memberCount !== 1) throw new Error('count ' + snap.data().memberCount);
+    return 'count=1';
+  });
+  await expectDeny('founder cannot leave before transfer', async () => {
+    await as('a');
+    await SpaceCore.leaveHalqa(publicId);
+  });
+
+  // ---------- 5) طلب انتساب: قبول ----------
+  let reqId = '';
+  await as('a');
+  await step('create request-mode halqa', async () => {
+    const res = await SpaceCore.createHalqa({ name: 'حلقة الفسيولوجي', visibility: 'request' });
+    reqId = res.id;
+    return reqId;
+  });
+  await as('b');
+  await step('B sends join request with reason', async () => {
+    await SpaceCore.requestJoin(reqId, 'أذاكر معكم بانتظام');
+    const snap = await getDoc(doc(db, 'halqat', reqId));
+    if (!(snap.data().pendingUids || []).includes(uids.b)) throw new Error('pendingUids');
+    const r = await getDoc(doc(db, 'halqat', reqId, 'requests', uids.b));
+    if (!r.exists() || r.data().status !== 'pending') throw new Error('request doc');
+    return 'pending';
+  });
+  await expectDeny('non-manager cannot read join request', async () => {
+    await as('c');
+    await getDoc(doc(db, 'halqat', reqId, 'requests', uids.b));
+  });
+  await as('a');
+  await step('owner approves request', async () => {
+    await SpaceCore.openHalqa(reqId);
+    await waitFor(() => SpaceCore.getHalqaView()?.id === reqId);
+    await sleep(250);
+    await SpaceCore.approveRequest(reqId, uids.b);
+    await sleep(300);
+    const snap = await getDoc(doc(db, 'halqat', reqId));
+    if (snap.data().memberCount !== 2) throw new Error('count ' + snap.data().memberCount);
+    if ((snap.data().pendingUids || []).includes(uids.b)) throw new Error('pendingUids not cleared');
+    const mem = await getDoc(doc(db, 'halqat', reqId, 'members', uids.b));
+    if (!mem.exists()) throw new Error('member doc missing');
+    const r = await getDoc(doc(db, 'halqat', reqId, 'requests', uids.b));
+    if (r.data().status !== 'approved') throw new Error('request status ' + r.data().status);
+    return 'approved';
+  });
+
+  // ---------- 6) طلب انتساب: رفض + كولداون ----------
+  let rejId = '';
+  await step('create second request-mode halqa', async () => {
+    const res = await SpaceCore.createHalqa({ name: 'حلقة الكيمياء الحيوية', visibility: 'request' });
+    rejId = res.id;
+    return rejId;
+  });
+  await as('b');
+  await step('B requests second halqa', async () => {
+    await SpaceCore.requestJoin(rejId, '');
+    return 'pending';
+  });
+  await as('a');
+  await step('owner rejects request (silent, 7-day cooldown)', async () => {
+    await SpaceCore.rejectRequest(rejId, uids.b);
+    await sleep(200);
+    const r = await getDoc(doc(db, 'halqat', rejId, 'requests', uids.b));
+    const d = r.data();
+    if (d.status !== 'rejected') throw new Error('status ' + d.status);
+    const until = d.cooldownUntil?.toMillis?.() || 0;
+    const days = Math.round((until - Date.now()) / 86400000);
+    if (days < 6 || days > 8) throw new Error('cooldown days ' + days);
+    return `rejected, cooldown ${days}d`;
+  });
+  await as('b');
+  await step('B cannot re-request during cooldown (client blocks)', async () => {
+    try {
+      await SpaceCore.requestJoin(rejId, 'مرة أخرى');
+    } catch (err) {
+      if (String(err.message).indexOf('يوم') === -1) throw new Error('unexpected: ' + err.message);
+      return err.message;
+    }
+    throw new Error('re-request was allowed');
+  });
+
+  // ---------- 7) البحث ----------
+  await step('search finds public halqa by prefix', async () => {
+    const list = await SpaceCore.searchHalqat('حلقة التشر');
+    if (!list.some((x) => x.id === publicId)) throw new Error('not found');
+    return `${list.length} results`;
+  });
+
+  // ---------- 8) دعوة بالرابط ----------
+  let inviteId = '';
+  let code = '';
+  await as('a');
+  await step('create invite-only halqa', async () => {
+    const res = await SpaceCore.createHalqa({ name: 'حلقة النخبة', visibility: 'invite' });
+    inviteId = res.id;
+    await SpaceCore.openHalqa(inviteId);
+    await waitFor(() => SpaceCore.getHalqaView()?.id === inviteId);
+    await sleep(250);
+    return inviteId;
+  });
+  await step('create single-use invite link', async () => {
+    const res = await SpaceCore.createInviteLink(inviteId, { mode: 'once', maxUses: 1, days: 7 });
+    code = res.code;
+    const snap = await getDoc(doc(db, 'halqa_invites', code));
+    if (!snap.exists()) throw new Error('invite doc missing');
+    return res.url;
+  });
+  await as('c');
+  await expectDeny('invite-only halqa is not in search', async () => {
+    const list = await SpaceCore.searchHalqat('حلقة النخ');
+    if (list.some((x) => x.id === inviteId)) throw new Error('visible in search');
+    throw Object.assign(new Error('hidden'), { code: 'hidden' });
+  });
+  await step('C joins via invite code', async () => {
+    await SpaceCore.joinWithCode(code);
+    const snap = await getDoc(doc(db, 'halqat', inviteId));
+    if (snap.data().memberCount !== 2) throw new Error('count ' + snap.data().memberCount);
+    const inv = await getDoc(doc(db, 'halqa_invites', code));
+    if (inv.data().uses !== 1) throw new Error('uses ' + inv.data().uses);
+    return 'count=2 uses=1';
+  });
+  await as('b');
+  await expectDeny('single-use link cannot be used again', async () => {
+    await SpaceCore.joinWithCode(code);
+  });
+
+  // ---------- 9) دعوة بالاسم ----------
+  let nameInvId = '';
+  await as('a');
+  await step('create third halqa for name invite', async () => {
+    const res = await SpaceCore.createHalqa({ name: 'حلقة الباثولوجي', visibility: 'invite' });
+    nameInvId = res.id;
+    await SpaceCore.openHalqa(nameInvId);
+    await waitFor(() => SpaceCore.getHalqaView()?.id === nameInvId);
+    await sleep(250);
+    return nameInvId;
+  });
+  await step('find user by handle', async () => {
+    const list = await SpaceCore.findUsersByHandle('@mona_test');
+    if (!list.length || list[0].uid !== uids.b) throw new Error('not found');
+    return list[0].username;
+  });
+  await step('owner invites B by name', async () => {
+    await SpaceCore.inviteByHandle(nameInvId, uids.b);
+    const snap = await getDoc(doc(db, 'users', uids.b, 'halqaInvites', nameInvId));
+    if (!snap.exists() || snap.data().status !== 'pending') throw new Error('invite doc');
+    return 'pending';
+  });
+  await as('b');
+  await step('B accepts the invitation', async () => {
+    await SpaceCore.acceptInvitation(nameInvId);
+    const snap = await getDoc(doc(db, 'halqat', nameInvId));
+    if (snap.data().memberCount !== 2) throw new Error('count ' + snap.data().memberCount);
+    const inv = await getDoc(doc(db, 'users', uids.b, 'halqaInvites', nameInvId));
+    if (inv.data().status !== 'accepted') throw new Error('invite status ' + inv.data().status);
+    return 'joined';
+  });
+
+  // ---------- 10) منع العبث ----------
+  await expectDeny('cannot add yourself to another halqa without invite', async () => {
+    const ref = doc(db, 'halqat', inviteId);
+    const snap = await getDoc(ref);
+    await updateDoc(ref, {
+      memberUids: [...snap.data().memberUids, uids.b],
+      memberCount: snap.data().memberCount + 1,
+      updatedAt: new Date(),
+    });
+  });
+  await expectDeny('cannot change another halqa name', async () => {
+    await updateDoc(doc(db, 'halqat', publicId), { name: 'مسروقة', searchName: 'مسروقة', updatedAt: new Date() });
+  });
+  await expectDeny('cannot create halqa with someone else as owner', async () => {
+    await setDoc(doc(db, 'halqat', 'forged_' + Date.now()), {
+      name: 'مزيفة', searchName: 'مزيفة', desc: '', photo: '', visibility: 'public',
+      ownerUid: uids.a, ownerName: 'x', memberUids: [uids.a], memberCount: 1,
+      pendingUids: [], admins: [], inviteCodes: [], whoCanWrite: 'all',
+      status: 'active', createdAt: new Date(), updatedAt: new Date(),
+    });
+  });
+  await expectDeny('cannot list every invite code', async () => {
+    await getDocs(query(collection(db, 'halqa_invites'), limit(10)));
+  });
+  await step('invite code is readable by its own id', async () => {
+    const inv = await SpaceCore.readInvite(code);
+    if (!inv || inv.halqaId !== inviteId) throw new Error('readInvite failed');
+    return inv.mode;
+  });
+
+  log(`\nRESULT: ${pass} passed, ${fail} failed`, fail ? 'f' : 'p');
+  document.title = fail ? `FAIL ${fail}` : `OK ${pass}`;
+  window.__testDone = { pass, fail };
+  await report();
+}
+
+main().catch((err) => {
+  log('CRASH ' + (err?.stack || err), 'f');
+  document.title = 'CRASH';
+  window.__testDone = { pass, fail, crash: String(err) };
+  report({ crash: String(err) });
+});
+</script>
+</body>
+</html>

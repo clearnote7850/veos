@@ -743,3 +743,33 @@ html[data-theme="dark"] .sp-chip--warn { background: #3a2a12; color: #e6c88a; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ============================================================
+   تبويب «الحلقات» داخل صفحة الدردشات (js/space-tab.js)
+   ------------------------------------------------------------
+   طبقة تغطي صفحة الدردشات وتعرض الحلقات، والتبويب نفسه يأخذ شكل
+   تبويبات المحادثات تماماً (نفس المقاسات والحركة) عبر cs-tab.
+   ============================================================ */
+.sp-embed {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--sp-bg);
+}
+.sp-embed[hidden] { display: none; }
+.sp-embed__host { min-height: 100%; }
+
+/* على الهاتف شريط التنقل السفلي يبقى ظاهراً فوق الطبقة، فنترك له مساحة */
+@media (max-width: 899px) {
+  .sp-embed { padding-bottom: calc(var(--cnu-bar-h, 60px) + 20px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 900px) {
+  .sp-embed { padding-inline-start: calc(var(--cnu-rail-w, 84px) + 12px); }
+}
+
+/* حالة التبويب المفتوح: نفس شكل .cs-tab.is-active في تبويبات المحادثات */
+.cs-tab--space.is-open { color: var(--cs-text); font-weight: 700; }
+.cs-tab--space.is-open::after { transform: scaleX(1); }

@@ -266,7 +266,10 @@ function halqaCard(view, { showJoin = false } = {}) {
           ? h('span', { class: 'sp-chip sp-chip--navy' }, 'انضم مباشرة')
           : null)),
     h('span', { class: 'sp-halqa__go' }, icon('chevron')));
-  card.addEventListener('click', () => { location.href = `halqa.html?c=${encodeURIComponent(view.id)}`; });
+  card.addEventListener('click', () => {
+    if (typeof U.opts.onOpenHalqa === 'function') { U.opts.onOpenHalqa(view.id); return; }
+    location.href = `halqa.html?c=${encodeURIComponent(view.id)}`;
+  });
   return card;
 }
 
@@ -275,6 +278,7 @@ function inviteCard(inv) {
   const declineBtn = h('button', { class: 'sp-btn sp-btn--sm sp-btn--ghost', type: 'button' }, 'تجاهل');
   acceptBtn.addEventListener('click', action(acceptBtn, async () => {
     await SpaceCore.acceptInvitation(inv.halqaId);
+    if (typeof U.opts.onOpenHalqa === 'function') { U.opts.onOpenHalqa(inv.halqaId); return; }
     location.href = `halqa.html?c=${encodeURIComponent(inv.halqaId)}`;
   }));
   declineBtn.addEventListener('click', action(declineBtn, async () => {
@@ -308,9 +312,13 @@ function renderDirectory() {
   const mineSection = h('section', { class: 'sp-section' });
   const foundSection = h('section', { class: 'sp-section' });
 
+  const backEl = U.opts.embedded
+    ? h('button', { class: 'sp-back', type: 'button', onclick: () => U.opts.onBack && U.opts.onBack() }, icon('back'), 'الدردشات')
+    : h('a', { class: 'sp-back', href: 'chat.html' }, icon('back'), 'الدردشات');
+
   const page = h('div', { class: 'sp-page' },
     h('header', { class: 'sp-topbar' },
-      h('a', { class: 'sp-back', href: 'chat.html' }, icon('back'), 'الدردشات'),
+      backEl,
       h('h1', { text: 'الحلقات' }),
       newBtn),
     h('div', { class: 'sp-search' }, icon('search'), searchInput),
@@ -500,6 +508,7 @@ function openCreateSheet() {
       visibility,
     });
     sheet.close();
+    if (typeof U.opts.onOpenHalqa === 'function') { U.opts.onOpenHalqa(id); return; }
     location.href = `halqa.html?c=${encodeURIComponent(id)}`;
   }));
 
@@ -529,9 +538,13 @@ function renderHalqa(force = false) {
   U.sig = sig;
   root.replaceChildren();
 
+  const backEl = U.opts.embedded
+    ? h('button', { class: 'sp-back', type: 'button', onclick: () => U.opts.onBack && U.opts.onBack() }, icon('back'), 'الحلقات')
+    : h('a', { class: 'sp-back', href: 'halqat.html' }, icon('back'), 'الحلقات');
+
   const page = h('div', { class: 'sp-page' },
     h('header', { class: 'sp-topbar' },
-      h('a', { class: 'sp-back', href: 'halqat.html' }, icon('back'), 'الحلقات'),
+      backEl,
       h('h1', { text: view ? view.name : 'الحلقة' })));
 
   root.append(page);
@@ -571,7 +584,8 @@ function renderCover(view, opts = {}) {
       if (!ok) return;
       try {
         await SpaceCore.leaveHalqa(view.id);
-        location.href = 'halqat.html';
+        if (typeof U.opts.onBack === 'function') U.opts.onBack();
+        else location.href = 'halqat.html';
       } catch (err) {
         toast('danger', errText(err));
       }
@@ -1114,7 +1128,7 @@ export async function mount(root, opts = {}) {
     return;
   }
   // halqa
-  renderHalqa();
+  renderHalqa(true);
   if (opts.halqaId) SpaceCore.openHalqa(opts.halqaId);
 }
 

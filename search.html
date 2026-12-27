@@ -45,6 +45,16 @@ body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",T
 }
 .row-user{font-size:12.5px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty{text-align:center;opacity:.65;padding:30px 0;font-size:14px}
+/* تبويبا البحث: المستخدمون / الحلقات */
+.tabs{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:14px;background:#e9eef5;border:1px solid #dde3ec}
+@media(prefers-color-scheme:dark){.tabs{background:#161b23;border-color:#242b36}}
+.tab{flex:1 1 0;min-height:38px;border:0;border-radius:11px;background:transparent;color:#41506b;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s ease,color .15s ease}
+@media(prefers-color-scheme:dark){.tab{color:#a9b6cf}}
+.tab.is-on{background:#fff;color:#171a20;box-shadow:0 1px 3px rgba(21,39,65,.10)}
+@media(prefers-color-scheme:dark){.tab.is-on{background:#232b38;color:#eef2f8}}
+.tab:focus-visible{outline:2px solid #4f8cff;outline-offset:2px}
+.row-desc{font-size:12.5px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar--square{border-radius:14px}
 </style>
 <link rel="stylesheet" href="css/ui.css">
 <script src="js/ui.js" defer></script>
@@ -152,6 +162,10 @@ body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",T
     <a class="back" href="chat.html">رجوع</a>
     <h1>إضافة محادثة جديدة</h1>
   </header>
+  <div class="tabs" role="tablist" aria-label="نوع البحث">
+    <button id="tabUsers" class="tab is-on" type="button" role="tab" aria-selected="true">المستخدمون</button>
+    <button id="tabHalqat" class="tab" type="button" role="tab" aria-selected="false">الحلقات</button>
+  </div>
   <div class="search-box">
     <input id="q" type="search" maxlength="80" placeholder="ابحث بالاسم أو اسم المستخدم أو البريد أو رقم الهاتف" autocomplete="off" autocapitalize="off" spellcheck="false">
   </div>
@@ -163,6 +177,7 @@ body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",T
 </main>
 <script type="module">
 import { auth, db, searchUsers, getSuggestedUsers } from './shared.js';
+import { SpaceCore } from './js/space-core.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
@@ -170,6 +185,10 @@ const LOGIN_PAGE = 'index.html';
 const SEARCH_MAX = 20;
 const SUGGEST_COUNT = 2;
 const ROLE_LABELS = Object.freeze({ student: 'Student', ta: 'TA', doctor: 'Doctor', admin: 'Admin' });
+
+const tabUsers = document.getElementById('tabUsers');
+const tabHalqat = document.getElementById('tabHalqat');
+let mode = 'users';          // users | halqat
 
 const input = document.getElementById('q');
 const hintEl = document.getElementById('hint');
@@ -186,9 +205,37 @@ let opening = false;
 onAuthStateChanged(auth, (user) => {
   if (!user) { location.replace(LOGIN_PAGE); return; }
   me = user;
-  showSuggestions();
+  // تهيئة خفيفة: البحث في الحلقات فقط، بلا مستمعات قوائم
+  SpaceCore.init({ db, auth, light: true }).catch((err) => console.warn('[search] space init', err));
+  runSearch(input.value);
   input.focus();
 });
+
+/* ---------- تبديل نوع البحث: المستخدمون / الحلقات ---------- */
+function setMode(next) {
+  if (mode === next) return;
+  mode = next;
+  const onUsers = mode === 'users';
+  tabUsers.classList.toggle('is-on', onUsers);
+  tabHalqat.classList.toggle('is-on', !onUsers);
+  tabUsers.setAttribute('aria-selected', onUsers ? 'true' : 'false');
+  tabHalqat.setAttribute('aria-selected', onUsers ? 'false' : 'true');
+  input.value = '';
+  input.placeholder = onUsers
+    ? 'ابحث بالاسم أو اسم المستخدم أو البريد أو رقم الهاتف'
+    : 'ابحث باسم الحلقة';
+  hintEl.textContent = onUsers
+    ? 'اكتب حرفين على الأقل للبحث بالاسم أو اسم المستخدم أو رقم الهاتف أو البريد.'
+    : 'اكتب أول حروف اسم الحلقة. الحلقات الخاصة بالدعوة لا تظهر في البحث.';
+  clearResults();
+  emptyEl.hidden = true;
+  setStatus('');
+  setTitle('');
+  if (onUsers) showSuggestions(); else showHalqat('');
+  input.focus();
+}
+tabUsers.addEventListener('click', () => setMode('users'));
+tabHalqat.addEventListener('click', () => setMode('halqat'));
 
 function setStatus(text) {
   statusEl.textContent = String(text || '');
@@ -303,6 +350,90 @@ async function showSuggestions() {
   list.forEach((u) => resultsEl.append(rowNode(toInfo(u))));
 }
 
+/* ---------- الحلقات ---------- */
+const VIS_LABEL = { public: 'عامة', invite: 'بالدعوة', request: 'بطلب انتساب' };
+
+function halqaRow(h) {
+  const li = document.createElement('li');
+  li.className = 'row';
+  li.tabIndex = 0;
+  li.setAttribute('role', 'button');
+  li.setAttribute('aria-label', `فتح ${h.name}`);
+
+  const avatar = document.createElement('span');
+  avatar.className = 'avatar avatar--square';
+  if (h.photo) {
+    const img = document.createElement('img');
+    img.src = h.photo;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => { img.remove(); avatar.textContent = initialOf(h.name); });
+    avatar.append(img);
+  } else {
+    avatar.textContent = initialOf(h.name);
+  }
+
+  const main = document.createElement('span');
+  main.className = 'row-main';
+  const nameRow = document.createElement('span');
+  nameRow.className = 'row-name';
+  nameRow.append(spanEl('row-title', h.name));
+  nameRow.append(spanEl('chip', VIS_LABEL[h.visibility] || 'عامة'));
+  if (h.isMember) nameRow.append(spanEl('chip chip-doctor', 'عضو'));
+  main.append(nameRow);
+  main.append(spanEl('row-desc', h.desc || `${h.memberCount || 0} عضو`));
+
+  li.append(avatar, main);
+  const open = () => { location.href = `halqa.html?c=${encodeURIComponent(h.id)}`; };
+  li.addEventListener('click', open);
+  li.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
+  return li;
+}
+
+async function showHalqat(raw) {
+  if (!me) return;
+  const token = ++seq;
+  clearResults();
+  emptyEl.hidden = true;
+  const q = String(raw || '').trim();
+  setTitle(q ? 'نتائج البحث' : 'حلقاتي');
+  setStatus(q ? 'جارٍ البحث…' : '');
+  hintEl.hidden = !!q;
+
+  let list = [];
+  try {
+    if (q) {
+      if (q.length < 2) { setTitle(''); setStatus(''); hintEl.hidden = false; return; }
+      list = await SpaceCore.searchHalqat(q, SEARCH_MAX);
+    } else {
+      list = (SpaceCore.getMine() || []).slice(0, SEARCH_MAX);
+      if (!list.length) {
+        const all = await SpaceCore.browseHalqat(SEARCH_MAX);
+        list = all;
+        setTitle('حلقات متاحة');
+      }
+    }
+  } catch (err) {
+    if (token !== seq) return;
+    console.warn('[search] halqat failed', err);
+    setStatus(err?.code === 'permission-denied'
+      ? 'تعذّر تحميل الحلقات. لم تُنشر قواعد Firestore الجديدة بعد.'
+      : 'تعذّر تحميل الحلقات، تحقق من الاتصال');
+    return;
+  }
+  if (token !== seq) return;
+  setStatus('');
+  if (!list.length) {
+    emptyEl.textContent = q ? 'لا توجد حلقة بهذا الاسم' : 'لا توجد حلقات بعد';
+    emptyEl.hidden = false;
+    return;
+  }
+  list.forEach((h) => resultsEl.append(halqaRow(h)));
+}
+
 /** يفتح المحادثة دون كتابة: موجودة ينتقل بـ ?chat، وغير موجودة ينتقل بـ ?to */
 async function openWith(otherUid) {
   if (!me || opening || !otherUid || otherUid === me.uid) return;
@@ -328,6 +459,7 @@ async function openWith(otherUid) {
 
 async function runSearch(raw) {
   const q = String(raw || '').trim();
+  if (mode === 'halqat') { showHalqat(q); return; }
   if (!q) {
     showSuggestions();
     return;
@@ -388,6 +520,7 @@ input.addEventListener('search', () => {
     runSearch('');
   }
 });
+window.addEventListener('pageshow', () => { if (mode === 'halqat' && !input.value) showHalqat(''); });
 </script>
 </body>
 </html>
