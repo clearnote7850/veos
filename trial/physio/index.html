@@ -57,6 +57,16 @@ h1{font-size:27px;line-height:1.35;margin:8px 0 6px;font-weight:800;letter-spaci
 .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .tab.lock{opacity:.55}
 
+/* ---------- chapter index ---------- */
+.index{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0 4px;box-shadow:var(--sh)}
+.ih{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ix{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card2);border-radius:10px;
+  padding:8px 9px;font-family:var(--fa);font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:start;line-height:1.35}
+.ix b{font-family:var(--fe);color:var(--gold);font-size:11.5px;font-weight:800;flex:0 0 auto}
+.ix:active{background:#eee6f5}
+@media (max-width:420px){.igrid{grid-template-columns:1fr}.ix{font-size:13px}}
+
 /* ---------- section card ---------- */
 .sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);
   margin:14px 0;overflow:hidden;scroll-margin-top:66px}
@@ -210,6 +220,11 @@ b.en.speaking{background:var(--navy);color:#fff;border-radius:4px}
     <button class="tab on" data-ch="0">1 · الدم وسوائل الجسم</button>
     <button class="tab lock" data-ch="1">2 · الجهاز العصبي المركزي 🔒</button>
     <button class="tab lock" data-ch="2">3 · الجهاز العصبي المستقل 🔒</button>
+  </div>
+
+  <div class="index">
+    <div class="ih">الفصل كله في نظرة — دوس على أي نقطة</div>
+    <div class="igrid"><button class="ix" data-go="s1"><b>01</b> الدم</button><button class="ix" data-go="s2"><b>02</b> خواص الدم</button><button class="ix" data-go="s3"><b>03</b> حجم الدم</button><button class="ix" data-go="s4"><b>04</b> البلازما</button><button class="ix" data-go="s5"><b>05</b> كرات الدم الحمراء</button><button class="ix" data-go="s6"><b>06</b> تكوين الدم</button><button class="ix" data-go="s7"><b>07</b> الهيموجلوبين</button><button class="ix" data-go="s8"><b>08</b> PCV والفهارس</button><button class="ix" data-go="s9"><b>09</b> ESR</button><button class="ix" data-go="s10"><b>10</b> الأنيميا</button><button class="ix" data-go="s11"><b>11</b> كرات الدم البيضاء</button><button class="ix" data-go="s12"><b>12</b> المناعة</button><button class="ix" data-go="s13"><b>13</b> الصفائح</button><button class="ix" data-go="s14"><b>14</b> التجلط</button><button class="ix" data-go="s15"><b>15</b> النزف والتحاليل</button><button class="ix" data-go="s16"><b>16</b> الطحال</button><button class="ix" data-go="s17"><b>17</b> فصائل الدم</button><button class="ix" data-go="s18"><b>18</b> سوائل الجسم</button></div>
   </div>
 
   
