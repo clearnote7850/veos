@@ -1231,9 +1231,10 @@ function renderMessagesTab(view) {
   const input = h('textarea', {
     class: 'sp-input',
     rows: '1',
-    placeholder: 'اكتب رسالة…  استخدم @الاسم للإشارة',
+    placeholder: 'اكتب رسالة…',
+    title: 'استخدم @الاسم للإشارة إلى عضو',
     maxlength: String(MSG_LIMITS.TEXT_MAX),
-    'aria-label': 'نص الرسالة',
+    'aria-label': 'نص الرسالة — استخدم @الاسم للإشارة إلى عضو',
   });
   input.value = U.draft || '';
   input.addEventListener('input', () => { U.draft = input.value; });
