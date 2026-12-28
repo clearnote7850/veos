@@ -961,20 +961,28 @@ function finish(){
 if(host)render();
 
 /* ---- sentence audio: tap a sentence, or select a range and play it in order ---- */
-var one=new Audio(),pl=[],pi=-1,curS=null;
-function hiOff(){if(curS){curS.classList.remove('playing');curS=null}}
+var one=new Audio(),pl=[],pi=-1,curS=null,wd=null;
+function hiOff(){clearTimeout(wd);if(curS){curS.classList.remove('playing');curS=null}}
+function nextUp(){if(pi+1<pl.length)playSeq(pl,pi+1);else hiOff()}
 function playSeq(list,idx){
-  pl=list;pi=idx;
+  pl=list;pi=idx;clearTimeout(wd);
   if(pi>=pl.length){hiOff();return}
   hiOff(); curS=pl[pi]; curS.classList.add('playing');
-  one.src=curS.getAttribute('data-a');
-  var pr=one.play(); if(pr&&pr.catch)pr.catch(function(){});
+  var src=curS.getAttribute('data-a');
+  if(!src){nextUp();return}
+  one.src=src;
+  var pr=one.play();
+  if(pr&&pr.catch)pr.catch(function(){nextUp()});
+  wd=setTimeout(function(){if(curS&&one.paused&&one.currentTime===0)nextUp()},9000);
 }
-one.addEventListener('ended',function(){playSeq(pl,pi+1)});
-one.addEventListener('error',function(){playSeq(pl,pi+1)});
+one.addEventListener('playing',function(){clearTimeout(wd)});
+one.addEventListener('timeupdate',function(){if(one.currentTime>0)clearTimeout(wd)});
+one.addEventListener('ended',function(){nextUp()});
+one.addEventListener('error',function(){nextUp()});
 document.addEventListener('click',function(e){
   var t=e.target; while(t&&t!==document.body&&!(t.classList&&t.classList.contains('s')))t=t.parentElement;
   if(!t||t===document.body)return;
+  if(!t.getAttribute('data-a'))return;
   var sel=window.getSelection(); if(sel&&!sel.isCollapsed&&String(sel).trim().length>1)return;
   playSeq([t],0);
 });
@@ -982,7 +990,7 @@ var selBtn=$('#selplay'),selTimer=null;
 function selSents(){
   var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount)return [];
   var out=[],all=$$('.s');
-  for(var i=0;i<all.length;i++){try{if(sel.containsNode(all[i],true))out.push(all[i])}catch(x){}}
+  for(var i=0;i<all.length;i++){if(!all[i].getAttribute('data-a'))continue;try{if(sel.containsNode(all[i],true))out.push(all[i])}catch(x){}}
   return out;
 }
 document.addEventListener('selectionchange',function(){
