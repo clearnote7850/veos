@@ -795,6 +795,21 @@ html[data-theme="dark"] .sp-chip--warn { background: #3a2a12; color: #e6c88a; }
 .sp-attach-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-attach-voice { display: flex; align-items: center; gap: 8px; }
 .sp-attach-voice audio { max-width: 220px; height: 32px; }
+/* مشغّل الرسالة الصوتية */
+.sp-voice { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+.sp-voice__play {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  border: 0; cursor: pointer; display: grid; place-items: center;
+  background: var(--sp-navy, #152741); color: #fff;
+}
+.sp-voice__play svg { width: 18px; height: 18px; }
+.sp-react--add svg { width: 18px; height: 18px; }
+.sp-voice__bar {
+  position: relative; flex: 1 1 auto; height: 6px; border-radius: 999px;
+  background: rgba(21, 39, 65, .16); overflow: hidden; display: block;
+}
+.sp-voice__fill { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--sp-gold, #c9a44a); transition: width .2s linear; }
+.sp-voice__time { flex: 0 0 auto; min-width: 38px; text-align: center; font-size: 12px; unicode-bidi: isolate; font-weight: 700; color: var(--sp-muted, #5b6b82); font-variant-numeric: tabular-nums; }
 .sp-msg__actions { display: flex; gap: 2px; opacity: 0; transition: opacity 140ms var(--sp-ease); }
 .sp-msg:hover .sp-msg__actions, .sp-msg:focus-within .sp-msg__actions { opacity: 1; }
 @media (hover: none) { .sp-msg__actions { opacity: 1; } }

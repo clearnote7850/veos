@@ -1488,7 +1488,7 @@ export const SpaceCore = Object.freeze({
   init,
   on,
   constants: Object.freeze({
-    SPACE_LIMITS, HALQA_VIS, HALQA_STATUS, MEMBER_ROLE, INVITE_MODE,
+    SPACE_LIMITS, HALQA_VIS, HALQA_STATUS, MEMBER_ROLE, INVITE_MODE, HALQA_MSG_LIMITS,
   }),
 
   // قراءة

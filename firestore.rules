@@ -267,10 +267,16 @@ service cloud.firestore {
     function isValidHalqaAttachment(a) {
       return a is map
         && a.get('kind', '') in ['image', 'video', 'audio', 'pdf', 'file']
-        && a.get('url', '').matches('^https://res[.]cloudinary[.]com/nopxs3zt/')
+        && a.get('url', '').matches('https://res.cloudinary.com/nopxs3zt/.*')
         && a.get('name', '').size() <= 200
         && ((a.get('kind', '') == 'video' && a.get('size', 0) <= 104857600)
             || (a.get('kind', '') != 'video' && a.get('size', 0) <= 52428800));
+    }
+    function isValidHalqaVoice(v) {
+      return v is map
+        && v.get('url', '').matches('https://res.cloudinary.com/nopxs3zt/.*')
+        && v.get('durationMs', 0) <= 182000
+        && v.get('size', 0) <= 52428800;
     }
     // الكتم: يقرأ ويتفاعل، ولا يكتب حتى ينتهي الوقت
     function halqaMuted(id) {
@@ -913,6 +919,9 @@ service cloud.firestore {
           && (!('attachment' in request.resource.data)
               || request.resource.data.attachment == null
               || isValidHalqaAttachment(request.resource.data.attachment))
+          && (!('voice' in request.resource.data)
+              || request.resource.data.voice == null
+              || isValidHalqaVoice(request.resource.data.voice))
           && canWriteHalqa(halqaId);
         allow update: if isHalqaMember(halqaId) && (
           // تعديل المرسل لنصه خلال ١٥ دقيقة

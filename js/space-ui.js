@@ -57,6 +57,11 @@ const ICONS = {
   send: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z',
   reply: 'M9 17l-5-5 5-5M4 12h11a5 5 0 0 1 5 5v2',
   edit: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z',
+  forward: 'M15 17l5-5-5-5M20 12H9a5 5 0 0 0-5 5v2',
+  mic: 'M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zM19 11a7 7 0 0 1-14 0M12 18v4M8 22h8',
+  play: 'M6 4l14 8-14 8z',
+  pause: 'M8 4h4v16H8zM16 4h4v16h-4z',
+  smile: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
 };
 
 function icon(name, cls = '') {
@@ -453,7 +458,7 @@ function openCreateSheet() {
     photoState.textContent = 'جارٍ الرفع…';
     photoBtn.disabled = true;
     try {
-      const { uploadChatImage } = await import('./shared.js');
+      const { uploadChatImage } = await import('../shared.js');
       photoUrl = await uploadChatImage(file);
       photoState.textContent = 'تم رفع الصورة';
     } catch (err) {
@@ -702,6 +707,25 @@ function renderOverview(view) {
   }
   wrap.append(rows);
 
+  if (view.isManager) {
+    const modes = [
+      { id: 'all', label: 'كل الأعضاء يكتبون' },
+      { id: 'admins', label: 'الوكلاء فقط يكتبون' },
+    ];
+    const current = view.whoCanWrite || 'all';
+    const row = h('div', { class: 'sp-card', style: 'padding:12px 14px;margin-top:12px' },
+      h('div', { style: 'font-weight:800;font-size:13.5px;margin-bottom:8px', text: 'من يكتب في الحلقة' }),
+      h('div', { class: 'sp-choices' }, ...modes.map((mo) => {
+        const input = h('input', { type: 'radio', name: 'sp-who', value: mo.id, checked: mo.id === current });
+        input.addEventListener('change', async () => {
+          try { await SpaceCore.setWhoCanWrite(view.id, mo.id); } catch (err) { toast('danger', errText(err)); }
+        });
+        return h('label', { class: `sp-choice ${mo.id === current ? 'is-on' : ''}`.trim(), style: 'padding:9px 12px' },
+          input, h('span', { class: 'sp-choice__body' }, h('span', { class: 'sp-choice__title', text: mo.label })));
+      })));
+    wrap.append(row);
+  }
+
   if (!view.isMember) {
     wrap.append(h('div', { class: 'sp-note', style: 'margin-top:12px' },
       view.visibility === HALQA_VIS.INVITE
@@ -739,10 +763,38 @@ function renderMembers(view) {
       h('span', { class: 'sp-row__end' },
         m.role === MEMBER_ROLE.OWNER ? h('span', { class: 'sp-chip sp-chip--gold', text: 'المؤسِّس' })
           : m.role === MEMBER_ROLE.ADMIN ? h('span', { class: 'sp-chip sp-chip--navy', text: 'وكيل' })
-            : null)));
+            : null,
+        view.isManager && m.uid !== U.uid ? muteButton(view, m) : null)));
   }
   wrap.append(card);
   return wrap;
+}
+
+function muteButton(view, member) {
+  const btn = h('button', { class: 'sp-btn sp-btn--sm sp-btn--ghost', type: 'button', title: 'كتم' }, icon('lock'));
+  btn.addEventListener('click', () => {
+    const options = [
+      { label: 'كتم ساعة', mode: '1h' },
+      { label: 'كتم ٢٤ ساعة', mode: '24h' },
+      { label: 'كتم دائم', mode: 'forever' },
+      { label: 'رفع الكتم', mode: null },
+    ].map((o) => {
+      const b = h('button', { class: 'sp-btn sp-btn--ghost', type: 'button', style: 'justify-content:flex-start' }, o.label);
+      b.addEventListener('click', action(b, async () => {
+        await SpaceCore.muteHalqaMember(view.id, member.uid, o.mode);
+        sheet.close();
+      }));
+      return b;
+    });
+    const sheet = openSheet({
+      title: `كتم ${member.name}`,
+      body: h('div', null,
+        h('div', { class: 'sp-note', style: 'margin-bottom:12px' },
+          'المكتوم يقرأ ويتفاعل، ولا يكتب حتى ينتهي الكتم. يُسجَّل القرار في سجل القرارات.'),
+        h('div', { class: 'sp-choices' }, ...options)),
+    });
+  });
+  return btn;
 }
 
 function renderRequestsTab(view) {
@@ -852,13 +904,38 @@ function renderInvitesTab(view) {
 
 const MSG_LIMITS = SpaceCore.constants?.HALQA_MSG_LIMITS || {
   TEXT_MAX: 4000, EDIT_WINDOW_MS: 15 * 60 * 1000, VIDEO_MAX: 104857600, OTHER_MAX: 52428800,
+  VOICE_MAX_MS: 180000,
 };
 
 const clockFmt = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit' });
 const fmtClock = (ms) => (ms ? clockFmt.format(new Date(ms)) : '');
+const arDigits = (v) => String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
 
 function msgById(id) {
   return (U.messages || []).find((m) => m.id === id) || null;
+}
+
+/** مشغّل تسجيل صوتي بسيط: زر تشغيل + المدة، بدل عناصر المتصفح الافتراضية */
+function voicePlayer(voice) {
+  const total = Math.max(0, Math.round((voice.durationMs || 0) / 1000));
+  const audio = h('audio', { preload: 'metadata', src: voice.url, style: 'display:none' });
+  const label = h('span', { class: 'sp-voice__time', dir: 'ltr', text: arDigits(`${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`) });
+  const playBtn = h('button', { class: 'sp-voice__play', type: 'button', 'aria-label': 'تشغيل التسجيل' }, icon('play'));
+  const bar = h('span', { class: 'sp-voice__bar' }, h('span', { class: 'sp-voice__fill', style: 'width:0%' }));
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) { audio.play().catch(() => toast('danger', 'تعذّر تشغيل التسجيل')); }
+    else audio.pause();
+  });
+  audio.addEventListener('play', () => { playBtn.innerHTML = icon('pause').innerHTML; });
+  audio.addEventListener('pause', () => { playBtn.innerHTML = icon('play').innerHTML; });
+  audio.addEventListener('ended', () => { playBtn.innerHTML = icon('play').innerHTML; bar.firstChild.style.width = '0%'; });
+  audio.addEventListener('timeupdate', () => {
+    const d = audio.duration || total || 1;
+    bar.firstChild.style.width = `${Math.min(100, (audio.currentTime / d) * 100)}%`;
+    const left = Math.max(0, Math.round((audio.duration || total) - audio.currentTime));
+    label.textContent = arDigits(`${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`);
+  });
+  return h('div', { class: 'sp-voice' }, playBtn, bar, label, audio);
 }
 
 function messageNode(view, m) {
@@ -893,9 +970,7 @@ function messageNode(view, m) {
     }
   }
   if (m.voice?.url) {
-    bubble.append(h('div', { class: 'sp-attach-voice' },
-      h('audio', { controls: '', preload: 'none', src: m.voice.url }),
-      h('span', { class: 'sp-chip', text: `${Math.round((m.voice.durationMs || 0) / 1000)} ث` })));
+    bubble.append(voicePlayer(m.voice));
   }
   if (m.text) bubble.append(h('div', { text: m.text }));
 
@@ -911,7 +986,7 @@ function messageNode(view, m) {
     reacts.append(h('span', { class: `sp-react ${mineR ? 'is-on' : ''}`.trim(), title: mineR ? 'تفاعلك' : '' },
       r.emoji, h('span', { text: '' })));
   }
-  const addReact = h('button', { class: 'sp-react', type: 'button', title: 'تفاعل' }, '🙂+');
+  const addReact = h('button', { class: 'sp-react sp-react--add', type: 'button', title: 'تفاعل', 'aria-label': 'تفاعل' }, icon('smile'));
   addReact.addEventListener('click', async () => {
     const emoji = await pickEmoji();
     if (!emoji) return;
@@ -939,6 +1014,9 @@ function messageNode(view, m) {
     editBtn.addEventListener('click', () => startEdit(m));
     actions.append(editBtn);
   }
+  const fwdBtn = h('button', { type: 'button', title: 'إعادة توجيه', 'aria-label': 'إعادة توجيه' }, icon('forward'));
+  fwdBtn.addEventListener('click', () => openForwardSheet(view, m));
+  actions.append(fwdBtn);
   if (mine || view.isManager) {
     const delBtn = h('button', { type: 'button', title: 'حذف', 'aria-label': 'حذف' }, icon('x'));
     delBtn.addEventListener('click', async () => {
@@ -989,6 +1067,125 @@ function startEdit(m) {
     const input = U.root?.querySelector('.sp-composer textarea');
     if (input) { input.value = m.text; input.focus(); }
   }, 60);
+}
+
+function openForwardSheet(view, m) {
+  const list = (SpaceCore.getMine() || []).filter((x) => !x.archived);
+  if (!list.length) {
+    toast('info', 'لا توجد حلقة أخرى تنقلها إليها');
+    return;
+  }
+  const picked = new Set();
+  const rows = list.map((x) => {
+    const box = h('input', { type: 'checkbox', value: x.id });
+    box.addEventListener('change', () => {
+      if (box.checked) picked.add(x.id); else picked.delete(x.id);
+    });
+    return h('label', { class: 'sp-choice', style: 'padding:10px 12px' },
+      box,
+      h('span', { class: 'sp-choice__body' },
+        h('span', { class: 'sp-choice__title', text: x.name }),
+        h('span', { class: 'sp-choice__desc', text: `${x.memberCount || 0} عضو` })));
+  });
+  const sendBtn = h('button', { class: 'sp-btn', type: 'button' }, 'إعادة التوجيه');
+  const sheet = openSheet({
+    title: 'إعادة توجيه الرسالة',
+    body: h('div', null,
+      h('div', { class: 'sp-note', style: 'margin-bottom:12px', text: (m.text || 'مرفق').slice(0, 120) }),
+      h('div', { class: 'sp-choices' }, ...rows)),
+    actions: [sendBtn],
+  });
+  sendBtn.addEventListener('click', action(sendBtn, async () => {
+    if (!picked.size) { toast('danger', 'اختر حلقة واحدة على الأقل'); return; }
+    await SpaceCore.forwardHalqaMessage(view.id, m.id, [...picked]);
+    sheet.close();
+  }));
+}
+
+/* ---------- تسجيل صوتي حتى ٣ دقائق ---------- */
+const REC = { recorder: null, stream: null, chunks: [], startedAt: 0, timer: null, maxTimer: null, bar: null, input: null };
+
+function stopRecording(send = true) {
+  const r = REC.recorder;
+  if (!r) return;
+  clearInterval(REC.timer);
+  clearTimeout(REC.maxTimer);
+  REC.timer = null;
+  REC.maxTimer = null;
+  try { r.stop(); } catch (e) { /* تجاهل */ }
+  if (send) r._sendOnStop = true;
+}
+
+async function startRecording(view, input) {
+  if (REC.recorder) return;
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+    toast('danger', 'المتصفح لا يدعم التسجيل الصوتي');
+    return;
+  }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (err) {
+    toast('danger', 'تعذّر الوصول للميكروفون');
+    return;
+  }
+  const chunks = [];
+  let recorder;
+  try {
+    recorder = new MediaRecorder(stream);
+  } catch (err) {
+    toast('danger', 'تعذّر بدء التسجيل');
+    stream.getTracks().forEach((t) => t.stop());
+    return;
+  }
+  REC.stream = stream;
+  REC.recorder = recorder;
+  REC.chunks = chunks;
+  REC.startedAt = Date.now();
+  recorder.addEventListener('dataavailable', (e) => { if (e.data && e.data.size) chunks.push(e.data); });
+  recorder.addEventListener('stop', async () => {
+    const durationMs = Date.now() - REC.startedAt;
+    const send = recorder._sendOnStop === true;
+    stream.getTracks().forEach((t) => t.stop());
+    REC.recorder = null;
+    REC.stream = null;
+    if (REC.bar) { REC.bar.remove(); REC.bar = null; }
+    if (!send || !chunks.length) return;
+    const blob = new Blob(chunks, { type: chunks[0].type || 'audio/webm' });
+    toast('info', 'جارٍ رفع التسجيل…');
+    try {
+      const mod = await import('../shared.js');
+      const url = await mod.uploadVoice(blob);
+      await SpaceCore.sendHalqaVoice(view.id, {
+        url, durationMs, size: blob.size, mime: blob.type || 'audio/webm',
+      }, { replyToId: U.replyTo || '' });
+      U.replyTo = '';
+      renderHalqa(true);
+    } catch (err) {
+      toast('danger', errText(err));
+    }
+  });
+  recorder.start(250);
+
+  // شريط التسجيل
+  const label = h('span', { text: '٠:٠٠' });
+  const bar = h('div', { class: 'sp-replybar', style: 'background:var(--sp-danger-soft);color:var(--sp-danger)' },
+    h('span', { style: 'font-weight:800', text: '● تسجيل' }),
+    label,
+    h('span', { style: 'flex:1 1 auto' }),
+    h('button', { class: 'sp-btn sp-btn--sm sp-btn--ghost', type: 'button', onclick: () => stopRecording(false) }, 'إلغاء'),
+    h('button', { class: 'sp-btn sp-btn--sm', type: 'button', onclick: () => stopRecording(true) }, 'إرسال'));
+  REC.bar = bar;
+  const host = U.root?.querySelector('.sp-composer');
+  if (host) host.parentElement.insertBefore(bar, host);
+  else if (U.root) U.root.append(bar);
+
+  REC.timer = setInterval(() => {
+    const s = Math.floor((Date.now() - REC.startedAt) / 1000);
+    label.textContent = arDigits(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+  }, 500);
+  // الحد ٣ دقائق: يتوقف ويُرسل تلقائياً
+  REC.maxTimer = setTimeout(() => stopRecording(true), MSG_LIMITS.VOICE_MAX_MS || 180000);
 }
 
 function renderMessagesTab(view) {
@@ -1051,6 +1248,12 @@ function renderMessagesTab(view) {
     await uploadAndSend(view, file, input);
   });
 
+  const micBtn = h('button', { class: 'sp-composer__icon', type: 'button', title: 'تسجيل صوتي (حتى ٣ دقائق)', 'aria-label': 'تسجيل صوتي' }, icon('mic'));
+  micBtn.addEventListener('click', () => {
+    if (REC.recorder) stopRecording(true);
+    else startRecording(view, input);
+  });
+
   const sendBtn = h('button', { class: 'sp-composer__send', type: 'button', title: 'إرسال', 'aria-label': 'إرسال' }, icon('send'));
   const doSend = async () => {
     const text = input.value.trim();
@@ -1086,7 +1289,7 @@ function renderMessagesTab(view) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); }
   });
 
-  wrap.append(h('div', { class: 'sp-composer' }, attachBtn, input, sendBtn, fileInput));
+  wrap.append(h('div', { class: 'sp-composer' }, attachBtn, micBtn, input, sendBtn, fileInput));
   return wrap;
 }
 
@@ -1099,7 +1302,7 @@ async function uploadAndSend(view, file, input) {
   }
   toast('info', 'جارٍ رفع الملف…');
   try {
-    const mod = await import('./shared.js');
+    const mod = await import('../shared.js');
     let url = '';
     let kind = 'file';
     if (String(file.type || '').startsWith('image/')) {
