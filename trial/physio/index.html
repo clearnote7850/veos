@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d1f5c">
+<title>الفسيولوجيا — الفصل الأول: الدم وسوائل الجسم | ClearNote</title>
+<meta name="description" content="الفصل الأول من فسيولوجيا الحيوان: الدم، البلازما، كرات الدم الحمراء والبيضاء، التجلط، المناعة، فصائل الدم وسوائل الجسم — شرح مبسط بالعربي والإنجليزي مع تمرين 15 سؤال.">
+<style>
+:root{
+  --navy:#3d1f5c; --navy2:#512a75; --purple:#6b3fa0; --gold:#b98a2f;
+  --bg:#f2efe8; --card:#ffffff; --card2:#f7f5f0; --cream:#f7f2e7;
+  --ink:#111f2b; --ink2:#3b4c5b; --ink3:#5c6d7c;
+  --line:#dde3e9; --line2:#c6cfd7; --ok:#1f7a4d; --okbg:#e6f4ec; --bad:#a81b32; --badbg:#fbe3e7;
+  --r:18px; --r2:12px; --sh:0 1px 2px rgba(10,25,40,.07),0 8px 22px rgba(10,25,40,.07);
+  --fa:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  --fe:"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--fa);font-size:16.5px;line-height:1.85;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
+img,svg{max-width:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+a{color:var(--purple)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(242,239,232,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.top-in{max-width:820px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;
+  font-family:var(--fe);font-weight:800;font-size:13px;letter-spacing:.02em;flex:0 0 auto}
+.bt{min-width:0}
+.bt b{display:block;font-size:14.5px;line-height:1.3;font-weight:800;color:var(--navy)}
+.bt span{display:block;font-size:11px;color:var(--ink3);line-height:1.3}
+.pbar{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--fe);
+  font-size:11px;font-weight:800;color:var(--navy);background:conic-gradient(var(--purple) var(--p,0%), #e3e7ec 0)}
+.pring i{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 6px}
+.kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--purple);
+  font-family:var(--fe);text-transform:uppercase}
+h1{font-size:27px;line-height:1.35;margin:8px 0 6px;font-weight:800;letter-spacing:-.2px}
+.sub{color:var(--ink3);font-size:14px;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
+.chip{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  color:var(--ink2)}
+
+/* ---------- chapter tabs ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:999px;
+  padding:8px 15px;font-size:13.5px;font-weight:700;font-family:var(--fa);cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab.lock{opacity:.55}
+
+/* ---------- section card ---------- */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);
+  margin:14px 0;overflow:hidden;scroll-margin-top:66px}
+.sec-head{display:flex;gap:12px;padding:16px 16px 0;align-items:flex-start}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--cream);border:1px solid #e8dcc0;
+  color:var(--gold);display:grid;place-items:center;font-family:var(--fe);font-weight:800;font-size:14px}
+.titles{min-width:0}
+.titles h2{margin:0;font-size:18.5px;line-height:1.4;font-weight:800;letter-spacing:-.1px}
+.titles .en{display:block;font-family:var(--fe);font-size:12px;color:var(--ink3);direction:ltr;text-align:start;
+  margin-top:2px;font-weight:600;line-height:1.5}
+.gist{margin:12px 16px 0;padding:11px 13px;border-radius:var(--r2);background:var(--cream);border:1px solid #ecdfc4;
+  font-size:14.5px;color:#5b4a22;font-weight:700;line-height:1.7}
+.sec-body{padding:6px 16px 4px}
+.sec-body p{margin:12px 0}
+.sec-body ul{margin:10px 0;padding-inline-start:20px}
+.sec-body li{margin:6px 0}
+.lt{direction:ltr;unicode-bidi:isolate;font-family:var(--fe)}
+b.en{font-family:var(--fe);direction:ltr;unicode-bidi:isolate;color:var(--navy);cursor:pointer;
+  border-bottom:1.5px dotted var(--line2);padding:0 1px;font-weight:700}
+b.en.speaking{background:var(--navy);color:#fff;border-radius:4px}
+
+/* tables */
+.tblwrap{overflow-x:auto;margin:14px 0;border-radius:var(--r2);border:1px solid var(--line);background:#fff;
+  -webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:340px}
+.tbl caption{caption-side:top;text-align:start;padding:10px 12px 6px;font-weight:800;font-size:13px;color:var(--navy)}
+.tbl th{background:var(--card2);color:var(--navy);font-weight:800;text-align:start;padding:9px 11px;
+  border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:700}
+
+/* trap + trick */
+.trap{margin:16px 0;border:1px solid #f0c9d0;background:var(--badbg);border-radius:var(--r2);padding:12px 14px}
+.trap h4{margin:0 0 6px;font-size:13.5px;color:var(--bad);font-weight:800}
+.trap ul{margin:0;padding-inline-start:18px}
+.trap li{font-size:14px;margin:9px 0;line-height:1.7}
+.q{display:block;font-family:var(--fe);direction:ltr;unicode-bidi:isolate;text-align:left;font-style:italic;
+  color:#7a1220;font-size:13px;line-height:1.5;margin:2px 0 4px;opacity:.95}
+.trick{margin:14px 0 18px;border-inline-start:4px solid var(--purple);background:#f4effa;border-radius:10px;
+  padding:11px 14px;font-size:14.5px;color:#3a2456;line-height:1.75}
+.trick b{color:var(--purple)}
+.en-line{font-family:var(--fe);direction:ltr;unicode-bidi:isolate;font-weight:800;letter-spacing:.06em;color:var(--navy)}
+
+/* figures */
+.fig{margin:16px 0}
+.figbox{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:10px}
+.fig figcaption{font-size:12.5px;color:var(--ink3);margin-top:7px;text-align:center;line-height:1.6}
+
+/* narration */
+.narr{display:flex;align-items:center;gap:10px;margin:12px 16px 0;padding:10px 12px;border:1px solid var(--line);
+  border-radius:var(--r2);background:var(--card2)}
+.playbtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:15px;
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:transform .15s}
+.playbtn:active{transform:scale(.94)}
+.narr .nt{font-size:13px;color:var(--ink2);font-weight:700;line-height:1.5}
+.narr .nt span{display:block;font-size:11.5px;color:var(--ink3);font-weight:600}
+.narr audio{display:none}
+
+/* next button */
+.next{display:flex;justify-content:center;padding:2px 0 14px}
+.next button{border:1px solid var(--navy);background:#fff;color:var(--navy);font-family:var(--fa);font-weight:800;
+  font-size:14px;padding:10px 22px;border-radius:999px;cursor:pointer}
+
+/* ---------- drill ---------- */
+.drill{margin:22px 0 10px;border:2px solid var(--navy);border-radius:var(--r);background:#fff;overflow:hidden}
+.dhead{background:var(--navy);color:#fff;padding:16px}
+.dhead h2{margin:0;font-size:19px}
+.dhead p{margin:6px 0 0;font-size:13px;opacity:.85;line-height:1.6}
+.dbody{padding:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:8px}
+.qtext{font-family:var(--fe);direction:ltr;text-align:left;font-size:15px;font-weight:700;line-height:1.6;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;border:1px solid var(--line2);
+  background:#fff;border-radius:12px;padding:11px 12px;margin:8px 0;font-family:var(--fe);font-size:14.5px;
+  direction:ltr;cursor:pointer;line-height:1.5;transition:background .15s,border-color .15s}
+.opt:active{transform:scale(.995)}
+.opt .k{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:var(--card2);color:var(--navy);
+  display:grid;place-items:center;font-weight:800;font-size:12px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.8;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--okbg);border:1px solid #b9dfc9}
+.fb.wrong{background:var(--badbg);border:1px solid #f0c9d0}
+.fb b{color:var(--navy)}
+.fb .tk{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12);font-size:13.5px;color:#3a2456}
+.dnav{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;border:none;border-radius:12px;padding:13px;font-family:var(--fa);font-weight:800;font-size:15px;
+  cursor:pointer;background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn[disabled]{opacity:.45}
+.score{text-align:center;padding:8px 0}
+.score .big{font-family:var(--fe);font-size:44px;font-weight:800;color:var(--navy);line-height:1}
+.score p{font-size:14px;color:var(--ink2);margin:8px 0}
+
+/* locked chapter */
+.locked{padding:40px 20px;text-align:center;background:#fff;border:1px dashed var(--line2);border-radius:var(--r);margin:16px 0}
+.locked .lk{font-size:26px}
+.locked h3{margin:8px 0;font-size:18px}
+.locked p{color:var(--ink3);font-size:14px;margin:0}
+
+/* bottom bar */
+.bottom{position:fixed;inset-inline:0;bottom:0;z-index:45;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.bin{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:7px;border-radius:999px;background:#e3e7ec;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--navy));border-radius:999px;
+  transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.bin .lab{font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap;font-family:var(--fe)}
+.toTop{border:1px solid var(--line2);background:#fff;color:var(--navy);border-radius:10px;width:34px;height:34px;
+  display:grid;place-items:center;font-size:14px;cursor:pointer}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:520px){
+  body{font-size:16px}
+  h1{font-size:23px}
+  .sec-body{padding:4px 13px 2px}
+  .sec-head{padding:14px 13px 0}
+  .gist{margin:10px 13px 0;font-size:14px}
+  .narr{margin:10px 13px 0}
+  .tbl{font-size:12.8px}
+  .qtext{font-size:14px}
+  .opt{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><div class="mark">CN</div><div class="bt"><b>الفسيولوجيا · الفصل الأول</b><span>الدم وسوائل الجسم</span></div></div>
+  <div class="pbar"><div class="pring" id="pring"><i>0%</i></div></div>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">PHY 113 · First term</span>
+    <h1>الدم وسوائل الجسم</h1>
+    <p class="sub">كل اللي في الفصل الأول، مرتّب بنفس ترتيب الكتاب، بالمصري وبالإنجليزي في نفس السطر — وتمرين في الآخر يفتح الفصل اللي بعده.</p>
+    <div class="meta">
+      <span class="chip">18 نقطة شرح</span><span class="chip">15 سؤال تمرين</span>
+      <span class="chip">صور ورسومات لكل نقطة</span><span class="chip">صوت يشتغل على الموبايل</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-ch="0">1 · الدم وسوائل الجسم</button>
+    <button class="tab lock" data-ch="1">2 · الجهاز العصبي المركزي 🔒</button>
+    <button class="tab lock" data-ch="2">3 · الجهاز العصبي المستقل 🔒</button>
+  </div>
+
+  
+<section class="sec rv" id="s1">
+  <div class="sec-head"><div class="num">01</div>
+    <div class="titles"><h2>الدم: إيه هو، وبيعمل إيه</h2><span class="en">Blood: definition, functions &amp; general properties</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s1.mp3" data-sum="الدم نسيج سائل جوّه الأوعية، وظيفته يوصل ويحمي وينظّم. كل حاجة في الفصل ده بتتبني على التلاتة دول. حيلة الحفظ: T-R-D-H — نقل، تنظيم، دفاع، هيموستازيس. «ت ن د هـ»: توصيل نظّم دافع هـدّي النزيف." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s1.mp3"></audio></div>
+  <div class="gist">الدم نسيج سائل جوّه الأوعية، وظيفته يوصل ويحمي وينظّم. كل حاجة في الفصل ده بتتبني على التلاتة دول.</div>
+  <div class="sec-body">
+<p>الدم مش سائل وبس، هو <b>tissue</b> — نسيج زي أي نسيج بس سايل. وزنه في الجسم حوالي <b>⁦8%⁩</b> من وزن الجسم في الإنسان، و<b>⁦6-8%⁩</b> من الوزن الخالي من الدهن في الحيوان.</p>
+<p>لو خدت عيّنة دم وحطّيتها في أنبوبة وسيبتها، بتفصل لوحدها لتلات طبقات:</p>
+<ul>
+<li><b>بلازما</b> فوق، لونها أصفر فاتح، حوالي <b>⁦55-60%⁩</b>.</li>
+<li><b>خلايا بيضاء وصفيحات</b>، طبقة رقيقة في النص.</li>
+<li><b>خلايا حمراء</b> تحت، حوالي <b>⁦40-45%⁩</b>.</li>
+</ul>
+<p>الطبقة الحمرا اللي تحت دي هي اللي بنسميها <b>PCV</b> أو <b>Haematocrit</b>، وهنرجع لها بالتفصيل.</p>
+<div class="tblwrap"><table class="tbl">
+<caption>وظايف الدم الأربعة</caption>
+<tr><th>الوظيفة</th><th>بتعمل إيه</th><th>بمين</th></tr>
+<tr><td><b>Transport</b> نقل</td><td>أكسجين للأنسجة، CO⁦2 ⁩للرئتين، غذاء، هرمونات، إنزيمات، فضلات للكبد والكلى</td><td>الهيموجلوبين، البلازما</td></tr>
+<tr><td><b>Regulation</b> تنظيم</td><td>حرارة الجسم، pH، الضغط الأسموزي، ضغط الدم</td><td>الماء والأملاح والبروتينات</td></tr>
+<tr><td><b>Defense</b> دفاع</td><td>ضد البكتيريا والفيروسات</td><td>خلايا بيضاء + أجسام مضادة</td></tr>
+<tr><td><b>Haemostasis</b> وقف النزيف</td><td>تقفل أي خرم في الأوعية</td><td>الصفيحات + عوامل التجلط</td></tr>
+</table></div>
+<p>وفيه وظيفة خامسة بتتسأل كتير: <b>الدم بيوزّع الحرارة</b>، فبيبرد الجسم لو سخن ويدفّيه لو برد.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>سؤال «<span class="q">all the following are functions of plasma except</span>» الإجابة دايمًا <b>نقل الأكسجين</b> — الأكسجين شغل الهيموجلوبين، مش البلازما.</li>
+<li>البلازما بتنقل <b>CO⁦2⁩</b> و<b>الأجسام المضادة</b> و<b>الهرمونات</b> — دول صح.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <span class="en-line">T-R-D-H</span> — نقل، تنظيم، دفاع، هيموستازيس. «<b>ت ن د هـ</b>»: <b>ت</b>وصيل <b>ن</b>ظّم <b>د</b>افع <b>هـ</b>دّي النزيف.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 410 310" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="150" y="20" width="110" height="230" rx="14" fill="#ffffff" stroke="#3d1f5c" stroke-width="2"/><rect x="152" y="22" width="106" height="92" rx="12" fill="#f3e6c8"/><rect x="152" y="114" width="106" height="16" fill="#efe7f7"/><rect x="152" y="130" width="106" height="118" fill="#c0392b" opacity=".85"/><rect x="152" y="130" width="106" height="118" rx="0" fill="none"/><path d="M152 248 q53 26 106 0 l0 0 l0 0 l-106 0 z" fill="#c0392b" opacity=".85"/><rect x="152" y="22" width="106" height="226" rx="12" fill="none" stroke="#3d1f5c" stroke-width="2"/><text x="205" y="70" font-size="13" fill="#6b4a12" text-anchor="middle" font-weight="700">بلازما ⁦55-60%⁩</text><text x="205" y="127" font-size="9.5" fill="#4a2b6b" text-anchor="middle" font-weight="700">خلايا بيضاء وصفيحات</text><text x="205" y="200" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">كرات حمراء ⁦40-45%⁩</text><text x="205" y="290" font-size="13" fill="#3d1f5c" text-anchor="middle" font-weight="700">PCV = الطبقة الحمرا</text><line x1="205" y1="262" x2="205" y2="280" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/></svg></div><figcaption>مكونات الدم بعد الطرد المركزي: البلازما فوق، والكرات الحمرا تحت هي الـ PCV</figcaption></figure></div>
+  <div class="next"><button data-go="s2">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s2">
+  <div class="sec-head"><div class="num">02</div>
+    <div class="titles"><h2>خواص الدم اللي بتتسأل في كل امتحان</h2><span class="en">General properties: specific gravity, pH, viscosity, osmotic pressure</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s2.mp3" data-sum="أربع أرقام بس: 1.06، 7.4، 1.7-2، 7.6. احفظهم وهتاخد أسئلة الخواص كلها. حيلة الحفظ: 1.06 الدم، 1.026 البلازما — «الدم سُدس فوق الواحد، والبلازما رُبع في المية». و7.4 شرياني 7.3 وريدي: الشرياني أعلى بـ0.1 لأن الأكسجين بيقلل الحموضة." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s2.mp3"></audio></div>
+  <div class="gist">أربع أرقام بس: 1.06، 7.4، 1.7-2، 7.6. احفظهم وهتاخد أسئلة الخواص كلها.</div>
+  <div class="sec-body">
+<p>خواص الدم أربعة، وكل واحدة ليها رقم واحد بيتسأل عليه. خلّي الأرقام دي قدام عينك:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الخاصية</th><th>الرقم</th><th>على إيه بيتوقف</th></tr>
+<tr><td><b>Specific gravity</b> الكثافة النوعية</td><td>الدم <b>⁦1.06⁩</b> / البلازما <b>⁦1.026⁩</b></td><td>عدد كرات الدم الحمراء + كمية البروتين</td></tr>
+<tr><td><b>pH</b></td><td>شرياني <b>⁦7.4⁩</b> / وريدي <b>⁦7.3⁩</b></td><td>اتزان الأحماض والقواعد (buffer systems)</td></tr>
+<tr><td><b>Viscosity</b> اللزوجة</td><td><b>⁦1.7 - 2⁩</b> مرة مية</td><td>عدد كرات الدم الحمراء + بروتين البلازما</td></tr>
+<tr><td><b>Osmotic pressure</b> الضغط الأسموزي</td><td><b>⁦7.6⁩</b> ضغط جوي عند ⁦37⁩°م</td><td>الأملاح والسكر (أساسًا) + بروتين البلازما</td></tr>
+</table></div>
+<p>ليه الكثافة النوعية للدم ⁦1.06 ⁩والبلازما ⁦1.026⁩؟ الفرق مش من البلازما، الفرق من <b>كرات الدم الحمراء</b> — هي اللي بتقلّل حجم معيّن وتزوّد الوزن، فترفع الكثافة.</p>
+<p>ونفس السبب في اللزوجة: اللزوجة بتزيد لما الكرات تزيد (زي <b>polycythaemia</b>) وبتقل لما الكرات تقل (زي <b>anaemia</b>). ده اللي بيخلّي الدم في الأنيميا «خفيف» وبيقاوم القلب أقل.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">The pH of blood is normally between — and —</span>» الإجابة <b>⁦7.35 - 7.45⁩</b>. لو الاختيارات فيها ⁦7.0 ⁩أو ⁦6.0 ⁩أو ⁦7.98⁩، دول مش إجابة.</li>
+<li>«<span class="q">which is essential for physiological blood viscosity</span>» الإجابة <b>عدد كرات الدم الحمراء + بروتين البلازما</b>، ومش الصفيحات.</li>
+<li><b>الفيبرينوجين</b> هو أكبر بروتين ومسؤول عن لزوجة البلازما (جملة true/false بتتكرر).</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>⁦1.06⁩</b> الدم، <b>⁦1.026⁩</b> البلازما — «الدم سُدس فوق الواحد، والبلازما رُبع في المية». و<b>⁦7.4⁩</b> شرياني <b>⁦7.3⁩</b> وريدي: الشرياني أعلى بـ⁦0.1 ⁩لأن الأكسجين بيقلل الحموضة.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 460 126" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="8" y="20" width="104" height="96" rx="12" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><text x="60" y="58" font-size="20" fill="#3d1f5c" text-anchor="middle" font-weight="700">⁦1.06⁩</text><text x="60" y="82" font-size="12" fill="#111f2b" text-anchor="middle" font-weight="700">الكثافة</text><text x="60" y="100" font-size="9" fill="#5c6d7c" text-anchor="middle" font-weight="600">الدم · البلازما ⁦1.026⁩</text><rect x="120" y="20" width="104" height="96" rx="12" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><text x="172" y="58" font-size="20" fill="#6b3fa0" text-anchor="middle" font-weight="700">⁦7.4⁩</text><text x="172" y="82" font-size="12" fill="#111f2b" text-anchor="middle" font-weight="700">pH</text><text x="172" y="100" font-size="9" fill="#5c6d7c" text-anchor="middle" font-weight="600">شرياني · وريدي ⁦7.3⁩</text><rect x="232" y="20" width="104" height="96" rx="12" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><text x="284" y="58" font-size="20" fill="#5b3b8a" text-anchor="middle" font-weight="700">⁦1.7-2⁩</text><text x="284" y="82" font-size="12" fill="#111f2b" text-anchor="middle" font-weight="700">اللزوجة</text><text x="284" y="100" font-size="9" fill="#5c6d7c" text-anchor="middle" font-weight="600">× مية</text><rect x="344" y="20" width="104" height="96" rx="12" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><text x="396" y="58" font-size="20" fill="#b98a2f" text-anchor="middle" font-weight="700">⁦7.6⁩</text><text x="396" y="82" font-size="12" fill="#111f2b" text-anchor="middle" font-weight="700">الضغط الأسموزي</text><text x="396" y="100" font-size="9" fill="#5c6d7c" text-anchor="middle" font-weight="600">ضغط جوي ⁦37⁩°</text></svg></div><figcaption>أربع أرقام بتتحفظ مرة واحدة وتغطي أسئلة الخواص كلها</figcaption></figure></div>
+  <div class="next"><button data-go="s3">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s3">
+  <div class="sec-head"><div class="num">03</div>
+    <div class="titles"><h2>حجم الدم وإزاي الجسم بيحافظ عليه</h2><span class="en">Blood volume: values, regulation, and what happens when it drops</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s3.mp3" data-sum="6-8% من وزن الجسم. فقد 25-30% = موت في نص الحالات. والطحال هو الخزان. حيلة الحفظ: «الحصان رياضي 6-7، الكلب 8-9، القط 10-11» — كل ما الحيوان يصغر، الدم بالنسبة لجسمه يزيد. القط أصغرهم وأكترهم دم." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s3.mp3"></audio></div>
+  <div class="gist">6-8% من وزن الجسم. فقد 25-30% = موت في نص الحالات. والطحال هو الخزان.</div>
+  <div class="sec-body">
+<p>حجم الدم في الحيوان <b>⁦6-8%⁩</b> من الوزن الخالي من الدهن، وفي الإنسان <b>⁦8%⁩</b> — يعني راجل ⁦70 ⁩كجم عنده حوالي <b>⁦5.6 ⁩لتر</b>، أو <b>⁦80 ⁩مل لكل كجم</b>.</p>
+<div class="tblwrap"><table class="tbl">
+<caption>حجم الدم في الأنواع المختلفة</caption>
+<tr><th>الحيوان</th><th>مل/كجم</th><th>% من وزن الجسم</th></tr>
+<tr><td>الحصان / البقر / الغنم</td><td>⁦28 - 30⁩</td><td>⁦6 - 7%⁩</td></tr>
+<tr><td>الكلب</td><td>⁦35 - 40⁩</td><td>⁦8 - 9%⁩</td></tr>
+<tr><td>القط</td><td>⁦45 - 50⁩</td><td>⁦10 - 11%⁩</td></tr>
+</table></div>
+<p>الرقم المهم اللي بيتسأل: <b>فقد ⁦25-30%⁩ من حجم الدم بيقتل ⁦50%⁩ من الحيوانات</b>. ده اللي بيخلّي التبرع بالدم محسوب.</p>
+<p>الطحال <b>خزان</b>: بيخزّن كرات حمراء جاهزة، ولما الجسم يحتاج (نزيف، مجهود، خوف) بيتقلّص ويرميها في الدم. اللي بيقلّصه: <b>الأدرينالين والنورأدرينالين</b>.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Which hormone affects spleen to increase blood volume</span>» الإجابة <b>Epinephrine</b> (والنورأدرينالين). الإريثروبويتين شغله في نخاع العظم مش الطحال.</li>
+<li>حجم الدم بيزيد في <b>الحمل</b> و<b>الحرارة</b> و<b>الارتفاع عن سطح البحر</b>، وبيقل في <b>الجفاف</b> و<b>النزيف</b>.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> «<b>الحصان رياضي ⁦6-7⁩، الكلب ⁦8-9⁩، القط ⁦10-11⁩</b>» — كل ما الحيوان يصغر، الدم بالنسبة لجسمه يزيد. القط أصغرهم وأكترهم دم.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 460 176" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="130" y="26" width="104.0" height="24" rx="6" fill="#3d1f5c" opacity=".9"/><text x="118" y="42" font-size="12" fill="#111f2b" text-anchor="end" font-weight="700">حصان / بقر / غنم</text><text x="242.0" y="42" font-size="11" fill="#5c6d7c" text-anchor="start" font-weight="600">⁦6.5%⁩ · ⁦28 ⁩مل/كجم</text><rect x="130" y="70" width="136.0" height="24" rx="6" fill="#6b3fa0" opacity=".9"/><text x="118" y="86" font-size="12" fill="#111f2b" text-anchor="end" font-weight="700">كلب</text><text x="274.0" y="86" font-size="11" fill="#5c6d7c" text-anchor="start" font-weight="600">⁦8.5%⁩ · ⁦38 ⁩مل/كجم</text><rect x="130" y="114" width="168.0" height="24" rx="6" fill="#b98a2f" opacity=".9"/><text x="118" y="130" font-size="12" fill="#111f2b" text-anchor="end" font-weight="700">قط</text><text x="306.0" y="130" font-size="11" fill="#5c6d7c" text-anchor="start" font-weight="600">⁦10.5%⁩ · ⁦48 ⁩مل/كجم</text><text x="230" y="164" font-size="11.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">كل ما الحيوان يصغر، الدم بالنسبة لجسمه يزيد</text></svg></div><figcaption>حجم الدم في الأنواع — القط أعلاها نسبة</figcaption></figure></div>
+  <div class="next"><button data-go="s4">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s4">
+  <div class="sec-head"><div class="num">04</div>
+    <div class="titles"><h2>البلازما والسيرم وبروتينات البلازما</h2><span class="en">Plasma, serum and plasma proteins</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s4.mp3" data-sum="بلازما = فيها فيبرينوجين. سيرم = من غير فيبرينوجين. والبروتينات: ألبومين 4.8، جلوبيولين 2.3، فيبرينوجين 0.3. حيلة الحفظ: 4.8 + 2.3 + 0.3 = 7.4 جوّه مدى 6-8. وافتكر إن γ هي الوحيدة اللي مش من الكبد — «جاما جاية من الجيش» (الخلايا البلازمية)." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s4.mp3"></audio></div>
+  <div class="gist">بلازما = فيها فيبرينوجين. سيرم = من غير فيبرينوجين. والبروتينات: ألبومين 4.8، جلوبيولين 2.3، فيبرينوجين 0.3.</div>
+  <div class="sec-body">
+<p><b>البلازما</b> هي السائل الأصفر اللي بيفضل بعد ما الخلايا تترسّب، ولسه فيها <b>عوامل التجلط</b> كلها. لو الدم اتجلط الأول وبعدين خدت السائل، ده <b>سيرم</b> — سيرم يعني بلازما <b>من غير فيبرينوجين</b> وعوامل التجلط المستهلكة.</p>
+<div class="tblwrap"><table class="tbl">
+<caption>بروتينات البلازما — الأرقام اللي بتتسأل</caption>
+<tr><th>البروتين</th><th>الكمية</th><th>بيتعمل فين</th><th>أهم شغل</th></tr>
+<tr><td><b>Albumin</b></td><td>⁦4.8 ⁩جم%</td><td>الكبد</td><td>الضغط الأسموزي الغروي (colloid osmotic)، نقل، وزن جزيئي ⁦68⁩,⁦000⁩</td></tr>
+<tr><td><b>Globulins</b> α و β</td><td>⁦2.3 ⁩جم% (مع γ)</td><td>الكبد</td><td>نقل حديد ونحاس ودهون وفيتامينات، α⁦2 ⁩بتنظّم ضغط الدم الشرياني</td></tr>
+<tr><td><b>γ-globulins</b></td><td>ضمن الـ⁦2.3⁩</td><td>الخلايا البلازمية والأنسجة اللمفاوية — <b>مش الكبد</b></td><td>الأجسام المضادة (immunoglobulins)</td></tr>
+<tr><td><b>Fibrinogen</b></td><td>⁦0.3 ⁩جم%</td><td>الكبد</td><td>التجلط + أكبر بروتين + لزوجة البلازما</td></tr>
+<tr><td><b>الإجمالي</b></td><td><b>⁦6 - 8 ⁩جم%</b></td><td></td><td></td></tr>
+</table></div>
+<p>ونسبة <b>Albumin / Globulin</b> = <b>⁦1.7 ⁩: ⁦1⁩</b> بملح، و<b>⁦1.2 ⁩: ⁦1⁩</b> بالكهرباء. النسبة دي هي مفتاح سؤالين: أمراض الكبد المزمنة والفشل الكلوي — الاتنين بيقلّبوها.</p>
+<p>ليه؟ لأن الألبومين بيتعمل في الكبد، فلو الكبد تعبان الألبومين يقل. وفي الفشل الكلوي الألبومين بيتسرّب في البول (albuminuria) فيقل. في الحالتين النسبة تقع.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">The liver is the main site for formation of the following plasma proteins except</span>» الإجابة <b>Gamma globulin</b>.</li>
+<li>«<span class="q">Which has a regulatory role on arterial blood pressure</span>» الإجابة <b>Alpha ⁦2 ⁩globulin</b> — مش الألبومين.</li>
+<li>«<span class="q">The changes in albumin/globulin ratio indicate</span>» الإجابة <b>Both A &amp; B</b> (كبد مزمن + فشل كلوي).</li>
+<li>«<span class="q">What is separated after blood coagulation</span>» الإجابة <b>Serum</b>.</li>
+<li>الألبومين <b>صغير الوزن الجزيئي</b> (⁦68⁩,⁦000⁩) و<b>مش</b> كبير — الاختيار اللي بيقول «large molecular weight formed extrahepatic» غلط.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>⁦4.8 ⁩+ ⁦2.3 ⁩+ ⁦0.3 ⁩= ⁦7.4⁩</b> جوّه مدى ⁦6-8⁩. وافتكر إن <b>γ</b> هي الوحيدة اللي مش من الكبد — «<b>جاما جاية من الجيش</b>» (الخلايا البلازمية).</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 410 205" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="40.0" y="60" width="214.1" height="54" fill="#3d1f5c"/><text x="147.02702702702703" y="92" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">ألبومين ⁦4.8⁩</text><rect x="254.1" y="60" width="102.6" height="54" fill="#6b3fa0"/><text x="305.3378378378378" y="92" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">جلوبيولين ⁦2.3⁩</text><rect x="356.6" y="60" width="13.4" height="54" fill="#b98a2f"/><rect x="40" y="60" width="330" height="54" fill="none" stroke="#3d1f5c" stroke-width="1.5"/><text x="205" y="42" font-size="14" fill="#111f2b" text-anchor="middle" font-weight="700">بروتينات البلازما = ⁦6 - 8 ⁩جم%</text><text x="205" y="140" font-size="13" fill="#5c6d7c" text-anchor="middle" font-weight="700">⁦4.8 ⁩+ ⁦2.3 ⁩+ ⁦0.3 ⁩= ⁦7.4 ⁩جم%</text><text x="205" y="166" font-size="12.5" fill="#3d1f5c" text-anchor="middle" font-weight="600">Albumin / Globulin = ⁦1.7 ⁩: ⁦1⁩</text><text x="205" y="190" font-size="12" fill="#5c6d7c" text-anchor="middle" font-weight="600">لو الكبد تعبان أو الكلى بتسرّب → النسبة تقع</text></svg></div><figcaption>نسب بروتينات البلازما — أرقام الكتاب: 4.8 و 2.3 و 0.3</figcaption></figure></div>
+  <div class="next"><button data-go="s5">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s5">
+  <div class="sec-head"><div class="num">05</div>
+    <div class="titles"><h2>كرات الدم الحمراء: الشكل والمحتوى والعمر</h2><span class="en">Erythrocytes: shape, membrane, contents, count and life span</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s5.mp3" data-sum="قرص مقعّر من الوشين، من غير نواة ولا ميتوكوندريا، 65% مية و34% هيموجلوبين، وعمرها بيختلف بالنوع. حيلة الحفظ: «65 مية، 34 هيموجلوبين، 1 ملح» — الرقمين الأكبر هما اللي بيتلخبطوا في الامتحان، فالامتحان بيقلبهم. احفظ إن المية هي الأكتر." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s5.mp3"></audio></div>
+  <div class="gist">قرص مقعّر من الوشين، من غير نواة ولا ميتوكوندريا، 65% مية و34% هيموجلوبين، وعمرها بيختلف بالنوع.</div>
+  <div class="sec-body">
+<p>كرات الدم الحمراء <b>biconcave discs</b> — قرص مقعّر من الناحيتين. الشكل ده مش صدفة: بيدّي أكبر مساحة سطح بالنسبة للحجم، وبيسمح للخلية تتني وتعدّي من الشعيرات الضيقة.</p>
+<p>وفي الحيوانات فيه اختلافات بيتسأل عليها: <b>الغنم والماعز والخنزير</b> قرص مفلطح، و<b>الجمل</b> بيضاوي (<b>elliptical</b>)، و<b>الطير</b> بيضاوي وبعده <b>نواة</b> (الطير هو اللي كراته منوّية).</p>
+<div class="tblwrap"><table class="tbl">
+<caption>محتوى الكرة الحمراء</caption>
+<tr><td><b>الماء</b></td><td>⁦65%⁩</td></tr>
+<tr><td><b>الهيموجلوبين</b></td><td>⁦34%⁩</td></tr>
+<tr><td><b>مواد غير عضوية</b></td><td>⁦1%⁩ (البوتاسيوم هو الكاتيون الرئيسي، والكلور والبايكربونات أنيونات)</td></tr>
+<tr><td><b>إنزيمات</b></td><td>Carbonic anhydrase و Alkaline phosphatase</td></tr>
+</table></div>
+<p>الغشاء <b>phospholipid bilayer</b> مغطّى بروتين من الناحيتين. بيدخّل: الدهون، الجلوكوز، اليوريا، الماء، والأنيونات (Cl⁻ و HCO₃⁻). ومش بيدخّل: <b>بروتين البلازما</b> و<b>الهيموجلوبين</b> — لو الهيموجلوبين خرج، الخلية بتبوظ وده اسمه haemolysis.</p>
+<p>الخلية الناضجة: <b>من غير نواة</b>، <b>من غير ميتوكوندريا</b>، <b>من غير رايبوسومات</b> — بتعتمد على الجلوكوز (glycolysis) مش على الأكسجين، وده عبقرية: عشان ما تستهلكش الأكسجين اللي بتنقله.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">What are the characters of the mature erythrocyte</span>» الإجابة <b>All of the above</b>: النواة اتشالت، الميتوكوندريا اتشالت، والرايبونيوكليوبروتين اختفى.</li>
+<li>«<span class="q">Hemoglobin of RBC represents about ⁦65%⁩ while water ⁦34%⁩</span>» — دي <b>False</b>، المقلوب هو الصح (مية ⁦65%⁩ وهيموجلوبين ⁦34%⁩).</li>
+<li>عدد الكرات بيزيد في <b>الذكور</b>، وفي <b>الصغر</b>، وبعد <b>المجهود</b>، وفي <b>الجو الحار</b>، وعلى <b>الارتفاعات</b> — وبيقل في الأنيميا.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> «<b>⁦65 ⁩مية، ⁦34 ⁩هيموجلوبين، ⁦1 ⁩ملح</b>» — الرقمين الأكبر هما اللي بيتلخبطوا في الامتحان، فالامتحان بيقلبهم. احفظ إن <b>المية هي الأكتر</b>.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 480 200" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><ellipse cx="105" cy="80" rx="52" ry="34" fill="#c0392b" opacity=".9"/><ellipse cx="105" cy="80" rx="26" ry="15" fill="#8e2b20" opacity=".55"/><text x="105" y="145" font-size="12.5" fill="#111f2b" text-anchor="middle" font-weight="700">إنسان / كلب: قرص مقعّر</text><ellipse cx="245" cy="80" rx="60" ry="24" fill="#c0392b" opacity=".9"/><ellipse cx="245" cy="80" rx="30" ry="11" fill="#8e2b20" opacity=".5"/><text x="245" y="145" font-size="12.5" fill="#111f2b" text-anchor="middle" font-weight="700">جمل: بيضاوي elliptical</text><ellipse cx="370" cy="80" rx="52" ry="30" fill="#c0392b" opacity=".9"/><ellipse cx="370" cy="80" rx="16" ry="14" fill="#4a2b6b"/><text x="370" y="145" font-size="12.5" fill="#111f2b" text-anchor="middle" font-weight="700">طير: بيضاوي بنواة</text><text x="240" y="182" font-size="11.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">الشكل بيكبر مساحة السطح بالنسبة للحجم — وده اللي بيخلّي تبادل الغازات أسرع</text></svg></div><figcaption>أشكال كرات الدم الحمراء في الأنواع المختلفة</figcaption></figure></div>
+  <div class="next"><button data-go="s6">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s6">
+  <div class="sec-head"><div class="num">06</div>
+    <div class="titles"><h2>تكوين كرات الدم الحمراء (Erythropoiesis)</h2><span class="en">Erythropoiesis: sites, erythropoietin, iron, vitamins</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s6.mp3" data-sum="نخاع العظم هو المصنع، الإريثروبويتين هو الأوردر، والحديد والفيتامينات هي المواد الخام. حيلة الحفظ: B12 = نواة كبيرة (macrocytic) والحديد = صبغة (hypochromic). يعني: B12 بيبني «البيت»، والحديد بيحط «الدهان». لو البيت واسع من غير دهان = B12 ناقص؟ لأ: B12 ناقص = بيت كبير فاضي. حديد ناقص = بيت صغير باهت." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s6.mp3"></audio></div>
+  <div class="gist">نخاع العظم هو المصنع، الإريثروبويتين هو الأوردر، والحديد والفيتامينات هي المواد الخام.</div>
+  <div class="sec-body">
+<p>التكوين بيبدأ في <b>الجنين</b> من <b>الكبد والطحال</b>، وبعد الولادة المصنع كله ينتقل لـ<b>نخاع العظم الأحمر</b> (red bone marrow). في الكبير، لو احتاج الجسم تكوين سريع يرجع الكبد والطحال يشتغلوا تاني (extramedullary).</p>
+<p><b>الإريثروبويتين (Erythropoietin)</b> هو الهرمون اللي بيعطي الأوردر. بيتعمل أساسًا في <b>الكلى</b> (juxtaglomerular apparatus) وبعدين بيتنشّط في <b>الكبد</b>. لما الأكسجين يقل في الأنسجة (<b>hypoxia</b>) — ارتفاع، نزيف، أنيميا، أمراض قلب — الكلية تفرزه، فيروح للنخاع ويقولّه «اشتغل».</p>
+<div class="tblwrap"><table class="tbl">
+<caption>المواد الخام</caption>
+<tr><th>المادة</th><th>بتعمل إيه</th><th>لو نقصت</th></tr>
+<tr><td><b>Iron</b></td><td>بناء الهيم. بيتشال من الأكل كـ Fe⁺⁺⁺ ويتحوّل لـ Fe⁺⁺ بفيتامين C، ويتنقل في الدم على <b>Transferrin</b>، ويتخزن في الكبد كـ <b>Ferritin</b></td><td>أنيميا صغيرة الحجم فقيرة الصبغة (microcytic hypochromic)</td></tr>
+<tr><td><b>Vitamin B⁦12⁩</b> + <b>Folic acid</b></td><td>نضوج النواة وتكوين الـ DNA في الخلية</td><td>أنيميا كبيرة الحجم (megaloblastic / macrocytic)</td></tr>
+<tr><td><b>Intrinsic factor</b></td><td>بروتين من الغشاء المعدي بيلزق B⁦12 ⁩عشان يتشرب من آخر الأمعاء الدقيقة</td><td>نقص B⁦12 ⁩حتى لو الأكل كفاية → <b>Pernicious anaemia</b></td></tr>
+<tr><td><b>Copper &amp; Cobalt</b></td><td>النحاس بيساعد امتصاص الحديد، والكوبالت جزء من B⁦12⁩</td><td>أنيميا</td></tr>
+</table></div>
+<p>وهرمونات بتشجّع التكوين: <b>التستوستيرون</b>، الجلوكوكورتيكويدات، هرمونات الغدة الدرقية، ACTH و TSH. و<b>الإستروجين بيثبّطه</b> — عشان كده الأنثى عدد كراتها أقل.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Lack of intrinsic factor in gastric mucosa prevents absorption of</span>» الإجابة <b>B⁦12⁩</b> — مش الحديد. الحديد محتاج <b>HCl</b> مش intrinsic factor.</li>
+<li>«<span class="q">Transferrin is responsible for transport of</span>» الإجابة <b>Iron</b>.</li>
+<li>«<span class="q">Erythropoiesis occurs mainly in the spleen during fetal life</span>» — <b>True</b>.</li>
+<li>«<span class="q">Hypoxia leads to thrombocytopenia</span>» — <b>False</b>، بيودّي لـ <b>polycythaemia</b> (كرات حمراء أكتر).</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>B⁦12 ⁩= نواة كبيرة</b> (macrocytic) و<b>الحديد = صبغة</b> (hypochromic). يعني: B⁦12 ⁩بيبني «البيت»، والحديد بيحط «الدهان». لو البيت واسع من غير دهان = B⁦12 ⁩ناقص؟ لأ: B⁦12 ⁩ناقص = بيت كبير فاضي. حديد ناقص = بيت صغير باهت.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 480 215" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="20" y="40" width="120" height="60" rx="10" fill="#fbe3e7" stroke="#a81b32" stroke-width="1.4"/><text x="80" y="66" font-size="13" fill="#7a1220" text-anchor="middle" font-weight="700">نقص أكسجين</text><text x="80" y="86" font-size="11" fill="#7a1220" text-anchor="middle" font-weight="600">Hypoxia</text><rect x="180" y="40" width="120" height="60" rx="10" fill="#ece4f5" stroke="#3d1f5c" stroke-width="1.4"/><text x="240" y="66" font-size="13" fill="#3d1f5c" text-anchor="middle" font-weight="700">الكلى</text><text x="240" y="86" font-size="11" fill="#3d1f5c" text-anchor="middle" font-weight="600">Erythropoietin</text><rect x="340" y="40" width="120" height="60" rx="10" fill="#f8eed6" stroke="#b98a2f" stroke-width="1.4"/><text x="400" y="66" font-size="13" fill="#6b4a12" text-anchor="middle" font-weight="700">نخاع العظم</text><text x="400" y="86" font-size="11" fill="#6b4a12" text-anchor="middle" font-weight="600">stem cells</text><line x1="140" y1="70" x2="178" y2="70" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><line x1="300" y1="70" x2="338" y2="70" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><line x1="400" y1="100" x2="400" y2="130" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><rect x="300" y="132" width="200" height="56" rx="10" fill="#ffffff" stroke="#3d1f5c" stroke-width="1.4"/><text x="400" y="156" font-size="12.5" fill="#111f2b" text-anchor="middle" font-weight="700">كرات حمراء ناضجة</text><text x="400" y="176" font-size="11" fill="#5c6d7c" text-anchor="middle" font-weight="600">RBCs → أكسجين أكتر</text><path d="M300 160 q-90 0 -140 -20" fill="none" stroke="#6b3fa0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="150" y="196" font-size="11.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">تغذية راجعة سالبة: لما الأكسجين يرجع طبيعي، الإريثروبويتين يقل</text></svg></div><figcaption>حلقة الإريثروبويتين: أكسجين قليل → كلى → نخاع → كرات أكتر</figcaption></figure></div>
+  <div class="next"><button data-go="s7">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s7">
+  <div class="sec-head"><div class="num">07</div>
+    <div class="titles"><h2>الهيموجلوبين: تركيبه، شغله، ومشتقاته</h2><span class="en">Haemoglobin: structure, function, derivatives and fate</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s7.mp3" data-sum="4 سلاسل جلوبين + 4 هيم. الجرام بيشيل 1.37 مل أكسجين. وأي مشتق غير الأكسجين بيمنع الشيل. حيلة الحفظ: 4 هيم = 4 أكسجين. وMet = الحديد «اتزنق» فبقى Fe⁺⁺⁺، وNADH هو «المفتاح» اللي بيرجّعه." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s7.mp3"></audio></div>
+  <div class="gist">4 سلاسل جلوبين + 4 هيم. الجرام بيشيل 1.37 مل أكسجين. وأي مشتق غير الأكسجين بيمنع الشيل.</div>
+  <div class="sec-body">
+<p>الهيموجلوبين جزيء مكوّن من جزئين: <b>Heme</b> (حلقة فيها حديد) و<b>Globin</b> (بروتين). كل جزيء فيه <b>⁦4 ⁩سلاسل جلوبين</b> و<b>⁦4 ⁩هيم</b>، وكل هيم بيشيل جزيء أكسجين واحد — يعني الجزيء الواحد بيشيل <b>⁦4 ⁩جزيئات أكسجين</b>.</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الرقم</th><th>القيمة</th></tr>
+<tr><td>⁦1 ⁩جرام هيموجلوبين بيشيل</td><td><b>⁦1.37 ⁩مل أكسجين</b></td></tr>
+<tr><td>الهيموجلوبين البالغ الطبيعي</td><td><b>Hb A</b></td></tr>
+<tr><td>هيم + سلسلة جلوبين واحدة</td><td><b>Myoglobin</b> — في العضلات، بيشيل أكسجين ويخزّنه للعضلة</td></tr>
+</table></div>
+<p><b>المشتقات اللي بتتسأل:</b></p>
+<ul>
+<li><b>Oxyhaemoglobin</b> — هيموجلوبين + أكسجين، لونه أحمر فاتح.</li>
+<li><b>Carboxyhaemoglobin</b> — هيموجلوبين + أول أكسيد الكربون. أول أكسيد الكربون بيلزق مكان الأكسجين بثبات أكتر ⁦200 ⁩مرة، فالدم بيبقى أحمر كرزي لكن من غير أكسجين.</li>
+<li><b>Methaemoglobin</b> — الحديد فيه بقى <b class="lt">Fe+++</b> بدل <b class="lt">Fe++</b>، فمش بيشيل أكسجين. اللي بيرجّعه: إنزيم <b>NADH-reductase</b> (و NADPH).</li>
+<li><b>Sulphaemoglobin</b> — بسبب كبريت، لونه غامق وثابت.</li>
+</ul>
+<p><b>مصير الهيموجلوبين:</b> الكرات القديمة بتتكسر في <b>الطحال</b> أساسًا. الهيم بيتفكك لـ<b>بيليروبين</b> (أصفر) و<b>بيليفردين</b> (أخضر) في الكبد، والحديد بيرجع يتخزن أو يتعاد استخدامه، والجلوبين بيتكسر لأحماض أمينية.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Heme can bind one globin chain to form</span>» الإجابة <b>Myoglobin</b>.</li>
+<li>«<span class="q">NADH-reductase enzyme converts</span>» الإجابة <b>Met-Hb</b> (يرجّعه طبيعي).</li>
+<li>«<span class="q">Hemoglobin gives the following pigments in liver</span>» الإجابة <b>Both biliverdin &amp; bilirubin</b>.</li>
+<li>«<span class="q">Blood cell destruction occurs mainly in the</span>» الإجابة <b>Spleen</b>.</li>
+<li>«<span class="q">Which of the following is normal hemoglobin</span>» الإجابة <b>Hb A</b> — Hb S و Hb T مش طبيعيين.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>⁦4 ⁩هيم = ⁦4 ⁩أكسجين</b>. و<b>Met</b> = الحديد «اتزنق» فبقى Fe⁺⁺⁺، و<b>NADH</b> هو «المفتاح» اللي بيرجّعه.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 410 220" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><ellipse cx="159" cy="58" rx="40" ry="30" fill="#3d1f5c" opacity=".92"/><circle cx="159" cy="58" r="9" fill="#b98a2f"/><circle cx="159" cy="58" r="9" fill="none" stroke="#fff" stroke-width="1.2"/><ellipse cx="251" cy="58" rx="40" ry="30" fill="#6b3fa0" opacity=".92"/><circle cx="251" cy="58" r="9" fill="#b98a2f"/><circle cx="251" cy="58" r="9" fill="none" stroke="#fff" stroke-width="1.2"/><ellipse cx="159" cy="142" rx="40" ry="30" fill="#7a4bb5" opacity=".92"/><circle cx="159" cy="142" r="9" fill="#b98a2f"/><circle cx="159" cy="142" r="9" fill="none" stroke="#fff" stroke-width="1.2"/><ellipse cx="251" cy="142" rx="40" ry="30" fill="#5b3b8a" opacity=".92"/><circle cx="251" cy="142" r="9" fill="#b98a2f"/><circle cx="251" cy="142" r="9" fill="none" stroke="#fff" stroke-width="1.2"/><text x="205" y="104" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">⁦4 ⁩chains</text><text x="205" y="182" font-size="12.5" fill="#111f2b" text-anchor="middle" font-weight="700">⁦4 ⁩سلاسل جلوبين + ⁦4 ⁩هيم (حديد) = ⁦4 ⁩جزيئات أكسجين</text><text x="205" y="206" font-size="12.5" fill="#3d1f5c" text-anchor="middle" font-weight="700">⁦1 ⁩جم هيموجلوبين بيشيل ⁦1.37 ⁩مل أكسجين</text></svg></div><figcaption>تركيب الهيموجلوبين: أربع سلاسل وأربع حلقات هيم</figcaption></figure></div>
+  <div class="next"><button data-go="s8">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s8">
+  <div class="sec-head"><div class="num">08</div>
+    <div class="titles"><h2>PCV وفهارس كرات الدم الحمراء</h2><span class="en">PCV and RBC indices: MCV, MCH, MCHC, colour index</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s8.mp3" data-sum="PCV = نسبة الخلايا للدم. والفهارس تلاتة: حجم الخلية، وزن الصبغة فيها، وتركيز الصبغة. حيلة الحفظ: MCV = الحجم (V = volume)، MCH = الوزن (H = haemoglobin amount)، MCHC = التركيز (C = concentration). حرف واحد بيقول لك السؤال بيسأل عن إيه." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s8.mp3"></audio></div>
+  <div class="gist">PCV = نسبة الخلايا للدم. والفهارس تلاتة: حجم الخلية، وزن الصبغة فيها، وتركيز الصبغة.</div>
+  <div class="sec-body">
+<p><b>PCV</b> (packed cell volume) أو <b>Haematocrit</b> = نسبة حجم الخلايا الحمراء لحجم الدم الكلي بعد الطرد المركزي. في الإنسان حوالي <b>⁦45%⁩</b>، وبيختلف بالحيوان:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الحيوان</th><th>PCV %</th><th>الحيوان</th><th>PCV %</th></tr>
+<tr><td>البقر</td><td>⁦24 - 46 ⁩(⁦35⁩)</td><td>الكلب</td><td>⁦37 - 55 ⁩(⁦45⁩)</td></tr>
+<tr><td>الحصان</td><td>⁦32 - 52 ⁩(⁦42⁩)</td><td>القط</td><td>⁦24 - 45 ⁩(⁦37⁩)</td></tr>
+<tr><td>الغنم</td><td>⁦24 - 50 ⁩(⁦38⁩)</td><td>الماعز</td><td>⁦19 - 38 ⁩(⁦28⁩)</td></tr>
+</table></div>
+<p>والفهارس تلاتة، وكل واحد بيقيس حاجة مختلفة:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الفهرس</th><th>بيقيس إيه</th><th>المعادلة</th><th>لو زاد يعني</th></tr>
+<tr><td><b>MCV</b></td><td>حجم الخلية الواحدة</td><td>(PCV × ⁦10⁩) ÷ عدد الكرات بالمليون</td><td>خلية كبيرة — macrocytic</td></tr>
+<tr><td><b>MCH</b></td><td>وزن الهيموجلوبين في الخلية</td><td>Hb (جم%) × ⁦10 ⁩÷ عدد الكرات</td><td>صبغة كتير</td></tr>
+<tr><td><b>MCHC</b></td><td>تركيز الهيموجلوبين داخل الخلية</td><td>Hb × ⁦100 ⁩÷ PCV</td><td>خلية مركّزة — hyperchromic</td></tr>
+<tr><td><b>Colour index</b></td><td>مقارنة بالخلية الطبيعية</td><td>Hb% ÷ (عدد الكرات × ⁦0.2⁩)</td><td>أكبر من ⁦1 ⁩= hyperchromic</td></tr>
+</table></div>
+<p>مثال سريع: PCV ⁦30%⁩، عدد الكرات ⁦3 ⁩مليون، هيموجلوبين ⁦9 ⁩جم%. يبقى MCV = ⁦300 ⁩÷ ⁦3 ⁩= <b>⁦100⁩</b>، وMCH = ⁦90 ⁩÷ ⁦3 ⁩= <b>⁦30⁩</b>، وMCHC = ⁦900 ⁩÷ ⁦30 ⁩= <b>⁦30⁩</b>.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li><b>MCV</b> بيتقاس بالميكرون المكعب (fl)، و<b>MCH</b> بالبيكوجرام، و<b>MCHC</b> بالجرام لكل ⁦100 ⁩مل.</li>
+<li>لو <b>MCV طبيعي</b> والأنيميا موجودة → <b>normocytic</b>. لو <b>MCV صغير</b> → microcytic (نقص حديد). لو <b>كبير</b> → macrocytic (نقص B⁦12⁩).</li>
+<li>الأرقام في الجداول بتختلف شوية بين الكتاب والسلايدات — في الامتحان امشي على رقم الكتاب.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>MCV = الحجم</b> (V = volume)، <b>MCH = الوزن</b> (H = haemoglobin amount)، <b>MCHC = التركيز</b> (C = concentration). حرف واحد بيقول لك السؤال بيسأل عن إيه.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 480 300" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="60" y="30" width="70" height="210" rx="10" fill="#fff" stroke="#3d1f5c" stroke-width="2"/><rect x="62" y="122" width="66" height="116" fill="#c0392b" opacity=".85"/><rect x="62" y="32" width="66" height="208" rx="10" fill="none" stroke="#3d1f5c" stroke-width="2"/><text x="95" y="90" font-size="12" fill="#6b4a12" text-anchor="middle" font-weight="700">بلازما</text><text x="95" y="180" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">خلايا</text><text x="95" y="272" font-size="12" fill="#3d1f5c" text-anchor="middle" font-weight="700">PCV</text><rect x="170" y="40" width="290" height="58" rx="9" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="440" y="64" font-size="13" fill="#3d1f5c" text-anchor="end" font-weight="700">MCV</text><text x="440" y="85" font-size="11.5" fill="#5c6d7c" text-anchor="end" font-weight="600">حجم الكرة</text><text x="260" y="76" font-size="11" fill="#111f2b" text-anchor="middle" font-weight="600">PCV×⁦10 ⁩÷ عدد الكرات</text><rect x="170" y="108" width="290" height="58" rx="9" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="440" y="132" font-size="13" fill="#3d1f5c" text-anchor="end" font-weight="700">MCH</text><text x="440" y="153" font-size="11.5" fill="#5c6d7c" text-anchor="end" font-weight="600">وزن الصبغة</text><text x="260" y="144" font-size="11" fill="#111f2b" text-anchor="middle" font-weight="600">Hb×⁦10 ⁩÷ عدد الكرات</text><rect x="170" y="176" width="290" height="58" rx="9" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="440" y="200" font-size="13" fill="#3d1f5c" text-anchor="end" font-weight="700">MCHC</text><text x="440" y="221" font-size="11.5" fill="#5c6d7c" text-anchor="end" font-weight="600">تركيز الصبغة</text><text x="260" y="212" font-size="11" fill="#111f2b" text-anchor="middle" font-weight="600">Hb×⁦100 ⁩÷ PCV</text></svg></div><figcaption>PCV والفهارس التلاتة — كل فهرس بيقيس حاجة مختلفة</figcaption></figure></div>
+  <div class="next"><button data-go="s9">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s9">
+  <div class="sec-head"><div class="num">09</div>
+    <div class="titles"><h2>سرعة ترسيب الدم (ESR)</h2><span class="en">Erythrocyte sedimentation rate</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s9.mp3" data-sum="ESR بيقيس قد إيه الكرات بترسب. بيعلى في الالتهاب والأنيميا، وبيقل في البولي سيتميا. حيلة الحفظ: الالتهاب والأنيميا يرفعوا، الألبومين والبولي سيتميا يوطّوا. جملة واحدة تغطي أربع حالات." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s9.mp3"></audio></div>
+  <div class="gist">ESR بيقيس قد إيه الكرات بترسب. بيعلى في الالتهاب والأنيميا، وبيقل في البولي سيتميا.</div>
+  <div class="sec-body">
+<p><b>ESR</b> مش اختبار تشخيصي، هو <b>مؤشر التهاب</b>. بنحط دم في أنبوبة ونسيبه ساعة، ونقيس قد إيه الكرات الحمراء نزلت لتحت بالمليمتر.</p>
+<p>الكرات الطبيعية بتتنافر مع بعضها (شحنات سالبة) فبترسب ببطء. لما البروتينات تتغير — خصوصًا <b>الفيبرينوجين</b> والجلوبيولين بيزيدوا والألبومين يقل — الشحنات بتتغطى، والكرات بتلزق في بعض زي العملة المعدنية. الشكل ده اسمه <b>Rouleaux formation</b>، ووزنه بيزيد فبينزل أسرع.</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الحالة</th><th>ESR</th><th>ليه</th></tr>
+<tr><td>الالتهاب والعدوى</td><td>يزيد</td><td>فيبرينوجين وجلوبيولين أكتر → rouleaux</td></tr>
+<tr><td>الأنيميا</td><td>يزيد</td><td>كرات أقل، فالبلازما نسبتها أعلى والترسيب أسرع</td></tr>
+<tr><td>البولي سيتميا</td><td>يقل</td><td>كرات كتير بتعطّل بعضها</td></tr>
+<tr><td>زيادة الألبومين</td><td>يقل</td><td>الألبومين بيثبّت الكرات</td></tr>
+</table></div>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">What is the effect of anemia on ESR</span>» الإجابة <b>Increases</b>.</li>
+<li>«<span class="q">How does Rouleaux formation affect ESR</span>» الإجابة: بيحيّد الشحنات المتنافرة فيزوّد الترسيب.</li>
+<li>«<span class="q">An increase in plasma albumin typically leads to increased ESR</span>» — <b>False</b>، الألبومين بيقلّله.</li>
+<li>الفيبرينوجين هو <b>المحرّك الأساسي</b> لزيادة ESR في الالتهاب.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>الالتهاب والأنيميا يرفعوا، الألبومين والبولي سيتميا يوطّوا</b>. جملة واحدة تغطي أربع حالات.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 430 300" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="102" y="30" width="36" height="210" rx="8" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><rect x="103" y="70" width="34" height="168" fill="#3d1f5c" opacity=".85"/><text x="120" y="262" font-size="12.5" fill="#3d1f5c" text-anchor="middle" font-weight="700">طبيعي</text><rect x="282" y="30" width="36" height="210" rx="8" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><rect x="283" y="150" width="34" height="88" fill="#a81b32" opacity=".85"/><text x="300" y="262" font-size="12.5" fill="#a81b32" text-anchor="middle" font-weight="700">التهاب / أنيميا</text><text x="210" y="40" font-size="13" fill="#5c6d7c" text-anchor="middle" font-weight="700">ESR</text><text x="210" y="290" font-size="12" fill="#5c6d7c" text-anchor="middle" font-weight="600">الكرات بتلزق في بعض (Rouleaux) فبترسب أسرع</text></svg></div><figcaption>سرعة الترسيب: كل ما الكرات تتلزق أكتر، تنزل أسرع</figcaption></figure></div>
+  <div class="next"><button data-go="s10">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s10">
+  <div class="sec-head"><div class="num">10</div>
+    <div class="titles"><h2>الأنيميا والبولي سيتميا</h2><span class="en">Anaemias and polycythaemia</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s10.mp3" data-sum="الأنيميا مش مرض، هي أعراض. والامتحان بيسأل: إيه سببها، وحجم الكرة إيه. حيلة الحفظ: صغيرة باهتة = حديد. كبيرة = B12. عادية = نزيف أو تكسير أو نخاع. تلات كلمات تغطي الجدول كله." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s10.mp3"></audio></div>
+  <div class="gist">الأنيميا مش مرض، هي أعراض. والامتحان بيسأل: إيه سببها، وحجم الكرة إيه.</div>
+  <div class="sec-body">
+<p><b>الأنيميا</b> = نقص في عدد الكرات الحمراء أو في الهيموجلوبين أو الاتنين. مش مرض، هي نتيجة لمرض. والامتحان بيقسّمها بالسبب وبحجم الكرة:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>النوع</th><th>السبب</th><th>حجم الكرة</th></tr>
+<tr><td><b>Blood loss anaemia</b></td><td>نزيف حاد أو مزمن (قرحة، طفيل، جرح)</td><td>normocytic في الأول، وبعدين microcytic لو النزيف مزمن (الحديد خلص)</td></tr>
+<tr><td><b>Aplastic anaemia</b></td><td>النخاع نفسه مش شغال: إشعاع، أدوية، سموم، <b>فشل كلوي</b></td><td>normocytic</td></tr>
+<tr><td><b>Megaloblastic / macrocytic</b></td><td>نقص <b>B⁦12⁩</b> أو <b>Folic acid</b> (أو intrinsic factor)</td><td>كبيرة macrocytic</td></tr>
+<tr><td><b>Haemolytic anaemia</b></td><td>الكرات بتتكسر: طفيليات، سموم، عدم توافق، أمراض مناعية</td><td>normocytic</td></tr>
+<tr><td><b>Microcytic hypochromic</b></td><td>نقص <b>الحديد</b> أو <b>فيتامين C</b> أو البروتين في الأكل</td><td>صغيرة باهتة</td></tr>
+<tr><td><b>Erythroblastosis fetalis</b></td><td>عدم توافق Rh بين الأم والجنين</td><td>—</td></tr>
+</table></div>
+<p>و<b>البولي سيتميا</b> هي العكس: كرات زيادة. بتحصل إما <b>physiological</b> (ارتفاع عن سطح البحر، مجهود، برد شديد، خوف) أو <b>pathological</b> (زيادة نشاط الإريثروبويتين، أمراض القلب والرئة). النتيجة: PCV أعلى، حجم دم أكبر، ولزوجة أعلى — واللزوجة العالية دي هي الخطر.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Which resulted in aplastic anemia</span>» الإجابة <b>renal failure</b> — مش قرحة ولا استئصال طحال.</li>
+<li>«<span class="q">Microcytic hypochromic anemia is caused by lack of vit C and iron</span>» — <b>True</b>.</li>
+<li>«<span class="q">A condition in which the number of circulating erythrocytes is reduced</span>» الإجابة <b>Anaemia</b>، ومقابلها <b>Polycythaemia</b>.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>صغيرة باهتة = حديد</b>. <b>كبيرة = B⁦12⁩</b>. <b>عادية = نزيف أو تكسير أو نخاع</b>. تلات كلمات تغطي الجدول كله.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 430 168" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><text x="90" y="36" font-size="12" fill="#a81b32" text-anchor="middle" font-weight="700">Microcytic</text><circle cx="90" cy="80" r="22" fill="#e8a49c" stroke="#a81b32" stroke-width="2"/><text x="210" y="36" font-size="12" fill="#3d1f5c" text-anchor="middle" font-weight="700">Normocytic</text><circle cx="210" cy="80" r="34" fill="#c0392b" opacity=".85"/><text x="340" y="36" font-size="12" fill="#6b3fa0" text-anchor="middle" font-weight="700">Macrocytic</text><circle cx="340" cy="80" r="46" fill="#c0392b" opacity=".85"/><text x="90" y="150" font-size="11.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">حديد / فيت C</text><text x="210" y="150" font-size="11.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">نزيف / تكسير / نخاع</text><text x="340" y="150" font-size="11.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">B⁦12 ⁩/ فوليك</text></svg></div><figcaption>حجم الكرة هو اللي بيقول لك السبب: صغيرة = حديد، كبيرة = B12</figcaption></figure></div>
+  <div class="next"><button data-go="s11">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s11">
+  <div class="sec-head"><div class="num">11</div>
+    <div class="titles"><h2>كرات الدم البيضاء: الأنواع والشغل</h2><span class="en">Leucocytes: types, counts, functions, leukocytosis &amp; leukaemia</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s11.mp3" data-sum="خمس أنواع. الجرانيولية بتاكل، اللمفاوية بتفتكر، والامتحان بيسأل مين بيزيد في العدوى البكتيرية. حيلة الحفظ: Neutrophil = Number one (أول واحد). Eosinophil = Elephant worms (الديدان). Basophil = Blood pressure والحساسية (هيستامين). Lymphocyte = Long memory (بتفتكر). Monocyte = Muncher (الماكروفاج)." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s11.mp3"></audio></div>
+  <div class="gist">خمس أنواع. الجرانيولية بتاكل، اللمفاوية بتفتكر، والامتحان بيسأل مين بيزيد في العدوى البكتيرية.</div>
+  <div class="sec-body">
+<p>الخلايا البيضاء خمس أنواع، وكل واحد له شغل مختلف — والامتحان بيسأل «مين المسؤول عن إيه» أكتر من أي حاجة تانية:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الخلية</th><th>الشغل الأساسي</th><th>بيزيد امتى</th></tr>
+<tr><td><b>Neutrophils</b></td><td>الخط الدفاعي الأول، <b>phagocytosis</b> للبكتيريا</td><td>العدوى البكتيرية الحادة</td></tr>
+<tr><td><b>Eosinophils</b></td><td>ضد الطفيليات والديدان + تحيّد الحساسية</td><td>الطفيليات والأمراض التحسسية</td></tr>
+<tr><td><b>Basophils</b></td><td>بتفرز <b>الهيستامين</b> و<b>الهيبارين</b>، ومسؤولة عن الحساسية</td><td>الحساسية</td></tr>
+<tr><td><b>Lymphocytes</b></td><td>المناعة المكتسبة: B بتعمل أجسام مضادة، T بتقتل</td><td>العدوى الفيروسية</td></tr>
+<tr><td><b>Monocytes</b></td><td>بتتحول لماكروفاج، بتنضّف المكان بعد المعركة</td><td>العدوى المزمنة</td></tr>
+</table></div>
+<p>وفي ثلاث كلمات لازم تعرفهم بالظبط:</p>
+<ul>
+<li><b>Chemotaxis</b> — الخلية «بتشم» مكان العدوى وتتحرك ناحيته.</li>
+<li><b>Diapedesis</b> — الخلية بتعدّي من بين خلايا جدار الوعاء وتخرج للنسيج.</li>
+<li><b>Margination</b> — الخلية بتلزق على جدار الوعاء الأول قبل ما تعدّي. اللي بيعملها: <b>Neutrophils</b>.</li>
+</ul>
+<p><b>Leukocytosis</b> = زيادة عدد الخلايا البيضاء (عدوى، التهاب). <b>Leukopenia</b> = نقص. <b>Leukaemia</b> = سرطان في نخاع العظم، الخلايا بتتكاثر بلا توقف وبتطلع غير ناضجة، فالمريض عنده خلايا كتير لكن مناعة ضعيفة.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Which cells can marginate and adhere to blood vessel wall</span>» الإجابة <b>Neutrophils</b>.</li>
+<li>«<span class="q">Neutrophils are attracted to infection by</span>» الإجابة <b>Chemotaxis</b>.</li>
+<li>«<span class="q">An increase in WBCs is called</span>» الإجابة <b>Leukocytosis</b>.</li>
+<li>«<span class="q">The fourth line of defense against infections</span>» الإجابة <b>Neutrophils</b>.</li>
+<li>«<span class="q">Which cell is increased in acute bacterial infection</span>» الإجابة <b>Neutrophils</b>.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>N</b>eutrophil = <b>N</b>umber one (أول واحد). <b>E</b>osinophil = <b>E</b>lephant worms (الديدان). <b>B</b>asophil = <b>B</b>lood pressure والحساسية (هيستامين). <b>L</b>ymphocyte = <b>L</b>ong memory (بتفتكر). <b>M</b>onocyte = <b>M</b>uncher (الماكروفاج).</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 450 152" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><circle cx="50" cy="70" r="34" fill="#8e7cc3" opacity=".9"/><circle cx="68.0" cy="70.0" r="7" fill="#fff" opacity=".75"/><circle cx="41.0" cy="85.6" r="7" fill="#fff" opacity=".75"/><circle cx="41.0" cy="54.4" r="7" fill="#fff" opacity=".75"/><text x="50" y="124" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Neutrophil</text><text x="50" y="140" font-size="10" fill="#5c6d7c" text-anchor="middle" font-weight="600">عدوى بكتيرية</text><circle cx="136" cy="70" r="34" fill="#e08a8a" opacity=".9"/><circle cx="154.0" cy="70.0" r="7" fill="#fff" opacity=".75"/><circle cx="118.0" cy="70.0" r="7" fill="#fff" opacity=".75"/><text x="136" y="124" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Eosinophil</text><text x="136" y="140" font-size="10" fill="#5c6d7c" text-anchor="middle" font-weight="600">طفيليات</text><circle cx="222" cy="70" r="34" fill="#7a4bb5" opacity=".9"/><circle cx="240.0" cy="70.0" r="7" fill="#fff" opacity=".75"/><circle cx="222.0" cy="88.0" r="7" fill="#fff" opacity=".75"/><circle cx="204.0" cy="70.0" r="7" fill="#fff" opacity=".75"/><circle cx="222.0" cy="52.0" r="7" fill="#fff" opacity=".75"/><text x="222" y="124" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Basophil</text><text x="222" y="140" font-size="10" fill="#5c6d7c" text-anchor="middle" font-weight="600">حساسية</text><circle cx="308" cy="70" r="34" fill="#5b8fc9" opacity=".9"/><circle cx="326.0" cy="70.0" r="7" fill="#fff" opacity=".75"/><text x="308" y="124" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Lymphocyte</text><text x="308" y="140" font-size="10" fill="#5c6d7c" text-anchor="middle" font-weight="600">فيروسات</text><circle cx="394" cy="70" r="34" fill="#7aa87a" opacity=".9"/><circle cx="412.0" cy="70.0" r="7" fill="#fff" opacity=".75"/><text x="394" y="124" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Monocyte</text><text x="394" y="140" font-size="10" fill="#5c6d7c" text-anchor="middle" font-weight="600">مزمنة</text></svg></div><figcaption>الخمس خلايا البيضاء — وشغل كل واحدة</figcaption></figure></div>
+  <div class="next"><button data-go="s12">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s12">
+  <div class="sec-head"><div class="num">12</div>
+    <div class="titles"><h2>المناعة: إزاي الجسم بيدافع</h2><span class="en">Immunity: innate, acquired, immunoglobulins, complement</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s12.mp3" data-sum="مناعة طبيعية سريعة وعامة، ومناعة مكتسبة بطيئة ومتخصصة. والأجسام المضادة خمس فئات. حيلة الحفظ: G = Gestation (بيعدّي المشيمة). M = Mubakkir/acute (أول واحد في العدوى الحادة). A = Akl w laban (الإفرازات). E = Ellergy. D = Door of B cell (على سطحها)." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s12.mp3"></audio></div>
+  <div class="gist">مناعة طبيعية سريعة وعامة، ومناعة مكتسبة بطيئة ومتخصصة. والأجسام المضادة خمس فئات.</div>
+  <div class="sec-body">
+<p>الدفاع في الجسم خطين. <b>المناعة الطبيعية (innate)</b> موجودة من غير ما تتعلّم: الجلد، الأغشية، الحمض في المعدة، الالتهاب، الخلايا البلعمية، والإنترفيرون. سريعة وعامة ومش بتفتكر.</p>
+<p><b>المناعة المكتسبة (acquired)</b> بتتعلم وبتفتكر. وليها فرعين: <b>humoral</b> بخلايا <b>B</b> اللي بتطلع أجسام مضادة، و<b>cell-mediated</b> بخلايا <b>T</b> اللي بتقتل الخلايا المصابة بنفسها.</p>
+<div class="tblwrap"><table class="tbl">
+<caption>الأجسام المضادة (Immunoglobulins)</caption>
+<tr><th>الفئة</th><th>بيتسأل عليها إمتى</th></tr>
+<tr><td><b>IgG</b></td><td>الأكتر في الدم، الوحيدة اللي <b>بتعدّي المشيمة</b> فبتدي مناعة للجنين</td></tr>
+<tr><td><b>IgM</b></td><td>أول واحد يظهر في <b>العدوى الحادة</b>، جزيء ضخم</td></tr>
+<tr><td><b>IgA</b></td><td>في الإفرازات: اللبن (colostrum)، الدموع، اللعاب، المخاط</td></tr>
+<tr><td><b>IgE</b></td><td>الحساسية والطفيليات</td></tr>
+<tr><td><b>IgD</b></td><td>موجود على سطح خلايا B، ليه دور في تنشيطها</td></tr>
+</table></div>
+<p>و<b>الكومبليمنت</b> مجموعة بروتينات بتشتغل سلسلة وبتخرم غشاء البكتيريا. و<b>الإنترفيرون</b> بيفرزه الخلية المصابة بالفيروس عشان يحذّر الخلايا المجاورة. و<b>التطعيم (vaccination)</b> بيحقن الجسم بشكل ميّت أو ضعيف من الميكروب عشان يتعلم قبل العدوى الحقيقية.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Which immunoglobulin in pregnant animals crosses placenta</span>» الإجابة <b>IgG</b>.</li>
+<li>«<span class="q">Which gamma globulin appears in acute condition</span>» الإجابة <b>IgM</b>.</li>
+<li>في الحصان والبقر معظم الأجسام المضادة بتيجي للجنين من <b>السرسوب (colostrum)</b> مش المشيمة — عشان كده السرسوب أول ساعات بعد الولادة مسألة حياة أو موت.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>G</b> = <b>G</b>estation (بيعدّي المشيمة). <b>M</b> = <b>M</b>ubakkir/acute (أول واحد في العدوى الحادة). <b>A</b> = <b>A</b>kl w laban (الإفرازات). <b>E</b> = <b>E</b>llergy. <b>D</b> = <b>D</b>oor of B cell (على سطحها).</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 410 212" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><path d="M205 150 L205 92 M205 92 L160 40 M205 92 L250 40" stroke="#3d1f5c" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="146" y="26" width="30" height="26" rx="4" fill="#b98a2f"/><rect x="236" y="26" width="30" height="26" rx="4" fill="#b98a2f"/><text x="161" y="20" font-size="10" fill="#6b4a12" text-anchor="middle" font-weight="700">variable</text><text x="251" y="20" font-size="10" fill="#6b4a12" text-anchor="middle" font-weight="700">variable</text><text x="205" y="178" font-size="12" fill="#5c6d7c" text-anchor="middle" font-weight="600">الطرفين المتغيّرين هما اللي بيمسكوا الميكروب</text><text x="205" y="200" font-size="12.5" fill="#3d1f5c" text-anchor="middle" font-weight="700">IgG · IgM · IgA · IgE · IgD</text></svg></div><figcaption>شكل الجسم المضاد — الطرفين المتغيّرين بيمسكوا الأنتيجين</figcaption></figure></div>
+  <div class="next"><button data-go="s13">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s13">
+  <div class="sec-head"><div class="num">13</div>
+    <div class="titles"><h2>الصفائح والهيموستازيس</h2><span class="en">Thrombocytes and haemostasis</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s13.mp3" data-sum="الصفيحة مش خلية كاملة، هي قطعة سيتوبلازم. وأول شغلها: تسدّ الخرم. حيلة الحفظ: V-P-C-R: وعاء، سدادة، تجلط، ترميم. أو بالعربي: «اقفل، الزق، جمّد، صلّح»." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s13.mp3"></audio></div>
+  <div class="gist">الصفيحة مش خلية كاملة، هي قطعة سيتوبلازم. وأول شغلها: تسدّ الخرم.</div>
+  <div class="sec-body">
+<p><b>الصفائح (thrombocytes)</b> مش خلية كاملة، هي أجزاء من سيتوبلازم خلية كبيرة في النخاع اسمها <b>megakaryocyte</b>. في الحيوانات اللي عندها نواة في الصفائح زي الطير والزواحف بتختلف، لكن في الثدييات هي قطعة من غير نواة.</p>
+<p><b>الهيموستازيس</b> = وقف النزيف، وبيمشي في أربع خطوات بالترتيب:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الخطوة</th><th>بيحصل إيه</th></tr>
+<tr><td><b>⁦1⁩. Vascular spasm</b></td><td>الوعاء بيتقلّص فورًا عشان يقلّل الدم اللي بيخرج</td></tr>
+<tr><td><b>⁦2⁩. Platelet plug</b> (primary)</td><td>الصفائح تلزق في مكان الجرح وتتجمّع وتسدّ الخرم — <b>سدادة مؤقتة</b></td></tr>
+<tr><td><b>⁦3⁩. Coagulation</b></td><td>الدم بيتحول لجلطة صلبة (fibrin) — <b>السدادة النهائية</b></td></tr>
+<tr><td><b>⁦4⁩. Clot retraction &amp; repair</b></td><td>الجلطة بتتقلّص وبتتصلّح الأنسجة</td></tr>
+</table></div>
+<p>الصفيحة لما تتلامس مع النسيج المكشوف بتفرز مواد مهمة: <b>⁦5⁩-hydroxytryptamine (سيروتونين)</b> اللي بيقلّص الوعاء، و<b>Thromboxane A⁦2⁩</b> اللي بيعمل تجميع للصفائح وتقلّص للوعاء. و<b>الفيبرينوجين</b> هو «الغراء» اللي بيربط الصفائح ببعضها عن طريق <b>Von Willebrand factor</b>.</p>
+<p>وفيها <b>phospholipids</b> على الغشاء — دي مهمة جدًا لأن عوامل التجلط بتشتغل على سطحها.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Concerning platelets, all the following is true except</span>» الإجابة الغلط هي اللي بتقول <b>تجميعها بيتثبّط بالثرومبين و vWF</b> — الصح إن الاتنين <b>بيحفّزوا</b> التجميع.</li>
+<li>الصفائح بتفرز <b>⁦5⁩-HT</b> و<b>Thromboxane A⁦2⁩</b>، وبتحتوي فوسفوليبيدات مهمة للتجلط، وبتعمل السدادة الأولية — التلاتة دول <b>صح</b>.</li>
+<li>«<span class="q">The function of thrombocytes in haemostasis</span>» الإجابة <b>All of the above</b> (تجميع + إفراز سيروتونين + إفراز ثرومبوبلاستين).</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>V-P-C-R</b>: وعاء، سدادة، تجلط، ترميم. أو بالعربي: «<b>اقفل، الزق، جمّد، صلّح</b>».</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 460 140" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="10" y="34" width="104" height="92" rx="12" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><circle cx="62" cy="58" r="15" fill="#3d1f5c"/><text x="62" y="63" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">⁦1⁩</text><text x="62" y="90" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Vascular spasm</text><text x="62" y="110" font-size="10.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">الوعاء يتقلّص</text><rect x="122" y="34" width="104" height="92" rx="12" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><circle cx="174" cy="58" r="15" fill="#3d1f5c"/><text x="174" y="63" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">⁦2⁩</text><text x="174" y="90" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Platelet plug</text><text x="174" y="110" font-size="10.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">الصفائح تلزق</text><rect x="234" y="34" width="104" height="92" rx="12" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><circle cx="286" cy="58" r="15" fill="#3d1f5c"/><text x="286" y="63" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">⁦3⁩</text><text x="286" y="90" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Coagulation</text><text x="286" y="110" font-size="10.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">فيبرين</text><rect x="346" y="34" width="104" height="92" rx="12" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><circle cx="398" cy="58" r="15" fill="#3d1f5c"/><text x="398" y="63" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">⁦4⁩</text><text x="398" y="90" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="700">Retraction</text><text x="398" y="110" font-size="10.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">الترميم</text><line x1="104" y1="80" x2="118" y2="80" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><line x1="216" y1="80" x2="230" y2="80" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><line x1="328" y1="80" x2="342" y2="80" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/></svg></div><figcaption>خطوات الهيموستازيس الأربعة بالترتيب</figcaption></figure></div>
+  <div class="next"><button data-go="s14">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s14">
+  <div class="sec-head"><div class="num">14</div>
+    <div class="titles"><h2>التجلط: العوامل والمسارات</h2><span class="en">Blood coagulation: factors, intrinsic and extrinsic pathways</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s14.mp3" data-sum="المسار الداخلي 4-8 دقايق، الخارجي 10-20 ثانية. والكالسيوم وفيتامين K هما المفتاح. حيلة الحفظ: الخارجي أسرع (ثواني) لأنه جاهز من الأنسجة، الداخلي أبطأ (دقايق) لأنه بيعمل الرحلة كاملة. والفيبرين هو النهاية دايمًا." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s14.mp3"></audio></div>
+  <div class="gist">المسار الداخلي 4-8 دقايق، الخارجي 10-20 ثانية. والكالسيوم وفيتامين K هما المفتاح.</div>
+  <div class="sec-body">
+<p>التجلط في الآخر حاجة واحدة: <b>بروثرومبين → ثرومبين</b>، والثرومبين يحوّل <b>فيبرينوجين → فيبرين</b>. اللي بيوصّل للمحطة دي مسارين:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th></th><th>Intrinsic (داخلي)</th><th>Extrinsic (خارجي)</th></tr>
+<tr><td>بيبدأ بـ</td><td>ملامسة الدم لسطح غريب (زجاج، نسيج مصاب)</td><td><b>Tissue thromboplastin</b> = <b>Factor III</b> من الأنسجة المصابة</td></tr>
+<tr><td>العوامل</td><td>XII → XI → IX → VIII → X</td><td>III + VII → X</td></tr>
+<tr><td>الوقت</td><td><b>⁦4 - 8 ⁩دقايق</b></td><td><b>⁦10 - 20 ⁩ثانية</b></td></tr>
+<tr><td>بيتقاس بـ</td><td>Clotting time</td><td>Prothrombin time</td></tr>
+</table></div>
+<p>بعد كده الاتنين يتوحّدوا في مسار مشترك: <b>X → V + Ca + phospholipid → Prothrombin (II) → Thrombin</b>، والثرومبين يحوّل <b>Fibrinogen (I) → Fibrin</b>.</p>
+<p>حاجتين لازم تحفظهم: <b>الكالسيوم</b> ضروري في كل خطوة تقريبًا (عشان كده بنحط <b>citrate</b> في أنابيب الدم — بيشيل الكالسيوم فيمنع التجلط)، و<b>فيتامين K</b> ضروري لتصنيع عوامل <b>II, VII, IX, X</b> في الكبد.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Which clotting factor begins the extrinsic pathway</span>» الإجابة <b>Factor III</b> (tissue thromboplastin). مش VII.</li>
+<li>«<span class="q">The coagulation time is prolonged in</span>» الإجابة <b>Haemophilia</b> — مش الأنيميا ولا البولي سيتميا.</li>
+<li>«<span class="q">Calcium ions is not essential for coagulation</span>» — <b>False</b>، الكالسيوم أساسي.</li>
+<li>«<span class="q">The main impact of thrombin</span>» الإجابة <b>Convert fibrinogen to fibrin</b>.</li>
+<li>لو <b>tissue thromboplastin</b> ناقص، المسار الخارجي بيتأثر — وبيسألوا عليه في «إيه اللي ميقدرش يأثر على زمن التجلط».</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>الخارجي أسرع</b> (ثواني) لأنه جاهز من الأنسجة، <b>الداخلي أبطأ</b> (دقايق) لأنه بيعمل الرحلة كاملة. و<b>الفيبرين هو النهاية دايمًا</b>.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 470 252" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="16" y="20" width="150" height="26" rx="7" fill="#ece4f5" stroke="#3d1f5c" stroke-width="1.4"/><text x="91" y="38" font-size="11" fill="#3d1f5c" text-anchor="middle" font-weight="700">Intrinsic · ⁦4-8 ⁩دقائق</text><rect x="16" y="56" width="150" height="26" rx="7" fill="#ece4f5" stroke="#3d1f5c" stroke-width="1.4"/><text x="91" y="74" font-size="10.5" fill="#3d1f5c" text-anchor="middle" font-weight="600">XII → XI → IX → VIII</text><rect x="300" y="20" width="150" height="26" rx="7" fill="#f8eed6" stroke="#b98a2f" stroke-width="1.4"/><text x="375" y="38" font-size="11" fill="#6b4a12" text-anchor="middle" font-weight="700">Extrinsic · ⁦10-20 ⁩ثانية</text><rect x="300" y="56" width="150" height="26" rx="7" fill="#f8eed6" stroke="#b98a2f" stroke-width="1.4"/><text x="375" y="74" font-size="10.5" fill="#6b4a12" text-anchor="middle" font-weight="600">III (tissue) + VII</text><rect x="170" y="110" width="130" height="30" rx="8" fill="#fff" stroke="#3d1f5c" stroke-width="1.4"/><text x="235" y="130" font-size="12" fill="#3d1f5c" text-anchor="middle" font-weight="700">Factor X</text><line x1="91" y1="82" x2="150" y2="108" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><line x1="375" y1="82" x2="320" y2="108" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><rect x="170" y="158" width="130" height="30" rx="8" fill="#fff" stroke="#3d1f5c" stroke-width="1.4"/><text x="235" y="178" font-size="10.5" fill="#3d1f5c" text-anchor="middle" font-weight="700">Prothrombin → Thrombin</text><line x1="235" y1="140" x2="235" y2="156" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><rect x="150" y="206" width="170" height="34" rx="8" fill="#3d1f5c" stroke="#3d1f5c" stroke-width="1.4"/><text x="235" y="228" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">Fibrinogen → Fibrin</text><line x1="235" y1="188" x2="235" y2="204" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><text x="70" y="150" font-size="11" fill="#a81b32" text-anchor="middle" font-weight="700">Ca²⁺</text><text x="400" y="150" font-size="10.5" fill="#6b4a12" text-anchor="middle" font-weight="600">Vit K → II,VII,IX,X</text></svg></div><figcaption>مساري التجلط: الخارجي أسرع، والداخلي أشمل — والاتنين بينتهوا بفيبرين</figcaption></figure></div>
+  <div class="next"><button data-go="s15">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s15">
+  <div class="sec-head"><div class="num">15</div>
+    <div class="titles"><h2>اضطرابات النزف، مضادات التجلط، واختبارات التجلط</h2><span class="en">Haemorrhagic disorders, anticoagulants and clotting tests</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s15.mp3" data-sum="الهيموفيليا A و B و C. والـ EDTA والهيبارين بيمنعوا التجلط بطرق مختلفة. والتحاليل أربعة. حيلة الحفظ: A = 8 (الثامن)، B = 9 (التاسع)، C = 11 (الحادي عشر). ورقم النوع بيزيد، رقم العامل بيزيد — بس مش بنفس الرقم، فخد بالك: A8, B9, C11." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s15.mp3"></audio></div>
+  <div class="gist">الهيموفيليا A و B و C. والـ EDTA والهيبارين بيمنعوا التجلط بطرق مختلفة. والتحاليل أربعة.</div>
+  <div class="sec-body">
+<p><b>الهيموفيليا</b> نقص في عامل واحد، والأنواع بتتسأل بالحرف:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>النوع</th><th>الناقص</th><th>ملاحظة</th></tr>
+<tr><td><b>Haemophilia A</b></td><td><b>Factor VIII</b></td><td>الأشهر، في الكلب والحيوان والإنسان</td></tr>
+<tr><td><b>Haemophilia B</b></td><td><b>Factor IX</b></td><td>اسمه Christmas disease</td></tr>
+<tr><td><b>Haemophilia C</b></td><td><b>Factor XI</b></td><td>أشهر عيب خَلقي في <b>البقر</b></td></tr>
+</table></div>
+<p>وB و C بيتسموا <b>pseudohaemophilia</b> في بعض المراجع. وفي فرق مهم: الهيموفيليا بتطوّل <b>زمن التجلط</b> لكن <b>زمن النزيف بيفضل طبيعي</b>، لأن المشكلة في التجلط مش في الصفائح.</p>
+<p><b>مضادات التجلط</b> بتشتغل بطرق مختلفة، والامتحان بيسأل «بيمنع إزاي»:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>المادة</th><th>بتشتغل إزاي</th><th>ملاحظة</th></tr>
+<tr><td><b>EDTA</b></td><td>بيشيل الكالسيوم (chelation)</td><td>أحسن حاجة لعدّ الخلايا — بيحافظ على حجم الكرة</td></tr>
+<tr><td><b>Heparin</b></td><td>بيوقف الثرومبين وبيعطّل عوامل — بيعمل مع antitrypsin</td><td>بيحافظ على حجم الكرة كمان، وبيشتغل في الجسم</td></tr>
+<tr><td><b>Sodium citrate</b></td><td>بيشيل الكالسيوم</td><td>المستخدم في بنك الدم</td></tr>
+<tr><td><b>Oxalates</b></td><td>بيرسّب الكالسيوم</td><td>بيغيّر حجم الكرة (بيخليها تتقلّص) — مش بيتستخدم في العدّ</td></tr>
+<tr><td><b>Dicoumarol</b></td><td>بيوقف فيتامين K</td><td><b>بيشتغل في الجسم بس (in vivo)</b>، مش في الأنبوبة</td></tr>
+</table></div>
+<p>و<b>الاختبارات الأربعة</b> اللي بيتسألوا: <b>Clotting time</b> ⁦5-8 ⁩دقايق، <b>Bleeding time</b> ⁦3-6 ⁩دقايق، <b>Prothrombin time</b> حوالي ⁦12 ⁩ثانية، و<b>Thrombin time</b> أقل من ⁦20 ⁩ثانية.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Haemophilia B is due to lack of</span>» الإجابة <b>Factor IX</b>.</li>
+<li>«<span class="q">Haemophilia A in dog is the result of lack of factor VIII</span>» — <b>True</b>.</li>
+<li><b>Dicoumarol</b> مش بيشتغل في الأنبوبة — ده سؤال متكرر.</li>
+<li>لو عايز تعرف <b>الصفائح</b> شغالة ولا لأ، اعمل <b>bleeding time</b>. لو عايز تعرف <b>العوامل</b> شغالة ولا لأ، اعمل <b>clotting time</b>.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> <b>A = ⁦8⁩</b> (الثامن)، <b>B = ⁦9⁩</b> (التاسع)، <b>C = ⁦11⁩</b> (الحادي عشر). ورقم النوع بيزيد، رقم العامل بيزيد — بس مش بنفس الرقم، فخد بالك: <b>A⁦8⁩, B⁦9⁩, C⁦11⁩</b>.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 460 104" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="8" y="18" width="104" height="74" rx="10" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="60" y="44" font-size="10.5" fill="#3d1f5c" text-anchor="middle" font-weight="700">Clotting time</text><text x="60" y="70" font-size="11.5" fill="#111f2b" text-anchor="middle" font-weight="700">⁦5 - 8 ⁩دقايق</text><rect x="120" y="18" width="104" height="74" rx="10" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="172" y="44" font-size="10.5" fill="#6b3fa0" text-anchor="middle" font-weight="700">Bleeding time</text><text x="172" y="70" font-size="11.5" fill="#111f2b" text-anchor="middle" font-weight="700">⁦3 - 6 ⁩دقايق</text><rect x="232" y="18" width="104" height="74" rx="10" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="284" y="44" font-size="10.5" fill="#5b3b8a" text-anchor="middle" font-weight="700">Prothrombin time</text><text x="284" y="70" font-size="11.5" fill="#111f2b" text-anchor="middle" font-weight="700">≈ ⁦12 ⁩ثانية</text><rect x="344" y="18" width="104" height="74" rx="10" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="396" y="44" font-size="10.5" fill="#b98a2f" text-anchor="middle" font-weight="700">Thrombin time</text><text x="396" y="70" font-size="11.5" fill="#111f2b" text-anchor="middle" font-weight="700">أقل من ⁦20 ⁩ثانية</text></svg></div><figcaption>الأربع اختبارات وزمنها الطبيعي</figcaption></figure></div>
+  <div class="next"><button data-go="s16">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s16">
+  <div class="sec-head"><div class="num">16</div>
+    <div class="titles"><h2>الجهاز الشبكي البطاني والطحال</h2><span class="en">Reticulo-endothelial system and the spleen</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s16.mp3" data-sum="الطحال مصفاة الدم ومخزن الكرات ومقبرة الكرات القديمة — وبيتسأل عليه كتير. حيلة الحفظ: الطحال = «مصفاة + مخزن + مقبرة + مصنع + شرطي». خمس كلمات، خمس وظايف." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s16.mp3"></audio></div>
+  <div class="gist">الطحال مصفاة الدم ومخزن الكرات ومقبرة الكرات القديمة — وبيتسأل عليه كتير.</div>
+  <div class="sec-body">
+<p><b>الجهاز الشبكي البطاني (RES)</b> مجموعة خلايا بلعمية في الطحال والكبد (Kupffer cells) ونخاع العظم والعقد اللمفاوية. شغله: بيبلع كل حاجة غريبة أو قديمة — بكتيريا، خلايا ميتة، كرات حمراء تعبانة، وصبغات.</p>
+<p><b>الطحال</b> أكبر عضو في الجهاز ده، وشغله بيتلخّص في خمس حاجات:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الشغل</th><th>يعني إيه</th></tr>
+<tr><td><b>Blood filter</b></td><td>بيفلتر الدم وبيشيل الكرات القديمة أو المشوّهة</td></tr>
+<tr><td><b>Blood reservoir</b></td><td>بيخزّن كرات حمراء ويرميها في النزيف أو المجهود</td></tr>
+<tr><td><b>Haemopoiesis</b></td><td>بيكوّن خلايا دم في الجنين، ويرجع يكوّن في الكبير عند الحاجة</td></tr>
+<tr><td><b>Immunity</b></td><td>فيه خلايا بلازمية وخلايا B و T، وبيعمل أجسام مضادة</td></tr>
+<tr><td><b>Iron recycling</b></td><td>بيفكك الهيموجلوبين ويرجّع الحديد للجسم</td></tr>
+</table></div>
+<p>وعشان كده <b>استئصال الطحال (splenectomy)</b> بيخلّي الحيوان عرضة للعدوى، وبيطلّع في الدم كرات مش طبيعية (زي <b>Howell-Jolly bodies</b>)، وبيزوّد عدد الصفائح مؤقتًا.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">Blood cell destruction occurs mainly in the</span>» الإجابة <b>Spleen</b> — مش الكبد ولا النخاع.</li>
+<li>«<span class="q">Which hormone affects spleen to increase blood volume</span>» الإجابة <b>Epinephrine</b> (بيقلّص الطحال).</li>
+<li>الطحال <b>مش</b> مكان تكوين الدم الأساسي بعد الولادة — المصنع نخاع العظم.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> الطحال = «<b>مصفاة + مخزن + مقبرة + مصنع + شرطي</b>». خمس كلمات، خمس وظايف.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 460 196" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><ellipse cx="130" cy="90" rx="86" ry="60" fill="#8e5a9e" opacity=".85"/><text x="130" y="86" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">الطحال</text><text x="130" y="108" font-size="11" fill="#f0e6f6" text-anchor="middle" font-weight="600">Spleen</text><line x1="20" y1="90" x2="40" y2="90" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><text x="20" y="74" font-size="10.5" fill="#5c6d7c" text-anchor="middle" font-weight="700">دم داخل</text><line x1="220" y1="90" x2="244" y2="90" stroke="#6b3fa0" stroke-width="2" marker-end="url(#ah)"/><text x="252" y="74" font-size="10.5" fill="#5c6d7c" text-anchor="start" font-weight="700">دم نضيف</text><rect x="280" y="34" width="170" height="44" rx="9" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="365" y="60" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="600">مصفاة: كرات قديمة تتكسر</text><rect x="280" y="86" width="170" height="44" rx="9" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="365" y="112" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="600">مخزن: يرمي كرات وقت الحاجة</text><rect x="280" y="138" width="170" height="44" rx="9" fill="#f7f5f0" stroke="#dde3e9" stroke-width="1.4"/><text x="365" y="164" font-size="10.5" fill="#111f2b" text-anchor="middle" font-weight="600">مناعة + إعادة تدوير الحديد</text></svg></div><figcaption>الطحال: مصفاة ومخزن ومصنع — وأهم سؤال فيه إنه مكان تكسير الكرات</figcaption></figure></div>
+  <div class="next"><button data-go="s17">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s17">
+  <div class="sec-head"><div class="num">17</div>
+    <div class="titles"><h2>فصائل الدم والنقل</h2><span class="en">Blood groups, Rh factor, transfusion and cross-matching</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s17.mp3" data-sum="A عنده antigen A و antibody B. و O هو المتبرع العام. والـ Rh هو اللي بيعمل مشكلة في الحمل. حيلة الحفظ: «اللي عندك على الكرة، مش عندك في البلازما». A عنده A على الكرة وضد B في البلازما. عكس بعض دايمًا." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s17.mp3"></audio></div>
+  <div class="gist">A عنده antigen A و antibody B. و O هو المتبرع العام. والـ Rh هو اللي بيعمل مشكلة في الحمل.</div>
+  <div class="sec-body">
+<p>فصائل الدم بتتحدد بحاجة واحدة: <b>الأنتيجينات</b> اللي على سطح الكرة، و<b>الأجسام المضادة</b> اللي في البلازما ضد النوع التاني. الجسم بيعمل أجسام مضادة ضد اللي <b>مش عنده</b>.</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>الفصيلة</th><th>أنتيجين على الكرة</th><th>أجسام مضادة في البلازما</th></tr>
+<tr><td><b>A</b></td><td>A</td><td>anti-B</td></tr>
+<tr><td><b>B</b></td><td>B</td><td>anti-A</td></tr>
+<tr><td><b>AB</b></td><td>A و B</td><td>مفيش</td></tr>
+<tr><td><b>O</b></td><td>مفيش</td><td>anti-A و anti-B</td></tr>
+</table></div>
+<p><b>O</b> هو <b>المتبرع العام (universal donor)</b> لأن كراته مفيهاش أنتيجينات، فمفيش حاجة تتattack. و<b>AB</b> هو <b>المستقبل العام (universal recipient)</b> لأن بلازماها مفيهاش أجسام مضادة.</p>
+<p><b>عامل Rh</b>: لو الأم Rh سالب والأب Rh موجب، الجنين ممكن ياخد Rh موجب. أول حمل عادة بيعدّي، لكن الأم بتتعرّض لدم الجنين وبتكوّن أجسام مضادة. في الحمل التاني الأجسام المضادة دي بتعدّي المشيمة وتكسّر كرات الجنين — ده <b>Erythroblastosis fetalis</b>.</p>
+<p>وعشان كده بنعمل <b>Cross-matching</b> قبل أي نقل: بنخلط دم المتبرع بدم المريض ونتأكد إن مفيش ترسيب.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>«<span class="q">A person with blood type A-ve has</span>» الإجابة <b>antigen A on RBCs و anti-B in plasma</b>. الاختيار اللي بيقول anti-A في البلازما غلط.</li>
+<li>«<span class="q">Blood group O is a universal donor because RBCs lack both A and B antigens</span>» — <b>True</b>.</li>
+<li>الحيوانات ليها فصائل كمان (في البقر حوالي ⁦11 ⁩نظام، أهمها <b>B system</b>) وبتتسأل في سؤال نظري مش في الاختيار.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> «<b>اللي عندك على الكرة، مش عندك في البلازما</b>». A عنده A على الكرة وضد B في البلازما. عكس بعض دايمًا.</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 460 158" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="10" y="26" width="106" height="96" rx="10" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><circle cx="63" cy="62" r="26" fill="#c0392b" opacity=".85"/><text x="55.0" y="68" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text><text x="63" y="106" font-size="15" fill="#3d1f5c" text-anchor="middle" font-weight="700">A</text><text x="63" y="118" font-size="9.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">anti-B</text><rect x="124" y="26" width="106" height="96" rx="10" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><circle cx="177" cy="62" r="26" fill="#c0392b" opacity=".85"/><text x="169.0" y="68" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">B</text><text x="177" y="106" font-size="15" fill="#6b3fa0" text-anchor="middle" font-weight="700">B</text><text x="177" y="118" font-size="9.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">anti-A</text><rect x="238" y="26" width="106" height="96" rx="10" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><circle cx="291" cy="62" r="26" fill="#c0392b" opacity=".85"/><text x="283.0" y="68" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text><text x="299.0" y="68" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">B</text><text x="291" y="106" font-size="15" fill="#5b3b8a" text-anchor="middle" font-weight="700">AB</text><text x="291" y="118" font-size="9.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">—</text><rect x="352" y="26" width="106" height="96" rx="10" fill="#fff" stroke="#c6cfd7" stroke-width="1.4"/><circle cx="405" cy="62" r="26" fill="#c0392b" opacity=".85"/><text x="405" y="106" font-size="15" fill="#b98a2f" text-anchor="middle" font-weight="700">O</text><text x="405" y="118" font-size="9.5" fill="#5c6d7c" text-anchor="middle" font-weight="600">anti-A + anti-B</text><text x="230" y="146" font-size="11" fill="#5c6d7c" text-anchor="middle" font-weight="600">O = متبرع عام (مفيش أنتيجينات) · AB = مستقبل عام (مفيش أجسام مضادة)</text></svg></div><figcaption>فصائل الدم: الأنتيجين على الكرة، والجسم المضاد في البلازما ضده</figcaption></figure></div>
+  <div class="next"><button data-go="s18">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+<section class="sec rv" id="s18">
+  <div class="sec-head"><div class="num">18</div>
+    <div class="titles"><h2>سوائل الجسم وتوازن الماء</h2><span class="en">Body fluids, water balance, dehydration and overhydration</span></div>
+  </div>
+  <div class="narr"><button class="playbtn" data-a="audio/s18.mp3" data-sum="مية الجسم 60% من الوزن، مقسومة بين جوّه الخلية وبرّاها. والجمل بيعرف يتحمّل العطش إزاي؟ حيلة الحفظ: «صوديوم برّه، بوتاسيوم جوّه» — الصاد بيقف برّه الباب، والبوتاس قاعد جوّه. وجملة تانية: «ADH بيحبس المية، والألدوستيرون بيحبس الملح وراه»." aria-label="اسمع الشرح">▶</button><div class="nt">اسمع الزبدة<span>دوس تشغيل — بيشتغل على الموبايل والكمبيوتر</span></div><audio preload="none" src="audio/s18.mp3"></audio></div>
+  <div class="gist">مية الجسم 60% من الوزن، مقسومة بين جوّه الخلية وبرّاها. والجمل بيعرف يتحمّل العطش إزاي؟</div>
+  <div class="sec-body">
+<p>مية الجسم الكلية <b>⁦60%⁩</b> من وزن الجسم في الإنسان، وبتتقسّم لقسمين:</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>القسم</th><th>النسبة</th><th>فيه إيه</th></tr>
+<tr><td><b>Intracellular fluid (ICF)</b></td><td>حوالي ⁦40%⁩</td><td>جوّه الخلايا، البوتاسيوم هو الكاتيون الرئيسي</td></tr>
+<tr><td><b>Extracellular fluid (ECF)</b></td><td>حوالي ⁦20%⁩</td><td>بين الخلايا + البلازما، الصوديوم هو الكاتيون الرئيسي</td></tr>
+</table></div>
+<p><b>توازن الماء</b> = اللي بيدخل (شرب وأكل وأيض) يساوي اللي بيخرج (بول، براز، عرق، تنفس). البقرة الحلّابة مثلًا بتشرب وتخرج في اللبن كمية كبيرة، والتوازن بيتحسب باللتر يوميًا.</p>
+<p><b>الجفاف (dehydration)</b> بيحصل لما الخروج يزيد عن الدخول: حرارة، إسهال، قيء، مجهود. الجسم بيحاول يعوّض بـ:</p>
+<ul>
+<li>زيادة <b>ADH</b> من الغدة النخامية → الكلية تحبس مية.</li>
+<li>زيادة <b>الألدوستيرون</b> → الكلية تحبس صوديوم ومعه مية.</li>
+<li>الإحساس بالعطش.</li>
+</ul>
+<p><b>الجمل</b> مش بيخزّن مية في سنامه (السنام دهون)، لكنه بيتحمّل فقد مية كبير جدًا لأن كرات دمه <b>بيضاوية</b> وبتتحمّل التغيّر في الحجم، ودرجة حرارة جسمه بتتغيّر مع الجو فبيقلّل العرق، وبوله بيتركّز جدًا.</p>
+<div class="trap"><h4>مصايد الامتحان</h4>
+<ul>
+<li>الصوديوم <b>برّه</b> الخلية، البوتاسيوم <b>جوّه</b> — سؤال يتكرر بصيغ كتير.</li>
+<li>«<span class="q">Oncotic pressure is controlled by sodium and potassium</span>» — <b>False</b>، الـ oncotic بيتحكم فيه <b>بروتين البلازما (الألبومين)</b>.</li>
+<li>الجفاف بيزوّد <b>PCV</b> و<b>الألبومين</b> و<b>لزوجة الدم</b> — لأن البلازما قلت.</li>
+</ul></div>
+<div class="trick"><b>حيلة الحفظ:</b> «<b>صوديوم برّه، بوتاسيوم جوّه</b>» — <b>الصاد</b> بيقف برّه الباب، و<b>البوتاس</b> قاعد جوّه. وجملة تانية: «<b>ADH بيحبس المية، والألدوستيرون بيحبس الملح وراه</b>».</div>
+<figure class="fig"><div class="figbox"><svg viewBox="0 0 380 236" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI,Noto Naskh Arabic,system-ui"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/></marker></defs><rect x="40" y="30" width="300" height="170" rx="16" fill="#f7f5f0" stroke="#3d1f5c" stroke-width="2"/><text x="190" y="54" font-size="13" fill="#3d1f5c" text-anchor="middle" font-weight="700">مية الجسم الكلية ⁦60%⁩</text><rect x="56" y="70" width="150" height="116" rx="10" fill="#ece4f5" stroke="#6b3fa0" stroke-width="1.4"/><text x="131" y="100" font-size="12" fill="#3d1f5c" text-anchor="middle" font-weight="700">داخل الخلية</text><text x="131" y="122" font-size="11.5" fill="#6b3fa0" text-anchor="middle" font-weight="600">ICF · ⁦40%⁩</text><text x="131" y="146" font-size="11.5" fill="#111f2b" text-anchor="middle" font-weight="600">بوتاسيوم K⁺</text><rect x="216" y="70" width="110" height="116" rx="10" fill="#f8eed6" stroke="#b98a2f" stroke-width="1.4"/><text x="271" y="100" font-size="12" fill="#6b4a12" text-anchor="middle" font-weight="700">برّه الخلية</text><text x="271" y="122" font-size="11.5" fill="#b98a2f" text-anchor="middle" font-weight="600">ECF · ⁦20%⁩</text><text x="271" y="146" font-size="11.5" fill="#111f2b" text-anchor="middle" font-weight="600">صوديوم Na⁺</text><text x="190" y="222" font-size="11" fill="#5c6d7c" text-anchor="middle" font-weight="600">ADH يحبس المية · الألدوستيرون يحبس الصوديوم ومعه المية</text></svg></div><figcaption>أقسام سوائل الجسم: الصوديوم برّه والبوتاسيوم جوّه</figcaption></figure></div>
+  <div class="next"><button data-go="drill">كمّل للنقطة اللي بعدها ↓</button></div>
+</section>
+
+  
+<section class="drill" id="drill">
+  <div class="dhead"><h2>تمرين الفصل الأول</h2>
+    <p>15 سؤال من أسئلة الامتحان والكتاب نفسه. جاوب 11 صح وتفتح الفصل اللي بعده. كل إجابة وراها شرح وحيلة حفظ.</p></div>
+  <div class="dbody" id="dbody"></div>
+</section>
+<script id="qdata" type="application/json">[{"sec": "s14", "q": "The coagulation time is prolonged in:", "o": ["Haemophilia", "Anaemia", "Polycythaemia", "Purpura"], "a": 0, "why": "زمن التجلط بيطوّل لما يكون فيه نقص في عوامل التجلط. الهيموفيليا هي نقص عامل (VIII أو IX أو XI) فالجلطة بتاخد وقت أطول. الأنيميا والبولي سيتميا بيغيّروا عدد الكرات مش العوامل، والـ purpura مشكلة في الصفائح فبتطوّل <b>زمن النزيف</b> مش التجلط.", "trick": "لو السؤال «تجلط» فكر في <b>العوامل</b> → هيموفيليا. لو «نزيف» فكر في <b>الصفائح</b> → purpura."}, {"sec": "s4", "q": "The liver is the main site for formation of the following plasma proteins except:", "o": ["Alpha &amp; Beta globulins", "Gamma globulin", "Albumin", "Fibrinogen"], "a": 1, "why": "الكبد بيعمل الألبومين، والفيبرينوجين، والجلوبيولينات ألفا وبيتا. لكن <b>جاما جلوبيولين</b> (الأجسام المضادة) بتتعمل في الخلايا البلازمية والأنسجة اللمفاوية.", "trick": "<b>جاما = جيش</b>: الخلايا البلازمية هي اللي بتصنع السلاح، مش الكبد."}, {"sec": "s6", "q": "Lack of intrinsic factor in the gastric mucosa prevents absorption of:", "o": ["Calcium", "Iron", "Copper", "Vitamin B12"], "a": 3, "why": "الـ intrinsic factor بروتين بيفرزه الغشاء المعدي، وبيلزق فيتامين B12 عشان يتشرب في آخر الأمعاء الدقيقة. من غيره B12 بيتوه في البراز حتى لو الأكل فيه B12 كفاية — وده اسمه Pernicious anaemia.", "trick": "<b>Intrinsic → B12</b>. والحديد محتاج <b>HCl</b> مش intrinsic factor. الاتنين بيتلخبطوا في الامتحان."}, {"sec": "s11", "q": "Which one of the following cells can marginate and adhere to the blood vessel wall?", "o": ["Mast cells", "Eosinophils", "Basophils", "Neutrophils"], "a": 3, "why": "الـ margination معناها إن الخلية تلزق على جدار الوعاء قبل ما تخرج منه. اللي بيعملها بالدرجة الأولى <b>النيوتروفيل</b>، وهو أول واحد بيوصل مكان العدوى.", "trick": "<b>N</b>eutrophil = <b>N</b>umber one: أول واحد يلزق، وأول واحد يدخل."}, {"sec": "s16", "q": "Blood cell destruction occurs mainly in the:", "o": ["Bone marrow", "Kidneys", "Heart", "Spleen"], "a": 3, "why": "الطحال هو مصفاة الدم: بيمسك الكرات القديمة أو المشوّهة ويكسرها، ويرجّع الحديد للجسم. النخاع بيعمل كرات جديدة، مش بيكسر.", "trick": "الطحال = <b>مقبرة الكرات</b>. والنخاع = <b>مصنعها</b>. متخلطهمش."}, {"sec": "s6", "q": "Transferrin is responsible for transport of one of the following:", "o": ["Vitamin B12", "Lipoproteins", "Ferrous iron (Fe++)", "Copper"], "a": 2, "why": "الحديد بيتشرب من الأمعاء كـ Fe+++ ويتحوّل لـ Fe++ بفيتامين C، وبعدين يتنقل في الدم على بروتين اسمه <b>Transferrin</b>، ويتخزن في الكبد كـ <b>Ferritin</b>.", "trick": "<b>Transferrin = نقل الحديد</b>. و<b>Ferritin = فريزر</b> التخزين. حرف الـ F في الاتنين يربطهم ببعض."}, {"sec": "s12", "q": "Which immunoglobulin in pregnant animals crosses the placenta to the fetus to give acquired immunity?", "o": ["IgM", "IgD", "IgE", "IgG"], "a": 3, "why": "<b>IgG</b> هي الوحيدة اللي بتعدّي المشيمة، فبتدي الجنين مناعة من الأم. IgM كبيرة جدًا فمش بتعدّي. وفي الحصان والبقر معظم المناعة بتيجي من <b>السرسوب</b> بعد الولادة مش من المشيمة.", "trick": "<b>G</b> = <b>G</b>estation (الحمل). أي سؤال عن المشيمة إجابته IgG."}, {"sec": "s9", "q": "What is the effect of anaemia on ESR?", "o": ["Increases ESR", "Decreases ESR", "Constant ESR", "No effect"], "a": 0, "why": "في الأنيميا عدد الكرات أقل، فنسبة البلازما للكرات أعلى، والكرات بترسب أسرع فـ ESR بيزيد. والعكس في البولي سيتميا: كرات كتير بتعطّل بعضها فالترسيب بيقل.", "trick": "<b>أنيميا ↑ ESR</b> — «الدم الخفيف بيرسب بسرعة». و<b>بولي سيتميا ↓ ESR</b>."}, {"sec": "s17", "q": "A person with blood type A-ve has:", "o": ["antigens B on the red blood cells", "antibodies A in the plasma", "antigens A on the red blood cells", "antigen D on the red blood cells"], "a": 2, "why": "فصيلة A معناها <b>أنتيجين A</b> على الكرة، و<b>anti-B</b> في البلازما. والـ ve معناها إنه <b>مش عنده</b> عامل Rh (D) — فاختيار «antigen D» غلط.", "trick": "«<b>اللي عندك على الكرة، مش عندك في البلازما</b>». A عنده A وضد B — عكس بعض دايمًا."}, {"sec": "s14", "q": "Which one of the following clotting factors begins the extrinsic pathway?", "o": ["Factor VII", "Factor XII", "Factor I", "Factor III"], "a": 3, "why": "المسار الخارجي بيبدأ بـ<b>Factor III = Tissue thromboplastin</b> اللي بيطلع من الأنسجة المصابة، وبعدين يتحد مع VII. أما XII فهو بداية المسار <b>الداخلي</b>.", "trick": "<b>III = Tissue</b> = الخارجي (الأنسجة برّه). و<b>XII = الزجاج</b> = الداخلي (الملامسة جوّه الأنبوبة)."}, {"sec": "s15", "q": "Haemophilia B is due to lack of one of the following factors:", "o": ["Factor IX", "Factor VIII", "Factor XI", "Factor X"], "a": 0, "why": "الهيموفيليا A نقص <b>VIII</b>، وB نقص <b>IX</b> (Christmas disease)، وC نقص <b>XI</b>. و X عامل في المسار المشترك مش هيموفيليا.", "trick": "<b>A = 8</b>، <b>B = 9</b>، <b>C = 11</b>. خد بالك: النوع التالت اسمه C وعامله 11 مش 3."}, {"sec": "s1", "q": "All the following are major functions of the plasma except:", "o": ["Transport of hormones", "Transport of CO2", "Transport of antibodies", "Transport of O2"], "a": 3, "why": "البلازما بتنقل الهرمونات، وCO2، والأجسام المضادة، والغذاء، والفضلات. لكن <b>الأكسجين</b> شغل <b>الهيموجلوبين</b> جوّه الكرة الحمراء مش البلازما.", "trick": "<b>O2 على الهيموجلوبين، CO2 في البلازما</b>. الجملة دي بتحل سؤالين في نفس الوقت."}, {"sec": "s2", "q": "The pH value of blood is normally between — and —", "o": ["6.0 – 6.5", "7.0 – 7.35", "7.35 – 7.45", "7.45 – 7.98"], "a": 2, "why": "الدم شرياني 7.4 ووريدي 7.3، فالمدى الطبيعي <b>7.35 - 7.45</b>. أقل من كده حماض (acidosis) وأعلى قلوية (alkalosis).", "trick": "<b>7.4</b> هو الرقم اللي في نص المدى — لو نسيت، افتكر 7.4 وابني عليه ±0.05."}, {"sec": "s14", "q": "What is the main impact of thrombin in the blood clotting mechanism?", "o": ["Convert prothrombin to thrombin", "Convert calcium to calcium ions", "Precipitation of calcium", "Convert fibrinogen to fibrin"], "a": 3, "why": "الثرومبين هو الإنزيم اللي بيحوّل <b>الفيبرينوجين (عامل I) إلى فيبرين</b>، والفيبرين هو اللي بيعمل شبكة الجلطة. الاختيار الأول مقلوب: البروثرومبين هو اللي بيتحول لثرومبين، مش العكس.", "trick": "<b>ثرومبين → فيبرين</b>. جملة قصيرة: «الثرومبين بيخيط الجلطة»."}, {"sec": "s5", "q": "RBCs will undergo maximum haemolysis when placed in which concentration of NaCl?", "o": ["0.9%", "0.6%", "0.5%", "0.4%"], "a": 3, "why": "<b>0.9%</b> هو المحلول المتعادل (isotonic) فالكرة بتفضل زي ما هي. كل ما التركيز يقل، المية تدخل الكرة أكتر لحد ما تنفجر. أقل تركيز في الاختيارات (0.4%) = أعلى انفجار (maximum haemolysis).", "trick": "<b>0.9% آمن، وأقل منه خطر</b>. كل ما الرقم يصغر، الانفجار يزيد."}]</script>
+
+  <section id="ch1" class="locked"><div class="lk">🔒</div>
+    <h3>الفصل التاني: الجهاز العصبي المركزي</h3>
+    <p>مقفول لحد ما تخلّص تمرين الفصل الأول بـ11 صح على الأقل. لما تفتحه هتلاقيه بنفس الشكل: 19 صفحة الكتاب مقسومة نقط صغيرة، بنفس الصور والتمرين.</p>
+  </section>
+  <section id="ch2" class="locked"><div class="lk">🔒</div>
+    <h3>الفصل التالت: الجهاز العصبي المستقل</h3>
+    <p>مقفول لحد ما تخلّص الفصل التاني.</p>
+  </section>
+</div>
+
+<div class="bottom"><div class="bin">
+  <span class="lab" id="plab">0%</span>
+  <div class="bar" id="bar"><i></i></div>
+  <button class="toTop" id="toTop" aria-label="فوق">↑</button>
+</div></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- reveal + progress ---------- */
+var secs=$$('.sec'), seen={};
+var bar=$('#bar i'), lab=$('#plab'), ring=$('#pring');
+function paint(){
+  var n=Object.keys(seen).length, pct=Math.round(n/secs.length*100);
+  if(bar)bar.style.width=pct+'%';
+  if(lab)lab.textContent=pct+'%';
+  if(ring){ring.style.setProperty('--p',pct+'%'); var i=ring.querySelector('i'); if(i)i.textContent=pct+'%'}
+}
+try{seen=JSON.parse(localStorage.getItem('phys1-seen')||'{}')}catch(e){seen={}}
+if(window.IntersectionObserver){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in');
+      seen[e.target.id]=1; try{localStorage.setItem('phys1-seen',JSON.stringify(seen))}catch(_){}
+      paint(); io.unobserve(e.target);}
+  })},{rootMargin:'0px 0px -18% 0px',threshold:.05});
+  secs.forEach(function(s){io.observe(s)});
+}else{secs.forEach(function(s){s.classList.add('in')})}
+paint();
+
+/* ---------- next buttons ---------- */
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){
+  var t=document.getElementById(b.getAttribute('data-go')); if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+})});
+$('#toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ---------- narration: audio file first, device voice as fallback ---------- */
+var synthEarly=window.speechSynthesis||null;
+function speakText(t){
+  if(!synthEarly||!t)return false;
+  try{
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang='ar-EG'; u.rate=.95; u.pitch=1;
+    synthEarly.cancel(); synthEarly.speak(u); return true;
+  }catch(e){return false}
+}
+$$('.playbtn').forEach(function(b){
+  var a=b.parentNode.querySelector('audio'), bad=false;
+  function fallback(){
+    var t=b.getAttribute('data-sum')||'';
+    if(!speakText(t)){b.textContent='🔇'; b.title='الصوت مش متاح على الجهاز ده'}
+    else{b.textContent='⏸';
+      var iv=setInterval(function(){ if(!synthEarly.speaking){clearInterval(iv); b.textContent='▶'} },600);
+      setTimeout(function(){clearInterval(iv)},60000);}
+  }
+  b.addEventListener('click',function(){
+    if(bad){ fallback(); return; }
+    if(!a){ bad=true; fallback(); return; }
+    if(!a.paused){ a.pause(); b.textContent='▶'; return; }
+    $$('audio').forEach(function(o){if(o!==a){o.pause();o.currentTime=0}});
+    $$('.playbtn').forEach(function(x){if(x!==b)x.textContent='▶'});
+    var p=a.play();
+    if(p&&p.then){ p.then(function(){b.textContent='⏸'}).catch(function(){bad=true;fallback()}) }
+    else b.textContent='⏸';
+  });
+  a.addEventListener('ended',function(){b.textContent='▶'});
+  a.addEventListener('error',function(){bad=true;b.textContent='▶'});
+});
+
+/* ---------- tap an English term to hear it ---------- */
+var synth=window.speechSynthesis||null, voice=null, seq=0, unlocked=false;
+function pickVoice(){
+  if(!synth||!synth.getVoices)return;
+  var v=synth.getVoices()||[], best=null;
+  for(var i=0;i<v.length;i++){var x=v[i];
+    if(!/^en/i.test(x.lang))continue;
+    if(/en-US|en-GB/i.test(x.lang)){best=x;break}
+    if(!best)best=x;}
+  if(best)voice=best;
+}
+if(synth){pickVoice(); if(synth.addEventListener)synth.addEventListener('voiceschanged',pickVoice); else synth.onvoiceschanged=pickVoice;}
+
+/* iOS: the very first utterance must be created and spoken inside the tap.
+   We never call cancel() before the first speak (that is what killed it on iPhone). */
+function say(text,el){
+  if(!synth||!text)return false;
+  try{
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang=(voice&&voice.lang)||'en-US'; if(voice)u.voice=voice;
+    u.rate=.92;u.pitch=1;
+    if(el){u.onstart=function(){el.classList.add('speaking')};
+            u.onend=u.onerror=function(){el.classList.remove('speaking')};}
+    if(!unlocked){ unlocked=true; }
+    else { try{ synth.cancel(); }catch(e){} }
+    synth.speak(u);
+    return true;
+  }catch(e){return false}
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest ? e.target.closest('b.en') : null;
+  if(!t)return;
+  var w=(t.textContent||'').trim();
+  if(!w)return;
+  if(!say(w,t)){
+    /* last resort: nothing we can do silently — leave the word highlighted briefly */
+    t.classList.add('speaking'); setTimeout(function(){t.classList.remove('speaking')},700);
+  }
+},true);
+
+/* ---------- drill ---------- */
+var Q=JSON.parse(document.getElementById('qdata').textContent), cur=0, right=0, answered=[];
+var db=$('#dbody');
+function render(){
+  var q=Q[cur];
+  var h='<div class="qmeta"><span>سؤال '+(cur+1)+' من '+Q.length+'</span><span id="sc">صح: '+right+'</span></div>';
+  h+='<p class="qtext">'+q.q+'</p>';
+  q.o.forEach(function(o,i){
+    h+='<button class="opt" data-i="'+i+'"><span class="k">'+'ABCD'[i]+'</span><span>'+o+'</span></button>';
+  });
+  h+='<div class="fb" id="fb"></div>';
+  h+='<div class="dnav"><button class="btn" id="nb" disabled>'+(cur<Q.length-1?'السؤال اللي بعده':'شوف النتيجة')+'</button></div>';
+  db.innerHTML=h;
+  $$('.opt',db).forEach(function(b){b.addEventListener('click',function(){choose(+b.getAttribute('data-i'),b)})});
+  $('#nb').addEventListener('click',function(){
+    if(cur<Q.length-1){cur++;render();db.scrollIntoView({behavior:'smooth',block:'start'})}
+    else finish();
+  });
+}
+function choose(i,btn){
+  if(answered[cur])return; answered[cur]=true;
+  var q=Q[cur], ok=(i===q.a);
+  $$('.opt',db).forEach(function(b,k){b.disabled=true;
+    if(k===q.a)b.classList.add('ok');
+    if(k===i&&!ok)b.classList.add('bad');});
+  if(ok)right++;
+  var fb=$('#fb'); fb.className='fb show '+(ok?'good':'wrong');
+  fb.innerHTML=(ok?'<b>صح ✔</b> ':'<b>غلط ✘</b> — الصح: <b>'+'ABCD'[q.a]+'</b> ')+q.why+
+               '<div class="tk"><b>حيلة:</b> '+q.trick+'</div>';
+  $('#sc').textContent='صح: '+right;
+  $('#nb').disabled=false;
+  try{localStorage.setItem('phys1-q',JSON.stringify({cur:cur,right:right,answered:answered}))}catch(e){}
+}
+function finish(){
+  var pass=right>=11;
+  var h='<div class="score"><div class="big">'+right+' / '+Q.length+'</div>';
+  h+='<p>'+(pass?'عدّيت. الفصل التاني فتح لك.':'محتاج 11 صح عشان تفتح الفصل التاني. راجع النقط اللي غلطت فيها وجرب تاني.')+'</p></div>';
+  h+='<div class="dnav"><button class="btn ghost" id="ag">جرّب تاني</button>';
+  if(pass)h+='<button class="btn" id="nx">افتح الفصل التاني</button>';
+  h+='</div>';
+  db.innerHTML=h;
+  if(pass){try{localStorage.setItem('phys1-pass','1')}catch(e){}}
+  var ag=$('#ag'); if(ag)ag.addEventListener('click',function(){cur=0;right=0;answered=[];render()});
+  var nx=$('#nx'); if(nx)nx.addEventListener('click',function(){openChapter(1)});
+  paintTabs();
+}
+try{var st=JSON.parse(localStorage.getItem('phys1-q')||'null');
+  if(st&&st.answered&&st.answered.length){cur=st.cur;right=st.right;answered=st.answered;}}catch(e){}
+render();
+
+/* ---------- chapter tabs ---------- */
+function passed(){try{return localStorage.getItem('phys1-pass')==='1'}catch(e){return false}}
+function openChapter(i){
+  if(i===0){window.scrollTo({top:0,behavior:'smooth'});return}
+  if(!passed()){document.getElementById('drill').scrollIntoView({behavior:'smooth',block:'start'});return}
+  var el=document.getElementById('ch'+i); if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function paintTabs(){
+  $$('.tab').forEach(function(t){
+    var i=+t.getAttribute('data-ch');
+    t.classList.toggle('lock', i>0 && !passed());
+  });
+}
+$$('.tab').forEach(function(t){t.addEventListener('click',function(){openChapter(+t.getAttribute('data-ch'))})});
+paintTabs();
+})();
+</script>
+</body></html>
