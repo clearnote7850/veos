@@ -1,0 +1,136 @@
+﻿s3-0-t02,ar,تعريفه,Its definition
+s3-0-t03,ar,Stimulus,Stimulus
+s3-0-t04,ar,أي تغير في البيئة بيأثر على خلية حساسة,Any change in the environment that affects a sensitive cell
+s3-0-t05,ar,Impulse,Impulse
+s3-0-t06,ar,موجة كهربية بتمشي على الليف العصبي للـ CNS أو منه ، ومش بنقدر نفرّق بين إحساس ناتج من ريحة أو صوت أو نور,"A wave of electricity passing along a nerve fibre to or from the CNS; impulses from different receptors are alike, so a smell cannot be told from a sound by the impulse itself"
+s3-0-t07,ar,Receptor,Receptor
+s3-0-t08,ar,خلية حساسة أو نهاية عصبية بتتأثر بالتغيرات ، وبتحوّل طاقة المؤثر لتيار كهربي بيمشي في العصب الحسي,"A sensitive cell or nerve ending affected by environmental change, which turns the energy of the stimulus into an electrical effect carried along the sensory nerve"
+s3-0-t09,ar,Nerve center,Nerve center
+s3-0-t10,ar,مجموعة خلايا عصبية بتشتغل مع بعض عشان تعمل انعكاس معين أو تنظّم وظيفة معينة,A group of neurons acting together to perform a definite reflex or to regulate a particular function
+s3-1-t02,ar,بتستجيب لإيه,What excites it
+s3-1-t03,ar,أمثلة,Examples
+s3-1-t04,ar,Mechanoreceptors,Mechanoreceptors
+s3-1-t05,ar,مؤثرات ميكانيكية,Mechanical stimuli
+s3-1-t06,ar,اللمس والضغط في الجلد ، hair end organ و Meissner و Merkel ، وضغط Pacinian ، ومستقبلات الشد في العضلات والأوتار ، ومستقبلات الصوت في القوقعة ، والضغط الأسموزي,"Touch and pressure receptors of the skin, hair end organ, Meissner and Merkel, Pacinian pressure, stretch receptors of muscle and tendon, sound receptors of the cochlea, osmoreceptors"
+s3-1-t07,ar,Chemoreceptors,Chemoreceptors
+s3-1-t08,ar,تغير التركيب الكيميائي,Change in chemical composition
+s3-1-t09,ar,أجسام السباتي والأورطي ، الشم ، التذوق ، ومستقبلات الجلوكوز في الهيبوثالامس,"Carotid and aortic bodies, smell, taste, hypothalamic glucoreceptors"
+s3-1-t10,ar,Thermoreceptors,Thermoreceptors
+s3-1-t11,ar,تغير الحرارة,Change in temperature
+s3-1-t12,ar,الحرارة الدافئة Ruffini ، والباردة Krause ، في الجلد والأغشية المخاطية ومراكز الهيبوثالامس,"Warm Ruffini corpuscles and cold Krause corpuscles in skin and mucous membrane, and hypothalamic centres"
+s3-1-t13,ar,Nociceptors,Nociceptors
+s3-1-t14,ar,أي مؤثر قوي كفاية يضر النسيج,Any stimulus strong enough to damage tissue
+s3-1-t15,ar,نهايات عصبية حرة ، من غير تركيب خاص,"Free nerve endings, with no special structure"
+s3-1-t16,ar,Light receptors,Light receptors
+s3-1-t17,ar,الموجات الكهرومغناطيسية للضوء,Electromagnetic waves of light
+s3-1-t18,ar,المستقبلات في شبكية العين,Receptors of the retina
+s3-2-t02,ar,معناها,What it means
+s3-2-t03,ar,Quality,Quality
+s3-2-t04,ar,نوع الإحساس: لمس ، ألم ، برد,"The nature of the sensation: touch, pain or cold"
+s3-2-t05,ar,Intensity,Intensity
+s3-2-t06,ar,درجته ، وبتعتمد على تردد التيارات في العصب الحسي,"The degree of sensation, set by the frequency of impulses in the sensory nerve"
+s3-2-t07,ar,Extent,Extent
+s3-2-t08,ar,مساحة الجسم المتأثرة ، محدودة أو واسعة,"The area of the body stimulated, localized or widespread"
+s3-2-t09,ar,Localization,Localization
+s3-2-t10,ar,القدرة على تحديد نقطة بداية الإحساس,The ability to determine the point where the sensation starts
+s3-3-t02,ar,بيتحس فين,Felt where
+s3-3-t03,ar,القلب,The heart
+s3-3-t04,ar,الناحية الداخلية من الذراع الشمال والخنصر ، وأصل الرقبة ، وفوق المعدة,"Inner side of the left arm and little finger, root of the neck, epigastrium"
+s3-3-t05,ar,الحالب,The ureter
+s3-3-t06,ar,منطقة الخصر وبيمتد للكيس الداخلي والناحية الداخلية من الفخذ,"The loin, radiating to the scrotum and inner thigh"
+s3-3-t07,ar,الزائدة الدودية,The appendix
+s3-3-t08,ar,جلد منطقة السرة,Skin around the umbilicus
+s3-3-t09,ar,المرارة والقنوات المرارية,The gall bladder and bile ducts
+s3-3-t10,ar,طرف الكتف اليمين,The tip of the right shoulder
+s3-4-t02,ar,تفصيلها,In detail
+s3-4-t03,ar,Conductive,Conductive
+s3-4-t04,ar,طريق توصيل: كل المساكات الصاعدة والنازلة اللي بتربط الجسم بالمخ بتعدي فيه,The path of conduction: all ascending and descending tracts linking trunk and limbs with the brain pass through it
+s3-4-t05,ar,Reflex,Reflex
+s3-4-t06,ar,فيه مراكز الانعكاسات اللي بتظبط العضلات الإرادية ، والقرن البطني فيه الخلايا الحركية الكبيرة اللي محاورها بتروح للعضلات الهيكلية,It holds the reflex centres controlling voluntary muscles; the ventral horn contains the large motor neurons that innervate skeletal muscle
+s3-4-t07,ar,Visceral control,Visceral control
+s3-4-t08,ar,بيتحكم في غدد وأعضاء كثيرة: التبول ، الانتصاب ، القذف ، والتبرز,"It controls many glands and viscera: micturition, erection, ejaculation and defecation"
+s3-5-t02,ar,وظيفتها,Its function
+s3-5-t03,ar,Cerebral cortex,Cerebral cortex
+s3-5-t04,ar,المنطقة الحسية الأولية والحركية ، وفيها الوعي والإحساس المدرك,"The primary sensory and motor areas, conscious perception"
+s3-5-t05,ar,Thalamus,Thalamus
+s3-5-t06,ar,محطة رئيسية لكل الإحساس الصاعد قبل القشرة,The main relay for all sensation ascending to the cortex
+s3-5-t07,ar,Hypothalamus,Hypothalamus
+s3-5-t08,ar,مركز تنظيم الحرارة والجوع والعطش وتوازن الماء,"Heat regulation, hunger, thirst and water balance"
+s3-5-t09,ar,Basal ganglia,Basal ganglia
+s3-5-t10,ar,ضبط الحركة الخشنة ونغمة العضلات,Control of gross movement and muscle tone
+s3-5-t11,ar,Cerebellum,Cerebellum
+s3-5-t12,ar,التوازن وضبط الحركة والوقفة ، وتنسيق الحركات الماهرة,"Equilibrium, posture and the coordination of skilled movement"
+s3-5-t13,ar,Brain stem,Brain stem
+s3-5-t14,ar,مراكز التنفس والقلب والأوعية ، وفيه نوى الأعصاب القحفية,"Respiratory and cardiovascular centres, and the nuclei of the cranial nerves"
+s4-0-t02,ar,الجسمي والمستقل جنب بعض,Somatic and autonomic side by side
+s4-0-t03,ar,الاتصال,Connection
+s4-0-t04,ar,Somatic: ‎ جدار الجسم: جلد وعضلات هيكلية وعظام ومفاصل Autonomic: ‎ الأحشاء: عضلات ملساء وقلب وغدد,"Somatic: body wall: skin, skeletal muscle, bone and joints"
+s4-0-t05,ar,الليف الحسي,Sensory fibre
+s4-0-t06,ar,Somatic: ‎ إحساس جلدي وعميق ، وانعكاسات على العضلات الهيكلية Autonomic: ‎ إحساس حشوي ، وانعكاسات على الأحشاء,"Somatic: cutaneous and deep sensation, and somatic reflexes on skeletal muscle"
+s4-0-t07,ar,الليف الحركي,Motor fibre
+s4-0-t08,ar,Somatic: ‎ إرادي ، من الخلايا القرن الأمامي ونوى جذع المخ الحركية ، عصبون واحد سميك مغمد نوع A Autonomic: ‎ لاإرادي ، من الخلايا القرن الجانبي ونوى جذع المخ الحشوية ، عصبونين: قبل العقدة رفيع مغمد نوع B ، وبعد العقدة غير مغمد نوع C,"Somatic: voluntary, from the anterior horn cells and somatic motor nuclei, one neurone, thick myelinated type A"
+s4-0-t09,ar,الناقل الكيميائي,Transmitter
+s4-0-t10,ar,Somatic: ‎ أستيل كولين Autonomic: ‎ قبل العقدة أستيل كولين ، وبعد العقدة أستيل كولين أو نورأدرينالين,Somatic: acetylcholine
+s4-1-t02,ar,التأثير,The effect
+s4-1-t03,ar,الجفن,The eyelid
+s4-1-t04,ar,رفع الجفن بعضلة الجفن الملساء,Raises the eyelid through the smooth muscle of the lid
+s4-1-t05,ar,حدقة العين,The pupil
+s4-1-t06,ar,توسّع الحدقة mydriasis بعضلة dilator pupillae,"Dilatation, mydriasis, through the dilator pupillae"
+s4-1-t07,ar,العين نفسها,The eyeball
+s4-1-t08,ar,جحوظ exophthalmos,"Exophthalmos, forward protrusion"
+s4-1-t09,ar,العضلة الهدبية,The ciliary muscle
+s4-1-t10,ar,ارتخاء وضبط للنظر البعيد,"Relaxation, accommodation for distant vision"
+s4-1-t11,ar,الغدد الدمعية,The lacrimal gland
+s4-1-t12,ar,انقباض أوعية ، وتأثير إفرازي ضعيف,Vasoconstriction with little secretory effect
+s4-1-t13,ar,الغدد اللعابية,The salivary glands
+s4-1-t14,ar,إفراز قليل ، سميك ، لزج ، غني بالمواد العضوية ، مع انقباض الخلايا العضلية الظهارية,"Little saliva, thick and viscous, rich in organic matter, with contraction of the myoepithelial cells"
+s4-1-t15,ar,الجلد,The skin
+s4-1-t16,ar,انقباض الأوعية الجلدية ، ووقف الشعر piloerection ، وإفراز العرق ( عصب كوليني بعد العقدة ),"Cutaneous vasoconstriction, erection of the hair, and sweat secretion through cholinergic postganglionic fibres"
+s4-2-t02,ar,التأثير,The effect
+s4-2-t03,ar,حدقة العين,The pupil
+s4-2-t04,ar,تضييق myosis ، والعضلة الهدبية تنقبض فتضبط النظر القريب,"Constriction, myosis, and the ciliary muscle contracts for near vision"
+s4-2-t05,ar,الغدد اللعابية,The salivary glands
+s4-2-t06,ar,إفراز كبير ، مائي ، فقير في المواد العضوية ، مع توسع الأوعية,"Large volume, watery, poor in organic matter, with vasodilatation"
+s4-2-t07,ar,القلب,The heart
+s4-2-t08,ar,تثبيط كل خواص عضلة القلب: يقل المعدل والقوة والتوصيل واستهلاك الأكسجين,"Inhibition of every property: rate, contractility, conduction and oxygen consumption fall"
+s4-2-t09,ar,الرئة,The lungs
+s4-2-t10,ar,تضيّق الشعب ، وتوسع الأوعية الرئوية ، وزيادة الإفراز المخاطي,"Bronchial constriction, pulmonary vasodilatation, more mucous secretion"
+s4-2-t11,ar,الجهاز الهضمي,The gut
+s4-2-t12,ar,انقباض العضلات الملساء وارتخاء المصارات ، وإفراز المعدة والبنكرياس ، وارتخاء المرارة,"Contraction of the muscle wall, relaxation of the sphincters, secretion of stomach and pancreas, and contraction of the gall bladder"
+s4-2-t13,ar,المثانة والمستقيم,Bladder and rectum
+s4-2-t14,ar,انقباض الجدار وارتخاء المصرة ، فالتبول والتبرز,"Contraction of the wall with relaxation of the sphincter, so micturition and defecation"
+s4-2-t15,ar,الأعضاء التناسلية,The sex organs
+s4-2-t16,ar,توسع الأوعية والانتصاب,Vasodilatation and erection
+s4-3-t02,ar,الناقل,Transmitter
+s4-3-t03,ar,اسم الليف,Fibre name
+s4-3-t04,ar,قبل العقدة في القسمين,"Preganglionic, both divisions"
+s4-3-t05,ar,أستيل كولين,Acetylcholine
+s4-3-t06,ar,cholinergic,Cholinergic
+s4-3-t07,ar,بعد العقدة في الباراسمبثاوي,Postganglionic parasympathetic
+s4-3-t08,ar,أستيل كولين,Acetylcholine
+s4-3-t09,ar,cholinergic,Cholinergic
+s4-3-t10,ar,بعد العقدة في السمبثاوي,Postganglionic sympathetic
+s4-3-t11,ar,نورأدرينالين,Noradrenaline
+s4-3-t12,ar,adrenergic,Adrenergic
+s4-3-t13,ar,غدد العرق,Sweat glands
+s4-3-t14,ar,أستيل كولين,Acetylcholine
+s4-3-t15,ar,sympathetic cholinergic,Sympathetic cholinergic
+s4-4-t02,ar,السمبثاوي والباراسمبثاوي,Sympathetic and parasympathetic
+s4-4-t03,ar,الحدقة,The pupil
+s4-4-t04,ar,Sympathetic: ‎ توسع mydriasis Parasympathetic: ‎ تضييق myosis,"Sympathetic: dilatation, mydriasis"
+s4-4-t05,ar,العدسة,The lens
+s4-4-t06,ar,Sympathetic: ‎ نظر بعيد Parasympathetic: ‎ نظر قريب,Sympathetic: distant vision
+s4-4-t07,ar,اللعاب,The saliva
+s4-4-t08,ar,Sympathetic: ‎ قليل سميك Parasympathetic: ‎ غزير مائي,Sympathetic: little and thick
+s4-4-t09,ar,القلب,The heart
+s4-4-t10,ar,Sympathetic: ‎ تسرّع وقوة أعلى Parasympathetic: ‎ تباطؤ وقوة أقل,Sympathetic: faster and stronger
+s4-4-t11,ar,الشعب الهوائية,The bronchi
+s4-4-t12,ar,Sympathetic: ‎ توسع Parasympathetic: ‎ تضيّق,Sympathetic: dilatation
+s4-4-t13,ar,الجهاز الهضمي,The gut
+s4-4-t14,ar,Sympathetic: ‎ ارتخاء العضلات وانقباض المصارات Parasympathetic: ‎ انقباض العضلات وارتخاء المصارات,"Sympathetic: relaxed muscle, closed sphincters"
+s4-4-t15,ar,المثانة,The bladder
+s4-4-t16,ar,Sympathetic: ‎ احتباس البول Parasympathetic: ‎ التبول,Sympathetic: retention of urine
+s4-4-t17,ar,الأعضاء التناسلية,The sex organs
+s4-4-t18,ar,Sympathetic: ‎ قذف Parasympathetic: ‎ انتصاب,Sympathetic: ejaculation
+s4-4-t19,ar,العرق,The sweat glands
+s4-4-t20,ar,Sympathetic: ‎ إفراز Parasympathetic: ‎ مفيش تعصيب مباشر,Sympathetic: secretion
