@@ -660,3 +660,9 @@ html[data-theme="dark"] .cnn-bell .cnn-bell-badge,
 html[data-theme="dark"] .cnn-bell [class*="badge"]{
   color:#0F1A2B;
 }
+
+/* ---------- 19) مكان جرس الإشعارات العائم ----------
+   الجرس عنصر عائم من المنصة بيقف فوق الشمال، فبنسبله مساحة في الترويستين
+   بدل ما يغطّي أزرار البحث والمحادثة الجديدة وخيارات الغرفة. */
+.cs-side-head{padding-inline-end:58px}
+.cs-room-head{padding-inline-end:58px}
