@@ -13,6 +13,7 @@ l-anhydrase,anhydrase,an-hy-drays
 l-anti-a,anti-A,an-tee A
 l-anti-b,anti-B,an-tee B
 l-anti-rh,anti-Rh,an-tee R H
+l-antibody,antibody,an-tih-bod-ee
 l-anticoagulant,anticoagulant,an-tee-koh-ag-yoo-lunt
 l-anticoagulants,Anticoagulants,an-tee-koh-ag-yoo-lunts
 l-anticoagulated,anticoagulated,an-tee-koh-ag-yoo-lay-tid
@@ -22,6 +23,7 @@ l-basophil,basophil,bay-soh-fil
 l-basophilic,basophilic,bay-soh-fil-ik
 l-basophils,Basophils,bay-soh-fils
 l-bicarbonate,bicarbonate,by-kar-buh-nayt
+l-buffy,buffy,buh-fee
 l-carboxyhaemoglobin,Carboxyhaemoglobin,kar-bok-see-hee-moh-glob-in
 l-cell-mediated,cell-mediated,sel mee-dee-ay-tid
 l-ceruloplasmin,Ceruloplasmin,seh-roo-loh-plaz-min
@@ -32,8 +34,10 @@ l-coagulability,coagulability,koh-ag-yoo-luh-bil-ih-tee
 l-coagulate,coagulate,koh-ag-yoo-layt
 l-coagulation,coagulation,koh-ag-yoo-lay-shun
 l-coagulative,coagulative,koh-ag-yoo-luh-tiv
+l-coat,coat,koht
 l-colloids,colloids,kol-oydz
 l-complement,complement,kom-pluh-ment
+l-cross-matching,cross-matching,kros mach-ing
 l-crystalloids,crystalloids,kris-tuh-loydz
 l-diapedesis,Diapedesis,dy-uh-peh-dee-sis
 l-dicoumarol,Dicoumarol,dy-koo-muh-rol
@@ -130,10 +134,12 @@ l-neutrophils,Neutrophils,nyoo-troh-fils
 l-non-granulocytes,non-granulocytes,non gran-yoo-loh-sites
 l-noradrenaline,noradrenaline,nor-uh-dren-uh-lin
 l-normocytic,normocytic,nor-moh-sit-ik
+l-osmotic,osmotic,oz-mot-ik
 l-oxyhaemoglobin,Oxyhaemoglobin,ok-see-hee-moh-glob-in
 l-pcv,PCV,P C V
 l-pernicious,Pernicious,per-nish-us
 l-phagocytic,phagocytic,fag-oh-sit-ik
+l-phagocytosis,phagocytosis,fag-oh-sy-toh-sis
 l-plasmin,plasmin,plaz-min
 l-plasminogen,Plasminogen,plaz-min-oh-jen
 l-polychromatophilic,polychromatophilic,pol-ee-kroh-muh-toh-fil-ik
@@ -148,6 +154,7 @@ l-reticulo-endothelial,reticulo-endothelial,reh-tik-yoo-loh-en-doh-thee-lee-ul
 l-reticulocyte,reticulocyte,reh-tik-yoo-loh-site
 l-reticulocytes,reticulocytes,reh-tik-yoo-loh-sites
 l-reticuloendothelial,reticuloendothelial,reh-tik-yoo-loh-en-doh-thee-lee-ul
+l-rouleaux,Rouleaux,roo-loh
 l-spherocytosis,spherocytosis,sfeer-oh-sy-toh-sis
 l-splenectomy,splenectomy,splih-nek-toh-mee
 l-splenic,splenic,splen-ik
