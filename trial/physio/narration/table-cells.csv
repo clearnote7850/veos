@@ -1,0 +1,915 @@
+s1-0-t01,ar,الوظيفة,
+s1-0-t02,ar,بتعمل إيه,
+s1-0-t03,ar,بمين,
+s1-0-t04,ar,Transport نقل,
+s1-0-t05,ar,أكسجين، CO2، غذاء، هرمونات، فضلات,
+s1-0-t06,ar,الهيموجلوبين والبلازما,
+s1-0-t07,ar,Regulation تنظيم,
+s1-0-t08,ar,حرارة، pH، ضغط أسموزي، ضغط دم,
+s1-0-t09,ar,الماء والأملاح والبروتينات,
+s1-0-t10,ar,Defense دفاع,
+s1-0-t11,ar,ضد البكتيريا والفيروسات,
+s1-0-t12,ar,خلايا بيضاء وأجسام مضادة,
+s1-0-t13,ar,hee-moh-stay-sis وقف النزيف,haemostasis
+s1-0-t14,ar,تقفل أي خرم في الأوعية,
+s1-0-t15,ar,الصفائح وعوامل التجلط,
+s1-0-t16,ar,الخاصية,
+s1-0-t17,ar,الرقم,
+s1-0-t18,ar,بتتوقف على,
+s1-0-t19,ar,Specific gravity,
+s1-0-t20,ar,الدم 1.06 · البلازما 1.026,
+s1-0-t21,ar,عدد الكرات والبروتين,
+s1-0-t22,ar,pH,
+s1-0-t23,ar,شرياني 7.4 · وريدي 7.3,
+s1-0-t24,ar,اتزان الأحماض والقواعد,
+s1-0-t25,ar,vis-kos-ih-tee,viscosity
+s1-0-t26,ar,1.7 - 2 مرة مية,
+s1-0-t27,ar,عدد الكرات والبروتين,
+s1-0-t28,ar,oz-mot-ik pressure,osmotic
+s1-0-t29,ar,7.6 ضغط جوي عند 37°,
+s1-0-t30,ar,الأملاح والسكر وبروتين البلازما,
+s1-0-t31,ar,المجموعة,
+s1-0-t32,ar,أمثلة,
+s1-0-t33,ar,عضوية كربوهيدرات,
+s1-0-t34,ar,جلوكوز، لاكتات، بيروفات,
+s1-0-t35,ar,عضوية دهون,
+s1-0-t36,ar,دهن متعادل، كوليسترول، فوسفوليپيدات، ليسيثين,
+s1-0-t37,ar,عضوية نيتروجين غير بروتيني,
+s1-0-t38,ar,يوريا، حمض يوريك، كرياتين، كرياتينين، أملاح أمونيا,
+s1-0-t39,ar,عضوية غير كده,
+s1-0-t40,ar,إنزيمات، هرمونات، فيتامينات,
+s1-0-t41,ar,غير عضوية كبيرة,
+s1-0-t42,ar,Fe · Cl · SO4 · PO4,
+s1-0-t43,ar,غير عضوية أثرية,
+s1-0-t44,ar,Mn · Co · Cu · Zn · iodide,
+s1-1-t01,ar,الحيوان,
+s1-1-t02,ar,مل/كجم,
+s1-1-t03,ar,% من الوزن,
+s1-1-t04,ar,حصان / بقر / غنم,
+s1-1-t05,ar,28 - 30,
+s1-1-t06,ar,6 - 7%,
+s1-1-t07,ar,كلب,
+s1-1-t08,ar,35 - 40,
+s1-1-t09,ar,8 - 9%,
+s1-1-t10,ar,قط,
+s1-1-t11,ar,45 - 50,
+s1-1-t12,ar,10 - 11%,
+s1-2-t01,ar,البروتين,
+s1-2-t02,ar,الكمية,
+s1-2-t03,ar,بيتعمل فين,
+s1-2-t04,ar,أهم شغل,
+s1-2-t05,ar,Albumin,
+s1-2-t06,ar,4.8 جم%,
+s1-2-t07,ar,الكبد,
+s1-2-t08,ar,"الضغط الأسموزي الغروي، نقل، وزن 68,000",
+s1-2-t09,ar,glob-yoo-linz α و β,globulins
+s1-2-t10,ar,2.3 جم%,
+s1-2-t11,ar,الكبد,
+s1-2-t12,ar,نقل حديد ودهون، α2 بتنظّم ضغط الدم,
+s1-2-t13,ar,γ-glob-yoo-linz,globulins
+s1-2-t14,ar,ضمن الـ 2.3,
+s1-2-t15,ar,مش الكبد، الخلايا البلازمية,
+s1-2-t16,ar,الأجسام المضادة,
+s1-2-t17,ar,fy-brin-oh-jen,fibrinogen
+s1-2-t18,ar,0.3 جم%,
+s1-2-t19,ar,الكبد,
+s1-2-t20,ar,التجلط + أكبر بروتين + اللزوجة,
+s1-2-t21,ar,الإجمالي,
+s1-2-t22,ar,6 - 8 جم%,
+s1-2-t23,ar,،,
+s1-2-t24,ar,A/G = 1.7:1 بملح · 1.2:1 بالكهرباء,
+s1-2-t25,ar,البروتين,
+s1-2-t26,ar,شغله,
+s1-2-t27,ar,trans-fer-in,transferrin
+s1-2-t28,ar,نقل الحديد,
+s1-2-t29,ar,Transcortin,
+s1-2-t30,ar,نقل الكورتيكوستيرويدات (الكورتيزول),
+s1-2-t31,ar,Transcobalamin,
+s1-2-t32,ar,نقل فيتامين B twelve,b12
+s1-2-t33,ar,plaz-min-oh-jen,plasminogen
+s1-2-t34,ar,أساس fy-brin-ol-ih-sis، بيتحول لبلازمين يحل الفيبرين,fibrinolysis
+s1-2-t35,ar,seh-roo-loh-plaz-min,ceruloplasmin
+s1-2-t36,ar,نقل النحاس,
+s1-2-t37,ar,hap-toh-glob-in,haptoglobin
+s1-2-t38,ar,بروتين سكري بيمسك الهيموجلوبين الحر,
+s1-2-t39,ar,L D L و VLDL,ldl
+s1-2-t40,ar,نقل الدهون,
+s1-2-t41,ar,Alpha 1 glob-yoo-lin,globulin
+s1-2-t42,ar,مضاد للبروتييزات، وH D L ناقل للدهون,hdl
+s1-3-t01,ar,المكوّن,
+s1-3-t02,ar,النسبة,
+s1-3-t03,ar,ماء,
+s1-3-t04,ar,65%,
+s1-3-t05,ar,هيموجلوبين,
+s1-3-t06,ar,34%,
+s1-3-t07,ar,مواد غير عضوية,
+s1-3-t08,ar,1% (البوتاسيوم الكاتيون الرئيسي),
+s1-3-t09,ar,إنزيمات,
+s1-3-t10,ar,Carbonic an-hy-drays · Alkaline phosphatase,anhydrase
+s1-3-t11,ar,بيعدّي,
+s1-3-t12,ar,مش بيعدّي,
+s1-3-t13,ar,مواد دهنية كتير · جزيئات صغيرة زي الجلوكوز واليوريا والمية · الأنيونات Cl- وHCO3-,
+s1-3-t14,ar,بروتين البلازما · الهيموجلوبين,
+s1-4-t01,ar,المادة,
+s1-4-t02,ar,بتعمل إيه,
+s1-4-t03,ar,لو نقصت,
+s1-4-t04,ar,Iron,
+s1-4-t05,ar,بناء الهيم، بيتنقل على trans-fer-in ويتخزن كـ fer-ih-tin,"transferrin, ferritin"
+s1-4-t06,ar,أنيميا صغيرة باهتة my-kroh-sit-ik hy-poh-kroh-mik,"microcytic, hypochromic"
+s1-4-t07,ar,Vitamin B twelve + Folic acid,b12
+s1-4-t08,ar,نضوج النواة وتكوين D N A,dna
+s1-4-t09,ar,أنيميا كبيرة mak-roh-sit-ik,macrocytic
+s1-4-t10,ar,Intrinsic factor,
+s1-4-t11,ar,بيلزق B twelve عشان يتشرب من آخر الأمعاء,b12
+s1-4-t12,ar,per-nish-us uh-nee-mee-uh,"pernicious, anaemia"
+s1-4-t13,ar,Copper &amp; Cobalt,
+s1-4-t14,ar,النحاس يساعد امتصاص الحديد، الكوبالت جزء من B twelve,b12
+s1-4-t15,ar,أنيميا,
+s1-5-t01,ar,البند,
+s1-5-t02,ar,القيمة,
+s1-5-t03,ar,1 جم هيموجلوبين بيشيل,
+s1-5-t04,ar,1.33 مل أكسجين,
+s1-5-t05,ar,100 مل دم فيهم,
+s1-5-t06,ar,حوالي 14 جم هيموجلوبين,
+s1-5-t07,ar,يعني 100 مل دم بيشيلوا,
+s1-5-t08,ar,حوالي 20 مل أكسجين,
+s1-5-t09,ar,الهيموجلوبين الطبيعي,
+s1-5-t10,ar,Hb A,
+s1-5-t11,ar,هيم + سلسلة واحدة,
+s1-5-t12,ar,my-oh-glob-in في العضلات,myoglobin
+s1-6-t01,ar,الحيوان,
+s1-6-t02,ar,P C V %,pcv
+s1-6-t03,ar,الحيوان,
+s1-6-t04,ar,P C V %,pcv
+s1-6-t05,ar,بقر,
+s1-6-t06,ar,24 - 46 (35),
+s1-6-t07,ar,كلب,
+s1-6-t08,ar,37 - 55 (45),
+s1-6-t09,ar,حصان,
+s1-6-t10,ar,32 - 52 (42),
+s1-6-t11,ar,قط,
+s1-6-t12,ar,24 - 45 (37),
+s1-6-t13,ar,غنم,
+s1-6-t14,ar,24 - 50 (38),
+s1-6-t15,ar,ماعز,
+s1-6-t16,ar,19 - 38 (28),
+s1-6-t17,ar,الفهرس,
+s1-6-t18,ar,بيقيس,
+s1-6-t19,ar,المعادلة,
+s1-6-t20,ar,لو زاد,
+s1-6-t21,ar,M C V,mcv
+s1-6-t22,ar,حجم الخلية,
+s1-6-t23,ar,(P C V × 10) ÷ عدد الكرات بالمليون,pcv
+s1-6-t24,ar,mak-roh-sit-ik,macrocytic
+s1-6-t25,ar,M C H,mch
+s1-6-t26,ar,وزن الصبغة في الخلية,
+s1-6-t27,ar,Hb × 10 ÷ عدد الكرات,
+s1-6-t28,ar,صبغة كتير,
+s1-6-t29,ar,M C H C,mchc
+s1-6-t30,ar,تركيز الصبغة,
+s1-6-t31,ar,Hb × 100 ÷ P C V,pcv
+s1-6-t32,ar,hy-per-kroh-mik,hyperchromic
+s1-6-t33,ar,Colour index,
+s1-6-t34,ar,مقارنة بالطبيعي,
+s1-6-t35,ar,Hb% ÷ (عدد الكرات × 0.2),
+s1-6-t36,ar,أكبر من 1 = hy-per-kroh-mik,hyperchromic
+s1-6-t37,ar,الحيوان,
+s1-6-t38,ar,M C V (fL),mcv
+s1-6-t39,ar,M C H (pg),mch
+s1-6-t40,ar,M C H C %,mchc
+s1-6-t41,ar,بقر,
+s1-6-t42,ar,40 - 60 (52),
+s1-6-t43,ar,14,
+s1-6-t44,ar,33,
+s1-6-t45,ar,حصان,
+s1-6-t46,ar,34 - 58 (46),
+s1-6-t47,ar,غير مذكور,
+s1-6-t48,ar,35,
+s1-6-t49,ar,غنم,
+s1-6-t50,ar,23 - 48 (33),
+s1-6-t51,ar,10.7,
+s1-6-t52,ar,33,
+s1-6-t53,ar,ماعز,
+s1-6-t54,ar,15 - 30 (23),
+s1-6-t55,ar,غير مذكور,
+s1-6-t56,ar,38,
+s1-6-t57,ar,كلب,
+s1-6-t58,ar,60 - 77 (70),
+s1-6-t59,ar,23,
+s1-6-t60,ar,34,
+s1-6-t61,ar,قط,
+s1-6-t62,ar,39 - 55 (45),
+s1-6-t63,ar,15,
+s1-6-t64,ar,33,
+s1-6-t65,ar,البند,
+s1-6-t66,ar,راجل,
+s1-6-t67,ar,ست,
+s1-6-t68,ar,طفل 6 سنين,
+s1-6-t69,ar,عدد الكرات (مليون/mm³),
+s1-6-t70,ar,4.6 - 6.2,
+s1-6-t71,ar,4.2 - 5.4,
+s1-6-t72,ar,4.7,
+s1-6-t73,ar,الهيموجلوبين (جم/100 مل),
+s1-6-t74,ar,14 - 18,
+s1-6-t75,ar,11.5 - 16,
+s1-6-t76,ar,12.7,
+s1-6-t77,ar,P C V %,pcv
+s1-6-t78,ar,40 - 54,
+s1-6-t79,ar,38 - 47,
+s1-6-t80,ar,38,
+s1-6-t81,ar,M C V · M C H · M C H C,"mcv, mch, mchc"
+s1-6-t82,ar,80 - 96 · 27 - 32 · 32 - 36,
+s1-6-t83,ar,80 · 27,
+s1-6-t84,ar,غير مذكور,
+s1-7-t01,ar,الحالة,
+s1-7-t02,ar,E S R,esr
+s1-7-t03,ar,ليه,
+s1-7-t04,ar,الالتهاب والعدوى,
+s1-7-t05,ar,يزيد,
+s1-7-t06,ar,فيبرينوجين وجلوبيولين أكتر ← roo-loh,rouleaux
+s1-7-t07,ar,الأنيميا,
+s1-7-t08,ar,يزيد,
+s1-7-t09,ar,كرات أقل فالبلازما نسبتها أعلى,
+s1-7-t10,ar,البولي سيتميا,
+s1-7-t11,ar,يقل,
+s1-7-t12,ar,كرات كتير بتعطّل بعضها,
+s1-7-t13,ar,زيادة الألبومين,
+s1-7-t14,ar,يقل,
+s1-7-t15,ar,الألبومين بيثبّت الكرات,
+s1-8-t01,ar,النوع,
+s1-8-t02,ar,السبب,
+s1-8-t03,ar,حجم الكرة,
+s1-8-t04,ar,Blood loss,
+s1-8-t05,ar,نزيف حاد أو مزمن,
+s1-8-t06,ar,nor-moh-sit-ik، وبعدين my-kroh-sit-ik لو مزمن,"normocytic, microcytic"
+s1-8-t07,ar,Aplastic,
+s1-8-t08,ar,النخاع نفسه مش شغال: أشعة جاما وأشعة سينية زيادة وكيماويات صناعية وأدوية، وفشل كلوي,
+s1-8-t09,ar,nor-moh-sit-ik,normocytic
+s1-8-t10,ar,Megaloblastic,
+s1-8-t11,ar,نقص B twelve أو فوليك أو intrinsic factor,b12
+s1-8-t12,ar,mak-roh-sit-ik,macrocytic
+s1-8-t13,ar,hee-moh-lit-ik,haemolytic
+s1-8-t14,ar,تكسير: وراثي زي sfeer-oh-sy-toh-sis وsickle cell وthal-uh-see-mee-uh، أو مكتسب من نقل دم غير متوافق وملاريا وأدوية وسموم,"spherocytosis, thalassaemia"
+s1-8-t15,ar,nor-moh-sit-ik,normocytic
+s1-8-t16,ar,my-kroh-sit-ik hy-poh-kroh-mik,"microcytic, hypochromic"
+s1-8-t17,ar,نقص حديد أو فيتامين C أو بروتين,
+s1-8-t18,ar,صغيرة باهتة,
+s1-8-t19,ar,eh-rith-roh-blas-toh-sis fetalis,erythroblastosis
+s1-8-t20,ar,عدم توافق Rh بين الأم والجنين,
+s1-8-t21,ar,،,
+s1-8-t22,ar,per-nish-us كبيرة,pernicious
+s1-8-t23,ar,Iron deficiency صغيرة,
+s1-8-t24,ar,السبب,
+s1-8-t25,ar,نقص B twelve أو فوليك أو العامل الداخلي، زي قرحة المعدة,b12
+s1-8-t26,ar,نقص حديد من فقد دم مزمن أو سوء امتصاص,
+s1-8-t27,ar,M C V,mcv
+s1-8-t28,ar,يزيد,
+s1-8-t29,ar,يقل عن الطبيعي,
+s1-8-t30,ar,M C H C,mchc
+s1-8-t31,ar,يزيد (hy-per-kroh-mik),hyperchromic
+s1-8-t32,ar,يقل (hy-poh-kroh-mik),hypochromic
+s1-8-t33,ar,Colour index,
+s1-8-t34,ar,أكتر من 1,
+s1-8-t35,ar,أقل من 1,
+s1-8-t36,ar,العلاج,
+s1-8-t37,ar,B twelve وحمض فوليك بالحقن,b12
+s1-8-t38,ar,حديد وبروتين عالي القيمة,
+s1-9-t01,ar,الخلية,
+s1-9-t02,ar,الشغل,
+s1-9-t03,ar,بتزيد امتى,
+s1-9-t04,ar,nyoo-troh-fils,neutrophils
+s1-9-t05,ar,الخط الدفاعي الأول، fag-oh-sy-toh-sis,phagocytosis
+s1-9-t06,ar,عدوى بكتيرية حادة,
+s1-9-t07,ar,ee-oh-sin-oh-fils,eosinophils
+s1-9-t08,ar,ضد الطفيليات والديدان,
+s1-9-t09,ar,طفيليات وحساسية,
+s1-9-t10,ar,bay-soh-fils,basophils
+s1-9-t11,ar,تفرز هيستامين وهيبارين,
+s1-9-t12,ar,حساسية,
+s1-9-t13,ar,lim-foh-sites,lymphocytes
+s1-9-t14,ar,B تعمل أجسام مضادة، T تقتل,
+s1-9-t15,ar,عدوى فيروسية,
+s1-9-t16,ar,mon-oh-sites,monocytes
+s1-9-t17,ar,بتتحول ماكروفاج وتنضّف,
+s1-9-t18,ar,عدوى مزمنة,
+s1-10-t01,ar,الفئة,
+s1-10-t02,ar,بيتسأل عليها إمتى,
+s1-10-t03,ar,IgG,
+s1-10-t04,ar,الأكتر في الدم، والوحيدة اللي بتعدّي المشيمة، حوالي 75% من أجسام الشخص الطبيعي,
+s1-10-t05,ar,IgM,
+s1-10-t06,ar,أول واحد في العدوى الحادة، ومسؤول عن نظام ABO,
+s1-10-t07,ar,IgA,
+s1-10-t08,ar,الإفرازات: اللبن والسرسوب، الدموع، اللعاب,
+s1-10-t09,ar,IgE,
+s1-10-t10,ar,الحساسية والطفيليات,
+s1-10-t11,ar,IgD,
+s1-10-t12,ar,على سطح خلايا B,
+s1-11-t01,ar,#,
+s1-11-t02,ar,الخطوة,
+s1-11-t03,ar,بيحصل إيه,
+s1-11-t04,ar,1,
+s1-11-t05,ar,Vascular spasm,
+s1-11-t06,ar,الوعاء يتقلّص فيقل الدم الخارج,
+s1-11-t07,ar,2,
+s1-11-t08,ar,Platelet plug,
+s1-11-t09,ar,الصفائح تلزق وتسدّ، سدادة مؤقتة,
+s1-11-t10,ar,3,
+s1-11-t11,ar,koh-ag-yoo-lay-shun,coagulation
+s1-11-t12,ar,فيبرين، السدادة النهائية,
+s1-11-t13,ar,4,
+s1-11-t14,ar,Retraction &amp; repair,
+s1-11-t15,ar,الجلطة تتقلّص والنسيج يتصلّح,
+s1-12-t01,ar,Intrinsic داخلي,
+s1-12-t02,ar,Extrinsic خارجي,
+s1-12-t03,ar,بيبدأ بـ,
+s1-12-t04,ar,ملامسة سطح غريب,
+s1-12-t05,ar,Factor III = tissue throm-boh-plas-tin,thromboplastin
+s1-12-t06,ar,العوامل,
+s1-12-t07,ar,XII ← XI ← IX ← VIII ← X,
+s1-12-t08,ar,III + VII ← X,
+s1-12-t09,ar,الوقت,
+s1-12-t10,ar,4 - 8 دقايق,
+s1-12-t11,ar,10 - 20 ثانية,
+s1-12-t12,ar,بيتقاس بـ,
+s1-12-t13,ar,Clotting time,
+s1-12-t14,ar,proh-throm-bin time,prothrombin
+s1-13-t01,ar,النوع,
+s1-13-t02,ar,الناقص,
+s1-13-t03,ar,ملاحظة,
+s1-13-t04,ar,A,
+s1-13-t05,ar,Factor VIII,
+s1-13-t06,ar,الأشهر، في الكلب والحصان، وراثة على X,
+s1-13-t07,ar,B,
+s1-13-t08,ar,Factor IX,
+s1-13-t09,ar,Christmas disease,
+s1-13-t10,ar,C,
+s1-13-t11,ar,Factor XI,
+s1-13-t12,ar,أشهر عيب خَلقي في البقر,
+s1-13-t13,ar,المادة,
+s1-13-t14,ar,بتشتغل إزاي,
+s1-13-t15,ar,ملاحظة,
+s1-13-t16,ar,EDTA,
+s1-13-t17,ar,بتشيل الكالسيوم (chelation),
+s1-13-t18,ar,أحسن حاجة لعدّ الخلايا، بتحافظ على حجم الكرة,
+s1-13-t19,ar,hep-uh-rin,heparin
+s1-13-t20,ar,بيوقف الثرومبين ويعطّل العوامل,
+s1-13-t21,ar,طبيعي من الخلايا القاعدية والبدينة، وبيشتغل في الجسم,
+s1-13-t22,ar,Citrate,
+s1-13-t23,ar,بيشيل الكالسيوم,
+s1-13-t24,ar,بنك الدم,
+s1-13-t25,ar,Oxalates,
+s1-13-t26,ar,بيرسّب الكالسيوم,
+s1-13-t27,ar,بيغيّر حجم الكرة، مش للعدّ,
+s1-13-t28,ar,dy-koo-muh-rol,dicoumarol
+s1-13-t29,ar,بيوقف فيتامين K,
+s1-13-t30,ar,في الجسم بس، مش في الأنبوبة,
+s1-13-t31,ar,الاختبار,
+s1-13-t32,ar,الزمن,
+s1-13-t33,ar,Clotting time,
+s1-13-t34,ar,5 - 8 دقايق,
+s1-13-t35,ar,Bleeding time,
+s1-13-t36,ar,3 - 6 دقايق,
+s1-13-t37,ar,proh-throm-bin time,prothrombin
+s1-13-t38,ar,حوالي 12 ثانية,
+s1-13-t39,ar,Thrombin time,
+s1-13-t40,ar,أقل من 20 ثانية,
+s1-14-t01,ar,الوظيفة,
+s1-14-t02,ar,يعني إيه,
+s1-14-t03,ar,Blood filter,
+s1-14-t04,ar,بيفلتر الدم ويشيل الكرات القديمة والمشوّهة,
+s1-14-t05,ar,Reservoir,
+s1-14-t06,ar,بيخزّن كرات ويرميها في النزيف أو المجهود,
+s1-14-t07,ar,hee-moh-poy-ee-sis,haemopoiesis
+s1-14-t08,ar,بيكوّن خلايا في الجنين، ويرجع يكوّن عند الحاجة,
+s1-14-t09,ar,ih-myoo-nih-tee,immunity
+s1-14-t10,ar,فيه خلايا B وT وبيمعمل أجسام مضادة,
+s1-14-t11,ar,Iron recycling,
+s1-14-t12,ar,بيفكك الهيموجلوبين ويرجّع الحديد,
+s1-15-t01,ar,الفصيلة,
+s1-15-t02,ar,أنتيجين على الكرة,
+s1-15-t03,ar,أجسام مضادة في البلازما,
+s1-15-t04,ar,A,
+s1-15-t05,ar,A,
+s1-15-t06,ar,an-tee B,anti-b
+s1-15-t07,ar,B,
+s1-15-t08,ar,B,
+s1-15-t09,ar,an-tee A,anti-a
+s1-15-t10,ar,AB,
+s1-15-t11,ar,A و B,
+s1-15-t12,ar,مفيش,
+s1-15-t13,ar,O,
+s1-15-t14,ar,مفيش,
+s1-15-t15,ar,an-tee A و an-tee B,"anti-a, anti-b"
+s1-16-t01,ar,القسم,
+s1-16-t02,ar,النسبة,
+s1-16-t03,ar,الكاتيون الرئيسي,
+s1-16-t04,ar,Intracellular ICF,
+s1-16-t05,ar,حوالي 40%,
+s1-16-t06,ar,بوتاسيوم,
+s1-16-t07,ar,Extracellular ECF,
+s1-16-t08,ar,حوالي 20%,
+s1-16-t09,ar,صوديوم,
+s1-16-t10,ar,الإجمالي TBW,
+s1-16-t11,ar,60% من الوزن,
+s1-16-t12,ar,،,
+s1-0-t01,en,Function,
+s1-0-t02,en,What it does,
+s1-0-t03,en,By what,
+s1-0-t04,en,Respiratory,
+s1-0-t05,en,"Carries O2 from the lungs to the tissues, and CO2 from the tissues back to the lungs as carbamino compounds and sodium by-kar-buh-nayt in plasma and potassium carbonate in the red cells",bicarbonate
+s1-0-t06,en,hee-moh-glo-bin and plasma,haemoglobin
+s1-0-t07,en,Protective,
+s1-0-t08,en,"Defence against infection, and hee-moh-stay-sis against bleeding",haemostasis
+s1-0-t09,en,"loo-koh-sites, the ih-myoon system and platelets","leucocytes, immune"
+s1-0-t10,en,Regulatory,
+s1-0-t11,en,"Body temperature, pH by the buffer system, water balance by informing the osmoreceptors of the hypothalamus",
+s1-0-t12,en,"Water, salts and plasma proteins",
+s1-0-t13,en,Transport,
+s1-0-t14,en,"Nutrients, waste products, hormones and ih-myoon bodies",immune
+s1-0-t15,en,Plasma,
+s1-0-t16,en,Property,
+s1-0-t17,en,Value,
+s1-0-t18,en,Depends on,
+s1-0-t19,en,Specific gravity,
+s1-0-t20,en,"Whole blood about 1.06, plasma about 1.026",
+s1-0-t21,en,Mainly the number of eh-rith-roh-sites,erythrocytes
+s1-0-t22,en,pH,
+s1-0-t23,en,"Arterial 7.4, venous 7.3",
+s1-0-t24,en,The buffer action of the blood,
+s1-0-t25,en,vis-kos-ih-tee,viscosity
+s1-0-t26,en,About 1.7 to 2 times that of water,
+s1-0-t27,en,The number of red cells and the amount of protein,
+s1-0-t28,en,Total oz-mot-ik pressure,osmotic
+s1-0-t29,en,"7.6 atmospheres at 37 C, equal to 0.9 percent NaCl or 5 percent dextrose",
+s1-0-t30,en,"The kris-tuh-loydz of the plasma, and the plasma protein, mainly albumin at 4.8 g percent",crystalloids
+s1-0-t31,en,Group,
+s1-0-t32,en,Examples,
+s1-0-t33,en,"Organic, carbohydrates",
+s1-0-t34,en,"Glucose, lactate, pyruvate",
+s1-0-t35,en,"Organic, lipids",
+s1-0-t36,en,"Neutral fat, cholesterol, phospholipids, lecithin",
+s1-0-t37,en,"Organic, non-protein nitrogen",
+s1-0-t38,en,"Urea, uric acid, creatine, creatinine, ammonia salts",
+s1-0-t39,en,"Organic, others",
+s1-0-t40,en,"Enzymes, hormones, vitamins",
+s1-0-t41,en,"Inorganic, mak-roh",macro
+s1-0-t42,en,"Fe, Cl, SO4, PO4",
+s1-0-t43,en,"Inorganic, trace",
+s1-0-t44,en,"Mn, Co, Cu, Zn, iodide",
+s1-1-t01,en,Species,
+s1-1-t02,en,ml/kg,
+s1-1-t03,en,Percent of body weight,
+s1-1-t04,en,"Horse, cattle, sheep",
+s1-1-t05,en,28 to 30,
+s1-1-t06,en,6 to 7 percent,
+s1-1-t07,en,Dog,
+s1-1-t08,en,35 to 40,
+s1-1-t09,en,8 to 9 percent,
+s1-1-t10,en,Cat,
+s1-1-t11,en,45 to 50,
+s1-1-t12,en,10 to 11 percent,
+s1-2-t01,en,Protein,
+s1-2-t02,en,Amount,
+s1-2-t03,en,Formed in,
+s1-2-t04,en,Main work,
+s1-2-t05,en,Albumin,
+s1-2-t06,en,4.8 g percent,
+s1-2-t07,en,Liver,
+s1-2-t08,en,"Oncotic pressure, transport, molecular weight 68,000",
+s1-2-t09,en,glob-yoo-linz alpha and beta,globulins
+s1-2-t10,en,2.3 g percent,
+s1-2-t11,en,Liver,
+s1-2-t12,en,"Iron and lipid transport, alpha 2 raises arterial blood pressure",
+s1-2-t13,en,Gamma glob-yoo-linz,globulins
+s1-2-t14,en,inside the 2.3,
+s1-2-t15,en,Not the liver: the plasma cells and the reh-tik-yoo-loh-en-doh-thee-lee-ul system,reticuloendothelial
+s1-2-t16,en,Antibodies,
+s1-2-t17,en,fy-brin-oh-jen,fibrinogen
+s1-2-t18,en,0.3 g percent,
+s1-2-t19,en,Liver,
+s1-2-t20,en,"Clotting, the largest plasma protein, vis-kos-ih-tee and diastolic pressure",viscosity
+s1-2-t21,en,Total,
+s1-2-t22,en,6 to 8 g percent,
+s1-2-t23,en,"A/G ratio 1.7:1 by salt precipitation, 1.2:1 by ee-lek-troh-foh-ree-sis",electrophoresis
+s1-2-t24,en,Protein,
+s1-2-t25,en,Work,
+s1-2-t26,en,trans-fer-in,transferrin
+s1-2-t27,en,Iron transport,
+s1-2-t28,en,Transcortin,
+s1-2-t29,en,"Corticosteroid, cortisol, transport",
+s1-2-t30,en,Transcobalamin,
+s1-2-t31,en,Vitamin B twelve transport,b12
+s1-2-t32,en,plaz-min-oh-jen,plasminogen
+s1-2-t33,en,The start of fy-brin-ol-ih-sis: becomes plaz-min and dissolves fy-brin,"fibrinolysis, plasmin, fibrin"
+s1-2-t34,en,seh-roo-loh-plaz-min,ceruloplasmin
+s1-2-t35,en,Copper transport,
+s1-2-t36,en,hap-toh-glob-in,haptoglobin
+s1-2-t37,en,A gly-koh-proh-teen that binds free hee-moh-glo-bin,"glycoprotein, haemoglobin"
+s1-2-t38,en,L D L and VLDL,ldl
+s1-2-t39,en,Lipid transport,
+s1-2-t40,en,Alpha 1 glob-yoo-lin,globulin
+s1-2-t41,en,"Antiprotease, and H D L for lipid transport",hdl
+s1-3-t01,en,Component,
+s1-3-t02,en,Percent,
+s1-3-t03,en,Water,
+s1-3-t04,en,65 percent,
+s1-3-t05,en,hee-moh-glo-bin,haemoglobin
+s1-3-t06,en,34 percent,
+s1-3-t07,en,Inorganic substances,
+s1-3-t08,en,"1 percent, the chief cation being potassium",
+s1-3-t09,en,Enzymes,
+s1-3-t10,en,"Carbonic an-hy-drays, alkaline phosphatase",anhydrase
+s1-4-t01,en,Material,
+s1-4-t02,en,What it does,
+s1-4-t03,en,If it is lacking,
+s1-4-t04,en,Iron,
+s1-4-t05,en,Builds heem; carried on trans-fer-in and stored as fer-ih-tin,"haem, transferrin, ferritin"
+s1-4-t06,en,my-kroh-sit-ik hy-poh-kroh-mik uh-nee-mee-uh,"microcytic, hypochromic, anaemia"
+s1-4-t07,en,Vitamin B twelve and folic acid,b12
+s1-4-t08,en,Maturation of the nucleus and D N A formation,dna
+s1-4-t09,en,mak-roh-sit-ik uh-nee-mee-uh,"macrocytic, anaemia"
+s1-4-t10,en,Intrinsic factor,
+s1-4-t11,en,A gly-koh-proh-teen from the parietal cells of the gastric mucosa that lets B twelve be absorbed,"glycoprotein, b12"
+s1-4-t12,en,per-nish-us uh-nee-mee-uh,"pernicious, anaemia"
+s1-4-t13,en,Copper and cobalt,
+s1-4-t14,en,"Copper helps iron absorption, cobalt is part of vitamin B twelve in ruminants",b12
+s1-4-t15,en,uh-nee-mee-uh,anaemia
+s1-5-t01,en,Item,
+s1-5-t02,en,Value,
+s1-5-t03,en,One gram of hee-moh-glo-bin carries,haemoglobin
+s1-5-t04,en,1.33 ml of oxygen,
+s1-5-t05,en,100 ml of blood contain,
+s1-5-t06,en,about 14 g of hee-moh-glo-bin,haemoglobin
+s1-5-t07,en,So 100 ml of blood carry,
+s1-5-t08,en,about 20 ml of oxygen,
+s1-5-t09,en,One mole of hee-moh-glo-bin combines with,haemoglobin
+s1-5-t10,en,4 moles of oxygen,
+s1-5-t11,en,The normal adult hee-moh-glo-bin,haemoglobin
+s1-5-t12,en,Hb A,
+s1-5-t13,en,heem with one chain,haem
+s1-5-t14,en,"my-oh-glob-in, in muscle",myoglobin
+s1-6-t01,en,Species,
+s1-6-t02,en,P C V percent,pcv
+s1-6-t03,en,Species,
+s1-6-t04,en,P C V percent,pcv
+s1-6-t05,en,Cattle,
+s1-6-t06,en,24 to 46 (35),
+s1-6-t07,en,Dog,
+s1-6-t08,en,37 to 55 (45),
+s1-6-t09,en,Horse,
+s1-6-t10,en,32 to 52 (42),
+s1-6-t11,en,Cat,
+s1-6-t12,en,24 to 45 (37),
+s1-6-t13,en,Sheep,
+s1-6-t14,en,24 to 50 (38),
+s1-6-t15,en,Goat,
+s1-6-t16,en,19 to 38 (28),
+s1-6-t17,en,Index,
+s1-6-t18,en,Measures,
+s1-6-t19,en,Formula,
+s1-6-t20,en,If raised,
+s1-6-t21,en,M C V,mcv
+s1-6-t22,en,Size of the cell,
+s1-6-t23,en,(P C V x 10) divided by the count in millions,pcv
+s1-6-t24,en,mak-roh-sit-ik,macrocytic
+s1-6-t25,en,M C H,mch
+s1-6-t26,en,Weight of hee-moh-glo-bin in the cell,haemoglobin
+s1-6-t27,en,Hb x 10 divided by the count,
+s1-6-t28,en,Too much pigment,
+s1-6-t29,en,M C H C,mchc
+s1-6-t30,en,Concentration of hee-moh-glo-bin,haemoglobin
+s1-6-t31,en,Hb x 100 divided by P C V,pcv
+s1-6-t32,en,hy-per-kroh-mik,hyperchromic
+s1-6-t33,en,Colour index,
+s1-6-t34,en,Comparison with the normal,
+s1-6-t35,en,Hb percent divided by (count x 0.2),
+s1-6-t36,en,Above 1 is hy-per-kroh-mik,hyperchromic
+s1-6-t37,en,Species,
+s1-6-t38,en,M C V (fL),mcv
+s1-6-t39,en,M C H (pg),mch
+s1-6-t40,en,M C H C percent,mchc
+s1-6-t41,en,Cattle,
+s1-6-t42,en,40 to 60 (52),
+s1-6-t43,en,14,
+s1-6-t44,en,33,
+s1-6-t45,en,Horse,
+s1-6-t46,en,34 to 58 (46),
+s1-6-t47,en,not given,
+s1-6-t48,en,35,
+s1-6-t49,en,Sheep,
+s1-6-t50,en,23 to 48 (33),
+s1-6-t51,en,10.7,
+s1-6-t52,en,33,
+s1-6-t53,en,Goat,
+s1-6-t54,en,15 to 30 (23),
+s1-6-t55,en,not given,
+s1-6-t56,en,38,
+s1-6-t57,en,Dog,
+s1-6-t58,en,60 to 77 (70),
+s1-6-t59,en,23,
+s1-6-t60,en,34,
+s1-6-t61,en,Cat,
+s1-6-t62,en,39 to 55 (45),
+s1-6-t63,en,15,
+s1-6-t64,en,33,
+s1-6-t65,en,Item,
+s1-6-t66,en,Man,
+s1-6-t67,en,Woman,
+s1-6-t68,en,Child of 6,
+s1-6-t69,en,"Red cell count, million/mm3",
+s1-6-t70,en,4.6 to 6.2,
+s1-6-t71,en,4.2 to 5.4,
+s1-6-t72,en,4.7,
+s1-6-t73,en,"hee-moh-glo-bin, g/100 ml",haemoglobin
+s1-6-t74,en,14 to 18,
+s1-6-t75,en,11.5 to 16,
+s1-6-t76,en,12.7,
+s1-6-t77,en,P C V percent,pcv
+s1-6-t78,en,40 to 54,
+s1-6-t79,en,38 to 47,
+s1-6-t80,en,38,
+s1-6-t81,en,"M C V, M C H, M C H C","mcv, mch, mchc"
+s1-6-t82,en,"80 to 96, 27 to 32, 32 to 36",
+s1-6-t83,en,"80, 27",
+s1-6-t84,en,not given,
+s1-7-t01,en,Condition,
+s1-7-t02,en,E S R,esr
+s1-7-t03,en,Why,
+s1-7-t04,en,Infection and inflammation,
+s1-7-t05,en,Rises,
+s1-7-t06,en,"More fy-brin-oh-jen and glob-yoo-lin, so roo-loh","fibrinogen, globulin, rouleaux"
+s1-7-t07,en,uh-nee-mee-uh,anaemia
+s1-7-t08,en,Rises,
+s1-7-t09,en,"Fewer cells, so the plasma is a larger fraction",
+s1-7-t10,en,pol-ee-sy-thee-mee-uh,polycythaemia
+s1-7-t11,en,Falls,
+s1-7-t12,en,Many cells obstruct each other,
+s1-7-t13,en,Raised albumin,
+s1-7-t14,en,Falls,
+s1-7-t15,en,Albumin holds the cells apart,
+s1-8-t01,en,Type,
+s1-8-t02,en,Cause,
+s1-8-t03,en,Cell size,
+s1-8-t04,en,Blood loss,
+s1-8-t05,en,Acute or chronic hem-or-ij,haemorrhage
+s1-8-t06,en,"nor-moh-sit-ik, then my-kroh-sit-ik if chronic","normocytic, microcytic"
+s1-8-t07,en,Aplastic,
+s1-8-t08,en,"The marrow itself fails: gamma radiation, excessive x-ray treatment, industrial chemicals, drugs, renal failure",
+s1-8-t09,en,nor-moh-sit-ik,normocytic
+s1-8-t10,en,Megaloblastic,
+s1-8-t11,en,"Lack of B twelve, of folic acid, or of intrinsic factor",b12
+s1-8-t12,en,"mak-roh-sit-ik, and hy-per-kroh-mik","macrocytic, hyperchromic"
+s1-8-t13,en,hee-moh-lit-ik,haemolytic
+s1-8-t14,en,"Destruction: parasites, toxins, incompatibility, hereditary sfeer-oh-sy-toh-sis, sickle cell, thal-uh-see-mee-uh","spherocytosis, thalassaemia"
+s1-8-t15,en,nor-moh-sit-ik,normocytic
+s1-8-t16,en,my-kroh-sit-ik hy-poh-kroh-mik,"microcytic, hypochromic"
+s1-8-t17,en,"Lack of iron, of vitamin C, or of protein",
+s1-8-t18,en,Small and pale,
+s1-8-t19,en,eh-rith-roh-blas-toh-sis fetalis,erythroblastosis
+s1-8-t20,en,Rh incompatibility between mother and fetus,
+s1-8-t21,en,"per-nish-us, mak-roh-sit-ik","pernicious, macrocytic"
+s1-8-t22,en,"Iron deficiency, my-kroh-sit-ik",microcytic
+s1-8-t23,en,Cause,
+s1-8-t24,en,"Lack of B twelve, of folic acid or of intrinsic factor, as in peptic ulcer",b12
+s1-8-t25,en,Iron deficiency from chronic blood loss or poor absorption,
+s1-8-t26,en,M C V,mcv
+s1-8-t27,en,Increased,
+s1-8-t28,en,"Decreased, below normal",
+s1-8-t29,en,M C H C,mchc
+s1-8-t30,en,"Increased, hy-per-kroh-mik",hyperchromic
+s1-8-t31,en,"Decreased, hy-poh-kroh-mik",hypochromic
+s1-8-t32,en,Colour index,
+s1-8-t33,en,More than one,
+s1-8-t34,en,Less than one,
+s1-8-t35,en,Treatment,
+s1-8-t36,en,Vitamin B twelve and folic acid by injection,b12
+s1-8-t37,en,Iron and high quality protein,
+s1-9-t01,en,Cell,
+s1-9-t02,en,Work,
+s1-9-t03,en,Rises when,
+s1-9-t04,en,nyoo-troh-fils,neutrophils
+s1-9-t05,en,"The first line of defence against bacteria, highly fag-oh-sit-ik, reaching the infection by mar-jin-ay-shun, dy-uh-peh-dee-sis, amoeboid motion and kee-moh-tak-sis","phagocytic, margination, diapedesis, chemotaxis"
+s1-9-t06,en,Acute bacterial infection,
+s1-9-t07,en,ee-oh-sin-oh-fils,eosinophils
+s1-9-t08,en,"Limit allergic reactions, remove foreign protein, inactivate histamine from mast cells, digest the antigen-an-tih-bod-ee complex, and release plaz-min-oh-jen that lyses fy-brin","antibody, plasminogen, fibrin"
+s1-9-t09,en,"Parasites, allergy",
+s1-9-t10,en,bay-soh-fils,basophils
+s1-9-t11,en,"Release hep-uh-rin, the natural an-tee-koh-ag-yoo-lunt, and histamine, which drives anaphylactic shock","heparin, anticoagulant"
+s1-9-t12,en,Allergy,
+s1-9-t13,en,lim-foh-sites,lymphocytes
+s1-9-t14,en,"B cells make antibodies, T cells destroy; they are not fag-oh-sit-ik",phagocytic
+s1-9-t15,en,"Viral infection, too-ber-kyoo-loh-sis, chronic inflammation",tuberculosis
+s1-9-t16,en,mon-oh-sites,monocytes
+s1-9-t17,en,"The second line of defence, highly fag-oh-sit-ik, become tissue mak-roh-fay-jiz: Kupffer cells in the liver, alveolar mak-roh-fay-jiz, and the mak-roh-fay-jiz of spleen and limf nodes","phagocytic, macrophages, lymph"
+s1-9-t18,en,"Chronic infection, malaria",
+s1-9-t19,en,Cell,
+s1-9-t20,en,Life span,
+s1-9-t21,en,nyoo-troh-fils,neutrophils
+s1-9-t22,en,12 hours to 4 days,
+s1-9-t23,en,ee-oh-sin-oh-fils,eosinophils
+s1-9-t24,en,8 to 12 days,
+s1-9-t25,en,bay-soh-fils,basophils
+s1-9-t26,en,14 days,
+s1-9-t27,en,lim-foh-sites,lymphocytes
+s1-9-t28,en,A few hours to a few days,
+s1-9-t29,en,mon-oh-sites,monocytes
+s1-9-t30,en,One to a few days,
+s1-9-t31,en,Species,
+s1-9-t32,en,W B C x10³,wbc
+s1-9-t33,en,nyoo-troh-fil %,neutrophil
+s1-9-t34,en,ee-oh-sin-oh-fil %,eosinophil
+s1-9-t35,en,lim-foh-site %,lymphocyte
+s1-9-t36,en,mon-oh-site %,monocyte
+s1-9-t37,en,Cattle,
+s1-9-t38,en,5,
+s1-9-t39,en,4 to 12,
+s1-9-t40,en,48,
+s1-9-t41,en,9 to 58,
+s1-9-t42,en,4,
+s1-9-t43,en,Horse,
+s1-9-t44,en,33,
+s1-9-t45,en,8.5,
+s1-9-t46,en,49,
+s1-9-t47,en,4,
+s1-9-t48,en,44,
+s1-9-t49,en,Sheep,
+s1-9-t50,en,4,
+s1-9-t51,en,8,
+s1-9-t52,en,30,
+s1-9-t53,en,5,
+s1-9-t54,en,62,
+s1-9-t55,en,Goat,
+s1-9-t56,en,0.5,
+s1-9-t57,en,9,
+s1-9-t58,en,37,
+s1-9-t59,en,5,
+s1-9-t60,en,62,
+s1-9-t61,en,Dog,
+s1-9-t62,en,2 to 9,
+s1-9-t63,en,11.5,
+s1-9-t64,en,65,
+s1-9-t65,en,4,
+s1-9-t66,en,20 to 25,
+s1-9-t67,en,Cat,
+s1-9-t68,en,4 to 5,
+s1-9-t69,en,12.5,
+s1-9-t70,en,59,
+s1-9-t71,en,5,
+s1-9-t72,en,32,
+s1-10-t01,en,Class,
+s1-10-t02,en,What it is asked for,
+s1-10-t03,en,IgG,
+s1-10-t04,en,"About 75 percent of the antibodies of a normal person, and the only one that crosses the placenta",
+s1-10-t05,en,IgM,
+s1-10-t06,en,"The first in acute infection, and responsible for the ABO system",
+s1-10-t07,en,IgA,
+s1-10-t08,en,"Secretions: colostrum and milk, tears, saliva",
+s1-10-t09,en,IgE,
+s1-10-t10,en,Allergy and parasites,
+s1-10-t11,en,IgD,
+s1-10-t12,en,On the surface of B cells,
+s1-11-t01,en,#,
+s1-11-t02,en,Step,
+s1-11-t03,en,What happens,
+s1-11-t04,en,1,
+s1-11-t05,en,Vascular spasm,
+s1-11-t06,en,"The injured vessel constricts by its own myogenic property, by the sympathetic effect and by serotonin, 5-hy-drok-see-trip-tuh-meen, released from the platelets",hydroxytryptamine
+s1-11-t07,en,2,
+s1-11-t08,en,Platelet plug,
+s1-11-t09,en,"The platelets aggregate and close small rents, activated by ADP and throm-bok-sayn A2 from the platelets and by thrombin, and inhibited by aspirin and prostacyclin",thromboxane
+s1-11-t10,en,3,
+s1-11-t11,en,koh-ag-yoo-lay-shun,coagulation
+s1-11-t12,en,"fy-brin, the final plug",fibrin
+s1-11-t13,en,4,
+s1-11-t14,en,Retraction and repair,
+s1-11-t15,en,"The clot shrinks, serum is squeezed out, and the tissue is repaired",
+s1-12-t01,en,Intrinsic,
+s1-12-t02,en,Extrinsic,
+s1-12-t03,en,Starts with,
+s1-12-t04,en,Contact with a foreign surface,
+s1-12-t05,en,"Factor III, tissue throm-boh-plas-tin",thromboplastin
+s1-12-t06,en,Factors,
+s1-12-t07,en,XII to XI to IX to VIII to X,
+s1-12-t08,en,III with VII to X,
+s1-12-t09,en,Time,
+s1-12-t10,en,4 to 8 minutes,
+s1-12-t11,en,10 to 20 seconds,
+s1-12-t12,en,Measured by,
+s1-12-t13,en,Clotting time,
+s1-12-t14,en,proh-throm-bin time,prothrombin
+s1-13-t01,en,Type,
+s1-13-t02,en,Missing,
+s1-13-t03,en,Note,
+s1-13-t04,en,A,
+s1-13-t05,en,Factor VIII,
+s1-13-t06,en,"The commonest, the first defect reported in animals, in dogs and horses, carried on the X chromosome as a recessive trait, so it affects males",
+s1-13-t07,en,B,
+s1-13-t08,en,Factor IX,
+s1-13-t09,en,Christmas disease,
+s1-13-t10,en,C,
+s1-13-t11,en,Factor XI,
+s1-13-t12,en,The only congenital disorder reported in cattle; B and C are called pseudo hee-moh-fil-ee-uh,haemophilia
+s1-13-t13,en,Agent,
+s1-13-t14,en,How it works,
+s1-13-t15,en,Note,
+s1-13-t16,en,EDTA and sodium citrate,
+s1-13-t17,en,Chelating agents that bind calcium in an unionised form,
+s1-13-t18,en,Citrate 0.2 to 0.4 percent of the blood for transfusion; the best for cell counts,
+s1-13-t19,en,Oxalates,
+s1-13-t20,en,Precipitate calcium as calcium oxalate,
+s1-13-t21,en,"The ammonium salt swells the cells, the potassium salt shrinks them; potassium is not used for transfusion because it can block the heart",
+s1-13-t22,en,hep-uh-rin,heparin
+s1-13-t23,en,"Prevents activation of factor IX, activates a plasma factor that inhibits thrombin, raises the negative charge of the vessel wall, and clears lipids as a cofactor for lipoprotein lipase",
+s1-13-t24,en,"0.2 mg per ml of blood, one unit about 0.01 mg, and it works in vivo as well as in vitro",
+s1-13-t25,en,dy-koo-muh-rol,dicoumarol
+s1-13-t26,en,Competes with vitamin K,
+s1-13-t27,en,"In the body only, not in the tube",
+s1-13-t28,en,Test,
+s1-13-t29,en,Time,
+s1-13-t30,en,What it shows,
+s1-13-t31,en,Clotting time,
+s1-13-t32,en,5 to 8 minutes,
+s1-13-t33,en,The koh-ag-yoo-luh-tiv power of the blood; above 10 minutes means a bleeding tendency,coagulative
+s1-13-t34,en,Bleeding time,
+s1-13-t35,en,3 to 6 minutes,
+s1-13-t36,en,"hee-moh-stay-sis other than koh-ag-yoo-lay-shun: vascular spasm and the platelet plug, so it lengthens when platelets are low","haemostasis, coagulation"
+s1-13-t37,en,proh-throm-bin time,prothrombin
+s1-13-t38,en,12 seconds,
+s1-13-t39,en,"Prolonged when a factor of the extrinsic pathway is short: VII, X, II or I",
+s1-13-t40,en,Thrombin time,
+s1-13-t41,en,Less than 20 seconds,
+s1-13-t42,en,The rate at which thrombin splits fy-brin-oh-jen into fy-brin,"fibrinogen, fibrin"
+s1-14-t01,en,Function,
+s1-14-t02,en,What it means,
+s1-14-t03,en,Blood formation,
+s1-14-t04,en,"Forms blood cells in the second half of fetal life, and takes the job up again if the marrow is destroyed",
+s1-14-t05,en,Blood destruction,
+s1-14-t06,en,"Removes old, damaged and deteriorated red cells",
+s1-14-t07,en,Reservoir,
+s1-14-t08,en,Stores red cells and releases them in hem-or-ij or effort,haemorrhage
+s1-14-t09,en,ih-myoo-nih-tee,immunity
+s1-14-t10,en,Holds B and T cells and makes antibodies,
+s1-14-t11,en,Iron recycling,
+s1-14-t12,en,Breaks hee-moh-glo-bin down and returns the iron,haemoglobin
+s1-15-t01,en,Group,
+s1-15-t02,en,uh-gloo-tin-oh-jen on the cell,agglutinogen
+s1-15-t03,en,uh-gloo-tih-nin in the plasma,agglutinin
+s1-15-t04,en,A,
+s1-15-t05,en,A,
+s1-15-t06,en,an-tee B,anti-b
+s1-15-t07,en,B,
+s1-15-t08,en,B,
+s1-15-t09,en,an-tee A,anti-a
+s1-15-t10,en,AB,
+s1-15-t11,en,A and B,
+s1-15-t12,en,none,
+s1-15-t13,en,O,
+s1-15-t14,en,none,
+s1-15-t15,en,an-tee A and an-tee B,"anti-a, anti-b"
+s1-16-t01,en,Compartment,
+s1-16-t02,en,Percent,
+s1-16-t03,en,Chief cation,
+s1-16-t04,en,"Intracellular, ICF",
+s1-16-t05,en,About 40,
+s1-16-t06,en,Potassium,
+s1-16-t07,en,"Extracellular, ECF",
+s1-16-t08,en,About 20,
+s1-16-t09,en,Sodium,
+s1-16-t10,en,"of which interstitial, ISF",
+s1-16-t11,en,About 15,
+s1-16-t12,en,"of which intravascular plasma, IVF",
+s1-16-t13,en,About 5,
+s1-16-t14,en,"Transcellular, T C F",tcf
+s1-16-t15,en,"A small variable amount: digestive secretion, sweat, cerebrospinal, pleural and synovial fluid",
+s1-16-t16,en,Total body water,
+s1-16-t17,en,60 percent of body weight,
+s1-16-t18,en,Balance,
+s1-16-t19,en,Non lactating,
+s1-16-t20,en,Lactating,
+s1-16-t21,en,Drinking water,
+s1-16-t22,en,26,
+s1-16-t23,en,51,
+s1-16-t24,en,Water in food,
+s1-16-t25,en,1,
+s1-16-t26,en,2,
+s1-16-t27,en,Metabolic water,
+s1-16-t28,en,2,
+s1-16-t29,en,3,
+s1-16-t30,en,Total intake,
+s1-16-t31,en,29,
+s1-16-t32,en,56,
+s1-16-t33,en,Feces,
+s1-16-t34,en,12,
+s1-16-t35,en,19,
+s1-16-t36,en,Urine,
+s1-16-t37,en,7,
+s1-16-t38,en,11,
+s1-16-t39,en,Vaporised,
+s1-16-t40,en,10,
+s1-16-t41,en,14,
+s1-16-t42,en,Milk,
+s1-16-t43,en,0,
+s1-16-t44,en,12,
+s1-16-t45,en,Total output,
+s1-16-t46,en,29,
+s1-16-t47,en,56,
