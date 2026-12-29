@@ -19,9 +19,12 @@
 
 import { appendFileSync } from 'node:fs';
 
-// الموقع الحقيقي اللي الطلبة بتستخدمه. لتغييره من غير كود: حط متغيّر
-// RECOVERY_RESET_URL في Settings → Secrets and variables → Actions → Variables.
-const DEFAULT_RESET_URL = 'https://kh0102442-bit.github.io/clearnote/index.html?reset=1';
+// الموقع الحقيقي اللي الطلبة بتستخدمه: ريبو الطلاب، مش نسخة الشغل.
+// الصفحة دي فيها نفس معالج reset=1، فبتطلّع للطالب «كلمة المرور اتغيرت»
+// وفوقيها فورم الدخول بتاعه.
+// لتغييره من غير كود: حط متغيّر RECOVERY_RESET_URL في
+// Settings → Secrets and variables → Actions → Variables.
+const DEFAULT_RESET_URL = 'https://kh0102442-bit.github.io/clearnote-app/index.html?reset=1';
 const RESET_URL = (process.env.RECOVERY_RESET_URL || '').trim() || DEFAULT_RESET_URL;
 const LINK_TTL_MS = 60 * 60 * 1000; // ساعة
 const MAX_PER_RUN = 10;
