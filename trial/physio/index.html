@@ -1333,6 +1333,15 @@ makeDrill('#drill2','qdata2','drill2',11,3);
 var one=new Audio(),pl=[],pi=-1,curS=null,wd=null,fails=0,pre=new Audio();
 one.preload='auto'; pre.preload='auto';
 function unitSrc(el){return el?(el.getAttribute('data-ae')||el.getAttribute('data-a')||''):''}
+/* start the download on touch, so the sound lands with the tap */
+document.addEventListener('pointerdown',function(e){
+  var t=e.target;
+  while(t&&t!==document.body&&!(t.classList&&(t.classList.contains('w')||t.classList.contains('s'))))t=t.parentElement;
+  if(!t||t===document.body)return;
+  var src=t.classList.contains('w')?wSrc(t):unitSrc(t);
+  if(!src)return;
+  try{ if(pre.getAttribute('src')!==src){pre.src=src;pre.load()} }catch(err){}
+},true);
 function prefetch(it){ if(!it||!it.src)return; try{ if(pre.getAttribute('src')!==it.src){pre.src=it.src;pre.load()} }catch(e){} }
 function stopAll(){ try{one.pause()}catch(e){} try{wone.pause()}catch(e){} try{wtwo.pause()}catch(e){} }
 function hiOff(){clearTimeout(wd);if(curS){curS.classList.remove('playing');curS=null}}
