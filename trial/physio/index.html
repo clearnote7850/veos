@@ -1537,7 +1537,7 @@ function show(n){
   $$('.chap').forEach(function(c){c.classList.toggle('on', +c.getAttribute('data-ch')===n)});
   $$('.panel').forEach(function(p){p.classList.remove('on')});
   var p=document.getElementById('ch'+n+'-explain'); if(p)p.classList.add('on');
-  $('#start').hidden=true; $('#hub').hidden=false; $('header.top').hidden=false; setHead(n);
+  $('#start').hidden=true; $('#hub').hidden=false; $('header.top').hidden=false; setHead(n); if(window.setClockFor)window.setClockFor(({1:33,2:27,3:70,4:50})[n]||60);
   window.scrollTo({top:0,behavior:'instant'});
   if(window.__watchCards)setTimeout(window.__watchCards,60);
 }
