@@ -360,7 +360,9 @@ details.note.trap summary{color:var(--trap)}
 /* --- per-sentence audio --- */
 .s{-webkit-tap-highlight-color:transparent}
 .s.playing{background:linear-gradient(180deg,rgba(201,162,39,.22),rgba(201,162,39,.08));box-shadow:inset 0 -2px 0 rgba(201,162,39,.6);border-radius:5px}
-#selplay{position:absolute;z-index:60;border:0;border-radius:999px;background:#1f2d3d;color:#fff;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:11px 15px;box-shadow:0 8px 20px rgba(0,0,0,.24)}
+#selplay{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:400;border:0;border-radius:16px;background:#1f2d3d;color:#fff;font:700 15px/1 system-ui,-apple-system,sans-serif;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;gap:8px;-webkit-appearance:none;appearance:none;cursor:pointer}
+#selplay[hidden]{display:none}
+#selplay:active{transform:translateY(1px)}
 
 
 
@@ -1315,10 +1317,7 @@ document.addEventListener('selectionchange',function(){
   selTimer=setTimeout(function(){
     var wl=selWords(),isw=wl.length>0,list=isw?wl:selSents();
     if(list.length){
-      var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
       selBtn.textContent='\u25B6 \u0627\u0633\u0645\u0639 '+list.length+(isw?' \u0643\u0644\u0645\u0629':'');
-      selBtn.style.top=(window.scrollY+r.top-46)+'px';
-      selBtn.style.left=Math.max(10,Math.min(window.innerWidth-130,(r.left+r.width/2)-62))+'px';
       selBtn.hidden=false;
     } else { selBtn.hidden=true; }
   },220);
@@ -1328,6 +1327,16 @@ selBtn.addEventListener('click',function(e){
   var wl=selWords();
   if(wl.length){playWords(wl)}else{var list=selSents(); if(list.length)playSeq(list,0)}
   selBtn.hidden=true;
+});
+document.addEventListener('pointerdown',function(e){
+  if(selBtn.hidden)return;
+  if(e.target===selBtn)return;
+  var s=window.getSelection();
+  if(!s||s.isCollapsed)selBtn.hidden=true;
+},true);
+document.addEventListener('selectionchange',function(){
+  var s=window.getSelection();
+  if(!s||s.isCollapsed)setTimeout(function(){ if(!selBtn.matches(':active')) selBtn.hidden=true },180);
 });
 
 /* ---- translation: tap a Latin term for its Arabic name and meaning ---- */
