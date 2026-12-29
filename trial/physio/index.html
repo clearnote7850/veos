@@ -617,15 +617,15 @@ li{margin:8px 0;line-height:1.85}
 <div class="cwm">CLEARNOTE</div>
 <div class="crule"></div>
 <h1>الفسيولوجيا</h1>
-<p class="csub">الدم والكرية الحمراء &middot; ثم الخلايا البيضاء والتجلط</p>
-<p class="cmeta">66 صفحة &middot; 17 نقطة &middot; أربع فصول، اتنين مفتوحين</p>
+<p class="csub">الدم والجهاز العصبي المركزي والمستقل</p>
+<p class="cmeta">أربع دروس &middot; 29 نقطة &middot; 113 صفحة من الكتاب &middot; حوالي 3 ساعات</p>
 <button class="cbtn" id="coverBtn">افتح</button>
-<div class="cfoot">PHYSIOLOGY &middot; BLOOD</div>
+<div class="cfoot">PHYSIOLOGY &middot; BLOOD AND NERVOUS SYSTEM</div>
 </div></div>
-<header class="top"><div class="top-in"><div class="mark">CN</div><div class="titles"><span class="wm">CLEARNOTE</span><h1 id="ttl">Physiology &middot; blood</h1><p id="sub">الدم والكرية الحمراء &middot; 66 صفحة &middot; 9 نقاط</p></div><button class="icon-btn langbtn" id="langBtn" title="لغة الصفحة">ع+EN</button><button class="icon-btn" id="homeBtn" title="Plan">&#8962;</button></div>
+<header class="top"><div class="top-in"><div class="mark">CN</div><div class="titles"><span class="wm">CLEARNOTE</span><h1 id="ttl">Physiology &middot; 4 lessons</h1><p id="sub">الدم والجهاز العصبي &middot; 113 صفحة &middot; 29 نقطة</p></div><button class="icon-btn langbtn" id="langBtn" title="لغة الصفحة">ع+EN</button><button class="icon-btn" id="themeBtn" title="الوضع الليلي">&#9680;</button><button class="icon-btn" id="homeBtn" title="Plan">&#8962;</button></div>
 <div id="planbar" hidden><div class="pbline"><span id="pbclock">33:00</span><span id="pbwhere">الفصل الأول</span><button type="button" id="pbreset">reset</button></div><div class="pbtrack"><i id="pbfill"></i></div></div></header>
-<section id="start"><div class="card planhead"><h2 class="chead"><span class="num">&#9201;</span><span class="ct"><span class="h2ar" lang="ar" dir="rtl">الساعة &middot; 33 دقيقة للأول و27 للتاني</span><span class="h2en" lang="en" dir="ltr">THE CLOCK</span></span></h2>
-<p class="muted">الفصل الأول 33 دقيقة والتاني 27. ابدأ الساعة لما تبدأ، والساعة بتقف لوحدها لو قفلت الصفحة.</p>
+<section id="start"><div class="card planhead"><h2 class="chead"><span class="num">&#9201;</span><span class="ct"><span class="h2ar" lang="ar" dir="rtl">الساعة &middot; 33 + 27 + 70 + 50 = 3 ساعات</span><span class="h2en" lang="en" dir="ltr">THE CLOCK</span></span></h2>
+<p class="muted">الأول 33 دقيقة، التاني 27، التالت 70، والرابع 50، يعني 3 ساعات على الأربع دروس. الساعة بتاخد وقت الدرس اللي فاتحه، وبتقف لوحدها لو قفلت الصفحة.</p>
 <button class="btn p" id="startbtn">ابدأ الساعة</button></div>
 <div class="card langcard"><h2 class="chead"><span class="num">&#9788;</span><span class="ct"><span class="h2ar" lang="ar" dir="rtl">لغة الصفحة</span><span class="h2en" lang="en" dir="ltr">THE LANGUAGE</span></span></h2>
 <p class="muted">الصفحة بتفتح عربي وإنجليزي مع بعض، ومفيش حاجة مستخبية. لو عايز تقرا عربي بس دُوس «عربي فقط»، ولو عايز تجرب نفسك بالإنجليزي دُوس «إنجليزي فقط».</p>
@@ -1523,6 +1523,10 @@ document.addEventListener('click',function(e){
 wone.addEventListener('ended',function(){if(curW){curW.classList.remove('on');curW=null}});
 wone.addEventListener('error',function(){if(curW){var id=curW.getAttribute('data-w');if(id)delete WMAP[id];curW.classList.remove('on');curW=null}});
 
+var THKEY='phys-theme';
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeBtn');if(b)b.innerHTML=(t==='dark'?'&#9788;':'&#9680;');}
+(function(){var t=null;try{t=localStorage.getItem(THKEY)}catch(e){}if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';applyTheme(t);})();
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('#themeBtn'):null;if(!b)return;var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(THKEY,t)}catch(err){}applyTheme(t);});
 var CHMETA={1:{t:'Physiology · blood',s:'الدم والكرية الحمراء · 66 صفحة · 9 نقاط'},
 2:{t:'Physiology · white cells and clotting',s:'الخلايا البيضاء والمناعة والتجلط · 66 صفحة · 8 نقاط'},
 3:{t:'Physiology · CNS',s:'الجهاز العصبي المركزي · 33 صفحة · 7 نقاط'},
@@ -1819,7 +1823,7 @@ if('IntersectionObserver' in window){
 }
 
 /* ---- the clock ---- */
-var total=60*60,left=total,run=false,tid=null;
+var total=33*60,left=total,run=false,tid=null;window.setClockFor=function(m){total=m*60;left=total;paint()};
 function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
 function paint(){$('#pbclock').textContent=fmt(left);$('#pbfill').style.width=(100*(total-left)/total)+'%'}
 $('#startbtn').addEventListener('click',function(){
