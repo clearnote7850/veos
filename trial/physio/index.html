@@ -1642,9 +1642,19 @@ document.addEventListener('click',function(e){
   if(!t||t===document.body)return;
   e.stopPropagation(); e.preventDefault();
   /* a highlighted term is the word he most wants to hear: say it, then show its meaning */
-  var tid='l-'+String(t.textContent).toLowerCase().replace(/^[\u2019']+|[\u2019']+$/g,'').trim();
-  var tf=WMAP[tid];
-  if(tf){ stopAll(); wone.src='audio/w/'+tf+'.mp3'; var tp=wone.play(); if(tp&&tp.catch)tp.catch(function(){}) }
+  var parts=String(t.textContent).trim().split(/\s+/).map(function(w){return 'l-'+w.toLowerCase().replace(/^[\u2019']+|[\u2019']+$/g,'')});
+  var files=parts.map(function(k){return WMAP[k]}).filter(Boolean);
+  if(files.length){
+    stopAll();
+    var qi=0;
+    var stepTerm=function(){
+      if(qi>=files.length) return;
+      wone.src='audio/w/'+files[qi++]+'.mp3';
+      wone.onended=stepTerm;
+      var tp=wone.play(); if(tp&&tp.catch)tp.catch(stepTerm);
+    };
+    stepTerm();
+  }
   var g=GLOSSJS[t.getAttribute('data-t')]; if(!g)return;
   tse.textContent=g[0]; tsa.textContent=g[1]; tsm.textContent=g[2];
   TS.hidden=false;
