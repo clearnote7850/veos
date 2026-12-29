@@ -1,0 +1,625 @@
+/* ============================================================
+   css/chat-ink.css — الشكل الجديد للدردشات
+   تُحمَّل بعد chat-shared.css، وبتغيّر اللون والخط والشكل بس:
+   مفيش تغيير في الهيكل ولا في أسماء الكلاسات اللي الجافاسكربت بيعتمد عليها.
+   الهوية: ورق دافئ + حبر غامق + كحلي المنصة + ذهبي واحد.
+   ============================================================ */
+
+/* ---------- 1) الخط ---------- */
+:root{
+  --cs-font:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --cs-gold:#B0813C;
+  --cs-gold-soft:#D9BE93;
+  --cs-ink:#14161F;
+}
+
+/* ---------- 2) الوضع الفاتح ---------- */
+:root{
+  --cs-bg:#F1EBE1;
+  --cs-surface:#FAF6EF;
+  --cs-surface-2:#F0E9DD;
+  --cs-surface-3:#E6DCCB;
+  --cs-border:#E1D8C8;
+  --cs-text:#14161F;
+  --cs-text-2:#4B4E58;
+  --cs-text-3:#8B8474;
+
+  --cs-primary:#0D1E3B;
+  --cs-primary-hover:#17325C;
+  --cs-primary-soft:rgba(13,30,59,.07);
+  --cs-primary-contrast:#FAF6EF;
+  --cs-accent:var(--cs-primary);
+  --cs-accent-soft:var(--cs-primary-soft);
+
+  --cs-bubble-mine:#0D1E3B;
+  --cs-bubble-mine-text:#F6F1E7;
+  --cs-bubble-theirs:#FFFFFF;
+  --cs-bubble-theirs-text:#14161F;
+  --cs-meta:#8B8474;
+  --cs-tick:rgba(246,241,231,.55);
+  --cs-tick-read:#D9BE93;
+  --cs-day-bg:transparent;
+  --cs-day-text:#8B8474;
+  --cs-wallpaper-color:#F1EBE1;
+  --cs-overlay:rgba(20,22,31,.42);
+
+  --cs-shadow-1:0 1px 0 rgba(20,22,31,.04);
+  --cs-shadow-2:0 6px 22px rgba(20,22,31,.10);
+  --cs-shadow-3:0 18px 44px rgba(20,22,31,.18);
+
+  --cs-radius-xl:18px;
+  --cs-radius-lg:14px;
+  --cs-radius-md:12px;
+  --cs-radius-sm:8px;
+}
+
+/* ---------- 3) الوضع الداكن ---------- */
+html[data-theme="dark"]{
+  --cs-bg:#0B1220;
+  --cs-surface:#0F1A2B;
+  --cs-surface-2:#16233A;
+  --cs-surface-3:#1D2C46;
+  --cs-border:#23334D;
+  --cs-text:#EDE7DB;
+  --cs-text-2:#B3AEA1;
+  --cs-text-3:#7E7A6E;
+
+  --cs-primary:#C79A55;
+  --cs-primary-hover:#D9B173;
+  --cs-primary-soft:rgba(199,154,85,.12);
+  --cs-primary-contrast:#0F1A2B;
+
+  --cs-bubble-mine:#1D3357;
+  --cs-bubble-mine-text:#EDE7DB;
+  --cs-bubble-theirs:#16233A;
+  --cs-bubble-theirs-text:#EDE7DB;
+  --cs-meta:#8C887B;
+  --cs-tick:rgba(237,231,219,.45);
+  --cs-tick-read:#D9BE93;
+  --cs-day-text:#8C887B;
+  --cs-wallpaper-color:#0B1220;
+  --cs-overlay:rgba(4,8,16,.6);
+  --cs-shadow-1:0 1px 0 rgba(0,0,0,.3);
+  --cs-shadow-2:0 8px 26px rgba(0,0,0,.45);
+  --cs-shadow-3:0 20px 50px rgba(0,0,0,.55);
+}
+
+/* ---------- 4) الأساس ---------- */
+body{
+  font-family:var(--cs-font);
+  letter-spacing:0;
+}
+::selection{background:rgba(176,129,60,.22)}
+
+/* ---------- 5) الشريط الجانبي: الترويسة والبحث ---------- */
+.cs-side-head{
+  min-height:58px;
+  padding-block:12px 6px;
+  padding-inline:16px 12px;
+}
+.cs-side-title{
+  font-size:21px;
+  font-weight:600;
+  letter-spacing:0;
+  line-height:1.15;
+}
+/* شرطة ذهبية صغيرة فوق العنوان — علامة مطبوعة، مش زينة */
+.cs-side-title::before{
+  content:'';
+  display:block;
+  width:16px;
+  height:2px;
+  margin-bottom:7px;
+  background:var(--cs-gold);
+}
+.cs-side-actions .cs-icon-btn{
+  width:34px;height:34px;
+  border-radius:10px;
+  border:1px solid var(--cs-border);
+  color:var(--cs-text-2);
+}
+.cs-side-actions .cs-icon-btn:hover:not(:disabled){
+  background:var(--cs-surface-2);
+  border-color:var(--cs-border);
+}
+.cs-search{padding-inline:16px}
+.cs-search-input{
+  height:40px;
+  border-radius:11px;
+  border:1px solid var(--cs-border);
+  background:var(--cs-surface);
+  color:var(--cs-text);
+  font-family:var(--cs-font);
+  font-size:16px; /* 16px يمنع التكبير التلقائي على iOS */
+}
+.cs-search-input::placeholder{color:var(--cs-text-3)}
+.cs-search-input:focus{
+  background:var(--cs-surface);
+  border-color:var(--cs-gold-soft);
+  box-shadow:0 0 0 3px rgba(176,129,60,.13);
+}
+.cs-search-ico{color:var(--cs-text-3)}
+
+/* ---------- 6) التبويبات ---------- */
+.cs-tabs{
+  gap:0;
+  height:44px;
+  padding-inline:10px;
+  border-bottom:1px solid var(--cs-border);
+}
+.cs-tab{
+  height:100%;
+  padding-inline:13px;
+  font-family:var(--cs-font);
+  font-size:13px;
+  font-weight:500;
+  color:var(--cs-text-3);
+}
+.cs-tab:hover{color:var(--cs-text-2)}
+.cs-tab::after{
+  height:2px;
+  border-radius:2px 2px 0 0;
+  background:var(--cs-gold);
+}
+.cs-tab.is-active{
+  color:var(--cs-text);
+  font-weight:600;
+}
+.cs-tab-count{
+  height:17px;
+  padding-inline:5px;
+  border-radius:5px;
+  background:var(--cs-surface-3);
+  color:var(--cs-text-2);
+  font-size:10.5px;
+  font-weight:600;
+}
+.cs-tab.is-active .cs-tab-count{
+  background:var(--cs-gold);
+  color:#FFFBF3;
+}
+html[data-theme="dark"] .cs-tab.is-active .cs-tab-count{
+  background:var(--cs-gold);
+  color:#0F1A2B;
+}
+
+/* ---------- 7) صفوف المحادثات ---------- */
+.cs-list{padding-block:2px 6px}
+.cs-row{
+  gap:11px;
+  padding-block:9px;
+  padding-inline:16px 14px;
+}
+.cs-row::after{
+  height:1px;
+  background:var(--cs-border);
+  inset-inline:16px 14px;
+}
+.cs-row-avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+.cs-avatar{
+  font-family:var(--cs-font);
+  font-weight:500;
+  background:var(--cs-surface-3);
+  color:var(--cs-text-2);
+}
+.cs-row-body{gap:2px}
+.cs-row-title{
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--cs-text);
+  line-height:1.35;
+}
+.cs-row.has-unread .cs-row-title{font-weight:600}
+.cs-row-preview{
+  font-size:13px;
+  color:var(--cs-text-3);
+  line-height:1.45;
+}
+.cs-row.has-unread .cs-row-preview{color:var(--cs-text-2)}
+.cs-row-time{
+  font-size:11px;
+  color:var(--cs-text-3);
+  font-variant-numeric:tabular-nums;
+}
+.cs-row.has-unread .cs-row-time{
+  color:var(--cs-gold);
+  font-weight:600;
+}
+/* عدّاد غير المقروء: مربّع صغير بذهبي واحد، مش بيل أزرق */
+.cs-badge{
+  height:18px;
+  min-width:18px;
+  padding-inline:5px;
+  border-radius:5px;
+  background:var(--cs-gold);
+  color:#FFFBF3;
+  font-size:11px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+html[data-theme="dark"] .cs-badge{color:#0F1A2B}
+.cs-badge.is-muted{
+  background:var(--cs-surface-3);
+  color:var(--cs-text-2);
+}
+/* علامة الهامش للمحادثة اللي فيها غير مقروء */
+.cs-row.has-unread{
+  box-shadow:inset -2px 0 0 var(--cs-gold);
+}
+.cs-row.is-active,
+.cs-row.is-active:hover{
+  background:var(--cs-surface-2);
+  box-shadow:inset -2px 0 0 var(--cs-text);
+}
+.cs-row.is-pinned{
+  background:color-mix(in srgb, var(--cs-surface-2) 60%, transparent);
+}
+.cs-row.is-request::before{
+  width:2px;
+  border-radius:0;
+  background:var(--cs-gold);
+}
+.cs-row.is-blocked .cs-row-title{color:var(--cs-text-3)}
+.cs-badge-ico{color:var(--cs-text-3)}
+
+/* ---------- 8) الحالات الفاضية ---------- */
+.cs-empty{background:var(--cs-bg)}
+.cs-empty-title{
+  font-size:17px;
+  font-weight:600;
+  color:var(--cs-text);
+}
+.cs-empty-sub{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--cs-text-3);
+}
+.cs-list-empty{
+  font-size:13px;
+  color:var(--cs-text-3);
+  line-height:1.9;
+}
+
+/* ---------- 9) ترويسة الغرفة ---------- */
+.cs-room-head{
+  min-height:56px;
+  background:var(--cs-surface);
+  border-bottom:1px solid var(--cs-border);
+  padding-inline:8px 10px;
+}
+.cs-back{
+  width:34px;height:34px;
+  border-radius:10px;
+  color:var(--cs-text-2);
+}
+.cs-back:hover{background:var(--cs-surface-2);color:var(--cs-text)}
+.cs-room-who{
+  gap:10px;
+  padding:4px 6px;
+  border-radius:10px;
+}
+.cs-room-avatar{width:36px;height:36px}
+.cs-room-title{
+  font-size:15.5px;
+  font-weight:600;
+  color:var(--cs-text);
+}
+.cs-room-sub{
+  font-size:11.5px;
+  color:var(--cs-text-3);
+}
+.cs-room-sub.is-typing{color:var(--cs-gold);font-weight:500}
+.cs-room-actions .cs-icon-btn{
+  width:34px;height:34px;
+  border-radius:10px;
+  color:var(--cs-text-2);
+}
+.cs-room-actions .cs-icon-btn:hover:not(:disabled){background:var(--cs-surface-2)}
+
+/* الشريط المثبّت */
+.cs-pinned{
+  background:var(--cs-surface);
+  border-bottom:1px solid var(--cs-border);
+  padding-inline:14px 12px;
+}
+.cs-pinned::before{background:var(--cs-gold)}
+.cs-pinned-ico{
+  width:30px;height:30px;
+  background:rgba(176,129,60,.12);
+  color:var(--cs-gold);
+}
+.cs-pinned-label{
+  font-size:11px;
+  font-weight:600;
+  color:var(--cs-gold);
+}
+.cs-pinned-text{
+  font-size:12.5px;
+  color:var(--cs-text-2);
+}
+.cs-pinned-count{
+  height:20px;
+  border-radius:5px;
+  background:var(--cs-surface-3);
+  color:var(--cs-text-2);
+  font-size:11px;
+  font-weight:600;
+}
+
+/* ---------- 10) الرسائل ---------- */
+.cs-room{background:var(--cs-bg)}
+.cs-thread{padding-block:8px 12px}
+.cs-day{margin-block:10px 6px}
+.cs-sep-label{
+  min-height:22px;
+  padding:2px 10px;
+  border-radius:5px;
+  background:transparent;
+  color:var(--cs-text-3);
+  font-family:var(--cs-font);
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+}
+.cs-unread{color:var(--cs-gold)}
+.cs-unread::before,
+.cs-unread::after{background:rgba(176,129,60,.28)}
+.cs-unread .cs-sep-label{
+  background:rgba(176,129,60,.12);
+  color:var(--cs-gold);
+  font-weight:600;
+}
+.cs-bubble{
+  padding:8px 12px 7px;
+  border-radius:14px;
+  box-shadow:none;
+  border:1px solid var(--cs-border);
+}
+.cs-msg-row.is-mine .cs-bubble{
+  background:var(--cs-bubble-mine);
+  color:var(--cs-bubble-mine-text);
+  border-color:transparent;
+}
+.cs-msg-row.is-theirs .cs-bubble{
+  background:var(--cs-bubble-theirs);
+  color:var(--cs-bubble-theirs-text);
+  border-color:var(--cs-border);
+}
+.cs-text{
+  font-family:var(--cs-font);
+  font-size:14.5px;
+  line-height:1.72;
+}
+.cs-meta{
+  font-family:var(--cs-font);
+  font-size:10.5px;
+  font-variant-numeric:tabular-nums;
+}
+.cs-msg-row.is-mine .cs-meta{
+  color:rgba(246,241,231,.6);
+}
+.cs-edited{font-size:10px}
+.cs-status{color:var(--cs-tick)}
+.cs-status.is-read{color:var(--cs-tick-read)}
+.cs-msg-row.is-failed .cs-bubble{
+  border-color:var(--cs-danger);
+  box-shadow:none;
+}
+.cs-quote{
+  border-radius:8px;
+  background:rgba(20,22,31,.05);
+}
+.cs-msg-row.is-theirs .cs-quote{
+  border-inline-start:2px solid var(--cs-gold-soft);
+  background:rgba(20,22,31,.04);
+}
+.cs-msg-row.is-mine .cs-quote{
+  background:rgba(246,241,231,.12);
+}
+.cs-quote-name{font-size:11.5px;font-weight:600}
+.cs-quote-text{font-size:12.5px;line-height:1.5}
+.cs-msg-row.is-mine .cs-link{color:var(--cs-gold-soft)}
+
+/* ---------- 11) المحرّر ---------- */
+.cs-composer{
+  background:var(--cs-surface);
+  border-top:1px solid var(--cs-border);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+}
+.cs-composer-row{gap:8px}
+.cs-attach{
+  width:36px;height:36px;
+  border-radius:9px;
+  color:var(--cs-text-3);
+}
+.cs-attach:hover{background:var(--cs-surface-2);color:var(--cs-gold)}
+.cs-input-wrap{
+  min-height:40px;
+  border-radius:11px;
+  border:1px solid var(--cs-border);
+  background:var(--cs-surface);
+  transition:border-color var(--cs-dur-fast) var(--cs-ease), box-shadow var(--cs-dur-fast) var(--cs-ease);
+}
+.cs-input-wrap:focus-within{
+  border-color:var(--cs-gold-soft);
+  box-shadow:0 0 0 3px rgba(176,129,60,.13);
+}
+.cs-input{
+  min-height:40px;
+  padding:9px 12px;
+  font-family:var(--cs-font);
+  color:var(--cs-text);
+  font-size:16px; /* 16px يمنع التكبير التلقائي على iOS */
+  line-height:1.5;
+}
+.cs-input::placeholder{color:var(--cs-text-3)}
+.cs-send{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:var(--cs-primary);
+  color:var(--cs-gold-soft);
+  box-shadow:none;
+}
+.cs-send:hover:not(:disabled){background:var(--cs-primary-hover)}
+.cs-send:disabled{
+  background:var(--cs-surface-3);
+  color:var(--cs-text-3);
+}
+.cs-send.is-mic{
+  background:var(--cs-surface-2);
+  color:var(--cs-text-2);
+}
+html[data-theme="dark"] .cs-send{color:#0F1A2B}
+html[data-theme="dark"] .cs-send:disabled{color:var(--cs-text-3)}
+
+/* شريط الرد والتعديل فوق المحرّر */
+.cs-ctx{
+  border:1px solid var(--cs-border);
+  border-radius:10px;
+  background:var(--cs-surface-2);
+}
+.cs-ctx-title{font-size:11px;font-weight:600;color:var(--cs-gold)}
+.cs-ctx-text{font-size:12.5px;color:var(--cs-text-2)}
+.cs-ctx-ico{color:var(--cs-gold)}
+
+/* ---------- 12) القوائم والحوارات والإعدادات ---------- */
+.cs-menu,
+.cs-dialog,
+.cs-media-dialog,
+.cs-lightbox-bar{
+  border-radius:16px;
+  border:1px solid var(--cs-border);
+  background:var(--cs-surface);
+  box-shadow:var(--cs-shadow-2);
+}
+.cs-menu-item{
+  font-family:var(--cs-font);
+  font-size:13.5px;
+  color:var(--cs-text);
+}
+.cs-menu-item:hover{background:var(--cs-surface-2)}
+.cs-menu-label{
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--cs-text-3);
+}
+.cs-dialog-title{font-size:16px;font-weight:600}
+.cs-dialog-text{font-size:13px;line-height:1.8;color:var(--cs-text-2)}
+.cs-btn{
+  min-height:38px;
+  padding:0 16px;
+  border-radius:10px;
+  font-family:var(--cs-font);
+  font-size:13px;
+  font-weight:600;
+}
+.cs-btn-primary{background:var(--cs-primary);color:var(--cs-primary-contrast)}
+.cs-btn-ghost{background:var(--cs-surface-2);color:var(--cs-text)}
+.cs-chip{
+  border-radius:8px;
+  background:var(--cs-surface-2);
+  color:var(--cs-text-2);
+  font-size:12px;
+}
+.cs-gate{
+  background:var(--cs-surface-2);
+  border:1px solid var(--cs-border);
+  border-radius:12px;
+}
+.cs-gate-text{font-size:12.5px;color:var(--cs-text-2);line-height:1.7}
+
+/* ---------- 13) البحث داخل المحادثة والزر العائم ---------- */
+.cs-findbar{
+  background:var(--cs-surface);
+  border-bottom:1px solid var(--cs-border);
+}
+.cs-findbar-input{
+  border-radius:10px;
+  border:1px solid var(--cs-border);
+  background:var(--cs-surface);
+  font-family:var(--cs-font);
+  font-size:14px;
+  color:var(--cs-text);
+}
+.cs-findbar-count{font-size:11px;color:var(--cs-text-3);font-variant-numeric:tabular-nums}
+.cs-findbar-btn{border-radius:8px;color:var(--cs-text-2)}
+.cs-jump{
+  border-radius:10px;
+  border:1px solid var(--cs-border);
+  background:var(--cs-surface);
+  color:var(--cs-text-2);
+  box-shadow:var(--cs-shadow-2);
+}
+.cs-jump-badge{background:var(--cs-gold);color:#FFFBF3;font-size:10.5px;font-weight:600}
+html[data-theme="dark"] .cs-jump-badge{color:#0F1A2B}
+
+/* ---------- 14) بطاقات الملفات والصور ---------- */
+.cs-file-card,
+.cs-media-file{
+  border-radius:11px;
+  border:1px solid var(--cs-border);
+  background:var(--cs-surface);
+}
+.cs-file-card-ext,
+.cs-media-file-ext{
+  border-radius:7px;
+  background:rgba(176,129,60,.12);
+  color:var(--cs-gold);
+  font-size:10px;
+  font-weight:600;
+}
+.cs-file-card-meta,
+.cs-media-file-meta{font-size:10.5px;color:var(--cs-text-3)}
+.cs-media-caption{font-size:12.5px;color:var(--cs-text-2)}
+.cs-img{border-radius:10px}
+
+/* ---------- 15) الإشعارات ---------- */
+.cs-toasts{gap:8px}
+.cs-toast{
+  border-radius:10px;
+  background:var(--cs-ink);
+  color:#F6F1E7;
+  font-family:var(--cs-font);
+  font-size:12.5px;
+  box-shadow:var(--cs-shadow-2);
+}
+html[data-theme="dark"] .cs-toast{
+  background:var(--cs-surface-2);
+  color:var(--cs-text);
+  border:1px solid var(--cs-border);
+}
+
+/* ---------- 16) التركيز والحركة ---------- */
+.cs-row:focus-visible,
+.cs-tab:focus-visible,
+.cs-icon-btn:focus-visible,
+.cs-back:focus-visible,
+.cs-send:focus-visible,
+.cs-attach:focus-visible,
+.cs-btn:focus-visible,
+.cs-menu-item:focus-visible{
+  outline:2px solid var(--cs-gold);
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion: reduce){
+  .cs-row,
+  .cs-bubble,
+  .cs-tab::after{
+    transition:none !important;
+    animation:none !important;
+  }
+}
+
+/* ---------- 17) الشاشات الواسعة: عمودان، بخط شعرة بينهم ---------- */
+@media (min-width: 900px){
+  .cs-sidebar{
+    border-inline-end:1px solid var(--cs-border);
+    background:var(--cs-surface);
+  }
+  .cs-main{background:var(--cs-bg)}
+}
