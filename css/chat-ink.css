@@ -623,3 +623,39 @@ html[data-theme="dark"] .cs-toast{
   }
   .cs-main{background:var(--cs-bg)}
 }
+
+/* ---------- 18) تفاصيل بعد أول معاينة ---------- */
+/* علامة التوثيق: ذهبي بدل الأزرق */
+.cs-verified{color:var(--cs-gold)}
+/* فقاعتي أهدى شوية من الكحلي الغامق */
+.cs-msg-row.is-mine .cs-bubble{
+  background:var(--cs-bubble-mine);
+  border-color:transparent;
+}
+:root{--cs-bubble-mine:#16294A}
+html[data-theme="dark"]{--cs-bubble-mine:#1B3055}
+/* شرطة العنوان أقرب للعنوان ومش لازقة في حافة الشاشة */
+.cs-side-head{padding-block:10px 6px}
+.cs-side-title::before{
+  width:14px;
+  height:2px;
+  margin-bottom:6px;
+}
+/* جرس الإشعارات العائم: مربّع بخط شعرة بدل دايرة بيضا */
+.cnn-bell.cnn-float{
+  background:var(--cs-surface);
+  border:1px solid var(--cs-border);
+  border-radius:10px;
+  color:var(--cs-text-2);
+  box-shadow:none;
+}
+.cnn-bell.cnn-float:hover{background:var(--cs-surface-2);color:var(--cs-text)}
+.cnn-bell .cnn-bell-badge,
+.cnn-bell [class*="badge"]{
+  background:var(--cs-gold);
+  color:#FFFBF3;
+}
+html[data-theme="dark"] .cnn-bell .cnn-bell-badge,
+html[data-theme="dark"] .cnn-bell [class*="badge"]{
+  color:#0F1A2B;
+}
