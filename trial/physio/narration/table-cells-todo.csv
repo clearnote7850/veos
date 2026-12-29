@@ -1,11 +1,11 @@
 s1-2-t11,audio/s1-2-t11.mp3,الكبد
-s1-2-t18,audio/s1-2-t18.mp3,0.3 جم%
+s1-2-t18,audio/s1-2-t18.mp3,0.3 جم %
 s1-2-t37,audio/s1-2-t37.mp3,Haptoglobin
 s1-2-t38,audio/s1-2-t38.mp3,بروتين سكري بيمسك الهيموجلوبين الحر
 s1-3-t11,audio/s1-3-t11.mp3,بيعدّي
 s1-4-t03,audio/s1-4-t03.mp3,لو نقصت
 s1-4-t08,audio/s1-4-t08.mp3,نضوج النواة وتكوين DNA
-s1-4-t14,audio/s1-4-t14.mp3,النحاس يساعد امتصاص الحديد، الكوبالت جزء من B12
+s1-4-t14,audio/s1-4-t14.mp3,النحاس يساعد امتصاص الحديد ، الكوبالت جزء من B12
 s1-4-t15,audio/s1-4-t15.mp3,أنيميا
 s1-5-t05,audio/s1-5-t05.mp3,100 مل دم فيهم
 s1-6-t02,audio/s1-6-t02.mp3,PCV %
@@ -42,11 +42,11 @@ s1-6-t65,audio/s1-6-t65.mp3,البند
 s1-6-t66,audio/s1-6-t66.mp3,راجل
 s1-6-t67,audio/s1-6-t67.mp3,ست
 s1-6-t68,audio/s1-6-t68.mp3,طفل 6 سنين
-s1-6-t69,audio/s1-6-t69.mp3,عدد الكرات (مليون/mm³)
+s1-6-t69,audio/s1-6-t69.mp3,عدد الكرات ( مليون / mm ³)
 s1-6-t70,audio/s1-6-t70.mp3,4.6 - 6.2
 s1-6-t71,audio/s1-6-t71.mp3,4.2 - 5.4
 s1-6-t72,audio/s1-6-t72.mp3,4.7
-s1-6-t73,audio/s1-6-t73.mp3,الهيموجلوبين (جم/100 مل)
+s1-6-t73,audio/s1-6-t73.mp3,الهيموجلوبين ( جم /100 مل )
 s1-6-t74,audio/s1-6-t74.mp3,14 - 18
 s1-6-t75,audio/s1-6-t75.mp3,11.5 - 16
 s1-6-t76,audio/s1-6-t76.mp3,12.7
@@ -74,36 +74,36 @@ s1-7-t14,audio/s1-7-t14.mp3,يقل
 s1-7-t15,audio/s1-7-t15.mp3,الألبومين بيثبّت الكرات
 s1-8-t02,audio/s1-8-t02.mp3,السبب
 s1-8-t03,audio/s1-8-t03.mp3,حجم الكرة
-s1-8-t04,audio/s1-8-t04.mp3,Blood loss
+s1-8-t04,audio/s1-8-t04.mp3,فقدان الدم
 s1-8-t05,audio/s1-8-t05.mp3,نزيف حاد أو مزمن
-s1-8-t06,audio/s1-8-t06.mp3,normocytic، وبعدين microcytic لو مزمن
-s1-8-t07,audio/s1-8-t07.mp3,Aplastic
-s1-8-t08,audio/s1-8-t08.mp3,النخاع نفسه مش شغال: أشعة جاما وأشعة سينية زيادة وكيماويات صناعية وأدوية، وفشل كلوي
-s1-8-t09,audio/s1-8-t09.mp3,normocytic
-s1-8-t10,audio/s1-8-t10.mp3,Megaloblastic
+s1-8-t06,audio/s1-8-t06.mp3,normocytic ، وبعدين microcytic لو مزمن
+s1-8-t07,audio/s1-8-t07.mp3,اللاتنسجية
+s1-8-t08,audio/s1-8-t08.mp3,النخاع نفسه مش شغال : أشعة جاما وأشعة سينية زيادة وكيماويات صناعية وأدوية ، و فشل كلوي
+s1-8-t09,audio/s1-8-t09.mp3,سوية الكرات
+s1-8-t10,audio/s1-8-t10.mp3,ضخمة الأرومات
 s1-8-t11,audio/s1-8-t11.mp3,نقص B12 أو فوليك أو intrinsic factor
-s1-8-t12,audio/s1-8-t12.mp3,macrocytic
-s1-8-t13,audio/s1-8-t13.mp3,Haemolytic
-s1-8-t14,audio/s1-8-t14.mp3,تكسير: وراثي زي spherocytosis وsickle cell وthalassaemia، أو مكتسب من نقل دم غير متوافق وملاريا وأدوية وسموم
-s1-8-t15,audio/s1-8-t15.mp3,normocytic
-s1-8-t16,audio/s1-8-t16.mp3,Microcytic hypochromic
+s1-8-t12,audio/s1-8-t12.mp3,كبيرة الكرات
+s1-8-t13,audio/s1-8-t13.mp3,انحلالية
+s1-8-t14,audio/s1-8-t14.mp3,تكسير : وراثي زي spherocytosis و sickle cell و thalassaemia ، أو مكتسب من نقل دم غير متوافق وملاريا وأدوية وسموم
+s1-8-t15,audio/s1-8-t15.mp3,سوية الكرات
+s1-8-t16,audio/s1-8-t16.mp3,صغيرة الكرات قليلة الصباغ
 s1-8-t17,audio/s1-8-t17.mp3,نقص حديد أو فيتامين C أو بروتين
 s1-8-t18,audio/s1-8-t18.mp3,صغيرة باهتة
-s1-8-t19,audio/s1-8-t19.mp3,Erythroblastosis fetalis
+s1-8-t19,audio/s1-8-t19.mp3,كثرة الأرومات الحمراء الجنينية
 s1-8-t20,audio/s1-8-t20.mp3,عدم توافق Rh بين الأم والجنين
 s1-8-t21,audio/s1-8-t21.mp3,،
 s1-8-t22,audio/s1-8-t22.mp3,Pernicious كبيرة
 s1-8-t23,audio/s1-8-t23.mp3,Iron deficiency صغيرة
 s1-8-t24,audio/s1-8-t24.mp3,السبب
-s1-8-t25,audio/s1-8-t25.mp3,نقص B12 أو فوليك أو العامل الداخلي، زي قرحة المعدة
+s1-8-t25,audio/s1-8-t25.mp3,نقص B12 أو فوليك أو العامل الداخلي ، زي قرحة المعدة
 s1-8-t26,audio/s1-8-t26.mp3,نقص حديد من فقد دم مزمن أو سوء امتصاص
 s1-8-t27,audio/s1-8-t27.mp3,MCV
 s1-8-t28,audio/s1-8-t28.mp3,يزيد
 s1-8-t29,audio/s1-8-t29.mp3,يقل عن الطبيعي
 s1-8-t30,audio/s1-8-t30.mp3,MCHC
-s1-8-t31,audio/s1-8-t31.mp3,يزيد (hyperchromic)
-s1-8-t32,audio/s1-8-t32.mp3,يقل (hypochromic)
-s1-8-t33,audio/s1-8-t33.mp3,Colour index
+s1-8-t31,audio/s1-8-t31.mp3,يزيد ( hyperchromic )
+s1-8-t32,audio/s1-8-t32.mp3,يقل ( hypochromic )
+s1-8-t33,audio/s1-8-t33.mp3,دليل اللون
 s1-8-t34,audio/s1-8-t34.mp3,أكتر من 1
 s1-8-t35,audio/s1-8-t35.mp3,أقل من 1
 s1-8-t36,audio/s1-8-t36.mp3,العلاج
@@ -113,7 +113,7 @@ s1-9-t01,audio/s1-9-t01.mp3,الخلية
 s1-9-t02,audio/s1-9-t02.mp3,الشغل
 s1-9-t03,audio/s1-9-t03.mp3,بتزيد امتى
 s1-9-t04,audio/s1-9-t04.mp3,Neutrophils
-s1-9-t05,audio/s1-9-t05.mp3,الخط الدفاعي الأول، phagocytosis
+s1-9-t05,audio/s1-9-t05.mp3,الخط الدفاعي الأول ، phagocytosis
 s1-9-t06,audio/s1-9-t06.mp3,عدوى بكتيرية حادة
 s1-9-t07,audio/s1-9-t07.mp3,Eosinophils
 s1-9-t08,audio/s1-9-t08.mp3,ضد الطفيليات والديدان
@@ -122,18 +122,18 @@ s1-9-t10,audio/s1-9-t10.mp3,Basophils
 s1-9-t11,audio/s1-9-t11.mp3,تفرز هيستامين وهيبارين
 s1-9-t12,audio/s1-9-t12.mp3,حساسية
 s1-9-t13,audio/s1-9-t13.mp3,Lymphocytes
-s1-9-t14,audio/s1-9-t14.mp3,B تعمل أجسام مضادة، T تقتل
+s1-9-t14,audio/s1-9-t14.mp3,B تعمل أجسام مضادة ، T تقتل
 s1-9-t15,audio/s1-9-t15.mp3,عدوى فيروسية
 s1-9-t16,audio/s1-9-t16.mp3,Monocytes
 s1-9-t17,audio/s1-9-t17.mp3,بتتحول ماكروفاج وتنضّف
 s1-9-t18,audio/s1-9-t18.mp3,عدوى مزمنة
 s1-10-t02,audio/s1-10-t02.mp3,بيتسأل عليها إمتى
 s1-10-t03,audio/s1-10-t03.mp3,IgG
-s1-10-t04,audio/s1-10-t04.mp3,الأكتر في الدم، والوحيدة اللي بتعدّي المشيمة، حوالي 75% من أجسام الشخص الطبيعي
+s1-10-t04,audio/s1-10-t04.mp3,الأكتر في الدم ، والوحيدة اللي بتعدّي المشيمة ، حوالي 75% من أجسام الشخص الطبيعي
 s1-10-t05,audio/s1-10-t05.mp3,IgM
-s1-10-t06,audio/s1-10-t06.mp3,أول واحد في العدوى الحادة، ومسؤول عن نظام ABO
+s1-10-t06,audio/s1-10-t06.mp3,أول واحد في العدوى الحادة ، ومسؤول عن نظام ABO
 s1-10-t07,audio/s1-10-t07.mp3,IgA
-s1-10-t08,audio/s1-10-t08.mp3,الإفرازات: اللبن والسرسوب، الدموع، اللعاب
+s1-10-t08,audio/s1-10-t08.mp3,الإفرازات : اللبن والسرسوب ، الدموع ، اللعاب
 s1-10-t09,audio/s1-10-t09.mp3,IgE
 s1-10-t10,audio/s1-10-t10.mp3,الحساسية والطفيليات
 s1-10-t11,audio/s1-10-t11.mp3,IgD
@@ -141,22 +141,22 @@ s1-10-t12,audio/s1-10-t12.mp3,على سطح خلايا B
 s1-11-t02,audio/s1-11-t02.mp3,الخطوة
 s1-11-t03,audio/s1-11-t03.mp3,بيحصل إيه
 s1-11-t04,audio/s1-11-t04.mp3,1
-s1-11-t05,audio/s1-11-t05.mp3,Vascular spasm
+s1-11-t05,audio/s1-11-t05.mp3,التقبض الوعائي
 s1-11-t06,audio/s1-11-t06.mp3,الوعاء يتقلّص فيقل الدم الخارج
 s1-11-t07,audio/s1-11-t07.mp3,2
-s1-11-t08,audio/s1-11-t08.mp3,Platelet plug
-s1-11-t09,audio/s1-11-t09.mp3,الصفائح تلزق وتسدّ، سدادة مؤقتة
+s1-11-t08,audio/s1-11-t08.mp3,السدادة الصفائحية
+s1-11-t09,audio/s1-11-t09.mp3,الصفائح تلزق وتسدّ ، سدادة مؤقتة
 s1-11-t10,audio/s1-11-t10.mp3,3
-s1-11-t11,audio/s1-11-t11.mp3,Coagulation
-s1-11-t12,audio/s1-11-t12.mp3,فيبرين، السدادة النهائية
+s1-11-t11,audio/s1-11-t11.mp3,التجلط
+s1-11-t12,audio/s1-11-t12.mp3,فيبرين ، السدادة النهائية
 s1-11-t13,audio/s1-11-t13.mp3,4
-s1-11-t14,audio/s1-11-t14.mp3,Retraction &amp; repair
+s1-11-t14,audio/s1-11-t14.mp3,الانكماش والإصلاح
 s1-11-t15,audio/s1-11-t15.mp3,الجلطة تتقلّص والنسيج يتصلّح
 s1-12-t01,audio/s1-12-t01.mp3,Intrinsic داخلي
 s1-12-t02,audio/s1-12-t02.mp3,Extrinsic خارجي
 s1-12-t03,audio/s1-12-t03.mp3,بيبدأ بـ
 s1-12-t04,audio/s1-12-t04.mp3,ملامسة سطح غريب
-s1-12-t05,audio/s1-12-t05.mp3,Factor III = tissue thromboplastin
+s1-12-t05,audio/s1-12-t05.mp3,العامل الثالث: الثرومبوبلاستين النسيجي
 s1-12-t06,audio/s1-12-t06.mp3,العوامل
 s1-12-t07,audio/s1-12-t07.mp3,XII ← XI ← IX ← VIII ← X
 s1-12-t08,audio/s1-12-t08.mp3,III + VII ← X
@@ -164,14 +164,14 @@ s1-12-t09,audio/s1-12-t09.mp3,الوقت
 s1-12-t10,audio/s1-12-t10.mp3,4 - 8 دقايق
 s1-12-t11,audio/s1-12-t11.mp3,10 - 20 ثانية
 s1-12-t12,audio/s1-12-t12.mp3,بيتقاس بـ
-s1-12-t13,audio/s1-12-t13.mp3,Clotting time
-s1-12-t14,audio/s1-12-t14.mp3,Prothrombin time
+s1-12-t13,audio/s1-12-t13.mp3,زمن التجلط
+s1-12-t14,audio/s1-12-t14.mp3,زمن البروثرومبين
 s1-13-t01,audio/s1-13-t01.mp3,النوع
 s1-13-t02,audio/s1-13-t02.mp3,الناقص
 s1-13-t03,audio/s1-13-t03.mp3,ملاحظة
 s1-13-t04,audio/s1-13-t04.mp3,A
 s1-13-t05,audio/s1-13-t05.mp3,Factor VIII
-s1-13-t06,audio/s1-13-t06.mp3,الأشهر، في الكلب والحصان، وراثة على X
+s1-13-t06,audio/s1-13-t06.mp3,الأشهر ، في الكلب والحصان ، وراثة على X
 s1-13-t07,audio/s1-13-t07.mp3,B
 s1-13-t08,audio/s1-13-t08.mp3,Factor IX
 s1-13-t09,audio/s1-13-t09.mp3,Christmas disease
@@ -182,39 +182,39 @@ s1-13-t13,audio/s1-13-t13.mp3,المادة
 s1-13-t14,audio/s1-13-t14.mp3,بتشتغل إزاي
 s1-13-t15,audio/s1-13-t15.mp3,ملاحظة
 s1-13-t16,audio/s1-13-t16.mp3,EDTA
-s1-13-t17,audio/s1-13-t17.mp3,بتشيل الكالسيوم (chelation)
-s1-13-t18,audio/s1-13-t18.mp3,أحسن حاجة لعدّ الخلايا، بتحافظ على حجم الكرة
+s1-13-t17,audio/s1-13-t17.mp3,بتشيل الكالسيوم ( chelation )
+s1-13-t18,audio/s1-13-t18.mp3,أحسن حاجة لعدّ الخلايا ، بتحافظ على حجم الكرة
 s1-13-t19,audio/s1-13-t19.mp3,Heparin
 s1-13-t20,audio/s1-13-t20.mp3,بيوقف الثرومبين ويعطّل العوامل
-s1-13-t21,audio/s1-13-t21.mp3,طبيعي من الخلايا القاعدية والبدينة، وبيشتغل في الجسم
+s1-13-t21,audio/s1-13-t21.mp3,طبيعي من الخلايا القاعدية والبدينة ، وبيشتغل في الجسم
 s1-13-t22,audio/s1-13-t22.mp3,Citrate
 s1-13-t23,audio/s1-13-t23.mp3,بيشيل الكالسيوم
 s1-13-t24,audio/s1-13-t24.mp3,بنك الدم
 s1-13-t25,audio/s1-13-t25.mp3,Oxalates
 s1-13-t26,audio/s1-13-t26.mp3,بيرسّب الكالسيوم
-s1-13-t27,audio/s1-13-t27.mp3,بيغيّر حجم الكرة، مش للعدّ
+s1-13-t27,audio/s1-13-t27.mp3,بيغيّر حجم الكرة ، مش للعدّ
 s1-13-t28,audio/s1-13-t28.mp3,Dicoumarol
 s1-13-t29,audio/s1-13-t29.mp3,بيوقف فيتامين K
-s1-13-t30,audio/s1-13-t30.mp3,في الجسم بس، مش في الأنبوبة
+s1-13-t30,audio/s1-13-t30.mp3,في الجسم بس ، مش في الأنبوبة
 s1-13-t32,audio/s1-13-t32.mp3,الزمن
-s1-13-t33,audio/s1-13-t33.mp3,Clotting time
+s1-13-t33,audio/s1-13-t33.mp3,زمن التجلط
 s1-13-t34,audio/s1-13-t34.mp3,5 - 8 دقايق
-s1-13-t35,audio/s1-13-t35.mp3,Bleeding time
+s1-13-t35,audio/s1-13-t35.mp3,زمن النزف
 s1-13-t36,audio/s1-13-t36.mp3,3 - 6 دقايق
-s1-13-t37,audio/s1-13-t37.mp3,Prothrombin time
+s1-13-t37,audio/s1-13-t37.mp3,زمن البروثرومبين
 s1-13-t38,audio/s1-13-t38.mp3,حوالي 12 ثانية
-s1-13-t39,audio/s1-13-t39.mp3,Thrombin time
+s1-13-t39,audio/s1-13-t39.mp3,زمن الثرومبين
 s1-13-t40,audio/s1-13-t40.mp3,أقل من 20 ثانية
 s1-14-t02,audio/s1-14-t02.mp3,يعني إيه
-s1-14-t03,audio/s1-14-t03.mp3,Blood filter
+s1-14-t03,audio/s1-14-t03.mp3,مصفاة الدم
 s1-14-t04,audio/s1-14-t04.mp3,بيفلتر الدم ويشيل الكرات القديمة والمشوّهة
-s1-14-t05,audio/s1-14-t05.mp3,Reservoir
+s1-14-t05,audio/s1-14-t05.mp3,مخزن
 s1-14-t06,audio/s1-14-t06.mp3,بيخزّن كرات ويرميها في النزيف أو المجهود
-s1-14-t07,audio/s1-14-t07.mp3,Haemopoiesis
-s1-14-t08,audio/s1-14-t08.mp3,بيكوّن خلايا في الجنين، ويرجع يكوّن عند الحاجة
-s1-14-t09,audio/s1-14-t09.mp3,Immunity
-s1-14-t10,audio/s1-14-t10.mp3,فيه خلايا B وT وبيمعمل أجسام مضادة
-s1-14-t11,audio/s1-14-t11.mp3,Iron recycling
+s1-14-t07,audio/s1-14-t07.mp3,تكون الدم
+s1-14-t08,audio/s1-14-t08.mp3,بيكوّن خلايا في الجنين ، ويرجع يكوّن عند الحاجة
+s1-14-t09,audio/s1-14-t09.mp3,المناعة
+s1-14-t10,audio/s1-14-t10.mp3,فيه خلايا B و T وبيمعمل أجسام مضادة
+s1-14-t11,audio/s1-14-t11.mp3,إعادة تدوير الحديد
 s1-14-t12,audio/s1-14-t12.mp3,بيفكك الهيموجلوبين ويرجّع الحديد
 s1-15-t01,audio/s1-15-t01.mp3,الفصيلة
 s1-15-t02,audio/s1-15-t02.mp3,أنتيجين على الكرة
