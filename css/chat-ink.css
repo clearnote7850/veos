@@ -698,3 +698,33 @@ html[data-theme="dark"] body .cnn-bell [class*="badge"]{
 .cs-room-head{padding-inline-end:64px;padding-inline-start:12px}
 /* إيقاع واحد: 12 من الحافة، 8 بين الجرس وأزرار الترويسة */
 .cs-room-head .cs-icon-btn.cs-back{margin-inline-start:0}
+
+/* ---------- 20) المحرّر في الوضع الداكن ----------
+   الشريط بيطلع درجة عن الأرضية، والحقل غاطس جوّه، والـ placeholder
+   والميك والورقة بلون يتقرأ من مسافة دراع، من غير أي لون جديد. */
+html[data-theme="dark"] .cs-composer{
+  background:var(--cs-surface-2);
+  border-top:1px solid var(--cs-border);
+}
+html[data-theme="dark"] .cs-input-wrap{
+  background:var(--cs-surface);
+  border-color:#2E4162;
+}
+html[data-theme="dark"] .cs-input::placeholder{color:#B3AEA1;opacity:1}
+html[data-theme="dark"] .cs-attach{
+  color:var(--cs-text-2);
+  background:transparent;
+  border:1px solid var(--cs-border);
+  border-radius:10px;
+}
+html[data-theme="dark"] .cs-attach:hover{background:var(--cs-surface-3);color:var(--cs-gold-soft)}
+html[data-theme="dark"] .cs-send.is-mic,
+html[data-theme="dark"] .cs-send:disabled{
+  background:transparent;
+  border:1px solid var(--cs-border);
+  color:var(--cs-text-2);
+}
+html[data-theme="dark"] .cs-send{
+  background:var(--cs-primary);
+  color:var(--cs-primary-contrast);
+}
