@@ -710,7 +710,11 @@ html[data-theme="dark"] .cs-input-wrap{
   background:var(--cs-surface);
   border-color:#2E4162;
 }
-html[data-theme="dark"] .cs-input::placeholder{color:#B3AEA1;opacity:1}
+html[data-theme="dark"] .cs-input::placeholder{
+  color:#A8A396!important;
+  -webkit-text-fill-color:#A8A396!important;
+  opacity:1;
+}
 html[data-theme="dark"] .cs-attach{
   color:var(--cs-text-2);
   background:transparent;
