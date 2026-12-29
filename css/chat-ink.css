@@ -642,7 +642,7 @@ html[data-theme="dark"]{--cs-bubble-mine:#1B3055}
   margin-bottom:6px;
 }
 /* جرس الإشعارات العائم: مربّع بخط شعرة بدل دايرة بيضا */
-.cnn-bell.cnn-float{
+html body .cnn-bell.cnn-float{
   background:var(--cs-surface);
   border:1px solid var(--cs-border);
   border-radius:10px;
@@ -650,6 +650,7 @@ html[data-theme="dark"]{--cs-bubble-mine:#1B3055}
   box-shadow:none;
 }
 .cnn-bell.cnn-float:hover{background:var(--cs-surface-2);color:var(--cs-text)}
+html body .cnn-bell.cnn-float{background:var(--cs-surface)!important;border-radius:10px!important}
 .cnn-bell .cnn-bell-badge,
 .cnn-bell [class*="badge"]{
   background:var(--cs-gold);
