@@ -1902,17 +1902,19 @@ function playWords(list){
     TTS.speakRuns(runs,WORD_RATE,function(){});
     return;
   }
-  var i=0, cur=wone, alt=wtwo;
+  var i=0, seq=0;
   function step(){
     if(i>=items.length){if(curW){curW.classList.remove('speaking');curW=null}TTS.chip(false);return}
     var el=items[i++]; var src=wSrc(el);
     if(!src){step();return}
-    var a=cur; cur=alt; alt=a;
-    TTS.chip(true);
-    if(curW)curW.classList.remove('speaking'); curW=el; el.classList.add('speaking');
-    a.onended=step; a.src=src;
-    if(i<items.length){var ns=wSrc(items[i]); if(ns){try{alt.src=ns; alt.load()}catch(e){}}}
-    var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){step()});
+    if(curW)curW.classList.remove('speaking');
+    curW=el; el.classList.add('speaking'); TTS.chip(true);
+    var a=wone, my=++seq;
+    a.onended=function(){ if(my===seq)step() };
+    a.onerror=function(){ if(my===seq)step() };
+    a.src=src;
+    var pr=a.play();
+    if(pr&&pr.catch)pr.catch(function(){ if(my===seq)step() });
   }
   step();
 }
