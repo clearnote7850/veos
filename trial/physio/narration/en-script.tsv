@@ -1,0 +1,341 @@
+# id	text  |  English narration, one line per unit, ids as the page uses them
+s1-0-01	Four functions and four numbers.
+s1-0-02	Every question at the opening of the chapter goes back to one of them.
+s1-0-03	Blood is a complex fluid that circulates inside the closed circulatory system of mammals, and it is considered one of the main types of connective tissue.
+s1-0-04	Its extracellular substance is predominantly water, and that is what gives the tissue its fluid character.
+s1-0-05	Blood moves rapidly from one part of the body to another and stays within the vascular system for the most part; as it leaves the vessels and enters the extracellular space of other connective tissues it forms lymph.
+s1-0-06	A sample of blood left standing in a tube separates into three layers: plasma on top, about 45 to 65 percent of blood volume; a thin buffy coat in the middle holding the white cells and the platelets, 1 to 1.5 percent; and the red cells below, 35 to 55 percent.
+s1-0-07	The red layer is the P. C. V.
+s1-0-08	Plasma itself is about 90 percent water and 8 to 10 percent solids: 7 percent proteins, 2 percent nutritive substances and waste products, and 0.9 percent inorganic salts such as NaCl, KCl, CaCl2 and NaHCO3, with dissolved gases.
+s1-0-09	Viscosity is physiologically significant because it affects blood flow and helps maintain arterial blood pressure.
+s1-0-10	The colligative properties of blood are identical to those of 0.9 percent sodium chloride or 5 percent dextrose, which is why those two solutions are called isotonic: adding them to blood causes neither haemolysis nor shrinkage of the cells.
+s1-0-11	R-P-R-T: respiratory, protective, regulatory, transport.
+s1-0-12	Four words, and every function question lands on one of them.
+s1-0-13	The question: "All the following are functions of plasma except"
+s1-0-14	Answer: transport of oxygen.
+s1-0-15	Oxygen is carried by haemoglobin, not by plasma.
+s1-0-16	A fifth function is also asked: blood distributes heat.
+s1-1-01	One number is asked here: 6 to 8 percent of body weight, and a loss of 25 to 30 percent kills half the cases.
+s1-1-02	In animals, blood volume is generally 6 to 8 percent of the lean body weight.
+s1-1-03	In man it equals 8 percent of body weight, about 5.6 litres in a man of 70 kg, or about 80 ml/kg of lean body weight.
+s1-1-04	Physiological factors move the volume up and down.
+s1-1-05	It increases during pregnancy and lactation, in a warm climate and at high altitude, after meals, with physical activity, and under erythropoietin, adrenaline and angiotensin II.
+s1-1-06	It decreases during sleep, in a cold climate, during fasting, and after haemorrhage.
+s1-1-07	The spleen acts as a reservoir: it stores ready-made red cells and contracts to release them when the body needs them, in haemorrhage, effort or fear, and the contraction is driven by adrenaline and noradrenaline.
+s1-1-08	Blood volume must stay constant: a loss of 25 to 30 percent of the volume leads to death in 50 percent of animals suffering haemorrhage.
+s1-1-09	The smaller the animal, the larger its blood volume for its weight: horse 6 to 7, dog 8 to 9, cat 10 to 11.
+s1-1-10	The question: "Which hormone affects the spleen to increase blood volume"
+s1-1-11	Answer: Epinephrine.
+s1-1-12	Erythropoietin works on the bone marrow, not on the spleen.
+s1-2-01	Four numbers: 4.8, 2.3 and 0.3 inside 6 to 8.
+s1-2-02	The ratio question comes back every year.
+s1-2-03	Plasma is part of the extracellular fluid, a clear straw-coloured fluid, and it carries all the clotting factors.
+s1-2-04	If the blood is allowed to clot first and the fluid is then collected, what comes out is serum: plasma that has lost fibrinogen, prothrombin and the other coagulation factors consumed in clotting.
+s1-2-05	Plasma itself is about 90 percent water, with 8 to 10 percent solids: 7 percent plasma proteins, 2 percent nutritive substances such as glucose, amino acids and fatty acids plus waste products such as urea, uric acid and creatinine, and 0.9 percent inorganic salts such as NaCl, KCl, CaCl2 and NaHCO3.
+s1-2-06	Albumin has the smallest molecule and the highest concentration, so it contributes the major part of plasma osmolarity or oncotic pressure, about 290 mOsm/kg of water, which equals about 0.85 percent NaCl.
+s1-2-07	It also determines plasma volume and the distribution of extracellular fluid, so hypoproteinaemia leads to oedema and ascites.
+s1-2-08	It buffers the plasma, and it transports thyroid hormones, glucocorticoids, bile pigments, heavy metals such as mercury and copper, and some drugs.
+s1-2-09	Alpha 2 globulin is angiotensinogen, the start of the renin-angiotensin system: renin from the juxtaglomerular apparatus converts it to angiotensin I, the lung converts that to angiotensin II, and angiotensin II constricts the vessels and releases aldosterone, so sodium and water are retained and the pressure rises.
+s1-2-10	Molecular weights: albumin 68,000, the smallest; globulin about 180,000; fibrinogen about 400,000, the largest.
+s1-2-11	The A/G ratio differs by species: in man, sheep, goat and dog there is more albumin than globulin, while in the horse, cow and pig the two are nearly equal.
+s1-2-12	Fibrinogen is not only for clotting: it raises viscosity and helps maintain diastolic blood pressure.
+s1-2-13	Why does the ratio fall in chronic liver disease and in kidney failure? Because albumin is made in the liver, so a sick liver makes less of it, and in kidney disease it leaks into the urine.
+s1-2-14	Either way the ratio turns over.
+s1-2-15	4.8 plus 2.3 plus 0.3 makes 7.4, inside the 6 to 8 range.
+s1-2-16	And gamma comes from the lymphoid army, not from the liver.
+s1-2-17	The question: "The liver is the main site of plasma proteins except"
+s1-2-18	Answer: gamma globulin, which is formed extrahepatically in the reticuloendothelial system.
+s1-2-19	The question: "Regulatory role on arterial blood pressure"
+s1-2-20	Answer: alpha 2 globulin, not albumin.
+s1-2-21	The question: "What is separated after coagulation"
+s1-2-22	Answer: serum.
+s1-3-01	The shape is asked by species, and the content is asked by two numbers, 65 and 34.
+s1-3-02	The erythrocyte is a non-motile cell that in mammals has lost its nucleus, Golgi complex, ribonucleoprotein, mitochondria and centrioles during maturation.
+s1-3-03	In birds and reptiles the nucleus remains inside the cell but the other organelles are lost.
+s1-3-04	The normal canine erythrocyte is a distinctly biconcave disk; in the cat and the horse it is slightly biconcave; in cattle, sheep, goat and pig it is discoid; and in the camel it is elliptical.
+s1-3-05	The shape is significant because it determines the ratio between the surface area of the cell membrane exposed to the plasma and the volume of the cytoplasm.
+s1-3-06	The diameter varies between 6 and 8 microns with an average of 7, and the M. C. V. varies between species depending on the shape and the diameter.
+s1-3-07	In the camel the elliptical shape is what protects the cell from bursting when plasma osmotic pressure falls during thirst.
+s1-3-08	The membrane is a bimolecular leaflet of phospholipid covered on both sides with protein.
+s1-3-09	It is permeable to many lipid-soluble substances, to small molecules such as glucose, urea and water, and to the anions chloride and bicarbonate; it is impermeable to plasma protein and to haemoglobin.
+s1-3-10	The membrane is flexible but not markedly elastic, and that plasticity lets the cell fold and twist without rupture.
+s1-3-11	The count itself moves: it rises with exercise and at altitude, through adrenaline and erythropoietin, and in a hot climate; it falls in a cold climate and in anaemia, and rises in polycythaemia.
+s1-3-12	The mature cell has no nucleus, no mitochondria and no ribosomes, so it depends on glucose rather than on oxygen, and it does not consume the oxygen it is carrying.
+s1-3-13	65 water, 34 haemoglobin, 1 salt.
+s1-3-14	The exam swaps the two big numbers, so remember that water is the larger one.
+s1-3-15	The question: "Haemoglobin represents 65 percent while water 34 percent"
+s1-3-16	Answer: False.
+s1-3-17	It is the other way round: water 65 and haemoglobin 34.
+s1-3-18	The red cell count rises in males, in youth, with exercise, in a hot climate and at high altitude.
+s1-4-01	The factory is the bone marrow, the order comes from erythropoietin, and the raw material is iron and B12.
+s1-4-02	Haemopoiesis is the formation of blood cells by haemopoietic tissues, and erythropoiesis is the formation of erythrocytes by erythropoietic tissue.
+s1-4-03	In the embryo, blood cells are produced in the yolk sac; in the fetus, red cells are formed in the liver, the spleen and the bone marrow.
+s1-4-04	In the mature animal the bone marrow is the only erythropoietic tissue left active, and the liver and spleen can take it up again if the body needs rapid production.
+s1-4-05	The marrow cells that produce red cells are the erythroblasts: basophilic erythroblasts, then polychromatophilic erythroblasts, then normoblasts, then reticulocytes, then mature erythrocytes.
+s1-4-06	The marrow sequence is: basophilic erythroblast, then polychromatophilic erythroblast, then normoblast, then reticulocyte, then the mature red cell.
+s1-4-07	Cobalt is part of vitamin B12 in ruminants and is built into it by the rumen flora when cobalt is available.
+s1-4-08	Erythropoietin is a plasma glycoprotein of molecular weight about 28,000.
+s1-4-09	It is released from the kidney in response to hypoxia, and it travels to the marrow and raises the rate of red cell formation.
+s1-4-10	Iron is absorbed from the upper small intestine, the duodenum and upper jejunum, and gastric HCl helps its absorption in the ferrous form.
+s1-4-11	On absorption it combines at once with a beta globulin, apotransferrin, to form transferrin, which carries it in the plasma and releases it to the tissues.
+s1-4-12	Excess iron is deposited in the cells, especially the liver cells, as ferritin.
+s1-4-13	A partial gastrectomy therefore reduces iron absorption and can lead to iron deficiency anaemia.
+s1-4-14	Hormones that enhance erythropoiesis are testosterone, the glucocorticoids, the thyroid hormones, ACTH and TSH.
+s1-4-15	Oestrogen inhibits it, which is why the female has fewer red cells than the male.
+s1-4-16	The health of the liver and the kidney is also essential: the liver stores iron and vitamin B12 and makes globulin, and the kidney provides erythropoietin.
+s1-4-17	B12 builds the house and iron paints it: no B12 gives a big empty house, no iron gives a small pale one.
+s1-4-18	The question: "Lack of intrinsic factor prevents absorption of"
+s1-4-19	Answer: B12, not iron.
+s1-4-20	Iron needs HCl.
+s1-4-21	The question: "Transferrin transports"
+s1-4-22	Answer: iron.
+s1-4-23	The question: "Hypoxia leads to thrombocytopenia"
+s1-4-24	Answer: False.
+s1-4-25	It leads to polycythaemia.
+s1-5-01	Four chains and four haem groups make four oxygen molecules, and the number the exam circles is 1.33.
+s1-5-02	Haemoglobin is the main constituent of the red cell, about 34 percent of it.
+s1-5-03	It is a conjugated protein: four haem groups attached to globin.
+s1-5-04	Synthesis runs from acetic acid to succinyl CoA, two succinyl CoA plus two glycine form a pyrrole ring, four pyrrole rings form protoporphyrin, and protoporphyrin with an Fe++ atom forms haem, or ferroprotoporphyrin.
+s1-5-05	Haem with a polypeptide forms a haemoglobin chain, and two alpha chains with two beta chains form haemoglobin A, the adult form.
+s1-5-06	Haemoglobin and myoglobin differ in one thing: haemoglobin is four chains with four haem groups and carries oxygen in the blood, while myoglobin is a single chain with one haem group and holds oxygen inside muscle.
+s1-5-07	The derivatives.
+s1-5-08	Oxyhaemoglobin is bright red.
+s1-5-09	Carboxyhaemoglobin is haemoglobin with carbon monoxide, which attaches where oxygen would, with an affinity about 200 times greater and irreversibly, so the blood is cherry red while carrying no oxygen.
+s1-5-10	Methaemoglobin is haemoglobin whose iron has been oxidised from Fe++ to Fe+++, so it cannot carry oxygen; it is formed slowly in normal life and kept low by NADH methaemoglobin reductase.
+s1-5-11	Sulphaemoglobin forms when hydrogen sulphide from microbial fermentation in the gut combines with haemoglobin; it is dark and stable.
+s1-5-12	The fate of haemoglobin.
+s1-5-13	Old red cells rupture at the end of their life span and release their haemoglobin, which the reticuloendothelial system takes up.
+s1-5-14	The haem is broken down to bilirubin, yellow, and biliverdin, green, in the liver, and the iron is reused.
+s1-5-15	Four haem groups, four molecules of oxygen.
+s1-5-16	When the iron of haem is oxidised it becomes methaemoglobin and carries nothing, and the enzyme that brings it back is NADH reductase.
+s1-5-17	The book prints 1.37 ml per gram of haemoglobin, while the department answer key uses 1.33.
+s1-5-18	In the exam write 1.33, that is the number that scores.
+s1-5-19	The question: "Haem with one globin chain"
+s1-5-20	Answer: myoglobin.
+s1-5-21	The question: "Blood cell destruction"
+s1-5-22	Answer: spleen.
+s1-6-01	One number for PCV in every species, and three indices, each measuring something different.
+s1-6-02	The haematocrit value, or packed cell volume, is a measurement of the ratio of the volume occupied by the red cells to the volume of the whole blood.
+s1-6-03	After centrifugation of an anticoagulated sample the ratio is read and expressed as a percentage or a decimal fraction.
+s1-6-04	In man it is about 45 percent.
+s1-6-05	The P. C. V. is used to detect anaemia, polycythaemia, haemodilution and haemoconcentration.
+s1-6-06	It rises in polycythaemia, dehydration and haemoconcentration, and falls in anaemia, haemodilution and overhydration.
+s1-6-07	It is also used to calculate the M. C. V. and the M. C. H. C., to estimate blood viscosity, because a high PCV thickens the blood and greatly retards its flow, and to determine blood volume.
+s1-6-08	The units: one fL, femtolitre, is 10 to the minus 15 litres, one cubic micrometre; one pg, picogram, is 10 to the minus 12 grams.
+s1-6-09	The book's own examples: PCV 35 percent with a count of 4 million gives MCV 350 divided by 4, which is 87.5 fL.
+s1-6-10	Haemoglobin 14 with a count of 4 million gives MCH 140 divided by 4, which is 35 pg.
+s1-6-11	Haemoglobin 14 with a PCV of 45 gives MCHC 1400 divided by 45, about 31 percent.
+s1-6-12	Worked example: PCV 30 percent, count 3 million, haemoglobin 9 g percent.
+s1-6-13	Then MCV is 300 divided by 3, which is 100; MCH is 90 divided by 3, which is 30; and MCHC is 900 divided by 30, which is 30.
+s1-6-14	The colour index normally runs from 0.9 to 1.1 with an average of 1.0.
+s1-6-15	It is the haemoglobin as a percentage of normal divided by the red cell count as a percentage of normal.
+s1-6-16	Below one means too little pigment, above one means too much.
+s1-6-17	MCV is the Volume, MCH is the weight, MCHC is the Concentration.
+s1-6-18	The last letter tells you what the question is asking about.
+s1-6-19	A normal MCV with an anaemia present means normocytic.
+s1-6-20	Small means iron, large means B12.
+s1-6-21	The numbers in the tables differ slightly between the book and the slides: in the exam follow the book.
+s1-7-01	It is not a diagnostic test, it is an indicator.
+s1-7-02	It rises in inflammation and anaemia and falls in polycythaemia.
+s1-7-03	Blood is drawn into a tube and left to stand, and the distance the red cells settle in an hour is read in millimetres, in the Westergren tube.
+s1-7-04	Normal red cells repel each other by their negative charges, so they settle slowly.
+s1-7-05	When fibrinogen and the globulins rise and albumin falls, the charges are covered, the cells stick together in stacks like coins, which is rouleaux, and the heavier clumps fall faster.
+s1-7-06	The shape of the cell is a factor of its own: the shape that forms rouleaux faster settles faster.
+s1-7-07	The species differ widely.
+s1-7-08	Cattle settle 2.4 mm and are read after 7 hours, though the book also gives 24 hours elsewhere.
+s1-7-09	The horse settles 6 to 43 mm in an hour, the buffalo 15 to 40, the camel 0.75 and the dog 5.25.
+s1-7-10	The rate also rises with age and in pregnancy, and the female has a higher ESR than the male.
+s1-7-11	It rises in infection, inflammation, necrosis, tumours and rheumatic fever, all of which raise fibrinogen and the globulins.
+s1-7-12	Inflammation and anaemia push it up, albumin and polycythaemia pull it down.
+s1-7-13	One sentence covers four conditions.
+s1-7-14	The question: "Effect of anaemia on ESR"
+s1-7-15	Answer: increases.
+s1-7-16	The question: "Increase in plasma albumin leads to increased ESR"
+s1-7-17	Answer: False.
+s1-7-18	Albumin lowers it.
+s1-7-19	Fibrinogen is the main driver.
+s1-8-01	The size of the cell tells you the cause, and the exam asks for the cause, not for the name.
+s1-8-02	Anaemia is a deficiency of red cells, of haemoglobin, or of both.
+s1-8-03	It is not a disease in itself, it is the result of a disease.
+s1-8-04	It is caused either by too rapid loss of cells or by too slow production of them.
+s1-8-05	Polycythaemia is the opposite: too many red cells.
+s1-8-06	It is either physiological, at altitude, with exercise, in cold and with fear, or pathological, from excess erythropoietin or from heart and lung disease.
+s1-8-07	Secondary polycythaemia comes from lack of oxygen at altitudes of 14,000 to 17,000 feet.
+s1-8-08	The result is a higher P. C. V., a larger blood volume and a higher viscosity, and the viscosity is the danger.
+s1-8-09	Polycythaemia vera, also called erythraemia, is the condition in which the cells producing erythropoietin are overactive, so erythrocytes are produced in excess and the haematocrit reaches 60 to 70 percent.
+s1-8-10	Small and pale means iron.
+s1-8-11	Large means B12.
+s1-8-12	Normal size means loss, destruction or marrow.
+s1-8-13	Three words cover the whole table.
+s1-8-14	The question: "Which resulted in aplastic anaemia"
+s1-8-15	Answer: renal failure, not an ulcer and not splenectomy.
+s1-8-16	The question: "Microcytic hypochromic anaemia is caused by lack of vitamin C and iron"
+s1-8-17	Answer: True.
+s1-9-01	The exam asks who is responsible for what more than anything else in this section.
+s1-9-02	The leucocytes are the mobile units of the body's protective system.
+s1-9-03	They are formed partly in the bone marrow, the granulocytes and monocytes and a few lymphocytes, and partly in the lymph tissue, the lymphocytes and plasma cells; after formation they are carried in the blood to the different parts of the body.
+s1-9-04	They are large nucleated cells, rich in nucleoproteins, and they contain lipids, glycogen, cholesterol, ascorbic acid and many proteolytic enzymes.
+s1-9-05	By the granules in their cytoplasm they are divided into granulocytes, which are polymorphonuclear, and non-granulocytes.
+s1-9-06	The neutrophil has abundant fine granules and a nucleus divided into lobes; the eosinophil has large granules that stain with acid dyes and a two-lobed nucleus; the basophil has water-soluble granules that stain with alkaline dyes.
+s1-9-07	The lymphocyte has a single round nucleus, and the small lymphocyte is the mature cell; the monocyte is large with a single kidney-shaped nucleus.
+s1-9-08	Three words you must know exactly.
+s1-9-09	Chemotaxis: chemical substances in the inflamed tissue, some bacterial toxins, degenerating tissue and the complement complex, make the cells move towards the inflammation, positive chemotaxis, or away from it, negative chemotaxis.
+s1-9-10	Diapedesis: the cell passes between the cells of the vessel wall.
+s1-9-11	Margination: the cell first sticks to the vessel wall, and the neutrophil does it first.
+s1-9-12	Leukocytosis is a rise in the count, physiological in pregnancy, lactation, cold, exercise, stress and youth, and pathological in acute pyogenic infection, allergy and tuberculosis.
+s1-9-13	Leukopenia is a fall, in stress and cortisol treatment, in marrow depression and in nutritional deficiency.
+s1-9-14	Leukaemia is a malignant disease of the marrow with uncontrolled leukopoiesis, the count reaching 5 x 10(5)/mm3, and those cells do not work and consume the energy the tissue cells need.
+s1-9-15	N is number one.
+s1-9-16	E is for the elephant worms.
+s1-9-17	B is for blood pressure and allergy.
+s1-9-18	L is for long memory.
+s1-9-19	M is for the muncher.
+s1-9-20	The question: "Which cells marginate and adhere to the vessel wall"
+s1-9-21	Answer: neutrophils.
+s1-9-22	The question: "Attracted by"
+s1-9-23	Answer: chemotaxis.
+s1-9-24	The question: "Increase in white blood cells"
+s1-9-25	Answer: leukocytosis.
+s1-9-26	The question: "Fourth line of defence"
+s1-9-27	Answer: neutrophils.
+s1-10-01	Five classes, and every question names one of them.
+s1-10-02	IgG for the placenta, IgM for the acute case.
+s1-10-03	There are two lines.
+s1-10-04	Innate immunity is present before any learning: skin, gastric acid, inflammation, phagocytosis and interferon; it is fast, general and does not remember.
+s1-10-05	Acquired immunity learns and remembers, and it has two arms: humoral, through B lymphocytes, and cell-mediated, through T lymphocytes.
+s1-10-06	During fetal development the lymphocyte precursors come from the bone marrow.
+s1-10-07	Those that populate the thymus become the T lymphocytes, responsible for cellular immunity.
+s1-10-08	In mammals other precursors populate the liver and spleen, and in birds the bursa of Fabricius, and become the B lymphocytes, responsible for humoral immunity.
+s1-10-09	After their residence there many of both migrate to the lymph nodes and bone marrow.
+s1-10-10	Every immunoglobulin is four polypeptide chains, two long heavy and two short light, arranged in the shape of a Y. The B cell that meets its antigen proliferates and becomes plasma cells, which secrete the antibody, and memory cells, which stay dormant and answer faster and stronger on the next exposure.
+s1-10-11	That is what vaccination uses: the killed or weakened organism cannot cause the disease but still produces the primary response and the memory cells.
+s1-10-12	How antibodies protect.
+s1-10-13	Directly, by neutralising bacterial toxins, by agglutinating several antigen molecules into a clump, by precipitating the soluble antigen-antibody complex, and by lysing the invading cell.
+s1-10-14	Indirectly, by activating the complement through the classical pathway: the antigen-antibody reaction activates the first complement protein, which activates the next, until the last component forms a large complex that ruptures the membrane of the invader.
+s1-10-15	The complement is a group of eleven plasma proteins that circulate inactive and are activated either by surface proteins of some bacteria or by the antigen-antibody complex.
+s1-10-16	Cellular immunity works differently: the T cell does not secrete antibodies, it comes into contact with the target cell and destroys it, and it is what defends against most viral and fungal infections, cancer cells and transplanted cells.
+s1-10-17	Interferon is a polypeptide made by cells invaded by a virus; it passes to other cells and raises their resistance, and it has antitumour activity.
+s1-10-18	Natural killer cells defend before the specific cytotoxic T cells are ready.
+s1-10-19	In the horse and the cow most of the immunity the newborn gets comes from the colostrum, not across the placenta.
+s1-10-20	G for gestation, the placenta.
+s1-10-21	M for the first one in the acute case.
+s1-10-22	A for the secretions and the milk.
+s1-10-23	E for allergy.
+s1-10-24	D for the door of the B cell.
+s1-10-25	The question: "Which immunoglobulin crosses the placenta"
+s1-10-26	Answer: IgG.
+s1-10-27	The question: "Appears in acute conditions"
+s1-10-28	Answer: IgM.
+s1-10-29	The question: "Composed of four polypeptide chains in a Y shape"
+s1-10-30	Answer: immunoglobulin.
+s1-10-31	The question: "Kills the microorganism through the alternative pathway"
+s1-10-32	Answer: the complement system.
+s1-11-01	A platelet is not a whole cell, and its first job is to plug the hole.
+s1-11-02	The steps are four, in order.
+s1-11-03	Platelets are small, colourless, round or rod-shaped bodies, about 2 microns in diameter.
+s1-11-04	In chickens they are nucleated oval cells with a round central nucleus.
+s1-11-05	They are formed in the fetal liver, spleen and bone marrow; in the adult mammal the marrow is the main site, where they come from the megakaryocyte under the effect of thrombopoietin.
+s1-11-06	Birds have no megakaryocytes and their thrombocytes come from large mononuclear cells in the marrow.
+s1-11-07	The count differs by species and by age: lambs and calves have more than adults, the young dog has fewer, and the infant has fewer until about three months.
+s1-11-08	The life span in the circulating blood is short, 8 to 11 days.
+s1-11-09	The platelet also releases 5-hydroxytryptamine, which constricts the vessel, and thromboxane A2, which aggregates and constricts.
+s1-11-10	Fibrinogen is the glue and von Willebrand factor is what binds it, and the phospholipids of the platelet membrane matter because the clotting factors work on that surface.
+s1-11-11	V-P-C-R: vessel, plug, coagulate, repair.
+s1-11-12	In plain words: squeeze, stick, set, mend.
+s1-11-13	The question: "Concerning platelets, all true except"
+s1-11-14	Answer: the false one is that aggregation is inhibited by thrombin and vWF.
+s1-11-15	Both of them stimulate it.
+s1-11-16	The question: "Function of thrombocytes"
+s1-11-17	Answer: all of the above.
+s1-12-01	The extrinsic is fast, in seconds; the intrinsic is slow, in minutes.
+s1-12-02	Both end in fibrin.
+s1-12-03	The clot begins to form in 1 second if the trauma is severe and in 12 minutes if it is minor.
+s1-12-04	Clotting means the loss of fluidity of the blood by changing the soluble fibrinogen into insoluble fibrin threads, which trap the cells in their meshes.
+s1-12-05	After a time the clot retracts and squeezes out a clear yellow fluid, the serum.
+s1-12-06	Everything runs through one reaction: prothrombin becomes thrombin, and thrombin turns fibrinogen into fibrin.
+s1-12-07	What activates prothrombin is the prothrombin activator, and it is formed by two roads.
+s1-12-08	The factors are named by Roman numerals because they were first identified in people born without one of them.
+s1-12-09	Two things must be remembered: calcium is needed at almost every step, which is why citrate removes it and stops clotting, and vitamin K is needed for the liver to make II, VII, IX and X.
+s1-12-10	Kallikrein does not only start the intrinsic pathway, it also markedly accelerates the extrinsic one, and that is how the two roads are linked.
+s1-12-11	The extrinsic is ready in the tissue so it finishes in seconds; the intrinsic runs the whole journey so it takes minutes.
+s1-12-12	Fibrin is always the end.
+s1-12-13	The question: "Which factor begins the extrinsic pathway"
+s1-12-14	Answer: the book starts it at factor III, tissue thromboplastin, which then combines with VII.
+s1-12-15	The department booklet has a question whose answer is VII, so check the key before the exam.
+s1-12-16	The question: "Coagulation time is prolonged in"
+s1-12-17	Answer: haemophilia.
+s1-12-18	The question: "Calcium is not essential for clotting"
+s1-12-19	Answer: False.
+s1-13-01	A is eight, B is nine, C is eleven.
+s1-13-02	And EDTA and heparin stop clotting in different ways.
+s1-13-03	In haemophilia the bleeding time is normal while the clotting time is much prolonged: the fault is in the factors, not in the platelets.
+s1-13-04	Acquired defects.
+s1-13-05	Vitamin K antagonists cause bleeding: cattle eating spoiled sweet clover, dogs and cats poisoned with dicoumarol, or warfarin used as a rodenticide.
+s1-13-06	Dicoumarol competes with vitamin K in the liver, so prothrombin and factors II, VII, IX and X are not made.
+s1-13-07	Purpura is petechial haemorrhage from a reduced platelet count, thrombocytopenia, which gives a prolonged bleeding time with a normal coagulation time.
+s1-13-08	A thrombus is an abnormal clot inside a vessel, and an embolus is that clot moving; from the left side of the heart it plugs small systemic arteries, from the right side it reaches the lungs.
+s1-13-09	A is eight, B is nine, C is eleven, and type C is the one in cattle.
+s1-13-10	The letter is the type, the number is the factor.
+s1-13-11	The question: "Haemophilia B is due to lack of"
+s1-13-12	Answer: factor IX.
+s1-13-13	The question: "Haemophilia A in the dog is lack of factor VIII"
+s1-13-14	Answer: True.
+s1-13-15	Dicoumarol does not work in the tube, only in the body.
+s1-14-01	The spleen is a filter, a store and a graveyard.
+s1-14-02	The commonest question is where the red cells are destroyed.
+s1-14-03	The reticuloendothelial system, also called the monocyte-macrophage system, is formed of the monocytes that enter the tissues and become macrophages, attach there and stay for months or years.
+s1-14-04	It lines the blood and lymph sinuses of the bone marrow, the lymph glands, the spleen and the Kupffer cells of the liver.
+s1-14-05	Its work is phagocytosis of foreign and worn-out material, and it takes part in the immune response.
+s1-14-06	The spleen forms the main part of the reticuloendothelial system in the adult animal.
+s1-14-07	It is not essential for life and splenectomy leaves no serious ill effect.
+s1-14-08	It is a sponge of muscular strands and connective tissue fibres filled with masses of lymphatic and phagocytic cells.
+s1-14-09	The arteries entering it break into smaller arterioles surrounded by cuffs of lymphatic tissue, the Malpighian bodies, and then open into the mesh of the spleen, from which the blood is collected again through the venous sinuses.
+s1-14-10	This is an open circulation, the only place in the body where red cells touch the body cells outside the capillaries.
+s1-14-11	Its muscle is smooth, supplied by the sympathetic, and it contracts both reflexly and in answer to injected adrenaline.
+s1-14-12	The splenic vein runs straight into the portal vein, so the pressure inside the spleen measures the pressure in the portal system, which rises in liver disease such as cirrhosis, and that is one cause of an enlarged spleen.
+s1-14-13	After splenectomy the animal is more open to infection, abnormal red cells such as Howell-Jolly bodies appear in the blood, and the platelet count rises for a time.
+s1-14-14	Spleen is a filter, a store, a graveyard, a factory and a policeman.
+s1-14-15	Five words, five functions.
+s1-14-16	The question: "Blood cell destruction occurs mainly in"
+s1-14-17	Answer: the spleen.
+s1-14-18	The question: "Which hormone affects the spleen"
+s1-14-19	Answer: epinephrine.
+s1-14-20	The spleen is not the main site of blood formation after birth.
+s1-15-01	What you have on the cell you do not have in the plasma, and O is the universal donor.
+s1-15-02	Human blood is classified into four groups by two antigens on the red cell membrane, the agglutinogens A and B, and two globulins in the plasma, the agglutinins a and b. A group has its own antigen and the antibody against the other, because an agglutinin and its own agglutinogen never meet in the same blood, or the cells would clump and then haemolyse.
+s1-15-03	In a transfusion what matters is the donor's cells, which must not be agglutinated by the recipient's plasma; the donor's plasma is so diluted in the recipient that its antibody hardly matters.
+s1-15-04	So AB is the universal recipient and O the universal donor.
+s1-15-05	The Rh factor.
+s1-15-06	About 85 percent of people have it and are Rh positive; they never carry anti-Rh.
+s1-15-07	The 15 percent who are negative have no anti-Rh either, so a first transfusion of Rh positive blood is safe, but it may make them produce the antibody and later transfusions become dangerous.
+s1-15-08	Its chief importance is in pregnancy: an Rh negative woman with an Rh positive man may carry an Rh positive fetus, the antigen reaches her blood at labour, she makes anti-Rh, and in later pregnancies those antibodies cross the placenta and destroy the fetal cells.
+s1-15-09	The first child is usually normal; later ones are stillborn or born with severe anaemia and jaundice from the raised bilirubin, which is erythroblastosis fetalis.
+s1-15-10	Other species have their own systems: the horse has at least nineteen blood factors, and the chicken five systems, A, B, C and E, of which A and B identify hybrid strains.
+s1-15-11	Transfusion is indicated to restore blood volume after haemorrhage, to supply red cells in anaemia, to raise coagulability in haemophilia and purpura, and to restore oncotic pressure in hypoproteinaemia.
+s1-15-12	Incompatible blood kills by haemolysis, by hypotension from histamine released by destroyed cells, by anuria when haemoglobin precipitates in the renal tubules as acid haematin, by allergic reaction, and by transmitting disease.
+s1-15-13	Before transfusing, one drop of recipient plasma is added to one drop of donor cells and the reverse; if neither clumps, the blood can be given.
+s1-15-14	What you have on the cell you do not have in the plasma: A has A and anti-B, always the opposite.
+s1-15-15	The question: "A person with blood type A negative has"
+s1-15-16	Answer: antigen A on the cells and anti-B in the plasma.
+s1-15-17	The question: "O is the universal donor because the cells lack A and B"
+s1-15-18	Answer: True.
+s1-15-19	The negative sign means no Rh factor, not no antigen D on the cells only.
+s1-16-01	Sodium outside, potassium inside.
+s1-16-02	And dehydration raises the PCV and the viscosity.
+s1-16-03	Water is the most abundant constituent of the body fluid and the medium in which crystalloids and colloids are dissolved.
+s1-16-04	It takes part in every chemical reaction, it is a strong solvent, it separates solutes into ions, it crosses membranes easily, it conducts heat well and has a high latent heat of evaporation, which is what makes it the regulator of body temperature, and it lubricates the moving parts.
+s1-16-05	Total body water depends mostly on the fat: a lean animal may be 70 percent water, an obese one only 45.
+s1-16-06	The tissue fluid and the plasma exchange continuously and the tissue fluid is completely renewed every four or five minutes, faster in active organs where the capillaries are dilated.
+s1-16-07	Water is lost by insensible evaporation from the respiratory tract and the skin, by sweat, which can rise twenty fold in heat and heavy exercise, in the faeces, small except in diarrhoea, and in the urine, which falls in dehydration.
+s1-16-08	Dehydration is the fall in fluid volume and overhydration the rise.
+s1-16-09	Adaptation to water lack.
+s1-16-10	The camel survives long periods without water.
+s1-16-11	The old idea that the hump supplies water is discredited, because the hump holds little fat and fat yields no more water than the same weight of carbohydrate.
+s1-16-12	What the camel really does is endure a dehydration equal to about 30 percent of its body weight, against 10 to 12 percent in other animals; it stores body heat, its temperature running from 34.2 to 40.7 C against 38 to 39 in the cow, and it waits for the cool night to lose it; it has summer fur against solar heat; it drinks up to 25 percent of its body weight in minutes; and its oval red cells resist the fall in plasma osmotic pressure that would burst the cells of other species.
+s1-16-13	It also concentrates its urine and dries its faeces.
+s1-16-14	Sheep and donkeys withstand dehydration up to 30 percent and drink about 25 percent of their weight, the sheep protected by its wool, dry faeces and concentrated urine, and losing heat through the lungs because it sweats less than the camel.
+s1-16-15	Sodium outside, potassium inside: the S stands at the door and the K sits indoors.
+s1-16-16	The question: "Oncotic pressure is controlled by sodium and potassium"
+s1-16-17	Answer: False.
+s1-16-18	It is controlled by the plasma proteins.
+s1-16-19	Dehydration raises the PCV, the albumin and the viscosity.
