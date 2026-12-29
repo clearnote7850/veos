@@ -424,8 +424,10 @@ nav.bottom button{position:relative}
  font:600 12px/1.25 inherit;color:var(--ink);cursor:pointer;transition:background .15s ease,color .15s ease}
 .langseg button.on{background:linear-gradient(180deg,#20304c,#16233a);border-color:#16233a;color:#fff}
 body[data-lang="ar"] .h2en,body[data-lang="ar"] .ctit-en,body[data-lang="ar"] .srcs,body[data-lang="ar"] .srcbox{display:none!important}
-body[data-lang="en"] .h2ar,body[data-lang="en"] .ctit-ar,body[data-lang="en"] .teach,body[data-lang="en"] .snotes,body[data-lang="en"] .tcap{display:none!important}
+body[data-lang="en"] .h2ar,body[data-lang="en"] .ctit-ar,body[data-lang="en"] .teach,body[data-lang="en"] .snotes .note,body[data-lang="en"] .tcap{display:none!important}
 body[data-lang="en"] .srcbox{display:block!important}
+body[data-lang="en"] .snotes{margin-top:10px}
+body[data-lang="en"] .srcbox summary{color:var(--muted)}
 
 .th,.tcap{}
 .golden .tw{border-color:var(--line)}
