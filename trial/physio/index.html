@@ -301,7 +301,7 @@ button.speak.on{background:#1a262b;color:#f5f8f9;border-color:#1a262b}
 @media(max-width:760px){.pbstrip i{height:4px}}
 
 /* aside variants: amber = the why, blue = the numbers, plain = the recall cue */
-details.note.num{background:#eef4f7;border-color:#cfdfe6}
+details.note.num{background:var(--wash);border-color:var(--line)}
 details.note.num summary{color:var(--accent)}
 details.note.num ul{margin:6px 0 0;padding-left:16px;font-size:13px;line-height:1.55;color:var(--ink)}
 details.note.num li{margin:2px 0}
@@ -316,24 +316,28 @@ details.note.cue b{color:var(--ink);font-weight:600}
 table.srctab th,table.srctab td{text-align:start}
 .tcap-hint{margin-left:8px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);font-size:11px}
 body:not(.hide-ar) .tcap-hint{display:none}
-.qdef{display:block;margin:6px 0 2px;padding:8px 10px;border-left:2px solid var(--line);background:#f7fafb;
+.qdef{display:block;margin:6px 0 2px;padding:8px 10px;border-left:2px solid var(--line);background:var(--wash);
  color:#3d4d53;font-size:13.5px;line-height:1.55;border-radius:0 6px 6px 0}
 .srconly{margin:8px 0 0;font-size:12px;color:var(--muted);font-style:italic}
 body,button,input,select,textarea{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0}
 details.note.trap{background:var(--trap-soft);border-color:#e6b9b4}
 details.note.trap summary{color:var(--trap)}
-.snotes .srcbox{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px}
+.snotes .srcbox{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 10px}
 .snotes .srcbox summary{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;line-height:1.4}
 .snotes .srcbox .srclab{font-size:9.5px}
 .snotes .srcbox p.qt{font-size:12px;line-height:1.5;margin:5px 0 0}
 /* --- figures --- */
-.fig{margin:14px 0 16px;padding:8px 8px 0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.fig{margin:14px 0 16px;padding:8px 8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
 .fig img{display:block;width:100%;height:auto;border-radius:8px}
 .fig svg{display:block;width:100%;height:auto}
 .fig figcaption{font-size:12.5px;line-height:1.6;color:#3d4f56;padding:8px 2px 9px;border-top:1px solid var(--line2);margin-top:8px;text-align:right;direction:rtl}
 .fig .fsrc{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 7px;margin-right:4px}
 .fig2{display:grid;grid-template-columns:1fr;gap:6px}
 .fig2 img{min-width:0}
+[data-theme="dark"] .card h2 .num{background:var(--key-soft);border-color:var(--key-line);color:var(--key)}
+[data-theme="dark"] .fig svg{filter:invert(1) hue-rotate(180deg)}
+[data-theme="dark"] .fig img{filter:brightness(.88) contrast(1.04)}
+[data-theme="dark"] .fig figcaption{color:var(--ink)}
 .w.speaking{background:rgba(201,162,39,.26);box-shadow:0 0 0 2px rgba(201,162,39,.20);border-radius:4px}
 .fig.zoom{overflow-x:auto;direction:ltr}
 @media (max-width:640px){.fig.zoom img{width:100%;min-width:620px}}
@@ -341,7 +345,7 @@ details.note.trap summary{color:var(--trap)}
 @media (max-width:560px){.fig.zoom .drag{display:block;direction:rtl;text-align:center;font-size:11.5px;color:var(--muted);padding:2px 0 8px}}
 
 /* --- physiology additions --- */
-.abtn{float:left;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--accent);
+.abtn{float:left;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);
  display:grid;place-items:center;font-size:11px;cursor:pointer;margin-right:8px}
 .abtn[disabled]{opacity:.35;cursor:default}
 .abtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -434,7 +438,7 @@ nav.bottom button{position:relative}
 /* ============ language control ============ */
 .langbtn{font:700 10.5px/1 var(--font-en,system-ui);width:auto;min-width:44px;padding:0 8px;letter-spacing:.03em}
 .langcard .langseg{display:flex;gap:6px;margin-top:12px}
-.langseg button{flex:1;padding:11px 3px;border-radius:11px;border:1px solid var(--line);background:#fff;
+.langseg button{flex:1;padding:11px 3px;border-radius:11px;border:1px solid var(--line);background:var(--card);
  font:600 12px/1.25 inherit;color:var(--ink);cursor:pointer;transition:background .15s ease,color .15s ease}
 .langseg button.on{background:linear-gradient(180deg,#20304c,#16233a);border-color:#16233a;color:#fff}
 body[data-lang="ar"] .h2en,body[data-lang="ar"] .ctit-en{display:none!important}
@@ -507,7 +511,7 @@ body[data-lang="en"] .lang-en{border-top:0;margin-top:0;padding-top:0}
 }
 
 /* ---------- cards: separate, clean ---------- */
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
  box-shadow:0 1px 2px rgba(19,30,43,.05),0 10px 24px rgba(19,30,43,.06);
  padding:18px 16px 16px;margin:0 0 14px}
 .card h2{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:0 0 12px;
@@ -533,24 +537,24 @@ details.srcbox{border-radius:12px}
 .trm:active{background:var(--key-soft)}
 #tsheet{position:fixed;inset:0;z-index:120;background:rgba(14,22,36,.42);display:flex;align-items:flex-end}
 #tsheet[hidden]{display:none}
-#tsheet .tsw{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:14px 18px 22px;
+#tsheet .tsw{background:var(--card);width:100%;border-radius:18px 18px 0 0;padding:14px 18px 22px;
  box-shadow:0 -10px 30px rgba(14,22,36,.22);animation:tsUp .26s cubic-bezier(.2,.8,.25,1) both}
-#tsheet .tsbar{width:38px;height:4px;border-radius:99px;background:#e4e0d4;margin:0 auto 12px}
+#tsheet .tsbar{width:38px;height:4px;border-radius:99px;background:var(--line2);margin:0 auto 12px}
 @keyframes tsUp{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
 #tse{display:block;font:700 18px/1.3 var(--font-en,system-ui);color:var(--navy);direction:ltr;text-align:left}
 #tsa{display:block;font-size:15px;font-weight:700;color:#8a6a15;margin-top:3px}
 #tsm{margin:10px 0 0;font-size:15px;line-height:1.85;color:var(--ink)}
 #tsclose{margin-top:14px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);
- background:#faf8f2;font:700 14px/1 inherit;color:var(--navy)}
+ background:var(--key-soft);font:700 14px/1 inherit;color:var(--navy)}
 
 /* ---------- true / false bank ---------- */
 .tflist{list-style:none;padding:0;margin:10px 0 0;counter-reset:tf}
 .tflist li{counter-increment:tf;margin:0 0 8px}
-.tflist details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 13px}
+.tflist details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 13px}
 .tflist summary{cursor:pointer;font-size:14.5px;line-height:1.75;color:var(--ink);list-style:none}
 .tflist summary::-webkit-details-marker{display:none}
 .tflist summary:before{content:counter(tf) ". ";font:700 12px/1 var(--font-en,system-ui);color:#8a6a15}
-.tflist details[open]{border-color:var(--key-line);background:#fffdf7}
+.tflist details[open]{border-color:var(--key-line);background:var(--key-soft)}
 .tflist .tfa{margin:8px 0 0;font-size:13.5px;line-height:1.75}
 .tflist .tfa.ok b{color:#276b4e}
 .tflist .tfa.no b{color:#a9211a}
@@ -558,11 +562,11 @@ details.srcbox{border-radius:12px}
 /* ---------- booklet question bank ---------- */
 .banklist{list-style:none;padding:0;margin:10px 0 0;counter-reset:bk}
 .banklist li{counter-increment:bk;margin:0 0 8px}
-.banklist details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 13px}
+.banklist details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 13px}
 .banklist summary{cursor:pointer;font-size:14px;line-height:1.6;color:var(--ink);list-style:none;direction:ltr;text-align:left}
 .banklist summary::-webkit-details-marker{display:none}
 .banklist summary:before{content:counter(bk) ". ";font:700 12px/1 var(--font-en,system-ui);color:#8a6a15}
-.banklist details[open]{border-color:var(--key-line);background:#fffdf7}
+.banklist details[open]{border-color:var(--key-line);background:var(--key-soft)}
 .bopts{margin:8px 0 0;padding-inline-start:22px;font-size:13.5px;line-height:1.7;direction:ltr;text-align:left;list-style:upper-alpha}
 .bopts li{counter-increment:none}
 .bopts .right{font-weight:700;color:#276b4e}
