@@ -651,6 +651,7 @@ html body .cnn-bell.cnn-float{
   border-radius:10px!important;
   color:var(--cs-ink);
   box-shadow:none!important;
+  overflow:visible!important;
   top:11px;left:12px;
 }
 html body .cnn-bell.cnn-float:hover{background:var(--cs-surface-2)!important;border-color:var(--cs-gold)!important}
@@ -674,14 +675,15 @@ html body .cnn-bell [class*="badge"]{
   box-shadow:none!important;
   font-family:var(--cs-font);
   font-variant-numeric:tabular-nums;
-  font-size:9.5px!important;
+  font-size:9px!important;
   font-weight:600;
   line-height:1;
-  min-width:16px;height:16px;
+  min-width:15px;height:15px;
   padding:0 3px;
   border-radius:999px!important;
   display:flex;align-items:center;justify-content:center;
-  top:3px;right:3px;
+  top:-4px;right:-4px;
+  box-shadow:0 0 0 2px var(--cs-surface)!important;
 }
 html[data-theme="dark"] body .cnn-bell .cnn-badge,
 html[data-theme="dark"] body .cnn-bell [class*="badge"]{
@@ -692,7 +694,7 @@ html[data-theme="dark"] body .cnn-bell [class*="badge"]{
 /* ---------- 19) مكان جرس الإشعارات العائم ----------
    الجرس عنصر عائم من المنصة بيقف فوق الشمال، فبنسبله مساحة في الترويستين
    بدل ما يغطّي أزرار البحث والمحادثة الجديدة وخيارات الغرفة. */
-.cs-side-head{padding-inline-end:60px}
-.cs-room-head{padding-inline-end:60px;padding-inline-start:12px}
+.cs-side-head{padding-inline-end:64px}
+.cs-room-head{padding-inline-end:64px;padding-inline-start:12px}
 /* إيقاع واحد: 12 من الحافة، 8 بين الجرس وأزرار الترويسة */
 .cs-room-head .cs-icon-btn.cs-back{margin-inline-start:0}
