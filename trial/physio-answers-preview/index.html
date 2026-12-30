@@ -496,7 +496,7 @@ body.has-bar .toast{bottom:calc(var(--bar-h) + 26px + env(safe-area-inset-bottom
     </button>
     <div class="nav-mid" id="navMid">
       <span class="nav-hint" id="navHint" aria-hidden="true">دوس «التالي» لما تخلص</span>
-      <span class="nav-count" id="navCount">السؤال 1 من 84</span>
+      <span class="nav-count" id="navCount">السؤال 1 من 82</span>
       <span class="nav-track"><i id="navFill"></i></span>
     </div>
     <button class="nav-btn next" id="nextBtn" type="button">
@@ -516,6 +516,7 @@ body.has-bar .toast{bottom:calc(var(--bar-h) + 26px + env(safe-area-inset-bottom
 var DATA = JSON.parse(document.getElementById('answers-data').textContent);
 var STORE = 'clearnote-physiology-answers-v1';
 var ORD = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة'];
+function total(){ return paper().questions.length; }
 var state = {view:'home', paper:0, index:0};
 var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
